@@ -92,25 +92,21 @@ More information in [Zed's documentation](https://zed.dev/docs/languages/python#
 
 ## [PyCharm](#pycharm)
 
-Starting with version 2025.3, PyCharm users can enable native ty support in the settings:
+### [PyCharm 2026.3](#pycharm-20263)
 
-1. Go to **Python | Tools | ty** in the Settings dialog.
+Open **Settings → Python → Tools → External Tools** and enable **ty**. For configuration options, see the [PyCharm documentation](https://www.jetbrains.com/help/pycharm/lsp-tools.html#ty).
 
-1. Select the **Enable** checkbox.
+### [PyCharm 2026.2](#pycharm-20262)
 
-1. In the Execution mode setting, select how PyCharm should search for the executable:
+Open **Settings → Python → Tools → External Tools** and enable **ty**. Use [**Lookup**](https://www.jetbrains.com/help/pycharm/2026.2/lsp-tools.html#external-tools-settings) to choose how PyCharm finds ty.
 
-   **Interpreter** mode: PyCharm searches for an executable installed in your interpreter. To install the ty package for the selected interpreter, click *Install ty*.
+### [PyCharm 2025.3 through 2026.1](#pycharm-20253-through-20261)
 
-   **Path** mode: PyCharm searches for an executable in `$PATH`. If the executable is not found, you can specify the path by clicking the Browse... icon.
-
-1. Select which options should be enabled.
-
-For more information, refer to [PyCharm documentation](https://www.jetbrains.com/help/pycharm/lsp-tools.html#ty).
+Open **Settings → Python → Tools → ty** and select **Enable**. See the [PyCharm 2026.1 documentation](https://www.jetbrains.com/help/pycharm/2026.1/lsp-tools.html#ty) for configuration options.
 
 ## [Emacs](#emacs)
 
-ty can be utilized as a language server via the built-in [Eglot](https://www.gnu.org/software/emacs/manual/html_node/eglot/index.html) client, which is part of Emacs since version 29.
+ty can be used as a language server via the built-in [Eglot](https://www.gnu.org/software/emacs/manual/html_node/eglot/index.html) client, which has been part of Emacs since version 29.
 
 ```
 (with-eval-after-load 'eglot

@@ -126,6 +126,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`tailwind/`](collections/tailwind/) | 📄 [`INDEX.xml`](collections/tailwind/INDEX.xml) | CSS framework | 2026-11-03 | [Official](https://tailwindcss.com/docs/) |
 | 📦 [`tailwindplus/`](collections/tailwindplus/) | 📄 [`INDEX.xml`](collections/tailwindplus/INDEX.xml) | Paid UI components | 2025-11-16 | [Official](https://tailwindcss.com/plus) |
 | 📦 [`ty/`](collections/ty/) | 📄 [`INDEX.xml`](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-11-03 | [Official](https://docs.astral.sh/ty/) |
+| 📦 [`uisdk/`](collections/uisdk/) | 📄 [`INDEX.xml`](collections/uisdk/INDEX.xml) | (to be completed) | 2026-11-30 | [Official](https://ui-sdk.dev/docs) |
 | 📦 [`uv/`](collections/uv/) | 📄 [`INDEX.xml`](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-11-15 | [Official](https://github.com/astral-sh/uv/tree/main/docs) |
 | 📦 [`vercel/`](collections/vercel/) | 📄 [`INDEX.xml`](collections/vercel/INDEX.xml) | Deployment platform | 2026-11-03 | [Official](https://vercel.com) |
 | 📦 [`vercelboard/`](collections/vercelboard/) | 📄 [`INDEX.xml`](collections/vercelboard/INDEX.xml) | Message board for agents | 2026-11-20 | [Official](https://vercel.com/docs/board) |

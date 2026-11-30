@@ -1,331 +1,331 @@
 <docs_index>
   <source>
     <title>Why Biome?</title>
-    <description>Whether to choose Biome over separate Prettier and ESLint setups: one package and config, speed benchmarks, editor support, and migration path.</description>
+    <description>Design rationale for replacing a Prettier-plus-ESLint setup with Biome's single parse and config, with speed claims and a migration path.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/introduction/why-biome.mdx</source_url>
     <local_file>src-content-docs-en-introduction-why-biome.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Comparison with other tools</title>
-    <description>Biome versus Prettier, ESLint and Oxc: output compatibility, speed benchmarks, rule naming, plugin limits, type-aware linting and language coverage.</description>
+    <description>Decide whether Biome can replace Prettier, ESLint or Oxc, and what you lose: JavaScript ESLint plugins, familiar rule names, and type-aware rule coverage.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/introduction/comparison-with-other-tools.mdx</source_url>
     <local_file>src-content-docs-en-introduction-comparison-with-other-tools.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Language support</title>
-    <description>Which languages Biome parses, formats and lints; enabling experimental Vue/Svelte/Astro and embedded CSS/GraphQL, JSONC trailing-comma defaults, and `.gs` Apps Script globals.</description>
+    <description>Each language's status across parsing, formatting, linting and plugins, which experimental support needs opt-in, and avoiding false positives linting Vue, Svelte and Astro.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/introduction/language-support.mdx</source_url>
     <local_file>src-content-docs-en-introduction-language-support.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Quick start</title>
-    <description>Three-step first run: install with `-E` version pinning, generate `biome.json` via `biome init`, then `biome check --write` to apply fixes.</description>
+    <description>Go from no Biome to a first `biome check --write`, with exact version pinning and why some diagnostics stay unfixed.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/installation/quick-start.mdx</source_url>
     <local_file>src-content-docs-en-installation-quick-start.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Install Biome</title>
-    <description>npm/pnpm/yarn/bun/deno with exact-version pinning, or the Node-free standalone binary via install script, Homebrew, Winget, pacman, Docker; upgrading with `biome upgrade` and `biome migrate`.</description>
+    <description>Pick npm or a Node-free standalone binary, pin the exact version, and upgrade, running `biome migrate` after a major release.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/installation/install-biome.mdx</source_url>
     <local_file>src-content-docs-en-installation-install-biome.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Configure Biome</title>
-    <description>How `biome.json` is structured and discovered, per-language overrides, `files.includes` globs with `!`/`!!` exclusions, why files are ignored, and which well-known JSON files allow comments.</description>
+    <description>How Biome finds its config and layers per-language options, why tool `includes` can't reach files outside `files.includes`, and `!` versus `!!` excludes.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/configuration/configure-biome.mdx</source_url>
     <local_file>src-content-docs-en-configuration-configure-biome.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Set up your editor</title>
-    <description>Install the extension for VS Code, Cursor, Zed or IntelliJ, make Biome the default formatter, wire Helix via `biome lsp-proxy`, and find Neovim, Vim, Emacs and Sublime plugins.</description>
+    <description>Connect any editor to Biome's language server, including Helix via `biome lsp-proxy`, and disable Prettier and ESLint extensions so formatters don't fight.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/configuration/editors.mdx</source_url>
     <local_file>src-content-docs-en-configuration-editors.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Integrate with your VCS</title>
-    <description>Respect `.gitignore` via `vcs.useIgnoreFile`, and check only changed or staged files with `--changed`, `--since` and `--staged`, e.g. in pre-commit hooks.</description>
+    <description>Make Biome honour `.gitignore` and check only changed or staged files; `vcs.enabled` alone does nothing, and importers of changed files go unchecked.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/configuration/integrate-with-vcs.mdx</source_url>
     <local_file>src-content-docs-en-configuration-integrate-with-vcs.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Formatter</title>
-    <description>Running `biome format --write`, default formatter options in `biome.json`, shell glob pitfalls, and skipping files or code with `biome-ignore format` comments.</description>
+    <description>Check or `--write` formatting, tab-indented defaults, why shell-expanded globs misbehave, and suppressing formatting for a file or one node.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/formatter/index.mdx</source_url>
     <local_file>src-content-docs-en-formatter-index.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Differences with Prettier</title>
-    <description>Why Biome's output deliberately differs from Prettier's: quoted property keys, parentheses, arrow type-parameter trailing commas, and invalid code left unformatted.</description>
+    <description>Why Biome's output deliberately differs from Prettier's on edge cases, and why code with syntax errors is printed verbatim, unformatted.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/formatter/differences-with-prettier.md</source_url>
     <local_file>src-content-docs-en-formatter-differences-with-prettier.md</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Formatter Option Philosophy</title>
-    <description>Why requests for new formatting options get declined, and why Prettier-compatibility options like `--bracket-same-line` exist only as legacy.</description>
+    <description>Why new formatter option requests get closed: the set is frozen, Prettier-compatibility options are legacy not precedent, and style changes apply universally.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/formatter/option-philosophy.md</source_url>
     <local_file>src-content-docs-en-formatter-option-philosophy.md</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Suppressions</title>
-    <description>Silence lint, assist or plugin diagnostics with `biome-ignore` comments for one line, a range (`biome-ignore-start`/`-end`) or whole file (`biome-ignore-all`); fixes `suppression/unused` errors.</description>
+    <description>Silence lint rules, assist actions or plugins per line, range or whole file with `biome-ignore` comments; whole-file ones must sit at the top.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/analyzer/suppressions.mdx</source_url>
     <local_file>src-content-docs-en-analyzer-suppressions.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Linter</title>
-    <description>Safe vs unsafe fixes (`--write --unsafe`), rule and group severity, `--only`/`--skip`, domains, rule groups, ESLint migration, and why v2 linting is slow or memory-hungry.</description>
+    <description>Tune which rules run and how severely, apply safe versus unsafe fixes, and why project-domain rules make linting slow and memory-hungry.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/index.mdx</source_url>
     <local_file>src-content-docs-en-linter-index.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Domains</title>
-    <description>Every `linter.domains` rule group (React, Next, Vue, Svelte, Tailwind, Playwright, tests…): which dependencies auto-enable each, its rules and globals, and why `project`/`types` slow linting. Search, don't read whole.</description>
+    <description>Searchable reference of every `linter.domains` group: dependencies that auto-enable it, its rules and globals, why nursery-only domains enable nothing on `recommended`, and why `project`/`types` slow linting.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/domains.mdx</source_url>
     <local_file>src-content-docs-en-linter-domains.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Linter Plugins</title>
-    <description>Write custom lint rules as GritQL `.grit` or JS/TS plugins: choosing between them, `register_diagnostic()`, auto-fix rewrites, `includes` scoping, CSS/JSON targets, plugins from shared configs, and the semantic model API.</description>
+    <description>Write custom lint rules in GritQL or developer-preview JavaScript, weighing their trade-offs and scoping them to files, plus a large JavaScript API reference to search.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/plugins.mdx</source_url>
     <local_file>src-content-docs-en-linter-plugins.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>JavaScript Rules</title>
-    <description>Large table to search for any JS/TS/JSX rule's group, purpose and safe/unsafe fix; includes React, Vue, Svelte, Next.js and Playwright rules and recommended-rule default severities.</description>
+    <description>Large table to search for any JS/TS rule's group, whether it's recommended, safe or unsafe to fix, and its default severity, framework rules included.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/javascript/rules.mdx</source_url>
     <local_file>src-content-docs-en-linter-javascript-rules.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Rules sources</title>
-    <description>Large lookup table to search: finds the Biome JS/TS lint rule equivalent to an ESLint, typescript-eslint, React, jsx-a11y, unicorn, Jest/Vitest, Vue or other plugin rule when migrating; lists Biome-exclusive rules.</description>
+    <description>Large lookup for the Biome JavaScript rule replacing an ESLint, ESLint plugin, Oxlint or Deno Lint rule; `(inspired)` marks inexact matches. Also lists Biome-only rules.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/javascript/sources.mdx</source_url>
     <local_file>src-content-docs-en-linter-javascript-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>CSS Rules</title>
-    <description>Find which rule flags `!important`, unknown properties, duplicates or specificity issues; shows group, recommended status, fix safety and default severity, not rule options.</description>
+    <description>Searchable table of every rule by group, marking which are recommended (and at what severity), auto-fixable, or still in `nursery`.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/css/rules.mdx</source_url>
     <local_file>src-content-docs-en-linter-css-rules.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Rules sources</title>
-    <description>Maps Stylelint and `@eslint/css` rules to their Biome CSS lint equivalents for migration, and lists Biome-exclusive CSS rules.</description>
+    <description>Map Stylelint, `stylelint-scss` and `@eslint/css` rules to Biome CSS equivalents when migrating; some are only loosely inspired or lack the original's options.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/css/sources.mdx</source_url>
     <local_file>src-content-docs-en-linter-css-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>JSON Rules</title>
-    <description>Every JSON lint rule by group with fix and recommended status, including `package.json` dependency, license, engines and script checks and Biome config rules.</description>
+    <description>Short table of each rule's group, recommended status, fix safety and default severity; most target `package.json` or Biome and editor config.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/json/rules.mdx</source_url>
     <local_file>src-content-docs-en-linter-json-rules.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Rules sources</title>
-    <description>Maps `@eslint/json` and `package.json` ESLint plugin rules to their Biome JSON lint rule equivalents, and lists Biome-only JSON rules.</description>
+    <description>Find the Biome JSON rule replacing an `@eslint/json`, ESLint or `package.json` plugin rule, plus Biome-only rules; some lack the original's options.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/json/sources.mdx</source_url>
     <local_file>src-content-docs-en-linter-json-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>HTML Rules</title>
-    <description>Lookup table of HTML lint rules by group (a11y, Vue, Svelte, Astro, Tailwind), showing which are recommended, their severity and fix safety.</description>
+    <description>Large table to search for any rule checking HTML or Vue, Svelte and Astro templates, its fix safety and recommended severity; Tailwind and most framework rules are opt-in `nursery`.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/html/rules.mdx</source_url>
     <local_file>src-content-docs-en-linter-html-rules.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Rules sources</title>
-    <description>Maps html-eslint, jsx-a11y, Vue, Svelte, Astro and Tailwind plugin rules to their Biome HTML lint equivalents for migration, and lists Biome-exclusive HTML rules.</description>
+    <description>Large lookup for the Biome HTML, Vue, Svelte or Astro rule replacing an ESLint plugin rule (`jsx-a11y`, `html-eslint`, Tailwind); `(inspired)` marks inexact matches.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/html/sources.mdx</source_url>
     <local_file>src-content-docs-en-linter-html-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Markdown Rules</title>
-    <description>The six Markdown lint rules by group: nursery heading-structure, fenced code language and Unicode BOM rules, plus `noEmptySource`; none currently recommended.</description>
+    <description>Six rules, five still `nursery` (headings, fence languages, BOM) and none recommended, so Markdown isn't linted until you enable them.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/markdown/rules.mdx</source_url>
     <local_file>src-content-docs-en-linter-markdown-rules.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Rules sources</title>
-    <description>Maps markdownlint rules (MD001, MD025, MD040, MD041) and `@eslint/markdown` `no-multiple-h1` to their Biome Markdown lint equivalents for migration; `noEmptySource` is Biome-exclusive.</description>
+    <description>Find the Biome Markdown rule replacing a markdownlint, `@eslint/markdown` or ESLint rule, plus Biome-only rules; `(inspired)` marks loose matches.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/markdown/sources.mdx</source_url>
     <local_file>src-content-docs-en-linter-markdown-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>YAML Rules</title>
-    <description>Which rule flags duplicate, boolean or empty keys, missing values or empty files; mostly nursery, none recommended or auto-fixable.</description>
+    <description>Six rules, five still `nursery` (duplicate, boolean or empty keys, empty values or list items); none recommended or fixable, so enable them to lint YAML.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/yaml/rules.mdx</source_url>
     <local_file>src-content-docs-en-linter-yaml-rules.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Rules sources</title>
-    <description>Find the Biome equivalent of an eslint-plugin-yml rule when migrating; `noDuplicateMapKeys` is the only Biome-exclusive rule.</description>
+    <description>Find the Biome YAML rule replacing an `eslint-plugin-yml` rule; only five are mapped, plus one Biome-only rule, and some lack the original's options.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/yaml/sources.mdx</source_url>
     <local_file>src-content-docs-en-linter-yaml-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Assist</title>
-    <description>How assist actions differ from lint rules, applying them on save via `source.fixAll.biome` code actions, and enforcing or skipping them in `biome check` with `--enforce-assist`.</description>
+    <description>Assist actions versus lint rules, applying them on save in your editor, and why `biome check` errors on unapplied ones.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/index.mdx</source_url>
     <local_file>src-content-docs-en-assist-index.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>JavaScript Actions</title>
-    <description>Lists JS/TS assist actions such as `organizeImports` (the only one on by default) and sorting JSX attributes, object keys, enum and interface members, all with safe fixes.</description>
+    <description>Short table of JS/TS/JSX assist actions: only `organizeImports` is recommended; sorting and class-dedupe actions are opt-in, all with safe fixes.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/javascript/actions.mdx</source_url>
     <local_file>src-content-docs-en-assist-javascript-actions.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Actions sources</title>
-    <description>Maps ESLint import/key/enum/JSX-prop sorting rules (core, perfectionist, eslint-plugin-import, react, tailwindcss) to equivalent Biome JavaScript assist actions like `organizeImports` and `useSortedKeys`.</description>
+    <description>Map ESLint and plugin sorting rules to their JavaScript assist action equivalents; most are only inspired ports, so options may differ.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/javascript/sources.mdx</source_url>
     <local_file>src-content-docs-en-assist-javascript-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>CSS Actions</title>
-    <description>The only CSS assist action is `useSortedProperties`, which sorts properties into a consistent order with a safe fix.</description>
+    <description>Just one action, `useSortedProperties`, which safely reorders CSS declarations into a consistent order; it isn't recommended, so enable it yourself.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/css/actions.mdx</source_url>
     <local_file>src-content-docs-en-assist-css-actions.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Actions sources</title>
-    <description>Which CSS assist actions come from other tools: only Biome-exclusive `useSortedProperties` is listed, with no ported actions yet.</description>
+    <description>No CSS assist action maps to a Stylelint or other tool's rule yet; the only one is Biome's own `useSortedProperties`.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/css/sources.mdx</source_url>
     <local_file>src-content-docs-en-assist-css-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>JSON Actions</title>
-    <description>Lists the assist actions for JSON files: `useSortedKeys` to sort object keys and `useSortedPackageJson` to order `package.json` fields, both safe fixes.</description>
+    <description>Two opt-in actions with safe fixes: `useSortedKeys` sorts any object's keys, `useSortedPackageJson` orders `package.json` fields by convention.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/json/actions.mdx</source_url>
     <local_file>src-content-docs-en-assist-json-actions.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Actions sources</title>
-    <description>Maps JSON sorting tools to Biome assist actions: `@eslint/json` `sort-keys` to `useSortedKeys`, and `sort-package-json`, Sherif and package-json ESLint plugins to `useSortedPackageJson`.</description>
+    <description>Find the JSON assist action replacing an object-key or `package.json` sorting tool; only two actions exist, and most mappings are `(inspired)`.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/json/sources.mdx</source_url>
     <local_file>src-content-docs-en-assist-json-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>HTML Actions</title>
-    <description>Assist actions for HTML files: `noDuplicateClasses` removes repeated `class` names and `useSortedAttributes` orders attributes and framework directives, both safe fixes.</description>
+    <description>Two opt-in actions with safe fixes: `noDuplicateClasses` drops repeated `class` names, `useSortedAttributes` orders attributes and framework directives.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/html/actions.mdx</source_url>
     <local_file>src-content-docs-en-assist-html-actions.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Actions sources</title>
-    <description>Maps HTML, Vue, Svelte and Astro attribute-sorting ESLint rules to Biome's HTML `useSortedAttributes` action, and better-tailwindcss `no-duplicate-classes` to `noDuplicateClasses`.</description>
+    <description>Find the Biome HTML action replacing ESLint attribute-sorting rules (Vue, Svelte, Astro, `@html-eslint`) or Tailwind duplicate-class checks; all are loose matches.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/html/sources.mdx</source_url>
     <local_file>src-content-docs-en-assist-html-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Markdown Actions</title>
-    <description>Confirms Biome currently has no assist actions for Markdown files; the page only has the icon legend and a link for suggesting rules.</description>
+    <description>Empty list: Biome offers no assist actions for Markdown yet; the page holds only the icon legend and a link to suggest one.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/markdown/actions.mdx</source_url>
     <local_file>src-content-docs-en-assist-markdown-actions.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Actions sources</title>
-    <description>Which Markdown assist actions come from other tools: currently empty, with no Biome-exclusive or ported Markdown actions listed.</description>
+    <description>Empty for now: Biome has no Markdown assist actions yet, neither its own nor ported from markdownlint or other tools.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/markdown/sources.mdx</source_url>
     <local_file>src-content-docs-en-assist-markdown-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>YAML Actions</title>
-    <description>Confirms Biome currently has no assist actions for YAML files; the page only has the icon legend and a link for suggesting rules.</description>
+    <description>Empty list: Biome has no assist actions for YAML yet; the page holds only the icon legend and a link to suggest one.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/yaml/actions.mdx</source_url>
     <local_file>src-content-docs-en-assist-yaml-actions.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Actions sources</title>
-    <description>Which YAML assist actions come from other tools: currently empty, with no Biome-exclusive or ported YAML actions listed.</description>
+    <description>Empty for now: no YAML assist actions exist yet, neither Biome-only nor mapped from `eslint-plugin-yml` or other tools.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/assist/yaml/sources.mdx</source_url>
     <local_file>src-content-docs-en-assist-yaml-sources.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>CLI</title>
-    <description>Large reference to search, not read: every command's flags, including `--staged`/`--changed`, `--only`/`--skip`, CI `--reporter` formats, formatter overrides, and `BIOME_*` env vars.</description>
+    <description>Large reference to search: each command's flags, per-language config overrides, CI reporter formats and env vars; `--changed` skips uncommitted edits.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/cli.mdx</source_url>
     <local_file>src-content-docs-en-reference-cli.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Configuration</title>
-    <description>Large reference to search: every `biome.json` option with type and default, plus `extends` nesting, `overrides`, per-language settings and glob syntax like `!!` force-ignore.</description>
+    <description>Large reference to search for any `biome.json` option's type and default, how overrides and language settings take precedence, and which glob syntax Biome doesn't support.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/configuration.mdx</source_url>
     <local_file>src-content-docs-en-reference-configuration.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>VS Code extension</title>
-    <description>Enable format, fix and import sorting on save; every `biome.*` setting, e.g. `biome.lsp.bin` and `inlineConfig`; LSP trace, multi-root workspaces, 2.x migration.</description>
+    <description>Set up formatting, fixes and import sorting on save, every `biome.*` setting, and why `biome.lsp.bin` needs the platform binary, not the npm wrapper.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/vscode.mdx</source_url>
     <local_file>src-content-docs-en-reference-vscode.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Zed extension</title>
-    <description>Set Biome as per-language formatter in `.zed/settings.json`, fix and organize imports on save, pick the binary, and why global settings break other languages.</description>
+    <description>Where the extension finds the Biome binary, setting it as formatter with fixes on save per language, and why configuring it globally breaks unsupported languages.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/zed.mdx</source_url>
     <local_file>src-content-docs-en-reference-zed.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Language server</title>
-    <description>For editor-extension authors: supported LSP methods, settings like `configuration_path`, `inline_config` and `go_to_definition`, `lsp-proxy`, `stdin` and daemon integration, and where logs live.</description>
+    <description>Wire Biome into an editor extension over LSP, `stdin` or a daemon, choose server settings to expose to users, and find daemon logs.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/language-server.mdx</source_url>
     <local_file>src-content-docs-en-reference-language-server.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Continuous Integration</title>
-    <description>How `biome ci` differs from `biome check`, with GitHub Actions (`setup-biome`, reviewdog) and GitLab code-quality report examples.</description>
+    <description>Why pipelines run `biome ci` not `biome check`, and GitHub Actions and GitLab setups, including Node installs for configs extending a package.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/recipes/continuous-integration.mdx</source_url>
     <local_file>src-content-docs-en-recipes-continuous-integration.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Git Hooks</title>
-    <description>Run Biome on staged files before commit or push with Lefthook, Husky with lint-staged, `pre-commit` hooks, or shell scripts; `--no-errors-on-unmatched` and re-staging fixes.</description>
+    <description>Check or fix staged files before commit or push via a hook manager, re-stage applied fixes, and silence errors when nothing matches.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/recipes/git-hooks.mdx</source_url>
     <local_file>src-content-docs-en-recipes-git-hooks.mdx</local_file>
-    <curated_at>2026-11-15</curated_at>
+    <curated_at>2026-11-30</curated_at>
   </source>
 </docs_index>

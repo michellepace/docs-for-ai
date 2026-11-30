@@ -4,7 +4,7 @@
 
 # Marketplace reference
 
-> Complete reference for marketplace.json fields, plugin entries, and the plugin and marketplace source objects, with where each is valid.
+> Reference for marketplace.json fields, plugin entries, and the plugin and marketplace source objects, with where each is valid.
 
 `marketplace.json` is the file that defines a plugin marketplace. It contains the marketplace's name, its owner, and one entry per plugin. Each entry's plugin source says where Claude Code fetches that plugin from.
 
@@ -67,7 +67,7 @@ The table lists every key Claude Code reads from `marketplace.json`. `name`, `ow
 | `description` | string | Marketplace description shown to users. `claude plugin validate` warns when it's missing |
 | `version` | string | Marketplace manifest version |
 | `metadata.description`, `metadata.version` | string | Alternate location for `description` and `version` |
-| `metadata.pluginRoot` | string | Directory that bare plugin source names resolve under. See [Relative path plugin source](#relative-path-plugin-source). Requires Claude Code v2.1.239 or later |
+| `metadata.pluginRoot` | string | Directory that bare plugin source names resolve under. See [Relative path plugin source](#relative-path-plugin-source) |
 | `forceRemoveDeletedPlugins` | boolean | When `true`, a plugin you remove from `plugins` is uninstalled on users' machines. See [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace.md) |
 | `allowCrossMarketplaceDependenciesOn` | array of strings | Marketplace names whose plugins may be installed as dependencies of this marketplace's plugins. When you install a plugin, only the list in that plugin's own marketplace applies, for its whole dependency chain. See [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies.md) |
 | `renames` | object | Map from a former plugin `name` to its current name, or to `null` for a plugin you removed. See [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace.md) |
@@ -91,6 +91,7 @@ The table lists the entry's own fields and the manifest fields whose meaning cha
 | `strict` | boolean | Default `true`. Whether `plugin.json` is the definitive source for the plugin's components. See [Strict mode](#strict-mode) |
 | `relevance` | object | Signals that tell Claude Code when to suggest the plugin. See [Recommend plugins for your org](https://code.claude.com/docs/en/plugins/relevance.md) |
 | `dependencies` | array | Plugins that must be enabled for this one to work. Each item is `"name"`, `"name@marketplace"`, or an object. See [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies.md) |
+| `engines` | object | The Claude Code versions that the plugin works on, as a [semver range](https://github.com/npm/node-semver#ranges) under the `claude-code` key, such as `"engines": { "claude-code": ">=2.1.400" }`. Requires Claude Code v2.1.323 or later. To keep the marketplace working on v2.0.15 through v2.1.75, omit `engines` from every entry. Those versions reject the whole `marketplace.json` when any entry has the field |
 | `defaultEnabled` | boolean | Default `true`. Whether the plugin starts enabled when the user hasn't set it in [`enabledPlugins`](https://code.claude.com/docs/en/settings-reference#enabledplugins). The entry value takes precedence over `plugin.json` |
 | `displayName` | string | Human-readable name shown in the UI. When neither the entry nor the plugin's `plugin.json` sets one, users see the plugin's `name` |
 | `metadata` | object | Free-form object for your own fields. Claude Code doesn't read it |
@@ -142,7 +143,7 @@ The table lists each plugin source type and its fields.
 | `git-subdir` | `url`, `path`, `ref`, `sha` | One subdirectory of a git repository, fetched with a sparse checkout |
 | `npm` | `package`, `version`, `registry` | npm registry package or tarball link, fetched with your npm client and unpacked without running install scripts |
 | `archive` | `url`, `sha256` | Zip archive over HTTPS |
-| `command` | `command`, `timeout`, `mode` | Directory printed by a command Claude Code runs on the user's machine. Requires Claude Code v2.1.229 or later |
+| `command` | `command`, `timeout`, `mode` | Directory printed by a command Claude Code runs on the user's machine |
 
 The names `url` and `github` are also [marketplace source](#marketplace-sources) types, where `url` means a direct link to a `marketplace.json` file rather than a git repository. `git` exists only as a marketplace source, and `npm` exists as both. `git-subdir`, `archive`, and `command` exist only as plugin sources.
 
@@ -203,13 +204,13 @@ To keep a submodule your plugins don't use out of the clone, see [Keep unused su
 
 #### Bare names under pluginRoot
 
-A bare name is a single directory name with no `/`, such as `"formatter"`. To write bare names instead of `./` paths, set [`metadata.pluginRoot`](#top-level-fields) to the directory they resolve under. With `"pluginRoot": "./plugins"`, `"source": "formatter"` resolves to `./plugins/formatter`. Requires Claude Code v2.1.239 or later.
+A bare name is a single directory name with no `/`, such as `"formatter"`. To write bare names instead of `./` paths, set [`metadata.pluginRoot`](#top-level-fields) to the directory they resolve under. With `"pluginRoot": "./plugins"`, `"source": "formatter"` resolves to `./plugins/formatter`.
 
 `metadata.pluginRoot` has these limits:
 
 * It must itself be a relative path inside the marketplace.
 * It has no effect on a source that already starts with `./`.
-* A source that contains a `/`, such as `team-a/formatter`, isn't a bare name and still needs the `./` prefix, even when `metadata.pluginRoot` is set.
+* A source that contains a `/`, such as `team-a/formatter`, isn't a bare name and still needs the `./` prefix.
 
 ### github plugin source
 
@@ -261,7 +262,7 @@ A bare name is a single directory name with no `/`, such as `"formatter"`. To wr
 
 An `npm` source takes these fields:
 
-* `package`: a registry package name such as `@your-org/formatter`, a name with a version appended such as `@your-org/formatter@2.0.0`, or an `https` link to the package's tarball file
+* `package`: a registry package name such as `@<SCOPE>/<NAME>`, a name with a version appended such as `@<SCOPE>/<NAME>@2.0.0`, or an `https` link to the package's tarball file
 * `version`: a version, a semver range, or a dist-tag, used when `package` is a package name with no version appended. Omit it to fetch `latest`
 * `registry`: a registry URL for a package that isn't on the default registry
 
@@ -280,7 +281,7 @@ The `registry` URL must use `https` unless it is the installing user's own defau
   "name": "formatter",
   "source": {
     "source": "npm",
-    "package": "@your-org/formatter",
+    "package": "@<SCOPE>/<NAME>",
     "version": "^2.0.0",
     "registry": "https://npm.example.com"
   }
@@ -488,6 +489,7 @@ The table maps marketplace-level messages to the field each is about.
 | `Claude Code cannot install plugins from marketplace "x". Each part of a plugin id (plugin@marketplace) may use only the letters a-z and A-Z, digits, ".", "_" and "-", and must start with a letter or digit. Change the marketplace's "name".` | Error | `name` |
 | `Claude Code cannot install plugin "x". Each part of a plugin id (plugin@marketplace) may use only the letters a-z and A-Z, digits, ".", "_" and "-", and must start with a letter or digit. Change this entry's "name".` | Error | `plugins[i].name` |
 | `Duplicate plugin name "x" found in marketplace` | Error | Two entries share a `name` |
+| `Must be a version range such as ">=2.1.0"; got "<value>". It will be ignored at load time.` | Error | `plugins[i].engines.claude-code` |
 | `plugins.i.source: Invalid input` | Error | The entry's `source` matches no type. See [Invalid input on a source](#invalid-input-on-a-source) |
 | `plugins.i.source: Invalid string: must start with "./"` | Error | A relative-path `source` without the leading `./`. Before v2.1.285, this mistake printed `Invalid input` instead |
 | `plugins[i].source: Path contains "..": <path>` | Error | A relative `source` that escapes the marketplace root |
@@ -496,6 +498,7 @@ The table maps marketplace-level messages to the field each is about.
 | `chain does not resolve (<reason>) — target must be a name in plugins[], a key in renames, or null` | Error | `renames.<old>` |
 | `target "x" is not a valid plugin name (PluginIdSchema)` | Error | `renames.<old>` |
 | `Unknown field 'x'. Claude Code ignores it at load time.` | Warning | The named key at the top level, under `metadata`, in an entry, or under an entry's `relevance` |
+| `'engines' must be an object such as { "claude-code": ">=2.1.0" }; got <type>. It will be ignored at load time.` | Warning | `plugins[i].engines` |
 | `Marketplace has no plugins defined` | Warning | `plugins` is empty |
 | `Plugin "x" sets headers/headersHelper, which only apply to "archive" sources; they have no effect on this entry.` | Warning | `plugins[i].headers` or `plugins[i].headersHelper`, on an entry whose `source` isn't `archive` |
 | `Plugin "x" fetches its archive with a headersHelper but sets no sha256 pin` | Warning | `plugins[i].source.sha256` |

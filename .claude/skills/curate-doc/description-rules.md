@@ -1,32 +1,59 @@
 # Writing INDEX.xml descriptions
 
-Claude reads every title and description in a collection's INDEX.xml at once to decide which docs to open for a user's question. It never sees the docs first. Write the description that gets this doc opened for the questions it answers, and not for the ones it doesn't.
+`INDEX.xml` lists every doc in a collection with its title and a short description, so Claude can see what each doc holds without reading it. Claude scans them all at once to decide which docs to open for a user's question.
+
+A description is an accurate, specific view of what the doc holds.
 
 Do:
 
-- Make clear which questions this doc answers, judged from the whole doc
-- Mention topics the title hides, especially problems users run into
+- Say what the doc is about overall, judged from the whole doc
+- Add what the title doesn't make obvious, especially problems and gotchas
 - If it's a large reference to search rather than read whole, say so
-- Put commands, options and file names in `backticks`
-- Claim only what the doc covers
-- Shorter is better: most docs need 10–20 words
+- Keep it brief but useful: most docs need 10–20 words
+- Put literals in `backticks`
 
 Don't:
 
 - Restate the title or the collection's topic
-- Excessively keyword stuff: this is a description, not a summary
+- List the doc's functions, options or sections: a list reads as all it holds
 
 ## Examples
 
-Three kinds of doc: a how-to, a large reference, a problem guide. Borrow the approach, not the wording.
+A list versus a specific view:
 
 ```xml
+<!-- uv collection -->
+<title>Running scripts</title>
+<!-- ❌ Bad: a list of options reads as all the doc holds -->
+<description>Run scripts with `uv run`, `--with`, `--python`, inline `# /// script` metadata, `--no-project` and `uv lock --script`.</description>
+<!-- ✅ Good: what it covers, including the gotcha -->
+<description>Give a one-file script its own dependencies and Python version, keep a surrounding project out, and lock it.</description>
+```
+
+Good descriptions from other collections. Borrow the approach, not the wording.
+
+```xml
+<!-- claudecode collection -->
 <title>Code intelligence plugins</title>
 <description>Install a language server plugin so Claude sees type errors after edits and navigates code by symbol, and answer the LSP plugin recommendation dialog.</description>
 
-<title>Plugin manifest reference</title>
-<description>Complete reference for plugin.json: every field with its type, accepted path forms, and the userConfig and environment variable schemas.</description>
+<!-- claudeai collection -->
+<title>Lazy authentication for MCP servers</title>
+<description>Let users call public tools immediately and defer OAuth until a protected tool is actually invoked.</description>
 
+<!-- vercel collection -->
+<title>CLI Workflows</title>
+<description>End-to-end workflows that show how to compose Vercel CLI commands into complete debugging, deployment, and recovery sessions.</description>
+
+<!-- claudecode collection: a large reference, so it says so -->
+<title>Plugin manifest reference</title>
+<description>Complete reference for `plugin.json`: every field with its type and default, accepted path forms, and the `userConfig` and environment variable schemas.</description>
+
+<!-- uv collection -->
 <title>Caching</title>
-<description>Why edited local packages aren't rebuilt and how `cache-keys` or `--reinstall` fix it; plus clearing, pruning and caching in CI.</description>
+<description>Why a local package's changed version or dependencies aren't picked up, and fixing it with `cache-keys` or `--refresh`.</description>
 ```
+
+## Final review
+
+Count the words you drafted and review the do and don't lists one more time. Anything to improve one last time?

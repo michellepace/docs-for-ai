@@ -137,7 +137,7 @@ When implementing progressive discovery:
 | - | - |
 | **Offer multiple detail levels** | Let the model choose between name-only, name-and-description, or full-schema responses. |
 | **Cache tool definitions** | Once fetched from a server, memoize the definition host-side so re-injecting it later doesn't need another `tools/list` round trip. This is separate from what's currently in the model's context. |
-| **Refresh on `list_changed`** | Re-index the search catalog when a server sends `notifications/tools/list_changed`. |
+| **Refresh on `list_changed`** | If the server declares `listChanged: true` for tools, open a [`subscriptions/listen`](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions) stream with `toolsListChanged: true`, and re-index the search catalog when the server sends `notifications/tools/list_changed`. |
 | **Group tools by server** | Present tools organized by their source server so the model can reason about related capabilities. |
 
 ### Caching
@@ -303,3 +303,6 @@ effects already committed.
 ## Combining Both Patterns
 
 Progressive discovery and programmatic tool calling work well together. The model uses discovery tools to identify which tools it needs, loads their schemas, and then writes a single script that calls multiple tools in one execution pass. This combination minimizes both the token cost of tool definitions *and* the token cost of tool results, keeping the model's context focused on reasoning rather than passing data through it.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

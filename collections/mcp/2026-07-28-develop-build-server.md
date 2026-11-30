@@ -132,6 +132,7 @@ This tutorial will primarily focus on tools.
 >
 > import httpx2
 > from mcp.server import MCPServer
+> from mcp.server.mcpserver.exceptions import ToolError
 >
 > # Initialize MCPServer
 > mcp = MCPServer("weather")
@@ -153,7 +154,7 @@ This tutorial will primarily focus on tools.
 > async def make_nws_request(url: str) -> dict[str, Any] | None:
 >     """Make a request to the NWS API with proper error handling."""
 >     headers = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
->     async with httpx2.AsyncClient() as client:
+>     async with httpx2.AsyncClient(follow_redirects=True) as client:
 >         try:
 >             response = await client.get(url, headers=headers, timeout=30.0)
 >             response.raise_for_status()
@@ -186,11 +187,11 @@ This tutorial will primarily focus on tools.
 >     Args:
 >         state: Two-letter US state code (e.g. CA, NY)
 >     """
->     url = f"{NWS_API_BASE}/alerts/active/area/{state}"
+>     url = f"{NWS_API_BASE}/alerts/active/area/{state.upper()}"
 >     data = await make_nws_request(url)
 >
 >     if not data or "features" not in data:
->         return "Unable to fetch alerts or no alerts found."
+>         raise ToolError("Unable to fetch alerts.")
 >
 >     if not data["features"]:
 >         return "No active alerts for this state."
@@ -212,17 +213,20 @@ This tutorial will primarily focus on tools.
 >     points_data = await make_nws_request(points_url)
 >
 >     if not points_data:
->         return "Unable to fetch forecast data for this location."
+>         raise ToolError("Unable to fetch forecast data for this location.")
 >
 >     # Get the forecast URL from the points response
 >     forecast_url = points_data["properties"]["forecast"]
 >     forecast_data = await make_nws_request(forecast_url)
 >
 >     if not forecast_data:
->         return "Unable to fetch detailed forecast."
+>         raise ToolError("Unable to fetch detailed forecast.")
 >
 >     # Format the periods into a readable forecast
 >     periods = forecast_data["properties"]["periods"]
+>     if not periods:
+>         raise ToolError("No forecast periods available.")
+>
 >     forecasts = []
 >     for period in periods[:5]:  # Only show next 5 periods
 >         forecast = f"""
@@ -415,7 +419,7 @@ This tutorial will primarily focus on tools.
 >     "weather": "./build/index.js"
 >   },
 >   "scripts": {
->     "build": "tsc && chmod 755 build/index.js"
+>     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\""
 >   },
 >   "files": ["build"]
 > }
@@ -558,7 +562,7 @@ This tutorial will primarily focus on tools.
 >     },
 >     async ({ state }) => {
 >       const stateCode = state.toUpperCase();
->       const alertsUrl = `${NWS_API_BASE}/alerts?area=${stateCode}`;
+>       const alertsUrl = `${NWS_API_BASE}/alerts/active?area=${stateCode}`;
 >       const alertsData = await makeNWSRequest<AlertsResponse>(alertsUrl);
 >
 >       if (!alertsData) {
@@ -569,6 +573,7 @@ This tutorial will primarily focus on tools.
 >               text: "Failed to retrieve alerts data",
 >             },
 >           ],
+>           isError: true,
 >         };
 >       }
 >
@@ -628,6 +633,7 @@ This tutorial will primarily focus on tools.
 >               text: `Failed to retrieve grid point data for coordinates: ${latitude}, ${longitude}. This location may not be supported by the NWS API (only US locations are supported).`,
 >             },
 >           ],
+>           isError: true,
 >         };
 >       }
 >
@@ -640,6 +646,7 @@ This tutorial will primarily focus on tools.
 >               text: "Failed to get forecast URL from grid point data",
 >             },
 >           ],
+>           isError: true,
 >         };
 >       }
 >
@@ -653,6 +660,7 @@ This tutorial will primarily focus on tools.
 >               text: "Failed to retrieve forecast data",
 >             },
 >           ],
+>           isError: true,
 >         };
 >       }
 >
@@ -665,6 +673,7 @@ This tutorial will primarily focus on tools.
 >               text: "No forecast periods available",
 >             },
 >           ],
+>           isError: true,
 >         };
 >       }
 >
@@ -672,7 +681,7 @@ This tutorial will primarily focus on tools.
 >       const formattedForecast = periods.map((period: ForecastPeriod) =>
 >         [
 >           `${period.name || "Unknown"}:`,
->           `Temperature: ${period.temperature || "Unknown"}°${period.temperatureUnit || "F"}`,
+>           `Temperature: ${period.temperature ?? "Unknown"}°${period.temperatureUnit || "F"}`,
 >           `Wind: ${period.windSpeed || "Unknown"} ${period.windDirection || ""}`,
 >           `${period.shortForecast || "No forecast available"}`,
 >           "---",
@@ -832,8 +841,8 @@ This tutorial will primarily focus on tools.
 >
 > ```groovy Gradle theme={null}
 > dependencies {
->   implementation platform("org.springframework.ai:spring-ai-starter-mcp-server")
->   implementation platform("org.springframework:spring-web")
+>   implementation "org.springframework.ai:spring-ai-starter-mcp-server"
+>   implementation "org.springframework:spring-web"
 > }
 > ```
 >
@@ -926,7 +935,7 @@ This tutorial will primarily focus on tools.
 > }
 > ```
 >
-> Uses the `MethodToolCallbackProvider` utils to convert the `@Tools` into actionable callbacks used by the MCP server.
+> Uses the `MethodToolCallbackProvider` utils to convert the `@Tool` methods into actionable callbacks used by the MCP server.
 >
 > ### Running the server
 >
@@ -989,9 +998,9 @@ This tutorial will primarily focus on tools.
 >     "spring-ai-mcp-weather": {
 >       "command": "java",
 >       "args": [
->         "-Dspring.ai.mcp.server.transport=STDIO",
+>         "-Dspring.ai.mcp.server.stdio=true",
 >         "-jar",
->         "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\weather\\mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
+>         "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
 >       ]
 >     }
 >   }
@@ -1004,8 +1013,8 @@ This tutorial will primarily focus on tools.
 >
 > This tells Claude for Desktop:
 >
-> 1. There's an MCP server named "my-weather-server"
-> 2. To launch it by running `java -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar`
+> 1. There's an MCP server named "spring-ai-mcp-weather"
+> 2. To launch it by running `java -Dspring.ai.mcp.server.stdio=true -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar`
 >
 > Save the file, and restart **Claude for Desktop**.
 >
@@ -1017,7 +1026,7 @@ This tutorial will primarily focus on tools.
 >
 > ```java theme={null}
 > var stdioParams = ServerParameters.builder("java")
->   .args("-jar", "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar")
+>   .args("-Dspring.ai.mcp.server.stdio=true", "-jar", "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar")
 >   .build();
 >
 > var stdioTransport = new StdioClientTransport(stdioParams, McpJsonDefaults.getMapper());
@@ -1030,7 +1039,7 @@ This tutorial will primarily focus on tools.
 >
 > CallToolResult weather = mcpClient.callTool(
 >   new CallToolRequest("getWeatherForecastByLocation",
->       Map.of("latitude", "47.6062", "longitude", "-122.3321")));
+>       Map.of("latitude", 47.6062, "longitude", -122.3321)));
 >
 > CallToolResult alert = mcpClient.callTool(
 >   new CallToolRequest("getAlerts", Map.of("state", "NY")));
@@ -1095,7 +1104,7 @@ This tutorial will primarily focus on tools.
 >
 > ### System requirements
 >
-> * JDK 11 or higher installed.
+> * JDK 17 or higher installed.
 >
 > ### Set up your environment
 >
@@ -1228,7 +1237,7 @@ This tutorial will primarily focus on tools.
 >
 > // Extension function to fetch weather alerts for a given state
 > suspend fun HttpClient.getAlerts(state: String): List<String> {
->     val alerts = this.get("/alerts/active/area/$state").body<AlertsResponse>()
+>     val alerts = this.get("/alerts/active/area/${state.uppercase()}").body<AlertsResponse>()
 >     return alerts.features.map { feature ->
 >         """
 >             Event: ${feature.properties.event}
@@ -1316,6 +1325,7 @@ This tutorial will primarily focus on tools.
 >     val state = request.arguments?.get("state")?.jsonPrimitive?.content
 >         ?: return@addTool CallToolResult(
 >             content = listOf(TextContent("The 'state' parameter is required.")),
+>             isError = true,
 >         )
 >
 >     val alerts = httpClient.getAlerts(state)
@@ -1344,6 +1354,7 @@ This tutorial will primarily focus on tools.
 >     if (latitude == null || longitude == null) {
 >         return@addTool CallToolResult(
 >             content = listOf(TextContent("The 'latitude' and 'longitude' parameters are required.")),
+>             isError = true,
 >         )
 >     }
 >
@@ -1448,7 +1459,7 @@ This tutorial will primarily focus on tools.
 >
 > * C#
 > * LLMs like Claude
-> * .NET 8 or higher
+> * .NET 10 or higher
 >
 > ### Logging in MCP Servers
 >
@@ -1464,7 +1475,7 @@ This tutorial will primarily focus on tools.
 >
 > ### System requirements
 >
-> * [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or higher installed.
+> * [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or higher installed.
 >
 > ### Set up your environment
 >
@@ -1499,7 +1510,7 @@ This tutorial will primarily focus on tools.
 >
 > ```bash theme={null}
 > # Add the Model Context Protocol SDK NuGet package
-> dotnet add package ModelContextProtocol --prerelease
+> dotnet add package ModelContextProtocol
 > # Add the .NET Hosting NuGet package
 > dotnet add package Microsoft.Extensions.Hosting
 > ```
@@ -1576,7 +1587,7 @@ This tutorial will primarily focus on tools.
 >         HttpClient client,
 >         [Description("The US state code to get alerts for.")] string state)
 >     {
->         using var jsonDocument = await client.ReadJsonDocumentAsync($"/alerts/active/area/{state}");
+>         using var jsonDocument = await client.ReadJsonDocumentAsync($"/alerts/active/area/{state.ToUpperInvariant()}");
 >         var jsonElement = jsonDocument.RootElement;
 >         var alerts = jsonElement.GetProperty("features").EnumerateArray();
 >
@@ -1684,8 +1695,9 @@ This tutorial will primarily focus on tools.
 > This tells Claude for Desktop:
 >
 > 1. There's an MCP server named "weather"
-> 2. Launch it by running `dotnet run /ABSOLUTE/PATH/TO/PROJECT`
->    Save the file, and restart **Claude for Desktop**.
+> 2. To launch it by running `dotnet run --project /ABSOLUTE/PATH/TO/PROJECT --no-build`
+>
+> Save the file, and restart **Claude for Desktop**.
 
 > [tab] Ruby
 >
@@ -2022,7 +2034,7 @@ This tutorial will primarily focus on tools.
 >
 > ### System requirements
 >
-> * Rust 1.70 or higher installed.
+> * Rust 1.88 or higher installed. This is the minimum version the `rmcp` crate declares.
 > * Cargo (comes with Rust installation).
 >
 > ### Set up your environment
@@ -2067,14 +2079,12 @@ This tutorial will primarily focus on tools.
 > edition = "2024"
 >
 > [dependencies]
-> rmcp = { version = "0.3", features = ["server", "macros", "transport-io"] }
-> tokio = { version = "1.46", features = ["full"] }
-> reqwest = { version = "0.12", features = ["json"] }
+> rmcp = { version = "3.4", features = ["server", "macros", "transport-io"] }
+> tokio = { version = "1.53", features = ["full"] }
+> reqwest = { version = "0.13", features = ["json"] }
 > serde = { version = "1.0", features = ["derive"] }
 > serde_json = "1.0"
 > anyhow = "1.0"
-> tracing = "0.1"
-> tracing-subscriber = { version = "0.3", features = ["env-filter", "std", "fmt"] }
 > ```
 >
 > Now let's dive into building your server.
@@ -2088,19 +2098,22 @@ This tutorial will primarily focus on tools.
 > ```rust theme={null}
 > use anyhow::Result;
 > use rmcp::{
->     ServerHandler, ServiceExt,
->     handler::server::{router::tool::ToolRouter, tool::Parameters},
+>     ErrorData, ServerHandler, ServiceExt,
+>     handler::server::{router::tool::ToolRouter, tool::schema_for_output, wrapper::Parameters},
 >     model::*,
->     schemars, tool, tool_handler, tool_router,
+>     schemars::{self, JsonSchema},
+>     tool, tool_handler, tool_router,
+>     transport::stdio,
 > };
 > use serde::Deserialize;
 > use serde::de::DeserializeOwned;
+> use serde::Serialize;
 >
 > const NWS_API_BASE: &str = "https://api.weather.gov";
 > const USER_AGENT: &str = "weather-app/1.0";
 > ```
 >
-> The `rmcp` crate provides the Model Context Protocol SDK for Rust, with features for server implementation, procedural macros, and stdio transport.
+> The `rmcp` crate provides the Model Context Protocol SDK for Rust, with features for server implementation, procedural macros, and stdio transport. `Parameters` unwraps the arguments a client sends to a tool, `schema_for_output` builds the JSON Schema a tool advertises for its results, and `stdio` is the standard input and output transport.
 >
 > ### Data structures
 >
@@ -2162,24 +2175,51 @@ This tutorial will primarily focus on tools.
 > }
 > ```
 >
-> Now define the request types that MCP clients will send:
+> Each tool also returns structured content next to its text. Define the types that describe it. Deriving `JsonSchema` lets the server advertise their shape as the tool's output schema, and the doc comments become property descriptions in that schema:
 >
 > ```rust theme={null}
-> #[derive(serde::Deserialize, schemars::JsonSchema)]
-> pub struct MCPForecastRequest {
->     latitude: f32,
->     longitude: f32,
+> /// One element of `get_alerts`' structured content. Declaring `Vec<Alert>` as
+> /// the output schema makes `structuredContent` a top-level JSON array rather
+> /// than an object wrapping one, which revision 2026-07-28 is the first to allow.
+> #[derive(Debug, Serialize, JsonSchema)]
+> pub struct Alert {
+>     /// The kind of weather event.
+>     event: String,
+>     /// The area the alert covers.
+>     area: String,
+>     /// How severe the event is.
+>     severity: String,
+>     /// What is happening.
+>     description: String,
+>     /// What people in the area should do.
+>     instructions: String,
 > }
 >
-> #[derive(serde::Deserialize, schemars::JsonSchema)]
-> pub struct MCPAlertRequest {
->     state: String,
+> /// `get_forecast`' structured content: the object case.
+> #[derive(Debug, Serialize, JsonSchema)]
+> pub struct Forecast {
+>     /// Latitude the forecast is for.
+>     latitude: f32,
+>     /// Longitude the forecast is for.
+>     longitude: f32,
+>     /// The forecast periods, soonest first.
+>     periods: Vec<Period>,
+> }
+>
+> #[derive(Debug, Serialize, JsonSchema)]
+> pub struct Period {
+>     name: String,
+>     temperature: i32,
+>     temperature_unit: String,
+>     wind_speed: String,
+>     wind_direction: String,
+>     detailed_forecast: String,
 > }
 > ```
 >
 > ### Helper functions
 >
-> Add helper functions for making API requests and formatting responses:
+> Add helper functions for making API requests, formatting text, and building a tool result that carries both text and structured content:
 >
 > ```rust theme={null}
 > async fn make_nws_request<T: DeserializeOwned>(url: &str) -> Result<T> {
@@ -2194,25 +2234,14 @@ This tutorial will primarily focus on tools.
 >     Ok(rsp.json::<T>().await?)
 > }
 >
-> fn format_alert(feature: &AlertFeature) -> String {
->     let props = &feature.properties;
+> fn format_alert(alert: &Alert) -> String {
 >     format!(
 >         "Event: {}\nArea: {}\nSeverity: {}\nDescription: {}\nInstructions: {}",
->         props.event.as_deref().unwrap_or("Unknown"),
->         props.area_desc.as_deref().unwrap_or("Unknown"),
->         props.severity.as_deref().unwrap_or("Unknown"),
->         props
->             .description
->             .as_deref()
->             .unwrap_or("No description available"),
->         props
->             .instruction
->             .as_deref()
->             .unwrap_or("No specific instructions provided")
+>         alert.event, alert.area, alert.severity, alert.description, alert.instructions
 >     )
 > }
 >
-> fn format_period(period: &ForecastPeriod) -> String {
+> fn format_period(period: &Period) -> String {
 >     format!(
 >         "{}:\nTemperature: {}°{}\nWind: {} {}\nForecast: {}",
 >         period.name,
@@ -2223,18 +2252,52 @@ This tutorial will primarily focus on tools.
 >         period.detailed_forecast
 >     )
 > }
+>
+> /// Build a result carrying both channels.
+> fn dual_channel_result(
+>     text: String,
+>     structured: impl Serialize,
+> ) -> Result<CallToolResult, ErrorData> {
+>     let value = serde_json::to_value(structured).map_err(|e| {
+>         ErrorData::internal_error(format!("failed to serialize structured content: {e}"), None)
+>     })?;
+>     let mut result = CallToolResult::success(vec![ContentBlock::text(text)]);
+>     result.structured_content = Some(value);
+>     Ok(result)
+> }
 > ```
 >
+> `dual_channel_result` builds a `CallToolResult` whose `content` holds the human-readable text and whose `structured_content` holds the JSON that matches the tool's output schema.
+>
 > ### Implementing the Weather server and tools
+>
+> Now define the request types that MCP clients will send:
+>
+> ```rust theme={null}
+> #[derive(serde::Deserialize, JsonSchema)]
+> pub struct MCPForecastRequest {
+>     /// Latitude of the location.
+>     latitude: f32,
+>     /// Longitude of the location.
+>     longitude: f32,
+> }
+>
+> #[derive(serde::Deserialize, JsonSchema)]
+> pub struct MCPAlertRequest {
+>     /// Two-letter US state code (e.g. CA, NY).
+>     state: String,
+> }
+> ```
 >
 > Now let's implement the main Weather server struct with the tool handlers:
 >
 > ```rust theme={null}
+> #[derive(Clone)]
 > pub struct Weather {
 >     tool_router: ToolRouter<Weather>,
 > }
 >
-> #[tool_router]
+> #[tool_router(router = tool_router)]
 > impl Weather {
 >     fn new() -> Self {
 >         Self {
@@ -2242,81 +2305,133 @@ This tutorial will primarily focus on tools.
 >         }
 >     }
 >
->     #[tool(description = "Get weather alerts for a US state.")]
+>     #[tool(
+>         description = "Get weather alerts for a US state.",
+>         output_schema = schema_for_output::<Vec<Alert>>()
+>     )]
 >     async fn get_alerts(
 >         &self,
 >         Parameters(MCPAlertRequest { state }): Parameters<MCPAlertRequest>,
->     ) -> String {
->         let url = format!(
->             "{}/alerts/active/area/{}",
->             NWS_API_BASE,
->             state.to_uppercase()
->         );
+>     ) -> Result<CallToolResult, ErrorData> {
+>         let state = state.to_uppercase();
+>         let url = format!("{NWS_API_BASE}/alerts/active/area/{state}");
 >
->         match make_nws_request::<AlertsResponse>(&url).await {
->             Ok(data) => {
->                 if data.features.is_empty() {
->                     "No active alerts for this state.".to_string()
->                 } else {
->                     data.features
->                         .iter()
->                         .map(format_alert)
->                         .collect::<Vec<_>>()
->                         .join("\n---\n")
+>         let Ok(data) = make_nws_request::<AlertsResponse>(&url).await else {
+>             return Ok(CallToolResult::error(vec![ContentBlock::text(format!(
+>                 "Unable to fetch alerts for {state}."
+>             ))]));
+>         };
+>
+>         // An empty result is an empty array, not an error.
+>         let alerts: Vec<Alert> = data
+>             .features
+>             .into_iter()
+>             .map(|feature| {
+>                 let props = feature.properties;
+>                 Alert {
+>                     event: props.event.unwrap_or_else(|| "Unknown".into()),
+>                     area: props.area_desc.unwrap_or_else(|| "Unknown".into()),
+>                     severity: props.severity.unwrap_or_else(|| "Unknown".into()),
+>                     description: props
+>                         .description
+>                         .unwrap_or_else(|| "No description available".into()),
+>                     instructions: props
+>                         .instruction
+>                         .unwrap_or_else(|| "No specific instructions provided".into()),
 >                 }
->             }
->             Err(_) => "Unable to fetch alerts or no alerts found.".to_string(),
->         }
+>             })
+>             .collect();
+>
+>         let text = if alerts.is_empty() {
+>             "No active alerts for this state.".to_string()
+>         } else {
+>             alerts
+>                 .iter()
+>                 .map(format_alert)
+>                 .collect::<Vec<_>>()
+>                 .join("\n---\n")
+>         };
+>
+>         dual_channel_result(text, &alerts)
 >     }
 >
->     #[tool(description = "Get weather forecast for a location.")]
+>     #[tool(
+>         description = "Get weather forecast for a location.",
+>         output_schema = schema_for_output::<Forecast>()
+>     )]
 >     async fn get_forecast(
 >         &self,
 >         Parameters(MCPForecastRequest {
 >             latitude,
 >             longitude,
 >         }): Parameters<MCPForecastRequest>,
->     ) -> String {
+>     ) -> Result<CallToolResult, ErrorData> {
 >         let points_url = format!("{NWS_API_BASE}/points/{latitude},{longitude}");
 >         let Ok(points_data) = make_nws_request::<PointsResponse>(&points_url).await else {
->             return "Unable to fetch forecast data for this location.".to_string();
+>             return Ok(CallToolResult::error(vec![ContentBlock::text(
+>                 "Unable to fetch forecast data for this location.",
+>             )]));
 >         };
 >
 >         let forecast_url = points_data.properties.forecast;
->
 >         let Ok(forecast_data) = make_nws_request::<ForecastResponse>(&forecast_url).await else {
->             return "Unable to fetch forecast data for this location.".to_string();
+>             return Ok(CallToolResult::error(vec![ContentBlock::text(
+>                 "Unable to fetch detailed forecast.",
+>             )]));
 >         };
 >
->         let periods = &forecast_data.properties.periods;
->         let forecast_summary: String = periods
+>         let forecast = Forecast {
+>             latitude,
+>             longitude,
+>             periods: forecast_data
+>                 .properties
+>                 .periods
+>                 .into_iter()
+>                 .take(5) // Next 5 periods only
+>                 .map(|p| Period {
+>                     name: p.name,
+>                     temperature: p.temperature,
+>                     temperature_unit: p.temperature_unit,
+>                     wind_speed: p.wind_speed,
+>                     wind_direction: p.wind_direction,
+>                     detailed_forecast: p.detailed_forecast,
+>                 })
+>                 .collect(),
+>         };
+>
+>         let text = forecast
+>             .periods
 >             .iter()
->             .take(5) // Next 5 periods only
 >             .map(format_period)
->             .collect::<Vec<String>>()
+>             .collect::<Vec<_>>()
 >             .join("\n---\n");
->         forecast_summary
+>
+>         dual_channel_result(text, &forecast)
 >     }
 > }
 > ```
 >
-> The `#[tool_router]` macro automatically generates the routing logic, and the `#[tool]` attribute marks methods as MCP tools.
+> The `#[tool_router]` macro automatically generates the routing logic, and the `#[tool]` attribute marks methods as MCP tools. Each tool declares an `output_schema` and returns `Result<CallToolResult, ErrorData>`. A failed request to the weather service is reported with `CallToolResult::error`, which the client receives as a tool failure.
 >
 > ### Implementing the ServerHandler
 >
-> Implement the `ServerHandler` trait to define server capabilities:
+> Implement the `ServerHandler` trait to declare the server's name, version, and capabilities:
 >
 > ```rust theme={null}
-> #[tool_handler]
+> #[tool_handler(router = self.tool_router)]
 > impl ServerHandler for Weather {
->     fn get_info(&self) -> ServerInfo {
->         ServerInfo {
->             capabilities: ServerCapabilities::builder().enable_tools().build(),
->             ..Default::default()
->         }
+>     fn get_info(&self) -> ServerConfig {
+>         let mut info = ServerConfig::default();
+>         // Without this the server reports rmcp's own crate name and version
+>         // rather than its own.
+>         info.server_info = Implementation::new("weather", "1.0.0");
+>         info.capabilities = ServerCapabilities::builder().enable_tools().build();
+>         info
 >     }
 > }
 > ```
+>
+> `get_info` returns a `ServerConfig`. Setting `server_info` makes the server report its own name and version instead of those of the `rmcp` crate.
 >
 > ### Running the server
 >
@@ -2325,8 +2440,7 @@ This tutorial will primarily focus on tools.
 > ```rust theme={null}
 > #[tokio::main]
 > async fn main() -> Result<()> {
->     let transport = (tokio::io::stdin(), tokio::io::stdout());
->     let service = Weather::new().serve(transport).await?;
+>     let service = Weather::new().serve(stdio()).await?;
 >     service.waiting().await?;
 >     Ok(())
 > }
@@ -2640,6 +2754,7 @@ This tutorial will primarily focus on tools.
 > 			Content: []mcp.Content{
 > 				&mcp.TextContent{Text: "Unable to fetch forecast data for this location."},
 > 			},
+> 			IsError: true,
 > 		}, nil, nil
 > 	}
 >
@@ -2650,6 +2765,7 @@ This tutorial will primarily focus on tools.
 > 			Content: []mcp.Content{
 > 				&mcp.TextContent{Text: "Unable to fetch forecast URL."},
 > 			},
+> 			IsError: true,
 > 		}, nil, nil
 > 	}
 >
@@ -2659,6 +2775,7 @@ This tutorial will primarily focus on tools.
 > 			Content: []mcp.Content{
 > 				&mcp.TextContent{Text: "Unable to fetch detailed forecast."},
 > 			},
+> 			IsError: true,
 > 		}, nil, nil
 > 	}
 >
@@ -2669,6 +2786,7 @@ This tutorial will primarily focus on tools.
 > 			Content: []mcp.Content{
 > 				&mcp.TextContent{Text: "No forecast periods available."},
 > 			},
+> 			IsError: true,
 > 		}, nil, nil
 > 	}
 >
@@ -2698,8 +2816,9 @@ This tutorial will primarily focus on tools.
 > 	if err != nil {
 > 		return &mcp.CallToolResult{
 > 			Content: []mcp.Content{
-> 				&mcp.TextContent{Text: "Unable to fetch alerts or no alerts found."},
+> 				&mcp.TextContent{Text: "Unable to fetch alerts."},
 > 			},
+> 			IsError: true,
 > 		}, nil, nil
 > 	}
 >
@@ -2830,7 +2949,7 @@ Let's make sure Claude for Desktop is picking up the two tools we've exposed in 
 
 ![](https://mintcdn.com/mcp/zNouQwo2h8cbxlDS/images/visual-indicator-mcp-tools.png?fit=max\&auto=format\&n=zNouQwo2h8cbxlDS\&q=85\&s=1bf23a2cfc5f6dd3dac1c7574cceebc9)
 
-After clicking on the plus icon, hover over the "Connectors" menu. You should see the `weather` servers listed:
+After clicking on the plus icon, hover over the "Connectors" menu. You should see your weather server listed:
 
 ![](https://mintcdn.com/mcp/zNouQwo2h8cbxlDS/images/available-mcp-tools.png?fit=max\&auto=format\&n=zNouQwo2h8cbxlDS\&q=85\&s=e2ace1ac88895a5fe30ebd8d01456bc3)
 
@@ -2954,3 +3073,6 @@ When you ask a question:
 > [card] [Build with Agent Skills](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-with-agent-skills.md)
 >
 > Use agent skills to guide AI coding assistants through server design
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -18,6 +18,7 @@ append-md = [
   "https://nextjs.org/blog/",
   "https://nextjs.org/docs/",
   "https://platform.claude.com/docs/",
+  "https://ui-sdk.dev/docs/",
   "https://ui.shadcn.com/docs/",
   "https://vercel.com/blog/",
   "https://vercel.com/kb/",

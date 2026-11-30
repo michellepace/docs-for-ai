@@ -8,7 +8,7 @@ To disable a rule entirely, set it to the `ignore` level as described in [rule l
 
 ## [ty suppression comments](#ty-suppression-comments)
 
-To suppress a rule violation inline add a `# ty: ignore[<rule>]` comment at the end of the line:
+To suppress a rule violation inline, add a `# ty: ignore[<rule>]` comment at the end of the line:
 
 ```
 a = 10 + "test"  # ty: ignore[unsupported-operator]
@@ -56,12 +56,12 @@ Enumerating rule names (e.g., `[rule1, rule2]`) is optional. However, we strongl
 
 ty supports the standard [`type: ignore`](https://typing.python.org/en/latest/spec/directives.html#type-ignore-comments) comment format introduced by PEP 484.
 
-`type: ignore` suppresses all violations on that line.
+Like `# ty: ignore`, `# type: ignore` suppresses all rule violations on that line, with [a few narrow exceptions](#unused-suppression-comments).
 
-`type: ignore[ty:<rule>]` behaves like `ty: ignore[<rule>]` and only suppresses the matching rule. Codes without a `ty:` prefix are ignored, which makes it possible to combine suppressions for multiple type checkers in a single comment.
+`type: ignore[ty:<rule>]` behaves like `ty: ignore[<rule>]` and only suppresses the matching rule. Codes without a `ty:` prefix are ignored, which makes it possible to combine suppressions for multiple type checkers in a single comment:
 
 ```
-# Ignore all typing errors on the next line
+# Suppress both the missing argument and the invalid argument type
 sum_three_numbers("one", 5)  # type: ignore
 
 # Ignore a mypy code and a ty rule in the same comment
@@ -83,9 +83,14 @@ result = calculate()  # fmt: off  # ty: ignore[invalid-argument-type]
 
 ## [Unused suppression comments](#unused-suppression-comments)
 
-If the [`unused-ignore-comment`](../reference/rules/#unused-ignore-comment) rule is enabled, ty will report unused `ty: ignore` and `type: ignore` comments.
+By default, ty warns about unused suppression comments. Each comment format has its own rule that you can configure independently.
 
-`unused-ignore-comment` violations can only be suppressed using `# ty: ignore[unused-ignore-comment]`. They cannot be suppressed using `# ty: ignore` without a rule code or `# type: ignore`.
+- [`unused-ignore-comment`](../reference/rules/#unused-ignore-comment) checks `# ty: ignore` comments.
+- [`unused-type-ignore-comment`](../reference/rules/#unused-type-ignore-comment) checks blanket `# type: ignore` comments and codes prefixed with `ty:`. For example, in `# type: ignore[arg-type, ty:invalid-argument-type]`, ty checks whether the suppression of ty's `invalid-argument-type` rule is used, but skips checking whether the suppression of mypy's `arg-type` rule is used.
+
+Most ty rules can be suppressed by a blanket `# ty: ignore` or `# type: ignore`. These two rules are exceptions so that an unused blanket comment can't silence the warning about itself. The same restriction applies to the opt-in [`blanket-ignore-comment`](../reference/rules/#blanket-ignore-comment) rule, which flags `# ty: ignore` comments that omit rule names.
+
+To keep a `# ty: ignore` comment even when it is unused, include `unused-ignore-comment` in its list of rules, as in `# ty: ignore[invalid-assignment, unused-ignore-comment]`.
 
 ## [`@no_type_check` directive](#no_type_check-directive)
 
@@ -105,3 +110,50 @@ def main():
 ```
 
 Decorating a class with `@no_type_check` isn't supported.
+
+## [Baselines](#baselines)
+
+Preview
+
+Baselines require ty 0.0.93 or later. The file format may change during preview. If ty can't read your baseline after an upgrade, [regenerate it](#create-a-baseline) with `--update-baseline`.
+
+When you introduce ty to an existing project or enable a new rule, you may have more rule violations than you can fix at once. One option is to run [`ty check --add-ignore`](../reference/cli/#ty-check--add-ignore) to suppress them all with inline ignore comments.
+
+If you prefer to keep these suppressions out of your source files, use a baseline. A baseline is a JSON file that records existing rule violations. On subsequent runs, `ty check` skips matching violations so you can focus on those introduced by new or modified code.
+
+In your editor, ty still shows matching violations as hints so you can fix them as you work on the relevant code. If there's no practical fix for a violation, prefer an [inline ignore comment](#ty-suppression-comments) to acknowledge it.
+
+### [Create a baseline](#create-a-baseline)
+
+Run `ty check` with `--update-baseline` from the project root to record existing violations.
+
+```
+ty check --update-baseline --baseline ty-baseline.json
+```
+
+To use this baseline on subsequent checks, pass [`--baseline ty-baseline.json`](../reference/cli/#ty-check--baseline) to `ty check` or set [`baseline`](../reference/configuration/#baseline) in your `pyproject.toml` or `ty.toml`.
+
+```
+[tool.ty]
+baseline = "ty-baseline.json"
+```
+
+```
+baseline = "ty-baseline.json"
+```
+
+Commit the baseline with your configuration so other contributors and CI use the same file.
+
+If you want GitHub to collapse the baseline diff by default in pull requests, mark `ty-baseline.json` as generated in the `.gitattributes` file at the repository root.
+
+```
+/ty-baseline.json linguist-generated=true
+```
+
+### [When to update the baseline](#when-to-update-the-baseline)
+
+Update the baseline after you fix a violation or if one reappears in `ty check` output, for example after a file rename. You can also update it to suppress existing violations of a newly enabled rule.
+
+First run `ty check` to review any new violations. Then run `ty check --update-baseline` to add them to the baseline and remove entries for violations you've fixed.
+
+ty's baseline support was inspired by [basedpyright](https://docs.basedpyright.com/latest/benefits-over-pyright/baseline/).

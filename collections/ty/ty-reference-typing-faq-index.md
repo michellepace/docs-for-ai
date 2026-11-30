@@ -11,7 +11,7 @@ Check the [documentation](https://docs.astral.sh/ty/reference/rules/) for the sp
 `Unknown` is ty's way of representing a type that could not be fully inferred. It behaves the same way as `Any`, but appears implicitly, rather than through an explicit `Any` annotation:
 
 ```
-from missing_module import MissingClass  # error: unresolved-import
+from missing_module import MissingClass  # error: import-not-found
 
 reveal_type(MissingClass)  # Unknown
 ```
@@ -103,15 +103,10 @@ The starred spellings only appear in ty's output; they cannot be used in Python 
 
 Info
 
-These special rules for `float` and `complex` exist for a reason. In almost all cases, you probably want to accept both `int` and `float` when you annotate something as `float`. If you really need to accept *only* `float` and not `int`, you can use ty's `JustFloat` type. At the time of writing, this import needs to be guarded by a `TYPE_CHECKING` block:
+These special rules for `float` and `complex` exist for a reason. In almost all cases, you probably want to accept both `int` and `float` when you annotate something as `float`. If you really need to accept *only* `float` and not `int`, you can use ty's `JustFloat` type. [Install `ty-extensions`](https://pypi.org/project/ty-extensions/) to use this, or guard the `ty_extensions` import (and the usage) with `if TYPE_CHECKING:` to avoid runtime import errors.
 
 ```
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from ty_extensions import JustFloat
-else:
-    JustFloat = float
+from ty_extensions import JustFloat
 
 
 def only_actual_floats_allowed(f: JustFloat) -> None: ...
@@ -174,7 +169,7 @@ modify(directories)  # ty emits an error on this call
 
    You can try it out in [this playground example](https://play.ty.dev/01013e73-da54-40c4-a9c5-2af269abda9d).
 
-The `modify` call mutates the contents of the `directories` list. After this call, it contains two directories *and one `File`*, which clearly violates the `list[Directory]` type annotation. If this call *were* allowed, subsequent code that relies on the fact that `directories` only contains `Directory` instances might break at runtime:
+If the `modify` call were allowed, it would mutate the contents of the `directories` list. The list would contain two directories *and one `File`*, violating the `list[Directory]` type annotation. Subsequent code that relies on the fact that `directories` only contains `Directory` instances might break at runtime:
 
 ```
 for directory in directories:
@@ -209,10 +204,11 @@ If you are looking for a covariant alternative to `dict[str, V]`, you can use [`
 
 ## [Why does ty say `Callable` has no attribute `__name__`?](#why-does-ty-say-callable-has-no-attribute-__name__)
 
-When you access `__name__`, `__qualname__`, `__module__`, or `__doc__` on a value typed as `Callable`, ty reports an `unresolved-attribute` error. This is because not all callables have these attributes. Functions do (including lambdas), but other callable objects do not. The `FileUpload` class below, for example, is callable, but instances of `FileUpload` do not have a `__name__` attribute. Passing a `FileUpload` instance to `retry` would lead to an `AttributeError` at runtime.
+When you access `__name__` or `__qualname__` on a value typed as `Callable`, ty reports a [`missing-attribute`](../rules/#missing-attribute) error. This is because not all callables have these attributes. Functions do (including lambdas), but other callable objects may lack them. Instances of `FileUpload` below, for example, are callable but do not have a `__name__` attribute. Passing a `FileUpload` instance to `retry` would lead to an `AttributeError` at runtime.
 
 ```
 from typing import Callable
+
 
 def retry(times: int, operation: Callable[[], bool]) -> bool:
     for i in range(times):
@@ -222,17 +218,19 @@ def retry(times: int, operation: Callable[[], bool]) -> bool:
             return True
     return False
 
+
 class FileUpload:
     def __init__(self, name: str) -> None:
-        # …
+        self.name = name
 
     def __call__(self) -> bool:
-        # …
+        return bool(self.name)
+
 
 retry(3, FileUpload("image.png"))
 ```
 
-To fix this, you could use `getattr` with a fall back to a default name when the attribute is not present (or use a `hasattr(…, "__name__")` check if you access it multiple times):
+To fix this, you could use `getattr` with a fallback to a default name when the attribute is not present (or use a `hasattr(…, "__name__")` check if you access it multiple times):
 
 ```
 name = getattr(operation, "__name__", "operation")
@@ -241,6 +239,8 @@ name = getattr(operation, "__name__", "operation")
 Alternatively, you could use an `isinstance(…, types.FunctionType)` check to narrow the type of `operation` to something that definitely has a `__name__` attribute:
 
 ```
+from types import FunctionType
+
 if isinstance(operation, FunctionType):
     print(f"Calling {operation.__name__}, attempt {i + 1} of {times}")
 else:
@@ -251,18 +251,15 @@ You can try various approaches in [this playground example](https://play.ty.dev/
 
 Info
 
-ty has first-class support for intersection types. If you only want to accept function-like callables, you could define `FunctionLikeCallable` as an intersection of `Callable` and `types.FunctionType`:
+ty has first-class support for [intersection types](../../features/type-system/#intersection-types). If you only want to accept function-like callables, you could define `FunctionLikeCallable` as an intersection of `Callable` and `types.FunctionType`:
 
 ```
-from typing import Callable, TYPE_CHECKING
 from types import FunctionType
+from typing import Callable
 
-if TYPE_CHECKING:
-    from ty_extensions import Intersection
+from ty_extensions import Intersection
 
-    type FunctionLikeCallable[**P, R] = Intersection[Callable[P, R], FunctionType]
-else:
-    FunctionLikeCallable = Callable
+type FunctionLikeCallable[**P, R] = Intersection[Callable[P, R], FunctionType]
 
 
 def retry(times: int, operation: FunctionLikeCallable[[], bool]) -> bool: ...
@@ -310,6 +307,8 @@ Import resolution issues are often caused by a missing or incorrect environment 
 
 1. **Third-party packages**: Ensure dependencies are installed in your virtual environment. Run ty with `-v` to see the search paths being used.
 
+1. For a **standalone script** with [inline metadata (PEP 723)](https://peps.python.org/pep-0723/), use [ty's built-in script support](../../scripts/).
+
 1. **Compiled extensions**: ty requires `.py` or `.pyi` files for type information. If a package contains only compiled extensions (`.so` or `.pyd` files), you'll need stub files (`.pyi`) for ty to understand the types. See also [this issue](https://github.com/astral-sh/ty/issues/487) which tracks improvements in this area.
 
 ## [Does ty support monorepos?](#does-ty-support-monorepos)
@@ -336,17 +335,13 @@ For monorepos with multiple Python packages, you have a few options:
 
 You can follow [this issue](https://github.com/astral-sh/ty/issues/819) to get updates on this topic.
 
-## [Does ty support PEP 723 inline-metadata scripts?](#does-ty-support-pep-723-inline-metadata-scripts)
+## [Does ty support inline script metadata (PEP 723)?](#does-ty-support-pep-723-inline-metadata-scripts)
 
-It depends on what you want to do. If you have a single inline-metadata script, you can type check it with ty by using uv's `--with-requirements` flag to install the dependencies specified in the script header:
+Yes! (But you have to opt in.)
 
-```
-uvx --with-requirements script.py ty check script.py
-```
+Set [`project-manager.script`](../configuration/#script) to `"uv"` or use `uv check --script script.py` to check a script with its declared dependencies. See [Checking standalone scripts](../../scripts/) for instructions on how to check multiple scripts together or how to enable support in your editor.
 
-If you have multiple scripts in your workspace, ty does not yet recognize that they have different dependencies based on their inline metadata.
-
-You can follow [this issue](https://github.com/astral-sh/ty/issues/691) for updates.
+Follow [this issue](https://github.com/astral-sh/ty/issues/691) for further discussion of script support.
 
 ## [Is there a pre-commit hook for ty?](#is-there-a-pre-commit-hook-for-ty)
 
@@ -354,6 +349,4 @@ Yes! You can find it over at <https://github.com/astral-sh/ty-pre-commit>.
 
 ## [Does ty support (mypy) plugins?](#does-ty-support-mypy-plugins)
 
-No. ty does not have a plugin system and there is currently no plan to add one.
-
-We prefer extending the type system with well-specified features rather than relying on type-checker-specific plugins. That said, ty already has built-in support for Pydantic, and we are considering adding dedicated support for other popular third-party libraries, such as Django and attrs.
+No, ty does not have a plugin system and there is currently no plan to add one. However, we do have [built-in support for a few popular third-party libraries](../../features/third-party/).

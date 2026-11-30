@@ -2,7 +2,7 @@
 name: curate-doc
 description: Curate a source URL into a collection
 disable-model-invocation: false
-argument-hint: "<collection> <url>"
+argument-hint: "<collection-name> <url>"
 arguments: [collection, source_url]
 model: claude-opus-5-5
 allowed-tools:
@@ -13,45 +13,32 @@ allowed-tools:
   - Read
 ---
 
-Your task is to curate a source URL `$source_url` into a collection `$collection`.
-
-## Step 1. Validate arguments
+# Curate a source URL into a collection
 
 Existing collections: !`printf '<existing_collections>\n'; find ~/.claude/docs-for-ai/collections -mindepth 1 -maxdepth 1 -type d -printf '%f\n'; printf '</existing_collections>\n'`
 
-Weigh `$collection` and `$source_url` against the existing collections — `$collection` may already exist or be new. Spot what the user likely got wrong and steer them to what they *intended*.
+## Step 1. Validate user input
 
-<validation_failure>
-Be friendly and brief, and include the corrected `/curate-doc …` to run — the example below shows the spirit, not a template. Cases:
+User input:
 
-- **Missing args** — show usage, list existing collections, add a runnable example.
-- **No collection, URL given** — infer a collection name from the URL; propose it as new.
-- **Typo** — `$collection` is near an existing one (`shiyy` → `shiny`); suggest the match.
-- **Semantic mismatch** — `$collection` exists but the URL is plainly another tech; point to the right one.
+- collection: `$collection`
+- source URL: `$source_url`
 
-Example (semantic mismatch):
+Weigh `$collection` and `$source_url` against the existing collections. Spot what the user likely got wrong and steer them to what they *intended*. Suggest what makes sense in a few words, make it quick and easy to read. Await confirmation.
+
+If something's off:
 
 ```markdown
-## 🤔 Mmm.. are you sure you meant `shiny`?
-- Collection: `shiny`
-- URL: `https://tailwindcss.com/docs/installation`
-- This looks like Tailwind CSS docs, not Shiny
-- Did you mean: `/curate-doc tailwind https://tailwindcss.com/docs/installation` ?
+## 🤔 {short and easy to scan}
 
-[Friendly recommendation in 1–2 short sentences, ask for confirmation]
+{Just enough info to help the user confirm a recommendation}
 ```
 
-</validation_failure>
-
-<validation_success>
+Otherwise if the input is sane, print a success message and move on:
 
 ```markdown
 ## 🙂 Super! Curating Shiny doc to collections/shiny/ collection...
 ```
-
-</validation_success>
-
-Print your verdict BEFORE proceeding to Step 2: on a problem, fail with a suggested fix and await confirmation; on success, print the success message, then start Step 2.
 
 ## Step 2. Run the script
 

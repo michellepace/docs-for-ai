@@ -124,9 +124,9 @@ ______________________________________________________________________
 
 ## [`disableLanguageServices`](#disablelanguageservices)
 
-Whether to disable the language services for the ty language server like code completion, hover, go to definition, etc.
+Whether to disable language services in the ty language server, such as code completion, hover, and go to definition.
 
-This is useful if you want to use ty exclusively for type checking and want to use another language server for features like code completion, hover, go to definition, etc.
+This is useful if you want to use ty exclusively for type checking and want to use another language server for those features.
 
 **Default value**: `false`
 
@@ -234,7 +234,7 @@ ______________________________________________________________________
 
 Whether to show syntax error diagnostics.
 
-This is useful when using ty with other language servers, allowing the user to refer to syntax errors from only one source.
+When using ty alongside other language servers, you can use this setting to see syntax errors from only one source.
 
 **Default value**: `true`
 
@@ -557,9 +557,9 @@ ______________________________________________________________________
 
 ### [`path`](#path)
 
-A list of path to `ty` executables.
+A list of paths to `ty` executables.
 
-The extension uses the first executable that exists. This setting takes precedence over the [`ty.importStrategy`](#importstrategy) setting.
+In a trusted workspace, the extension uses the first executable that exists. If none of the paths exist, the extension falls back to [`ty.importStrategy`](#importstrategy). In an untrusted workspace, this setting is ignored: the extension always uses the bundled ty executable.
 
 **Default value**: `[]`
 
@@ -597,7 +597,7 @@ ______________________________________________________________________
 
 ## [Initialization options](#initialization-options)
 
-The following settings are required when ty is initialized in an editor. These settings are static so changing them requires restarting the editor to take effect.
+The following settings are read when ty is initialized in an editor. Changing them requires restarting the language server.
 
 For VS Code users, most of these settings are defined in the `ty.*` namespace as usual, but for other editors, they would need to be provided in a separate field of the configuration that corresponds to the initialization options. Refer to the examples below for how to set these options in different editors.
 
@@ -606,7 +606,7 @@ For VS Code users, most of these settings are defined in the `ty.*` namespace as
 Control how ty uses [uv](https://docs.astral.sh/uv/):
 
 - `off`: Do not use uv.
-- `scripts`: Use uv to create and update environments for standalone scripts with [PEP 723 inline metadata](https://peps.python.org/pep-0723/).
+- `scripts`: Use uv to create and update environments for [standalone scripts](../../scripts/#in-your-editor) with [inline metadata (PEP 723)](https://peps.python.org/pep-0723/).
 - `on`: Use uv for project discovery and standalone script environments.
 
 This feature is experimental and may change. Enabling it requires [uv 0.12.3 or later](https://docs.astral.sh/uv/getting-started/installation/). All uv integrations are disabled when [`untrustedWorkspace`](#untrustedworkspace) is `true`.

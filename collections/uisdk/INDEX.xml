@@ -1,0 +1,226 @@
+<docs_index>
+  <source>
+    <title>Get Started</title>
+    <description>Paste-in agent prompts that set up each framework and point `AGENTS.md` at the bundled docs, noting minimum framework versions.</description>
+    <source_url>https://ui-sdk.dev/docs</source_url>
+    <local_file>index.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Introduction</title>
+    <description>How primitives and adapters fit, shown by an icon picker built from five behaviors, and which guide to read first.</description>
+    <source_url>https://ui-sdk.dev/docs/core</source_url>
+    <local_file>core.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Build a Component</title>
+    <description>Beginner walkthrough: define a toggle button's behavior once, render it in any framework adapter, and style it from `data-slot` and `aria-pressed`.</description>
+    <source_url>https://ui-sdk.dev/docs/core/build-a-component</source_url>
+    <local_file>core-build-a-component.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Changelog</title>
+    <description>Dated index of release posts, currently only the 2026-11-12 launch announcement; links to posts, not their contents.</description>
+    <source_url>https://ui-sdk.dev/docs/core/changelog</source_url>
+    <local_file>core-changelog.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Define a Primitive</title>
+    <description>Every field of a definition explained, including how TypeScript enforces ARIA roles, focus and keys, plus a full `definePrimitive` and slot reference.</description>
+    <source_url>https://ui-sdk.dev/docs/core/kernel/define-a-primitive</source_url>
+    <local_file>core-kernel-define-a-primitive.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Render a Primitive</title>
+    <description>Map slots to framework components with `createParts`, where options become props and children read state; web components register custom elements.</description>
+    <source_url>https://ui-sdk.dev/docs/core/kernel/render-a-primitive</source_url>
+    <local_file>core-kernel-render-a-primitive.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Style a Component</title>
+    <description>Hook CSS or Tailwind onto unstyled parts via `data-slot` and state attributes you emit, plus CSS variables and enter/leave animations.</description>
+    <source_url>https://ui-sdk.dev/docs/core/kernel/style-a-component</source_url>
+    <local_file>core-kernel-style-a-component.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Compose Behaviors</title>
+    <description>Tutorial combining `createChange` and `createRovingFocus` into a star-rating radio group with one Tab stop, arrow-key selection and controlled value.</description>
+    <source_url>https://ui-sdk.dev/docs/core/compose-behaviors</source_url>
+    <local_file>core-compose-behaviors.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Handle Changes</title>
+    <description>Let a parent own a primitive's state or veto its changes (`preventDefault()` won't), plus end-of-drag commits, frequent updates without re-rendering, and undo stacks.</description>
+    <source_url>https://ui-sdk.dev/docs/core/kernel/handle-changes</source_url>
+    <local_file>core-kernel-handle-changes.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Customize a Behavior</title>
+    <description>Adjust a behavior's rules, keys or outcomes without rewriting it, including refusing changes with `details.cancel()` and pre-empting a part's key handler.</description>
+    <source_url>https://ui-sdk.dev/docs/core/customize-a-behavior</source_url>
+    <local_file>core-customize-a-behavior.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Reference</title>
+    <description>Signpost, not an API listing: routes each task to the guide for its helper, and warns pre-1.0 APIs may still change.</description>
+    <source_url>https://ui-sdk.dev/docs/core/reference</source_url>
+    <local_file>core-reference.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Text</title>
+    <description>Type-to-find, fuzzy-ranked and highlighted search, locale-aware formatting, IME-safe Enter-to-send and live search, and terminal-style ArrowUp recall of sent messages.</description>
+    <source_url>https://ui-sdk.dev/docs/core/text</source_url>
+    <local_file>core-text.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Numbers</title>
+    <description>DOM-free math behind Slider and Number Input, for custom controls: float-safe stepping, log scales, scrub snapping, and parsing locale-typed numbers.</description>
+    <source_url>https://ui-sdk.dev/docs/core/number</source_url>
+    <local_file>core-number.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Dates</title>
+    <description>Treat dates as `YYYY-MM-DD` strings to do arithmetic, build calendar grids, localize labels and parse typed input, including month-end, time zone and two-digit-year pitfalls.</description>
+    <source_url>https://ui-sdk.dev/docs/core/date</source_url>
+    <local_file>core-date.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Colors</title>
+    <description>DOM-free color math for pickers and theme editors, including greys losing their hue, gamut-mapping before hex output, and alpha-blind contrast.</description>
+    <source_url>https://ui-sdk.dev/docs/core/color</source_url>
+    <local_file>core-color.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Images</title>
+    <description>Turn a picked crop into an uploadable `File`, and why rotation shifts coordinates, cross-origin images fail and round JPEGs get black corners.</description>
+    <source_url>https://ui-sdk.dev/docs/core/image</source_url>
+    <local_file>core-image.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Storage</title>
+    <description>Pick between localStorage, sessionStorage and cookies, handle failed writes, and get saved values into server-rendered or pre-hydration markup.</description>
+    <source_url>https://ui-sdk.dev/docs/core/storage</source_url>
+    <local_file>core-storage.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Platform</title>
+    <description>Tell screen readers about results, make arrow keys follow RTL direction, and label cross-platform `mod` shortcuts without server/client render mismatch.</description>
+    <source_url>https://ui-sdk.dev/docs/core/platform</source_url>
+    <local_file>core-platform.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Mobile</title>
+    <description>Lay out around the on-screen keyboard and notch, including iOS field zoom and stale safe-area insets, and pick touch-or-mouse content without hydration mismatches.</description>
+    <source_url>https://ui-sdk.dev/docs/core/mobile</source_url>
+    <local_file>core-mobile.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>All Behaviors</title>
+    <description>Find which helper does a job: every helper's one-line purpose, guide link, and entrypoint when not `@ui-sdk/core`.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors</source_url>
+    <local_file>core-behaviors.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Focus and Keys</title>
+    <description>One-tab-stop arrow navigation for lists, grids and 2D boards, plus jumping to typed matches, recovering focus when items vanish or move, and mobile keyboard hints for fields.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/focus</source_url>
+    <local_file>core-behaviors-focus.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Selection</title>
+    <description>Pick one or many items with Shift ranges, drag a rectangle over shapes, or select spreadsheet cell blocks to copy and paste; `selectable` won't pin keys.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/selection</source_url>
+    <local_file>core-behaviors-selection.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Drag and Drop</title>
+    <description>Keyboard- and screen-reader-accessible sorting, tree nesting and cross-list moves that commit on drop, plus building blocks for custom pointer drags.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/drag-and-drop</source_url>
+    <local_file>core-behaviors-drag-and-drop.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Dragging and Resizing</title>
+    <description>Accessible pointer-and-keyboard gestures for canvases, rows, buttons, pads and timelines, not list reordering: live drafts commit on release; changes from code can bypass `disabled` and grid rules.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/direct-manipulation</source_url>
+    <local_file>core-behaviors-direct-manipulation.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Lists</title>
+    <description>Searchable combobox highlighting, virtualized rows that browser find-in-page still reaches, chat logs that follow new messages, scroll-wheel pickers and inline renaming.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/lists</source_url>
+    <local_file>core-behaviors-lists.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Trees</title>
+    <description>Derive visible rows, ARIA levels and mixed or locked checkbox states from nested data or file paths, and stop parents handling nested items' events.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/trees</source_url>
+    <local_file>core-behaviors-trees.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Transitions and Gestures</title>
+    <description>Keep closing panels mounted until CSS transitions finish, keep collapsed content findable with `hidden="until-found"`, and compute flick velocity, springs and rubber-banding.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/motion</source_url>
+    <local_file>core-behaviors-motion.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Popups and Layers</title>
+    <description>Give a custom primitive popover, dialog or tooltip behavior, await popups opened from code, or reuse anchored positioning and the dismissal stack alone.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/popups</source_url>
+    <local_file>core-behaviors-popups.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Preferences</title>
+    <description>Sync and persist a user choice like density or dark mode across components, style it via `data-*` attributes, and keep the first server-rendered paint correct.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/preferences</source_url>
+    <local_file>core-behaviors-preferences.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Canvas</title>
+    <description>Pan and zoom a node-graph board, convert screen to canvas points, draw keyboard-accessible port connections, and make find-in-page pan instead of scroll.</description>
+    <source_url>https://ui-sdk.dev/docs/core/behaviors/canvas</source_url>
+    <local_file>core-behaviors-canvas.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Observe</title>
+    <description>Log component changes page-wide or per panel and who made them; register before render, and keep an agent's source past an `await`.</description>
+    <source_url>https://ui-sdk.dev/docs/core/observe</source_url>
+    <local_file>core-observe.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
+    <title>Testing</title>
+    <description>Drive a mounted primitive with simulated input, verify ARIA patterns, server-safe rendering and RTL arrows, and stub jsdom gaps for framework tests.</description>
+    <source_url>https://ui-sdk.dev/docs/core/testing</source_url>
+    <local_file>core-testing.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+</docs_index>

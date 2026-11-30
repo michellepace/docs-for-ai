@@ -1,0 +1,61 @@
+# Introduction
+
+Give your agents the behaviors to build headless and accessible components, with keyboard, focus and screen reader support built in.
+
+This section covers building your own components with `@ui-sdk/core`.
+
+- To set up ui-sdk in your project, see Get Started.
+- To browse the components library, see [Components](/docs/components).
+
+## What it is
+
+`@ui-sdk/core` is a TypeScript library of UI behaviors, the layers that make up a component library. It provides building blocks for keyboard navigation, focus, selection, popups, drag and drop, and the ARIA attributes those interactions need.
+
+You combine those pieces to build your own components.
+
+## Let Me Show You
+
+Here's an icon picker. This component is not available in `@ui-sdk/react`. An agent built this component by combining behaviors from `@ui-sdk/core`.
+
+It has everything you expect: a popover that opens beside its button, arrow key navigation between icons, fuzzy search with ranked matches, and screen reader announcements.
+
+Click Pick an Icon to open the picker, then click an icon or type to search. The best match is highlighted, so Enter picks it. Press Down to enter the results and use the arrow keys to move.
+
+The icon picker is built from five pieces of `@ui-sdk/core`, which work together to provide the behavior:
+
+- **A popover.** [`createPopup`](/docs/core/behaviors/popups#a-popup-of-your-own) with the popover preset opens the picker beside its button, moves focus to the search field, and closes on Escape or a click outside. Picking an icon closes it and puts focus back on the button.
+- **One Tab stop.** [`createRovingFocus`](/docs/core/behaviors/focus#roving-focus) lets Tab enter the grid once. The arrow keys move between icons, and the next Tab leaves it. You don't have to tab through every button.
+- **Arrows that follow the layout.** [`spatialMove`](/docs/core/behaviors/focus#spatial-focus) chooses the nearest icon in the direction you press. Down still goes down when the grid fits fewer columns on a small screen.
+- **Search results.** [`fuzzyScore`](/docs/core/text#rank-what-someone-searches-for) ranks each icon's name and keywords against what you type. "idea" finds the lightbulb, and "launch" finds the rocket.
+- **Announcements.** [`announce`](/docs/core/platform#announcements) tells screen readers how many icons match what you type.
+
+The picker adds the connections between them, like moving focus from the search field into the grid when you press Down.
+
+## How It Fits Together
+
+The picker keeps state, like whether it's open, the search query and the focused icon. It has parts, like the button that opens it, the search field, the grid and each icon. A **primitive** puts that state, those parts and their behaviors together in one definition.
+
+You write the primitive once. Framework adapters render its parts in React, Vue, Svelte, Solid and Web Components. The behavior stays in `@ui-sdk/core`, and each adapter connects it to your framework.
+
+The parts are unstyled. They expose attributes and CSS variables for styling. You can style them how you want.
+
+## Why It Exists
+
+Component libraries cover familiar patterns, like menus, dialogs and tabs. Your product may need a kanban board, a timeline you can scrub, or a picker made for one task.
+
+You can build the interface, but the interactions take work. Focus needs somewhere to go when an item disappears. A drag needs a keyboard alternative. Closing a popup needs to return you to where you were.
+
+Agents face the same problems when they generate interfaces. `@ui-sdk/core` gives you and your agents tested behaviors to build on, so each new component can reuse that work.
+
+You still choose how the pieces fit and give the component its names, roles and instructions. The [testing kit](/docs/core/testing) in `@ui-sdk/core` helps you check the result, including keyboard behavior, ARIA relationships and server-rendered attributes.
+
+## Build Your First Component
+
+Start with [Build a Component](/docs/core/build-a-component). You'll build a toggle with one piece of state and one button, render it in your framework, and add styles.
+
+Then the Core guides take each step further: [Define a Primitive](/docs/core/kernel/define-a-primitive), [Render a Primitive](/docs/core/kernel/render-a-primitive) and [Style a Component](/docs/core/kernel/style-a-component). [Compose Behaviors](/docs/core/compose-behaviors) brings several behaviors together in a star rating, and [Handle Changes](/docs/core/kernel/handle-changes) lets the app control and respond to state.
+
+From there:
+
+- [Behaviors](/docs/core/behaviors) helps you find the pieces for what you're building.
+- [Reference](/docs/core/reference) lists the functions and types when you need the details.

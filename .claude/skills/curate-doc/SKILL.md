@@ -2,7 +2,7 @@
 name: curate-doc
 description: Curate a source URL into a collection
 disable-model-invocation: false
-argument-hint: "<collection> <url>"
+argument-hint: "<collection-name> <url>"
 arguments: [collection, source_url]
 model: claude-opus-5-5
 allowed-tools:

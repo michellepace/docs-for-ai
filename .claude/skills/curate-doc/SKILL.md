@@ -19,22 +19,15 @@ Existing collections: !`printf '<existing_collections>\n'; find ~/.claude/docs-f
 
 ## Step 1. Validate user input
 
-User input:
-
-- collection: `$collection`
-- source URL: `$source_url`
-
-Weigh `$collection` and `$source_url` against the existing collections. Spot what the user likely got wrong and steer them to what they *intended*. Suggest what makes sense in a few words, make it quick and easy to read. Await confirmation.
-
-If something's off:
+Weigh collection `$collection` and URL `$source_url` against the existing collections. If something looks off, steer the user to what they likely *intended* and await confirmation:
 
 ```markdown
-## 🤔 {short and easy to scan}
+## 🤔 {the problem, short}
 
-{Just enough info to help the user confirm a recommendation}
+{just enough to confirm your recommendation}
 ```
 
-Otherwise if the input is sane, print a success message and move on:
+Otherwise move on:
 
 ```markdown
 ## 🙂 Super! Curating Shiny doc to collections/shiny/ collection...

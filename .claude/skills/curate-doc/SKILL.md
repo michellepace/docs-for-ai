@@ -50,16 +50,9 @@ Errors print actionable info. Propose fixes but await user approval; proceed ONL
 
 ## Step 3. Write the description
 
-Run this step only if `description:` says `PLACEHOLDER (pending)`; otherwise go to Step 4.
+Skip to Step 4 unless `description:` says `PLACEHOLDER (pending)`.
 
-Two reads feed the write:
-
-1. `~/.claude/docs-for-ai/.claude/skills/curate-doc/description-rules.md` — the rules to follow.
-2. The **full** curated doc (however large) — what you're describing.
-
-The report's `title:` line is the `<title>` your description must complement.
-
-Then pipe the description straight in — the quoted `<<'EOF'` keeps apostrophes and backticks shell-safe:
+Read `~/.claude/docs-for-ai/.claude/skills/curate-doc/description-rules.md` and the **whole** curated doc. Write a description to sit beside the report's `title:`, then pipe it in:
 
 ```shell
 uv run --directory ~/.claude/docs-for-ai update-descriptions "collections/$collection" <<'EOF'

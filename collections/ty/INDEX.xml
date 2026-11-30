@@ -14,11 +14,25 @@
     <curated_at>2026-11-03</curated_at>
   </source>
   <source>
+    <title>Checking standalone scripts | ty</title>
+    <description>Resolve PEP 723 script imports via uv-installed dependencies (preview, off by default); an inline `[tool.ty]` table replaces project settings entirely.</description>
+    <source_url>https://docs.astral.sh/ty/scripts</source_url>
+    <local_file>ty-scripts.md</local_file>
+    <curated_at>2026-11-30</curated_at>
+  </source>
+  <source>
     <title>Editor integration</title>
     <description>Setting up ty's language server in VS Code, Neovim, Zed, PyCharm, Emacs or any LSP editor; keeping Pylance or basedpyright alongside it.</description>
     <source_url>https://docs.astral.sh/ty/editors/index.md</source_url>
     <local_file>ty-editors-index.md</local_file>
     <curated_at>2026-11-03</curated_at>
+  </source>
+  <source>
+    <title>Coming from mypy, pyright | ty</title>
+    <description>Translate ignore comments and settings, approximate `--strict` (ty's defaults are already stricter), and search a large table mapping error codes to ty or Ruff rules.</description>
+    <source_url>https://docs.astral.sh/ty/coming-from-mypy-or-pyright</source_url>
+    <local_file>ty-coming-from-mypy-or-pyright.md</local_file>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Configuration</title>
@@ -82,6 +96,13 @@
     <source_url>https://docs.astral.sh/ty/features/language-server/index.md</source_url>
     <local_file>ty-features-language-server-index.md</local_file>
     <curated_at>2026-11-03</curated_at>
+  </source>
+  <source>
+    <title>pytest | ty</title>
+    <description>Jump between tests and their fixtures in your editor, the order fixtures are resolved, and why plugin fixtures or some overrides aren't found.</description>
+    <source_url>https://docs.astral.sh/ty/features/third-party/pytest</source_url>
+    <local_file>ty-features-third-party-pytest.md</local_file>
+    <curated_at>2026-11-30</curated_at>
   </source>
   <source>
     <title>Configuration</title>

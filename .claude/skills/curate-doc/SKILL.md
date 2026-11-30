@@ -55,9 +55,7 @@ EOF
 
 ## Step 4. Report success
 
-Report completion in this format, filling each slot from the scripts' output:
-
-<report_format>
+Use this format, filling each slot from the scripts' output:
 
 ```markdown
 ## ✨ Curation Success!
@@ -71,5 +69,3 @@ Report completion in this format, filling each slot from the scripts' output:
 
 "*<description, if written>*"
 ```
-
-</report_format>

@@ -12,40 +12,38 @@ Reference for every option across Firecrawl's scrape, crawl, map, and agent endp
 
 To scrape a single page and get clean markdown content, use the `/scrape` endpoint.
 
-<CodeGroup>
-  ```python Python theme={null}
-  # pip install firecrawl-py
+```python Python theme={null}
+# pip install firecrawl
 
-  from firecrawl import Firecrawl
+from firecrawl import Firecrawl
 
-  firecrawl = Firecrawl(api_key="fc-YOUR-API-KEY")
+firecrawl = Firecrawl(api_key="fc-YOUR-API-KEY")
 
-  doc = firecrawl.scrape("https://firecrawl.dev")
+doc = firecrawl.scrape("https://firecrawl.dev")
 
-  print(doc.markdown)
-  ```
+print(doc.markdown)
+```
 
-  ```js Node theme={null}
-  // npm install firecrawl
+```js Node theme={null}
+// npm install firecrawl
 
-  import { Firecrawl } from 'firecrawl-js';
+import { Firecrawl } from 'firecrawl-js';
 
-  const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
+const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
 
-  const doc = await firecrawl.scrape('https://firecrawl.dev');
+const doc = await firecrawl.scrape('https://firecrawl.dev');
 
-  console.log(doc.markdown);
-  ```
+console.log(doc.markdown);
+```
 
-  ```bash cURL theme={null}
-  curl -X POST https://api.firecrawl.dev/v2/scrape \
-      -H 'Content-Type: application/json' \
-      -H 'Authorization: Bearer fc-YOUR-API-KEY' \
-      -d '{
-        "url": "https://docs.firecrawl.dev"
-      }'
-  ```
-</CodeGroup>
+```bash cURL theme={null}
+curl -X POST https://api.firecrawl.dev/v2/scrape \
+    -H 'Content-Type: application/json' \
+    -H 'Authorization: Bearer fc-YOUR-API-KEY' \
+    -d '{
+      "url": "https://docs.firecrawl.dev"
+    }'
+```
 
 ## Scraping PDFs
 
@@ -56,6 +54,12 @@ Firecrawl supports PDFs. Use the `parsers` option (e.g., `parsers: ["pdf"]`) whe
 * **`ocr`** — forces OCR parsing on every page. Use for scanned documents or when `auto` misclassifies a page.
 
 `{ type: "pdf" }` and `"pdf"` both default to `mode: "auto"`.
+
+## Scraping images
+
+Firecrawl also OCRs raster images (PNG, JPEG, JPEG 2000, TIFF, GIF, BMP, WebP, AVIF) and returns the text as markdown. SVG and HEIC are not supported. The `image` parser is on by default, so you do not need to set it. It has no options: `"image"` and `{ "type": "image" }` are the same.
+
+The default is `parsers: ["pdf", "image"]`. If you pass a list, parsers that are not in the list are off. For example, `parsers: ["pdf"]` turns off image OCR, so an image URL fails as an unsupported file.
 
 ```json theme={null}
 "parsers": [{ "type": "pdf", "mode": "fast", "maxPages": 50 }]
@@ -71,25 +75,26 @@ The `formats` array controls which output types the scraper returns. Default: `[
 
 **String formats**: pass the name directly (e.g. `"markdown"`).
 
-| Format     | Description                                                                                                                       |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `markdown` | Page content converted to clean Markdown.                                                                                         |
-| `html`     | Processed HTML with unnecessary elements removed.                                                                                 |
-| `rawHtml`  | Original HTML exactly as returned by the server.                                                                                  |
-| `links`    | All links found on the page.                                                                                                      |
-| `images`   | All images found on the page.                                                                                                     |
-| `summary`  | An LLM-generated summary of the page content.                                                                                     |
-| `branding` | Extracts brand identity (colors, fonts, typography, spacing, UI components).                                                      |
-| `product`  | Extracts a structured product (title, price, availability, images, variants) from product pages via multi-source structured data. |
+| Format | Description |
+| - | - |
+| `markdown` | Page content converted to clean Markdown. |
+| `html` | Processed HTML with unnecessary elements removed. |
+| `rawHtml` | Original HTML exactly as returned by the server. |
+| `rawBase64` | Base64-encoded original HTTP response body, as a bare Base64 string. Must be the only format in the request. The MIME type is in `metadata.contentType`. |
+| `links` | All links found on the page. |
+| `images` | All images found on the page. |
+| `summary` | An LLM-generated summary of the page content. |
+| `branding` | Extracts brand identity (colors, fonts, typography, spacing, UI components). |
+| `product` | Extracts a structured product (title, price, availability, images, variants) from product pages via multi-source structured data. |
 
 **Object formats**: pass an object with `type` and additional options.
 
-| Format           | Options                                                                                  | Description                                                                                                             |
-| ---------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `json`           | `prompt?: string`, `schema?: object`                                                     | Extract structured data using an LLM. Provide a JSON schema and/or a natural-language prompt (max 10,000 characters).   |
-| `screenshot`     | `fullPage?: boolean`, `quality?: number`, `viewport?: { width, height }`                 | Capture a screenshot. Max one per request. Viewport max resolution is 7680×4320. Screenshot URLs expire after 24 hours. |
-| `changeTracking` | `modes?: ("json" \| "git-diff")[]`, `tag?: string`, `schema?: object`, `prompt?: string` | Track changes between scrapes. Requires `"markdown"` to also be in the formats array.                                   |
-| `attributes`     | `selectors: [{ selector: string, attribute: string }]`                                   | Extract specific HTML attributes from elements matching CSS selectors.                                                  |
+| Format | Options | Description |
+| - | - | - |
+| `json` | `prompt?: string`, `schema?: object` | Extract structured data using an LLM. Provide a JSON schema and/or a natural-language prompt (max 10,000 characters). |
+| `screenshot` | `fullPage?: boolean`, `quality?: number`, `viewport?: { width, height }` | Capture a screenshot. Max one per request. Viewport max resolution is 7680×4320. Screenshot URLs expire after 24 hours. |
+| `changeTracking` | `modes?: ("json" \| "git-diff")[]`, `tag?: string`, `schema?: object`, `prompt?: string` | Track changes between scrapes. Requires `"markdown"` to also be in the formats array. |
+| `attributes` | `selectors: [{ selector: string, attribute: string }]` | Extract specific HTML attributes from elements matching CSS selectors. |
 
 ### Mobile scraping
 
@@ -97,66 +102,64 @@ Set `mobile: true` to emulate a mobile device. This is useful when a responsive 
 
 For region-specific sites, combine with `location` and a mobile screenshot to verify the rendered layout:
 
-<CodeGroup>
-  ```python Python theme={null}
-  from firecrawl import Firecrawl
+```python Python theme={null}
+from firecrawl import Firecrawl
 
-  firecrawl = Firecrawl(api_key="fc-YOUR-API-KEY")
+firecrawl = Firecrawl(api_key="fc-YOUR-API-KEY")
 
-  doc = firecrawl.scrape(
-      "https://example.com",
-      mobile=True,
-      location={"country": "GB", "languages": ["en-GB"]},
-      formats=[
-          "markdown",
-          {"type": "screenshot", "fullPage": True, "viewport": {"width": 390, "height": 844}},
-      ],
-      only_main_content=False,
-      wait_for=2000,
-  )
-
-  print(doc.markdown)
-  ```
-
-  ```js Node theme={null}
-  import { Firecrawl } from 'firecrawl-js';
-
-  const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
-
-  const doc = await firecrawl.scrape('https://example.com', {
-    mobile: true,
-    location: { country: 'GB', languages: ['en-GB'] },
-    formats: [
-      'markdown',
-      { type: 'screenshot', fullPage: true, viewport: { width: 390, height: 844 } },
-    ],
-    onlyMainContent: false,
-    waitFor: 2000,
-  });
-
-  console.log(doc.markdown);
-  ```
-
-  ```bash cURL theme={null}
-  curl -X POST https://api.firecrawl.dev/v2/scrape \
-    -H 'Content-Type: application/json' \
-    -H 'Authorization: Bearer fc-YOUR-API-KEY' \
-    -d '{
-      "url": "https://example.com",
-      "mobile": true,
-      "location": {
-        "country": "GB",
-        "languages": ["en-GB"]
-      },
-      "formats": [
+doc = firecrawl.scrape(
+    "https://example.com",
+    mobile=True,
+    location={"country": "GB", "languages": ["en-GB"]},
+    formats=[
         "markdown",
-        { "type": "screenshot", "fullPage": true, "viewport": { "width": 390, "height": 844 } }
-      ],
-      "onlyMainContent": false,
-      "waitFor": 2000
-    }'
-  ```
-</CodeGroup>
+        {"type": "screenshot", "fullPage": True, "viewport": {"width": 390, "height": 844}},
+    ],
+    only_main_content=False,
+    wait_for=2000,
+)
+
+print(doc.markdown)
+```
+
+```js Node theme={null}
+import { Firecrawl } from 'firecrawl-js';
+
+const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
+
+const doc = await firecrawl.scrape('https://example.com', {
+  mobile: true,
+  location: { country: 'GB', languages: ['en-GB'] },
+  formats: [
+    'markdown',
+    { type: 'screenshot', fullPage: true, viewport: { width: 390, height: 844 } },
+  ],
+  onlyMainContent: false,
+  waitFor: 2000,
+});
+
+console.log(doc.markdown);
+```
+
+```bash cURL theme={null}
+curl -X POST https://api.firecrawl.dev/v2/scrape \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer fc-YOUR-API-KEY' \
+  -d '{
+    "url": "https://example.com",
+    "mobile": true,
+    "location": {
+      "country": "GB",
+      "languages": ["en-GB"]
+    },
+    "formats": [
+      "markdown",
+      { "type": "screenshot", "fullPage": true, "viewport": { "width": 390, "height": 844 } }
+    ],
+    "onlyMainContent": false,
+    "waitFor": 2000
+  }'
+```
 
 If the site still serves a desktop layout despite `mobile: true`, add a mobile User-Agent via `headers`:
 
@@ -172,114 +175,123 @@ If the site still serves a desktop layout despite `mobile: true`, add a mobile U
 
 These parameters control which parts of the page appear in the output. When `onlyMainContent` is `true` (the default), boilerplate (nav, footer, etc.) is stripped. `includeTags` and `excludeTags` are applied against the original page DOM, not the post-filtered result, so your selectors should target elements as they appear in the source HTML. Set `onlyMainContent: false` to use the full page as the starting point for tag filtering.
 
-| Parameter         | Type      | Default | Description                                                                                                                            |
-| ----------------- | --------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `onlyMainContent` | `boolean` | `true`  | Return only the main content. Set `false` for the full page.                                                                           |
-| `includeTags`     | `array`   | —       | CSS selectors to include — tags, classes, IDs, or attribute selectors (e.g. `["h1", "p", ".main-content", "[data-testid=\"main\"]"]`). |
-| `excludeTags`     | `array`   | —       | CSS selectors to exclude — tags, classes, IDs, or attribute selectors (e.g. `["#ad", "#footer", "[role=\"banner\"]"]`).                |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `onlyMainContent` | `boolean` | `true` | Return only the main content. Set `false` for the full page. |
+| `includeTags` | `array` | — | CSS selectors to include — tags, classes, IDs, or attribute selectors (e.g. `["h1", "p", ".main-content", "[data-testid=\"main\"]"]`). |
+| `excludeTags` | `array` | — | CSS selectors to exclude — tags, classes, IDs, or attribute selectors (e.g. `["#ad", "#footer", "[role=\"banner\"]"]`). |
 
 ### Timing and cache
 
-| Parameter | Type           | Default     | Description                                                                                            |
-| --------- | -------------- | ----------- | ------------------------------------------------------------------------------------------------------ |
-| `waitFor` | `integer` (ms) | `0`         | Extra wait time before scraping, on top of smart-wait. Use sparingly.                                  |
-| `maxAge`  | `integer` (ms) | `172800000` | Return a cached version if fresher than this value (default is 2 days). Set `0` to always fetch fresh. |
-| `timeout` | `integer` (ms) | `60000`     | Max request duration before aborting (default is 60 seconds). Minimum is 1000 (1 second).              |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `waitFor` | `integer` (ms) | `0` | Extra wait time before scraping, on top of smart-wait. Use sparingly. |
+| `maxAge` | `integer` (ms) | `172800000` | Return a cached version if fresher than this value (default is 2 days). Soft maximum of `604800000` (7 days): higher values are silently capped at 7 days, except in lockdown mode. Set `0` to always fetch fresh. |
+| `timeout` | `integer` (ms) | `60000` | Max request duration before aborting (default is 60 seconds). Minimum is 1000 (1 second). |
+
+### Prompt injection check
+
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `checkPromptInjection` | `boolean` | `false` | Scan the page content for prompt injection attempts before any LLM-backed format (such as `json`, `summary` or `question`) runs. Works with any format except `rawBase64`. A detection fails the request with a `403` and `SCRAPE_PROMPT_INJECTION_DETECTED`. Adds 4 credits when the check scans the whole page. See [Prompt injection detection](https://docs.firecrawl.dev/features/llm-extract.md#prompt-injection-detection). |
 
 ### PDF parsing
 
-| Parameter | Type    | Default   | Description                                                                      |
-| --------- | ------- | --------- | -------------------------------------------------------------------------------- |
-| `parsers` | `array` | `["pdf"]` | Controls PDF processing. `[]` to skip parsing and return base64 (1 credit flat). |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `parsers` | `array` | `["pdf", "image"]` | Controls PDF and image processing. Each item is `"pdf"`, `"image"`, or a parser object. A list turns off the parsers it leaves out. `[]` to skip parsing and return the PDF as base64 (1 credit flat). |
 
 ```json theme={null}
-{ "type": "pdf", "mode": "fast" | "auto" | "ocr", "maxPages": 10 }
+{ "type": "pdf", "mode": "fast" | "auto" | "ocr", "maxPages": 10, "pages": true, "blocks": true, "pageMarkers": true }
 ```
 
-| Property   | Type                        | Default      | Description                                                                           |
-| ---------- | --------------------------- | ------------ | ------------------------------------------------------------------------------------- |
-| `type`     | `"pdf"`                     | *(required)* | Parser type.                                                                          |
-| `mode`     | `"fast" \| "auto" \| "ocr"` | `"auto"`     | `fast`: text-based extraction only. `auto`: fast with OCR fallback. `ocr`: force OCR. |
-| `maxPages` | `integer`                   | —            | Cap the number of pages to parse.                                                     |
+| Property | Type | Default | Description |
+| - | - | - | - |
+| `type` | `"pdf"` | *(required)* | Parser type. |
+| `mode` | `"fast" \| "auto" \| "ocr"` | `"auto"` | `fast`: text-based extraction only. `auto`: fast with OCR fallback. `ocr`: force OCR. |
+| `maxPages` | `integer` | — | Cap the number of pages to parse. |
+| `pages` | `boolean` | `false` | Also return physical per-page markdown in the document's `pages` field. No additional cost. |
+| `blocks` | `boolean` | `false` | Also return per-page typed layout blocks (normalized bounding boxes, block types, reading order, markdown character spans) in the document's `blocks` field. No additional cost. |
+| `pageMarkers` | `boolean` | `false` | Annotate page breaks in the document markdown with `<!-- page N -->` markers (between pages only; numbering may skip pages merged across a break — see [Parse](https://docs.firecrawl.dev/features/parse.md#page-markers-pdf)). No additional cost. |
+
+The `image` parser object is `{ "type": "image" }`. It has no other properties, and the PDF properties above do not apply to images.
 
 ### Actions
 
 Run browser actions before scraping. This is useful for dynamic content, navigation, or user-gated pages. You can include up to 50 actions per request, and the combined wait time across all `wait` actions and `waitFor` must not exceed 60 seconds.
 
-| Action              | Parameters                                                               | Description                                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `wait`              | `milliseconds?: number`, `selector?: string`                             | Wait for a fixed duration **or** until an element is visible (provide one, not both). When using `selector`, times out after 30 seconds. |
-| `click`             | `selector: string`, `all?: boolean`                                      | Click an element matching the CSS selector. Set `all: true` to click every match.                                                        |
-| `write`             | `text: string`                                                           | Type text into the currently focused field. You must focus the element with a `click` action first.                                      |
-| `press`             | `key: string`                                                            | Press a keyboard key (e.g. `"Enter"`, `"Tab"`, `"Escape"`).                                                                              |
-| `scroll`            | `direction?: "up" \| "down"`, `selector?: string`                        | Scroll the page or a specific element. Direction defaults to `"down"`.                                                                   |
-| `screenshot`        | `fullPage?: boolean`, `quality?: number`, `viewport?: { width, height }` | Capture a screenshot. Max viewport resolution is 7680×4320.                                                                              |
-| `scrape`            | *(none)*                                                                 | Capture the current page HTML at this point in the action sequence.                                                                      |
-| `executeJavascript` | `script: string`                                                         | Run JavaScript code in the page. Return values are available in the `actions.javascriptReturns` array of the response.                   |
-| `pdf`               | `format?: string`, `landscape?: boolean`, `scale?: number`               | Generate a PDF. Supported formats: `"A0"` through `"A6"`, `"Letter"`, `"Legal"`, `"Tabloid"`, `"Ledger"`. Defaults to `"Letter"`.        |
+| Action | Parameters | Description |
+| - | - | - |
+| `wait` | `milliseconds?: number`, `selector?: string` | Wait for a fixed duration **or** until an element is visible (provide one, not both). When using `selector`, times out after 30 seconds. |
+| `click` | `selector: string`, `all?: boolean` | Click an element matching the CSS selector. Set `all: true` to click every match. |
+| `write` | `text: string` | Type text into the currently focused field. You must focus the element with a `click` action first. |
+| `press` | `key: string` | Press a keyboard key (e.g. `"Enter"`, `"Tab"`, `"Escape"`). |
+| `scroll` | `direction?: "up" \| "down"`, `selector?: string` | Scroll the page or a specific element. Direction defaults to `"down"`. |
+| `screenshot` | `fullPage?: boolean`, `quality?: number`, `viewport?: { width, height }` | Capture a screenshot. Max viewport resolution is 7680×4320. |
+| `scrape` | *(none)* | Capture the current page HTML at this point in the action sequence. |
+| `executeJavascript` | `script: string` | Run JavaScript code in the page. Return values are available in the `actions.javascriptReturns` array of the response. |
+| `pdf` | `format?: string`, `landscape?: boolean`, `scale?: number` | Generate a PDF. Supported formats: `"A0"` through `"A6"`, `"Letter"`, `"Legal"`, `"Tabloid"`, `"Ledger"`. Defaults to `"Letter"`. |
 
-<CodeGroup>
-  ```python Python theme={null}
-  from firecrawl import Firecrawl
+```python Python theme={null}
+from firecrawl import Firecrawl
 
-  firecrawl = Firecrawl(api_key='fc-YOUR-API-KEY')
+firecrawl = Firecrawl(api_key='fc-YOUR-API-KEY')
 
-  doc = firecrawl.scrape('https://example.com', {
-    'actions': [
-      { 'type': 'wait', 'milliseconds': 1000 },
-      { 'type': 'click', 'selector': '#accept' },
-      { 'type': 'scroll', 'direction': 'down' },
-      { 'type': 'click', 'selector': '#q' },
-      { 'type': 'write', 'text': 'firecrawl' },
-      { 'type': 'press', 'key': 'Enter' },
-      { 'type': 'wait', 'milliseconds': 2000 }
+doc = firecrawl.scrape('https://example.com', {
+  'actions': [
+    { 'type': 'wait', 'milliseconds': 1000 },
+    { 'type': 'click', 'selector': '#accept' },
+    { 'type': 'scroll', 'direction': 'down' },
+    { 'type': 'click', 'selector': '#q' },
+    { 'type': 'write', 'text': 'firecrawl' },
+    { 'type': 'press', 'key': 'Enter' },
+    { 'type': 'wait', 'milliseconds': 2000 }
+  ],
+  'formats': ['markdown']
+})
+
+print(doc.markdown)
+```
+
+```js Node theme={null}
+import { Firecrawl } from 'firecrawl-js';
+
+const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
+
+const doc = await firecrawl.scrape('https://example.com', {
+  actions: [
+    { type: 'wait', milliseconds: 1000 },
+    { type: 'click', selector: '#accept' },
+    { type: 'scroll', direction: 'down' },
+    { type: 'click', selector: '#q' },
+    { type: 'write', text: 'firecrawl' },
+    { type: 'press', key: 'Enter' },
+    { type: 'wait', milliseconds: 2000 }
+  ],
+  formats: ['markdown']
+});
+
+console.log(doc.markdown);
+```
+
+```bash cURL theme={null}
+curl -X POST https://api.firecrawl.dev/v2/scrape \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer fc-YOUR-API-KEY' \
+  -d '{
+    "url": "https://example.com",
+    "actions": [
+      { "type": "wait", "milliseconds": 1000 },
+      { "type": "click", "selector": "#accept" },
+      { "type": "scroll", "direction": "down" },
+      { "type": "click", "selector": "#q" },
+      { "type": "write", "text": "firecrawl" },
+      { "type": "press", "key": "Enter" },
+      { "type": "wait", "milliseconds": 2000 }
     ],
-    'formats': ['markdown']
-  })
-
-  print(doc.markdown)
-  ```
-
-  ```js Node theme={null}
-  import { Firecrawl } from 'firecrawl-js';
-
-  const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
-
-  const doc = await firecrawl.scrape('https://example.com', {
-    actions: [
-      { type: 'wait', milliseconds: 1000 },
-      { type: 'click', selector: '#accept' },
-      { type: 'scroll', direction: 'down' },
-      { type: 'click', selector: '#q' },
-      { type: 'write', text: 'firecrawl' },
-      { type: 'press', key: 'Enter' },
-      { type: 'wait', milliseconds: 2000 }
-    ],
-    formats: ['markdown']
-  });
-
-  console.log(doc.markdown);
-  ```
-
-  ```bash cURL theme={null}
-  curl -X POST https://api.firecrawl.dev/v2/scrape \
-    -H 'Content-Type: application/json' \
-    -H 'Authorization: Bearer fc-YOUR-API-KEY' \
-    -d '{
-      "url": "https://example.com",
-      "actions": [
-        { "type": "wait", "milliseconds": 1000 },
-        { "type": "click", "selector": "#accept" },
-        { "type": "scroll", "direction": "down" },
-        { "type": "click", "selector": "#q" },
-        { "type": "write", "text": "firecrawl" },
-        { "type": "press", "key": "Enter" },
-        { "type": "wait", "milliseconds": 2000 }
-      ],
-      "formats": ["markdown"]
-    }'
-  ```
-</CodeGroup>
+    "formats": ["markdown"]
+  }'
+```
 
 #### Action execution notes
 
@@ -382,129 +394,128 @@ curl -X POST https://api.firecrawl.dev/v2/scrape \
 
 This request returns markdown, HTML, raw HTML, links, and a full-page screenshot. It scopes content to `<h1>`, `<p>`, `<a>`, and `.main-content` while excluding `#ad` and `#footer`, waits 1 second before scraping, sets a 15 second timeout, and enables PDF parsing.
 
-See the full [Scrape API reference](https://docs.firecrawl.dev/api-reference/endpoint/scrape) for details.
+See the full [Scrape API reference](https://docs.firecrawl.dev/api-reference/endpoint/scrape.md) for details.
 
 ## JSON extraction via formats
 
 Use the JSON format object in `formats` to extract structured data in one pass:
 
-<CodeGroup>
-  ```python Python theme={null}
-  from firecrawl import Firecrawl
+```python Python theme={null}
+from firecrawl import Firecrawl
 
-  firecrawl = Firecrawl(api_key='fc-YOUR-API-KEY')
+firecrawl = Firecrawl(api_key='fc-YOUR-API-KEY')
 
-  doc = firecrawl.scrape('https://firecrawl.dev', {
-    'formats': [{
-      'type': 'json',
-      'prompt': 'Extract the features of the product',
-      'schema': {
-        'type': 'object',
-        'properties': { 'features': { 'type': 'object' } },
-        'required': ['features']
-      }
+doc = firecrawl.scrape('https://firecrawl.dev', {
+  'formats': [{
+    'type': 'json',
+    'prompt': 'Extract the features of the product',
+    'schema': {
+      'type': 'object',
+      'properties': { 'features': { 'type': 'object' } },
+      'required': ['features']
+    }
+  }]
+})
+
+print(doc.json)
+```
+
+```js Node theme={null}
+import { Firecrawl } from 'firecrawl-js';
+
+const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
+
+const doc = await firecrawl.scrape('https://firecrawl.dev', {
+  formats: [{
+    type: 'json',
+    prompt: 'Extract the features of the product',
+    schema: {
+      type: 'object',
+      properties: { features: { type: 'object' } },
+      required: ['features']
+    }
+  }]
+});
+
+console.log(doc.json);
+```
+
+```bash cURL theme={null}
+curl -X POST https://api.firecrawl.dev/v2/scrape \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer fc-YOUR-API-KEY' \
+  -d '{
+    "url": "https://firecrawl.dev",
+    "formats": [{
+      "type": "json",
+      "prompt": "Extract the features of the product",
+      "schema": {"type": "object", "properties": {"features": {"type": "object"}}, "required": ["features"]}
     }]
-  })
-
-  print(doc.json)
-  ```
-
-  ```js Node theme={null}
-  import { Firecrawl } from 'firecrawl-js';
-
-  const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
-
-  const doc = await firecrawl.scrape('https://firecrawl.dev', {
-    formats: [{
-      type: 'json',
-      prompt: 'Extract the features of the product',
-      schema: {
-        type: 'object',
-        properties: { features: { type: 'object' } },
-        required: ['features']
-      }
-    }]
-  });
-
-  console.log(doc.json);
-  ```
-
-  ```bash cURL theme={null}
-  curl -X POST https://api.firecrawl.dev/v2/scrape \
-    -H 'Content-Type: application/json' \
-    -H 'Authorization: Bearer fc-YOUR-API-KEY' \
-    -d '{
-      "url": "https://firecrawl.dev",
-      "formats": [{
-        "type": "json",
-        "prompt": "Extract the features of the product",
-        "schema": {"type": "object", "properties": {"features": {"type": "object"}}, "required": ["features"]}
-      }]
-    }'
-  ```
-</CodeGroup>
+  }'
+```
 
 ## Agent endpoint
 
 Use the `/v2/agent` endpoint for autonomous, multi-page data extraction. The agent runs asynchronously: you start a job, then poll for results.
 
+[Agent](https://docs.firecrawl.dev/features/agent.md) is the canonical reference for this endpoint, including execution traces, webhooks, and the full parameter list.
+
 ### Agent options
 
-| Parameter               | Type      | Default          | Description                                                                                                                                                               |
-| ----------------------- | --------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prompt`                | `string`  | *(required)*     | Natural-language instructions describing what data to extract (max 10,000 characters).                                                                                    |
-| `urls`                  | `array`   | —                | URLs to constrain the agent to.                                                                                                                                           |
-| `schema`                | `object`  | —                | JSON schema to structure the extracted data.                                                                                                                              |
-| `maxCredits`            | `number`  | `2500`           | Maximum credits the agent can spend. The dashboard supports up to 2,500; for higher limits, set this via the API (values above 2,500 are always billed as paid requests). |
-| `strictConstrainToURLs` | `boolean` | `false`          | When `true`, the agent only visits the provided URLs.                                                                                                                     |
-| `model`                 | `string`  | `"spark-1-mini"` | AI model to use. `"spark-1-mini"` (default, 60% cheaper) or `"spark-1-pro"` (higher accuracy).                                                                            |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `prompt` | `string` | *(required)* | Natural-language instructions describing what data to extract (max 10,000 characters). |
+| `urls` | `array` | — | URLs to constrain the agent to. |
+| `schema` | `object` | — | JSON schema to structure the extracted data. |
+| `maxCredits` | `number` | `2500` | Maximum credits the agent can spend. The dashboard supports up to 2,500; for higher limits, set this via the API (values above 2,500 are always billed as paid requests). |
+| `strictConstrainToURLs` | `boolean` | `false` | When `true`, the agent only visits the provided URLs. |
+| `model` | `string` | `"spark-2"` | AI model to use. Spark 1 models are deprecated and currently route to `"spark-2"`. |
+| `effort` | `string` | *(unset)* | Reasoning budget: `"low"`, `"medium"`, or `"high"`. Every run executes on `"spark-2"`, so you can send `effort` with or without `model`. |
 
-<CodeGroup>
-  ```python Python theme={null}
-  from firecrawl import Firecrawl
+```python Python theme={null}
+from firecrawl import Firecrawl
 
-  firecrawl = Firecrawl(api_key='fc-YOUR-API-KEY')
+firecrawl = Firecrawl(api_key='fc-YOUR-API-KEY')
 
-  # Start agent job
-  started = firecrawl.start_agent(
-      prompt="Extract the title and description",
-      urls=["https://docs.firecrawl.dev"],
-      schema={"type": "object", "properties": {"title": {"type": "string"}, "description": {"type": "string"}}, "required": ["title"]}
-  )
+# Start agent job
+started = firecrawl.start_agent(
+    prompt="Extract the title and description",
+    urls=["https://docs.firecrawl.dev"],
+    schema={"type": "object", "properties": {"title": {"type": "string"}, "description": {"type": "string"}}, "required": ["title"]}
+)
 
-  # Poll status
-  status = firecrawl.get_agent_status(started["id"])
-  print(status.get("status"), status.get("data"))
-  ```
+# Poll status
+status = firecrawl.get_agent_status(started["id"])
+print(status.get("status"), status.get("data"))
+```
 
-  ```js Node theme={null}
-  import { Firecrawl } from 'firecrawl';
+```js Node theme={null}
+import { Firecrawl } from 'firecrawl';
 
-  const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
+const firecrawl = new Firecrawl({ apiKey: 'fc-YOUR-API-KEY' });
 
-  // Start agent job
-  const started = await firecrawl.startAgent({
-    prompt: 'Extract the title and description',
-    urls: ['https://docs.firecrawl.dev'],
-    schema: { type: 'object', properties: { title: { type: 'string' }, description: { type: 'string' } }, required: ['title'] }
-  });
+// Start agent job
+const started = await firecrawl.startAgent({
+  prompt: 'Extract the title and description',
+  urls: ['https://docs.firecrawl.dev'],
+  schema: { type: 'object', properties: { title: { type: 'string' }, description: { type: 'string' } }, required: ['title'] }
+});
 
-  // Poll status
-  const status = await firecrawl.getAgentStatus(started.id);
-  console.log(status.status, status.data);
-  ```
+// Poll status
+const status = await firecrawl.getAgentStatus(started.id);
+console.log(status.status, status.data);
+```
 
-  ```bash cURL theme={null}
-  curl -X POST https://api.firecrawl.dev/v2/agent \
-    -H 'Content-Type: application/json' \
-    -H 'Authorization: Bearer fc-YOUR-API-KEY' \
-    -d '{
-      "prompt": "Extract the title and description",
-      "urls": ["https://docs.firecrawl.dev"],
-      "schema": {"type": "object", "properties": {"title": {"type": "string"}, "description": {"type": "string"}}, "required": ["title"]}
-    }'
-  ```
-</CodeGroup>
+```bash cURL theme={null}
+curl -X POST https://api.firecrawl.dev/v2/agent \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer fc-YOUR-API-KEY' \
+  -d '{
+    "prompt": "Extract the title and description",
+    "urls": ["https://docs.firecrawl.dev"],
+    "schema": {"type": "object", "properties": {"title": {"type": "string"}, "description": {"type": "string"}}, "required": ["title"]}
+  }'
+```
 
 ### Check agent status
 
@@ -569,39 +580,41 @@ When using the `/v2/crawl` endpoint, you can customize crawling behavior with th
 
 #### Path filtering
 
-| Parameter        | Type      | Default | Description                                                       |
-| ---------------- | --------- | ------- | ----------------------------------------------------------------- |
-| `includePaths`   | `array`   | —       | Regex patterns for URLs to include (pathname only by default).    |
-| `excludePaths`   | `array`   | —       | Regex patterns for URLs to exclude (pathname only by default).    |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `includePaths` | `array` | — | Regex patterns for URLs to include (pathname only by default). |
+| `excludePaths` | `array` | — | Regex patterns for URLs to exclude (pathname only by default). |
 | `regexOnFullURL` | `boolean` | `false` | Match patterns against the full URL instead of just the pathname. |
 
-<Warning>
-  The starting URL is also checked against `includePaths`. If it does not match any of the patterns, the crawl may return 0 pages.
-</Warning>
+> [!WARNING]
+>
+> The starting URL is also checked against `includePaths`. If it does not match any of the patterns, the crawl may return 0 pages.
+
+Patterns use Rust regex (RE2-style) syntax, so look-around and backreferences are not supported; a pattern that does not compile is rejected with a `400`. Each field accepts at most 1000 patterns of at most 2000 characters each, and `includePaths` and `excludePaths` together may contain at most 1000 patterns and 100,000 characters. For keyword-based filtering, send one short pattern per term instead of combining terms into a single long alternation.
 
 #### Crawl scope
 
-| Parameter            | Type         | Default | Description                                                  |
-| -------------------- | ------------ | ------- | ------------------------------------------------------------ |
-| `maxDiscoveryDepth`  | `integer`    | —       | Max link-depth for discovering new URLs.                     |
-| `limit`              | `integer`    | `10000` | Max pages to crawl.                                          |
-| `crawlEntireDomain`  | `boolean`    | `false` | Explore siblings and parents to cover the entire domain.     |
-| `allowExternalLinks` | `boolean`    | `false` | Follow links to external domains.                            |
-| `allowSubdomains`    | `boolean`    | `false` | Follow subdomains of the main domain.                        |
-| `delay`              | `number` (s) | —       | Delay between scrapes. Setting this forces concurrency to 1. |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `maxDiscoveryDepth` | `integer` | — | Max link-depth for discovering new URLs. |
+| `limit` | `integer` | `10000` | Max pages to crawl. |
+| `crawlEntireDomain` | `boolean` | `false` | Explore siblings and parents to cover the entire domain. |
+| `allowExternalLinks` | `boolean` | `false` | Follow links to external domains. |
+| `allowSubdomains` | `boolean` | `false` | Follow subdomains of the main domain. |
+| `delay` | `number` (s) | — | Delay between scrapes. Setting this forces concurrency to 1. |
 
 #### Sitemap and deduplication
 
-| Parameter                | Type      | Default     | Description                                                                                             |
-| ------------------------ | --------- | ----------- | ------------------------------------------------------------------------------------------------------- |
-| `sitemap`                | `string`  | `"include"` | `"include"`: use sitemap + link discovery. `"skip"`: ignore sitemap. `"only"`: crawl only sitemap URLs. |
-| `deduplicateSimilarURLs` | `boolean` | `true`      | Normalize URL variants (`www.`, `https`, trailing slashes, `index.html`) as duplicates.                 |
-| `ignoreQueryParameters`  | `boolean` | `false`     | Strip query strings before deduplication (e.g. `/page?a=1` and `/page?a=2` become one URL).             |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `sitemap` | `string` | `"include"` | `"include"`: use sitemap + link discovery. `"skip"`: ignore sitemap. `"only"`: crawl only sitemap URLs. |
+| `deduplicateSimilarURLs` | `boolean` | `true` | Normalize URL variants (`www.`, `https`, trailing slashes, `index.html`) as duplicates. |
+| `ignoreQueryParameters` | `boolean` | `false` | Strip query strings before deduplication (e.g. `/page?a=1` and `/page?a=2` become one URL). |
 
 #### Scrape options for crawl
 
-| Parameter       | Type     | Default                     | Description                                                                  |
-| --------------- | -------- | --------------------------- | ---------------------------------------------------------------------------- |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
 | `scrapeOptions` | `object` | `{ formats: ["markdown"] }` | Per-page scrape config. Accepts all [scrape options](#scrape-options) above. |
 
 ### Crawl example
@@ -634,20 +647,21 @@ curl -X POST https://api.firecrawl.dev/v2/map \
 
 ### Map options
 
-| Parameter           | Type      | Default     | Description                         |
-| ------------------- | --------- | ----------- | ----------------------------------- |
-| `search`            | `string`  | —           | Filter links by text match.         |
-| `limit`             | `integer` | `100`       | Max links to return.                |
-| `sitemap`           | `string`  | `"include"` | `"include"`, `"skip"`, or `"only"`. |
-| `includeSubdomains` | `boolean` | `true`      | Include subdomains.                 |
+| Parameter | Type | Default | Description |
+| - | - | - | - |
+| `search` | `string` | — | Filter links by text match. |
+| `limit` | `integer` | `100` | Max links to return. |
+| `sitemap` | `string` | `"include"` | `"include"`, `"skip"`, or `"only"`. |
+| `includeSubdomains` | `boolean` | `true` | Include subdomains. |
 
-Here is the API Reference for it: [Map Endpoint Documentation](https://docs.firecrawl.dev/api-reference/endpoint/map)
+Here is the API Reference for it: [Map Endpoint Documentation](https://docs.firecrawl.dev/api-reference/endpoint/map.md)
 
 ## Whitelisting Firecrawl
 
 ### Allowing Firecrawl to scrape your website
 
-* **User Agent**: Allow `FirecrawlAgent` in your firewall or security rules.
+* **robots.txt**: Firecrawl reads `robots.txt` before it crawls a site, and applies the rules written for the user-agent token `FirecrawlAgent` as well as the rules written for `*`. Use `FirecrawlAgent` to allow or disallow Firecrawl in `robots.txt`.
+* **User agent**: `FirecrawlAgent` is the token Firecrawl matches against when it applies `robots.txt` rules. Do not assume it is also the `User-Agent` header on the fetch itself. Allow-list Firecrawl with a `robots.txt` directive rather than with a firewall or WAF rule that matches a `User-Agent` string.
 * **IP addresses**: Firecrawl does not use a fixed set of outbound IPs.
 
 ### Allowing your application to call the Firecrawl API
@@ -657,3 +671,6 @@ If your firewall blocks outbound requests from your application to external serv
 * **IP Address**: `35.245.250.27`
 
 Add this IP to your firewall's outbound allowlist so your backend can send scrape, crawl, map, and agent requests to Firecrawl.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -4,14 +4,14 @@
 
 # Python
 
-> Firecrawl Python SDK is a wrapper around the Firecrawl API to help you easily turn websites into markdown.
+> Firecrawl Python SDK is a wrapper around the Firecrawl API to search, scrape, and crawl the web and get clean Markdown or structured data.
 
 ## Installation
 
 To install the Firecrawl Python SDK, you can use pip:
 
 ```python Python theme={null}
-# pip install firecrawl-py
+# pip install firecrawl
 
 from firecrawl import Firecrawl
 
@@ -25,9 +25,9 @@ firecrawl = Firecrawl(
 
 Get an API key from [firecrawl.dev](https://firecrawl.dev), then either set it as the `FIRECRAWL_API_KEY` environment variable or pass it directly to the `Firecrawl` class.
 
-<Note>
-  **No API key?** You can construct `Firecrawl` without a key and use `scrape`, `search`, and `interact` on the keyless free tier (rate-limited per IP — see [Rate Limits](/rate-limits#keyless-no-api-key)). All other methods require a key.
-</Note>
+> [!NOTE]
+>
+> **No API key?** You can construct `Firecrawl` without a key and use `scrape`, `search`, and `interact` on the keyless free tier (rate-limited per IP — see [Rate Limits](https://docs.firecrawl.dev/rate-limits.md#keyless-no-api-key)). All other methods require a key.
 
 ```python Python theme={null}
 from firecrawl import Firecrawl
@@ -62,9 +62,9 @@ scrape_result = firecrawl.scrape('firecrawl.dev', formats=['markdown', 'html'])
 print(scrape_result)
 ```
 
-<Note>
-  The Python SDK converts all response field names from camelCase to snake\_case. For example, metadata fields like `ogImage`, `ogTitle`, and `sourceURL` from the API become `og_image`, `og_title`, and `source_url` in the SDK response.
-</Note>
+> [!NOTE]
+>
+> The Python SDK converts all response field names from camelCase to snake\_case. For example, metadata fields like `ogImage`, `ogTitle`, and `sourceURL` from the API become `og_image`, `og_title`, and `source_url` in the SDK response.
 
 ### Parsing uploaded files
 
@@ -104,7 +104,9 @@ print(job.status, len(job.data))
 
 ### Start a Crawl
 
-<Tip>Prefer non-blocking? Check out the [Async Class](#async-class) section below.</Tip>
+> [!TIP]
+>
+> Prefer non-blocking? Check out the [Async Class](#async-class) section below.
 
 Start a job without waiting using `start_crawl`. It returns a job `ID` you can use to check status. Use `crawl` when you want a waiter that blocks until completion. See [Pagination](#pagination) for paging behavior and limits.
 
@@ -139,6 +141,88 @@ Use `map` to generate a list of URLs from a website. The options let you customi
 res = firecrawl.map(url="https://firecrawl.dev", limit=10)
 print(res)
 ```
+
+### Run an Agent
+
+Hand a research or extraction task to an agent with the `agent` method. It takes a `prompt`, an optional `schema` to shape the output, and `max_credits` to cap what the run can spend.
+
+```python Python theme={null}
+from firecrawl import Firecrawl
+from pydantic import BaseModel, Field
+from typing import List, Optional
+
+app = Firecrawl(api_key="fc-YOUR_API_KEY")
+
+class Founder(BaseModel):
+    name: str = Field(description="Full name of the founder")
+    role: Optional[str] = Field(None, description="Role or position")
+    background: Optional[str] = Field(None, description="Professional background")
+
+class FoundersSchema(BaseModel):
+    founders: List[Founder] = Field(description="List of founders")
+
+result = app.agent(
+    prompt="Find the founders of Firecrawl",
+    schema=FoundersSchema,
+    model="spark-2",
+    max_credits=100
+)
+
+print(result.data)
+```
+
+Agent runs are asynchronous. Use `start_agent` to get a job ID back immediately, then poll it with `get_agent_status`.
+
+```python Python theme={null}
+from firecrawl import Firecrawl
+
+app = Firecrawl(api_key="fc-YOUR_API_KEY")
+
+# Start an agent job
+agent_job = app.start_agent(
+    prompt="Find the founders of Firecrawl"
+)
+
+# Check the status
+status = app.get_agent_status(agent_job.id)
+
+print(status)
+# Example output:
+# status='completed'
+# success=True
+# data={ ... }
+# expires_at=datetime.datetime(...)
+# credits_used=15
+```
+
+A run that reaches `max_credits` returns `status="failed"` with `stop_reason="credit_limit_reached"`, and may include a best-effort `partial` and `partial_schema_valid` instead of `data`. See [Handling credit-limit stops](https://docs.firecrawl.dev/features/agent.md#handling-credit-limit-stops) for how to use it and continue the thread with `thread_id`.
+
+Every run also records an execution trace and output snapshots, which you can read with `get_agent_trace` and `get_agent_snapshot`. See [Agent](https://docs.firecrawl.dev/features/agent.md) for the event schema and the full parameter list.
+
+### Alexandria Data Tools
+
+[Alexandria](https://docs.firecrawl.dev/features/alexandria.md) is the Firecrawl catalogue of third-party data providers. Use `find_tools` to browse providers and read tool contracts for free. Then run a tool with `scrape(alexandria=...)` instead of a URL.
+
+```python Python theme={null}
+catalogue = firecrawl.find_tools(providers=["arxiv-org"], limit=2)
+print(catalogue.items)
+
+result = firecrawl.scrape(
+    alexandria={
+        "provider": "arxiv-org",
+        "capability": "papers/search_papers",
+        "options": {"query": "AI agents", "max_results": 2},
+    },
+)
+
+for item in result.alexandria:
+    if item.error:
+        print(item.error.code, item.error.message)
+    else:
+        print(item.data)
+```
+
+`alexandria` also accepts a list of up to 10 calls. `scrape_alexandria(calls)` does the same as `scrape(alexandria=calls)`. Each item in `result.alexandria` has `data` or an `error`, and `result.credits_cost` shows the total cost. To retry after an uncertain result, pass the same `request_id` with the same request. `search` with `sources=["alexandria"]` also returns matching tools in `result.tools`.
 
 ### Crawling a Website with WebSockets
 
@@ -180,12 +264,12 @@ Use `PaginationConfig` to control pagination behavior when calling `get_crawl_st
 from firecrawl.v2.types import PaginationConfig
 ```
 
-| Option          | Type   | Default | Description                                                                                                      |
-| --------------- | ------ | ------- | ---------------------------------------------------------------------------------------------------------------- |
-| `auto_paginate` | `bool` | `True`  | When `True`, automatically fetches all pages and aggregates results. Set to `False` to fetch one page at a time. |
-| `max_pages`     | `int`  | `None`  | Stop after fetching this many pages (only applies when `auto_paginate=True`).                                    |
-| `max_results`   | `int`  | `None`  | Stop after collecting this many documents (only applies when `auto_paginate=True`).                              |
-| `max_wait_time` | `int`  | `None`  | Stop after this many seconds (only applies when `auto_paginate=True`).                                           |
+| Option | Type | Default | Description |
+| - | - | - | - |
+| `auto_paginate` | `bool` | `True` | When `True`, automatically fetches all pages and aggregates results. Set to `False` to fetch one page at a time. |
+| `max_pages` | `int` | `None` | Stop after fetching this many pages (only applies when `auto_paginate=True`). |
+| `max_results` | `int` | `None` | Stop after collecting this many documents (only applies when `auto_paginate=True`). |
+| `max_wait_time` | `int` | `None` | Stop after this many seconds (only applies when `auto_paginate=True`). |
 
 #### Manual Pagination Helpers
 
@@ -242,7 +326,7 @@ Use the waiter method `batch_scrape`, or start a job and page manually.
 
 ##### Simple batch scrape (auto-pagination, default)
 
-* See the default flow in [Batch Scrape](/features/batch-scrape).
+* See the default flow in [Batch Scrape](https://docs.firecrawl.dev/features/batch-scrape.md).
 
 ##### Manual batch scrape with pagination control
 
@@ -340,7 +424,7 @@ app = Firecrawl(api_key="fc-YOUR-API-KEY")
 session = app.browser()
 print(session.id)             # session ID
 print(session.cdp_url)        # wss://cdp-proxy.firecrawl.dev/cdp/...
-print(session.live_view_url)  # https://liveview.firecrawl.dev/...
+print(session.live_view_url)  # https://hangar.firecrawl.dev/live#...
 ```
 
 ### Execute Code
@@ -439,3 +523,6 @@ app.stop_interaction(scrape_job_id)
 ```
 
 > Are you an AI agent that needs a Firecrawl API key? See [firecrawl.dev/agent-onboarding/SKILL.md](https://www.firecrawl.dev/agent-onboarding/SKILL.md) for automated onboarding instructions.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

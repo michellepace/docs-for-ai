@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "Ref": {
+      "type": "http",
+      "url": "https://api.ref.tools/mcp",
+      "headers": {
+        "x-ref-api-key": "${API_KEY_MCP_REF}"
+      }
+    },
+    "context": {
+      "type": "http",
+      "url": "https://mcp.context.dev/mcp",
+      "headers": {
+        "X-API-Key": "${API_KEY_CONTEXT_DEV}"
+      }
+    }
+  }
+}

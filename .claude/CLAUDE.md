@@ -74,5 +74,4 @@ uv run pytest                     # runs on pre-push
 ## Rules
 
 - Never run firecrawl tests unless asked — paid API
-- Never hand-edit `INDEX.xml` — the CLIs above write it
 - Ignore `xdocs/` unless I reference it — personal notes, often stale

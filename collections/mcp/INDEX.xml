@@ -4,97 +4,97 @@
     <description>Brief non-technical pitch with example use cases and supporting clients; links onward rather than explaining how anything works.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro</source_url>
     <local_file>2026-07-28-getting-started-intro.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Architecture overview</title>
     <description>How hosts, clients and servers fit together, the stateless per-request `_meta` model, what's deprecated, and a JSON-RPC walkthrough from `server/discover` to change subscriptions.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture</source_url>
     <local_file>2026-07-28-learn-architecture.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Understanding MCP servers</title>
     <description>Who controls tools, resources and prompts, shown through a multi-server travel-planning example with complete JSON-RPC requests and results.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts</source_url>
     <local_file>2026-07-28-learn-server-concepts.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Understanding MCP clients</title>
     <description>How a server pauses a tool call to ask the user for input, why secrets need URL mode, and that roots and sampling are deprecated.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/learn/client-concepts</source_url>
     <local_file>2026-07-28-learn-client-concepts.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Versioning</title>
     <description>What the date means, deprecation timelines, and per-request negotiation replacing the initialize handshake, including retrying after `UnsupportedProtocolVersionError`.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning</source_url>
     <local_file>2026-07-28-learn-versioning.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Connect to local MCP servers</title>
     <description>Add the Filesystem Server to Claude Desktop's `claude_desktop_config.json` at a pinned version, and debug one that won't connect using its logs, including Windows `${APPDATA}` errors.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers</source_url>
     <local_file>2026-07-28-develop-connect-local-servers.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Connect to remote MCP Servers</title>
     <description>Add a remote server's URL as a Custom Connector in Claude Desktop or browser, sign in (often OAuth), and choose which of its tools Claude may use.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-remote-servers</source_url>
     <local_file>2026-07-28-develop-connect-remote-servers.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Build with Agent Skills</title>
     <description>Install the `mcp-server-dev` skills so a coding agent interviews your use case, picks remote versus local deployment, and scaffolds the server.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/develop/build-with-agent-skills</source_url>
     <local_file>2026-07-28-develop-build-with-agent-skills.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Build an MCP server</title>
     <description>Stdio weather server in every SDK language, connected to Claude Desktop; why stdout writes break it and why Java and Kotlin can't reach 2026-07-28-only clients.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server</source_url>
     <local_file>2026-07-28-develop-build-server.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Build an MCP client</title>
     <description>CLI chatbot in seven languages that spawns a stdio server and loops Claude's tool calls; failed tools return `isError` instead of throwing, and Java/Kotlin speak only `2025-11-25`.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/develop/build-client</source_url>
     <local_file>2026-07-28-develop-build-client.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Client Best Practices</title>
     <description>Keep hundreds of tools from flooding context: discover tools on demand, run model-written code in a sandbox to chain calls, and avoid prompt-cache and broker security pitfalls.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices</source_url>
     <local_file>2026-07-28-develop-clients-client-best-practices.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>SDKs</title>
     <description>Link hub naming each official language SDK's repo and maturity tier; protocol revision support varies by SDK, so check its own docs.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/sdk</source_url>
     <local_file>2026-07-28-sdk.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Debugging</title>
     <description>Test with Inspector first, then why a stdio server won't start or connect (stdout writes, undefined working directory, missing env vars, rejected `_meta`) and where Claude Desktop keeps logs.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/tools/debugging</source_url>
     <local_file>2026-07-28-tools-debugging.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Example Servers</title>
     <description>Official reference servers, the registry for community ones, and launching them with `npx` or `uvx` pinned to an exact version.</description>
     <source_url>https://modelcontextprotocol.io/examples</source_url>
     <local_file>examples.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

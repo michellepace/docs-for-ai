@@ -2,6 +2,10 @@
 > Fetch the complete documentation index at: https://docs.coderabbit.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
 
+> ## Agent Instructions
+> Search and read these docs from your coding agent with the [CodeRabbit documentation MCP server](https://docs.coderabbit.ai/mcp).
+> Give your coding agent the [CodeRabbit Agent Skill](https://docs.coderabbit.ai/.well-known/agent-skills/index.json) for configuring reviews, running CLI reviews, coding tasks and API calls.
+
 # Claude Code integration
 
 > AI-powered code review in Claude Code through the CodeRabbit plugin. Let AI code, review, and fix issues autonomously without human intervention.
@@ -66,6 +70,8 @@ Install and authenticate the CodeRabbit CLI:
 > ```
 >
 > If `coderabbit` is not available immediately after installation, start a new shell, or run the exact shell-specific reload command printed under **Next steps**. If the install script offers browser sign-in without first asking for a region, EU users should skip it and authenticate later with an explicit `--region eu`.
+>
+> For a custom install directory, set `CODERABBIT_INSTALL_DIR` to an absolute path. A quoted path beginning with `~/` isn't expanded to your home directory by the installer.
 
 > [tab] Homebrew
 >
@@ -95,35 +101,37 @@ If you belong to multiple CodeRabbit organizations, the sign-in choice sets your
 
 **3. Install CodeRabbit plugin**
 
-In Claude Code, install the plugin using one of these methods:
+Install CodeRabbit from the official Claude Code marketplace:
 
-```bash Claude Code theme={null}
-/plugin install coderabbit
+```text Claude Code theme={null}
+/plugin install coderabbit@claude-plugins-official
 ```
 
 ```bash Command-line interface theme={null}
-claude plugin install coderabbit
+claude plugin install coderabbit@claude-plugins-official
 ```
 
-**4. Verify installation**
+**4. Verify CodeRabbit setup**
 
-The plugin will automatically verify your CodeRabbit CLI installation and authentication when first used. You can also test it with:
+Run the setup command in Claude Code to check whether the local CLI is installed and signed in.
 
-```bash theme={null}
-/coderabbit:coderabbit-review
+```text theme={null}
+/coderabbit:setup
 ```
+
+For remote tools, the setup command also guides you through [connecting the CodeRabbit MCP server](https://docs.coderabbit.ai/api/mcp.md#connect-your-agent). The MCP connection and CLI use separate sign-ins.
 
 ## Usage
 
 ### Running code reviews
 
-Use the [`/coderabbit:coderabbit-review`](#usage) command to trigger a review:
+To start a local review, run the CodeRabbit review skill in Claude Code.
 
-```bash theme={null}
-/coderabbit:coderabbit-review
+```text theme={null}
+/coderabbit:code-review
 ```
 
-The command will:
+The skill will:
 
 * Verify CLI installation and authentication
 * Run the code review
@@ -131,15 +139,15 @@ The command will:
 
 ### Review options
 
-Customize your review with these options:
+Pass these options to the skill to choose which changes to review.
 
-```bash theme={null}
-/coderabbit:coderabbit-review                    # Review tracked changes
-/coderabbit:coderabbit-review --committed         # Only committed changes
-/coderabbit:coderabbit-review --uncommitted       # Staged and tracked local edits
-/coderabbit:coderabbit-review --include-untracked # Include raw untracked files
-/coderabbit:coderabbit-review --base main        # Compare against main branch
-```
+| Command | Changes reviewed |
+| - | - |
+| `/coderabbit:code-review` | Tracked changes |
+| `/coderabbit:code-review --committed` | Committed changes only |
+| `/coderabbit:code-review --uncommitted` | Staged changes and unstaged edits to tracked files |
+| `/coderabbit:code-review --include-untracked` | Tracked changes and untracked files |
+| `/coderabbit:code-review --base main` | Changes compared with the `main` branch |
 
 ### Natural language interface
 
@@ -174,7 +182,7 @@ Key components:
 Claude Code:
 
 1. Implements the requested feature
-2. Runs `/coderabbit:coderabbit-review` through the plugin
+2. Runs `/coderabbit:code-review` through the plugin
 3. Waits for the analysis to complete
 
 **3. CodeRabbit analysis and task creation**
@@ -187,7 +195,7 @@ When CodeRabbit completes, Claude Code:
 
 **4. Automated issue resolution**
 
-Claude Code systematically works through the task list, implementing fixes for each CodeRabbit finding. The cycle continues until all critical issues are resolved.
+Claude Code fixes actionable findings within the requested scope, runs CodeRabbit again to verify those changes, and reports any remaining findings.
 
 ### Example: API integration implementation
 
@@ -229,8 +237,7 @@ Claude Code automatically applies fixes:
 
 **5. Verification**
 
-The workflow continues until all critical issues are resolved. Claude Code
-reports completion.
+Claude Code verifies the requested fixes and reports the result, including any findings that remain open.
 
 ## Advanced usage
 
@@ -257,29 +264,29 @@ Deep review requires CLI 0.8.0 and a compatible server. See [deep review behavio
 | `coderabbit review` | Human-readable terminal output during manual workflows |
 | `--deep` | Deeper review using the GitHub PR review policy |
 
-The `/coderabbit:coderabbit-review` plugin command uses the appropriate mode automatically.
+The Claude Code review skill runs `coderabbit review --agent`.
 
 ### Reviewing specific changes
 
 Review only uncommitted changes:
 
-```bash theme={null}
-/coderabbit:coderabbit-review --uncommitted
+```text theme={null}
+/coderabbit:code-review --uncommitted
 ```
 
 Review only committed changes:
 
-```bash theme={null}
-/coderabbit:coderabbit-review --committed
+```text theme={null}
+/coderabbit:code-review --committed
 ```
 
 ### Comparing against different branches
 
 Compare your changes against a specific branch:
 
-```bash theme={null}
-/coderabbit:coderabbit-review --base develop
-/coderabbit:coderabbit-review --base master
+```text theme={null}
+/coderabbit:code-review --base develop
+/coderabbit:code-review --base master
 ```
 
 ### Combining with natural language
@@ -290,7 +297,7 @@ You can combine natural language requests with specific review options:
 Review my uncommitted changes for security issues
 ```
 
-Claude Code will interpret this and run the appropriate [`/coderabbit:coderabbit-review`](#usage) command with the correct options.
+Claude Code uses the review skill and passes the requested scope to the CodeRabbit CLI.
 
 ## Configuration
 
@@ -307,17 +314,17 @@ Essentials Plan (Passing a context file to CodeRabbit CLI is available on Essent
 If the plugin isn't available:
 
 1. **Refresh the marketplace**: Update the official marketplace catalog:
-   ```bash theme={null}
+   ```text theme={null}
    /plugin marketplace update
    ```
 2. **Check plugin installation**: Verify the plugin is installed:
-   ```bash theme={null}
+   ```text theme={null}
    /plugin list
    ```
 3. **Reinstall if needed**: Remove and reinstall the plugin:
-   ```bash theme={null}
-   /plugin uninstall coderabbit
-   /plugin install coderabbit
+   ```text theme={null}
+   /plugin uninstall coderabbit@claude-plugins-official
+   /plugin install coderabbit@claude-plugins-official
    ```
 
 ### CLI not authenticated
@@ -330,7 +337,7 @@ If the agent cannot find `coderabbit`, check the trusted CLI installation in you
 2. **Recover a sandbox failure**: If host status reports `authenticated: true`, you do not need to log in again. When the original review failed authentication in the sandbox before analysis began, retry it once on the host with the same working directory and arguments. Do not retry a running or completed review, a failure after analysis began, or a review that already failed on the host.
 3. **Log in only when signed out**: If the host check succeeds and reports `authenticated: false`, run `"/absolute/path/to/coderabbit" auth login` yourself in the host terminal, then confirm authentication before retrying. If status fails or remains unavailable, stop and report the error.
 
-Remote sessions need authentication configured in their own environment. Let the CLI access its credentials directly; never copy tokens from the host credential store or paste them into the agent.
+Remote sessions need authentication configured in their own environment. If the CLI reports `environment_unsupported`, browser login isn't available there: provision an Agentic API key and run `coderabbit auth login --api-key "<key>"` in that environment. See [Headless CLI integration](https://docs.coderabbit.ai/cli/headless-cli-integration.md). Let the CLI access its credentials directly; never copy tokens from the host credential store or paste them into the agent.
 
 ### CodeRabbit not finding issues
 
@@ -338,11 +345,11 @@ If CodeRabbit isn't detecting expected issues:
 
 1. **Check git status**: CodeRabbit analyzes tracked changes by default. Run `git status` to verify the scope; brand-new untracked files require `--include-untracked`.
 2. **Specify review scope**: Use options to target specific changes:
-   * [`/coderabbit:coderabbit-review --uncommitted`](#reviewing-specific-changes) - staged and tracked local edits
-   * [`/coderabbit:coderabbit-review --committed`](#reviewing-specific-changes) - only committed changes
+   * [`/coderabbit:code-review --uncommitted`](#reviewing-specific-changes) - staged and tracked local edits
+   * [`/coderabbit:code-review --committed`](#reviewing-specific-changes) - only committed changes
 3. **Specify base branch**: If your main branch isn't `main`, use:
-   * [`/coderabbit:coderabbit-review --base develop`](#comparing-against-different-branches)
-   * [`/coderabbit:coderabbit-review --base master`](#comparing-against-different-branches)
+   * [`/coderabbit:code-review --base develop`](#comparing-against-different-branches)
+   * [`/coderabbit:code-review --base master`](#comparing-against-different-branches)
 
 ### Claude Code not applying fixes
 
@@ -358,7 +365,7 @@ If Claude Code isn't implementing CodeRabbit's suggestions:
 CodeRabbit reviews may take 7 to 30+ minutes depending on the scope of changes:
 
 1. **Review smaller changesets**: Adjust what you're reviewing to reduce analysis time:
-   * Use [`/coderabbit:coderabbit-review --uncommitted`](#reviewing-specific-changes) to review only uncommitted changes
+   * Use [`/coderabbit:code-review --uncommitted`](#reviewing-specific-changes) to review only uncommitted changes
    * Work on smaller feature branches compared to main
    * Break large features into smaller, reviewable chunks
 2. **Configure the diff scope**: Control what changes are analyzed:

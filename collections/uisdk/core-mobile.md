@@ -147,6 +147,22 @@ const { hover } = pointerKind.get()
 // "hover" with a mouse, "none" on a phone, "unknown" on the server
 ```
 
+**Angular**
+
+```ts
+import { Component } from "@angular/core"
+import { createPointerKind } from "@ui-sdk/core"
+import { usePreference } from "@ui-sdk/angular/preferences"
+
+const pointerKind = createPointerKind()
+
+@Component({ selector: "app-toolbar", template: `…` })
+export class Toolbar {
+  readonly pointer = usePreference(pointerKind)
+  // pointer().hover: "hover" with a mouse, "none" on a phone, "unknown" on the server
+}
+```
+
 It's for behavior and content, like opening on tap where nothing can hover. Style with the media queries themselves, `@media (hover: hover)` or Tailwind's `pointer-coarse:`, which are right from the first paint.
 
 With a mouse, the details open on hover. On a phone, they open on tap, and the button says so.

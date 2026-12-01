@@ -13,7 +13,7 @@ Download Grok Bot from [x.ai/bot](https://x.ai/bot) and open it.
 **Other downloads and supported systems**
 
 On a team, the Grok Bot page of the
-[Cursor dashboard](https://cursor.com/dashboard/bot) has a **Download Grok Bot**
+[dashboard](https://grok.com/dashboard/grok-bot) has a **Download Grok Bot**
 row that installs the app or copies a link you can share. If you don't have
 dashboard access, ask your admin for the link. If you're the admin, see
 [Deploy Grok Bot to your organization](/grok-bot/deployment).
@@ -34,7 +34,7 @@ and self-serve Cursor Teams include it. You can also link an individual SuperGro
 SuperGrok Plus, SuperGrok Heavy, or X Premium+ subscription, or use a seat on a
 self-serve Grok Business plan. See
 [Grok Bot on The X Subscription](/x-subscription/grok-bot) and
-[Plans and billing](https://grok.com/help/grok-bot/plans).
+[How much does Grok Bot cost?](/grok-bot/faq#how-much-does-grok-bot-cost).
 
 Grok Bot needs cloud data storage, so if your account is on Privacy Mode
 (Legacy), the app asks you to switch to Privacy Mode first. On a team, a team

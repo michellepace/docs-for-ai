@@ -3,24 +3,29 @@ title: use server
 description: Learn how to use the use server directive to execute code on the server.
 url: "https://nextjs.org/docs/app/api-reference/directives/use-server"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-06-17
+lastUpdated: 2026-11-06
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Directives: /docs/app/api-reference/directives"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 The `use server` directive designates a function or file to be executed on the **server side**. It can be used at the top of a file to indicate that all functions in the file are server-side, or inline at the top of a function to mark the function as a [Server Function](https://19.react.dev/reference/rsc/server-functions). This is a React feature.
 
 For Next.js-specific Server Action behaviors (response model, security, configuration, deployment), see [Server Actions and Mutations](/docs/app/guides/server-actions).
+
+> **Good to know:**
+>
+> [Proxy](/docs/app/api-reference/file-conventions/proxy) does not apply [directive transforms](/docs/app/api-reference/directives), so `use server` has no effect in Proxy. A function that is a Server Function elsewhere in your application runs as an ordinary function when Proxy imports it.
 
 ## Using `use server` at the top of a file
 
 The following example shows a file with a `use server` directive at the top. All functions in the file are executed on the server.
 
-```tsx filename="app/actions.ts" highlight={1} switcher
+**TypeScript**
+
+```tsx highlight={1} title="app/actions.ts" 
 'use server'
 import { db } from '@/lib/db' // Your database client
 import { auth } from '@/lib/auth'
@@ -36,7 +41,9 @@ export async function createUser(data: { name: string; email: string }) {
 }
 ```
 
-```jsx filename="app/actions.js" highlight={1} switcher
+**JavaScript**
+
+```jsx highlight={1} title="app/actions.js" 
 'use server'
 import { db } from '@/lib/db' // Your database client
 import { auth } from '@/lib/auth'
@@ -58,7 +65,9 @@ To use Server Functions in Client Components you need to create your Server Func
 
 Assuming you have a `fetchUsers` Server Function in `actions.ts`:
 
-```tsx filename="app/actions.ts" highlight={1} switcher
+**TypeScript**
+
+```tsx highlight={1} title="app/actions.ts" 
 'use server'
 import { db } from '@/lib/db' // Your database client
 import { auth } from '@/lib/auth'
@@ -76,7 +85,9 @@ export async function fetchUsers() {
 }
 ```
 
-```jsx filename="app/actions.js" highlight={1} switcher
+**JavaScript**
+
+```jsx highlight={1} title="app/actions.js" 
 'use server'
 import { db } from '@/lib/db' // Your database client
 import { auth } from '@/lib/auth'
@@ -96,7 +107,9 @@ export async function fetchUsers() {
 
 Then you can import the `fetchUsers` Server Function into a Client Component and execute it on the client-side.
 
-```tsx filename="app/components/my-button.tsx" highlight={1,2,5} switcher
+**TypeScript**
+
+```tsx highlight={1,2,5} title="app/components/my-button.tsx" 
 'use client'
 import { fetchUsers } from '../actions'
 
@@ -105,7 +118,9 @@ export default function MyButton() {
 }
 ```
 
-```jsx filename="app/components/my-button.js" highlight={1,2,5} switcher
+**JavaScript**
+
+```jsx highlight={1,2,5} title="app/components/my-button.js" 
 'use client'
 import { fetchUsers } from '../actions'
 
@@ -118,36 +133,42 @@ export default function MyButton() {
 
 In the following example, `use server` is used inline at the top of a function to mark it as a [Server Function](https://19.react.dev/reference/rsc/server-functions):
 
-```tsx filename="app/posts/[id]/page.tsx" switcher highlight={8}
+**TypeScript**
+
+```tsx highlight={9} title="app/posts/[id]/page.tsx" 
 import { EditPost } from './edit-post'
 import { revalidatePath } from 'next/cache'
 
-export default async function PostPage({ params }: { params: { id: string } }) {
-  const post = await getPost(params.id)
+export default async function PostPage({ params }: PageProps<'/posts/[id]'>) {
+  const { id } = await params
+  const post = await getPost(id)
 
   async function updatePost(formData: FormData) {
     'use server'
     // Verify auth before saving (e.g. inside savePost)
-    await savePost(params.id, formData)
-    revalidatePath(`/posts/${params.id}`)
+    await savePost(id, formData)
+    revalidatePath(`/posts/${id}`)
   }
 
   return <EditPost updatePostAction={updatePost} post={post} />
 }
 ```
 
-```jsx filename="app/posts/[id]/page.js" switcher highlight={8}
+**JavaScript**
+
+```jsx highlight={9} title="app/posts/[id]/page.js" 
 import { EditPost } from './edit-post'
 import { revalidatePath } from 'next/cache'
 
 export default async function PostPage({ params }) {
-  const post = await getPost(params.id)
+  const { id } = await params
+  const post = await getPost(id)
 
   async function updatePost(formData) {
     'use server'
     // Verify auth before saving (e.g. inside savePost)
-    await savePost(params.id, formData)
-    revalidatePath(`/posts/${params.id}`)
+    await savePost(id, formData)
+    revalidatePath(`/posts/${id}`)
   }
 
   return <EditPost updatePostAction={updatePost} post={post} />
@@ -162,7 +183,9 @@ Design your data access functions as secure primitives: validate inputs, check a
 
 Always authenticate and authorize users before performing sensitive server-side operations. Read authentication from cookies or headers rather than accepting tokens as function parameters.
 
-```tsx filename="app/actions.ts" highlight={1,7,8,9,10} switcher
+**TypeScript**
+
+```tsx highlight={1,7,8,9,10} title="app/actions.ts" 
 'use server'
 
 import { db } from '@/lib/db' // Your database client
@@ -178,7 +201,9 @@ export async function createUser(data: { name: string; email: string }) {
 }
 ```
 
-```jsx filename="app/actions.js" highlight={1,7,8,9,10} switcher
+**JavaScript**
+
+```jsx highlight={1,7,8,9,10} title="app/actions.js" 
 'use server'
 
 import { db } from '@/lib/db' // Your database client
@@ -201,8 +226,9 @@ Server Function return values are serialized and sent to the client. Only return
 ## Reference
 
 See the [React documentation](https://react.dev/reference/rsc/use-server) for more information on `use server`.
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

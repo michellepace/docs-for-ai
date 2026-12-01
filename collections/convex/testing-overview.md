@@ -1,5 +1,7 @@
 # Testing
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 Convex makes it easy to test your app via automated tests running in JS or against a real backend, and manually in dev, preview and staging environments.
 
 ## Automated tests[​](#automated-tests "Direct link to Automated tests")

@@ -3,24 +3,21 @@ title: permanentRedirect
 description: API Reference for the permanentRedirect function.
 url: "https://nextjs.org/docs/app/api-reference/functions/permanentRedirect"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-07-28
+lastUpdated: 2026-08-18
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Functions: /docs/app/api-reference/functions"
 related:
-  - app/api-reference/functions/redirect
+  - /docs/app/api-reference/functions/redirect
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 The `permanentRedirect` function allows you to redirect the user to another URL. `permanentRedirect` can be used in Server Components, Client Components, [Route Handlers](/docs/app/api-reference/file-conventions/route), and [Server Functions](/docs/app/getting-started/mutating-data).
 
 When used in a streaming context, this will insert a meta tag to emit the redirect on the client side. In a Server Action, `permanentRedirect` performs a client-side navigation when JavaScript is available. For progressive enhancement form submissions, it serves a 303 HTTP redirect response. Otherwise, it serves a 308 (Permanent) HTTP redirect response.
 
 If a resource doesn't exist, you can use the [`notFound` function](/docs/app/api-reference/functions/not-found) instead.
-
-> **Good to know**: If you prefer to return a 307 (Temporary) HTTP redirect instead of 308 (Permanent), you can use the [`redirect` function](/docs/app/api-reference/functions/redirect) instead.
 
 ## Parameters
 
@@ -53,11 +50,16 @@ The `type` parameter has no effect when used in Server Components.
 
 `permanentRedirect` does not return a value.
 
+## Behavior
+
+- In Server Actions and Route Handlers, `permanentRedirect` should be called **outside** the `try` block when using `try/catch` statements because it throws an error.
+- If you prefer to return a 307 (Temporary) HTTP redirect instead of 308 (Permanent), you can use the [`redirect` function](/docs/app/api-reference/functions/redirect) instead.
+
 ## Example
 
 Invoking the `permanentRedirect()` function throws a `NEXT_REDIRECT` error and terminates rendering of the route segment in which it was thrown.
 
-```jsx filename="app/team/[id]/page.js"
+```jsx title="app/team/[id]/page.js"
 import { permanentRedirect } from 'next/navigation'
 
 async function fetchTeam(id) {
@@ -77,12 +79,14 @@ export default async function Profile({ params }) {
 }
 ```
 
-> **Good to know**: `permanentRedirect` does not require you to use `return permanentRedirect()` as it uses the TypeScript [`never`](https://www.typescriptlang.org/docs/handbook/2/functions.html#never) type.
-- [redirect](/docs/app/api-reference/functions/redirect)
-  - API Reference for the redirect function.
+> **Good to know:**
+>
+> `permanentRedirect` does not require you to use `return permanentRedirect()` as it uses the TypeScript [`never`](https://www.typescriptlang.org/docs/handbook/2/functions.html#never) type.
+
+- [redirect](/docs/app/api-reference/functions/redirect): API Reference for the redirect function.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

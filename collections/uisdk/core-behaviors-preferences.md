@@ -208,6 +208,24 @@ customElements.define("app-sidebar", AppSidebar)
 </app-sidebar>
 ```
 
+**Angular**
+
+```ts title="sidebar.ts"
+import { Component } from "@angular/core"
+import { usePreference } from "@ui-sdk/angular/preferences"
+import { sidebarPreference } from "./sidebar-preference"
+
+@Component({
+  selector: "app-sidebar",
+  template: `
+    <aside [hidden]="sidebar().value === 'closed'">Sidebar content</aside>
+  `,
+})
+export class Sidebar {
+  readonly sidebar = usePreference(sidebarPreference)
+}
+```
+
 Call `sidebarPreference.set("closed")` from your toggle to close the sidebar, or `sidebarPreference.set("open")` to open it. The component updates when the preference changes, and the choice is saved for the next visit.
 
 ## Apply Preferences
@@ -283,6 +301,28 @@ function App(props: { children: JSX.Element }) {
 
   document.querySelector("ui-preferences").preferences = [skinTone]
 </script>
+```
+
+**Angular**
+
+```ts title="app.ts"
+import { Component } from "@angular/core"
+import { RouterOutlet } from "@angular/router"
+import { Preferences } from "@ui-sdk/angular/preferences"
+import { skinTone } from "./preferences"
+
+@Component({
+  selector: "app-root",
+  imports: [Preferences, RouterOutlet],
+  template: `
+    <div uiPreferences [preferences]="[skinTone]">
+      <router-outlet />
+    </div>
+  `,
+})
+export class App {
+  readonly skinTone = skinTone
+}
 ```
 
 See [Server Rendering](#server-rendering) to apply saved values before the page hydrates.
@@ -363,6 +403,22 @@ function CurrentTone() {
 **Web Components**
 
 Use `get()` and `subscribe()` to read the value and keep your element current, as shown in [Follow Changes](#follow-changes).
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core"
+import { usePreference } from "@ui-sdk/angular/preferences"
+import { skinTone } from "./preferences"
+
+@Component({
+  selector: "app-selected-tone",
+  template: `<span>Selected tone: {{ tone().value }}</span>`,
+})
+export class SelectedTone {
+  readonly tone = usePreference(skinTone)
+}
+```
 
 ## Use in a Primitive
 

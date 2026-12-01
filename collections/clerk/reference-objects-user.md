@@ -5,6 +5,7 @@ The User object holds all the information for a user of your application and pro
 - [JavaScript](https://clerk.com/docs/js-frontend/reference/objects/user.md)
 - [Astro](https://clerk.com/docs/astro/reference/objects/user.md)
 - [Chrome Extension](https://clerk.com/docs/chrome-extension/reference/objects/user.md)
+- [Electron](https://clerk.com/docs/electron/reference/objects/user.md)
 - [Expo](https://clerk.com/docs/expo/reference/objects/user.md)
 - [Next.js](https://clerk.com/docs/nextjs/reference/objects/user.md)
 - [React](https://clerk.com/docs/react/reference/objects/user.md)

@@ -1,14 +1,22 @@
 # Using Claude Code with Convex
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 [Claude Code](https://claude.com/claude-code), Anthropic's agentic coding tool, makes it easy to write and maintain apps built with Convex. Let's walk through how to set up Claude Code for the best possible results with Convex.
+
+## Claude Code and Convex[​](#claude-code-and-convex "Direct link to Claude Code and Convex")
+
+Claude Code works great with Convex out of the box. Because Convex is a TypeScript backend with end-to-end type safety, Claude Code's mistakes surface as compile errors, ACID transactions keep concurrent writes consistent, and apps scale without extra infrastructure. That's all you need to build anything from a real-time chat app to an AI agent backend. Adding the plugin lets you leverage the full power of Convex: Claude Code reads your live deployment through the MCP server, catches its own errors with the built-in hooks, and applies the idiomatic Convex patterns its skills and subagents know.
 
 ## Install the Convex plugin in Claude Code[​](#install-the-convex-plugin-in-claude-code "Direct link to Install the Convex plugin in Claude Code")
 
 The official Convex plugin makes Claude Code work better with your Convex project. It includes:
 
 * **Tools** that let your agent securely interact with your dev deployment (e.g. read the data/logs/insights or run functions).
-* **Hooks and monitors** that help your agent automatically identify issues in your code.
+* **Hooks and monitors** that keep your generated types in sync and surface errors as the agent works.
 * **Skills and specialized agents** that teach your agent how to use Convex the most effectively.
+
+See the [Agent Plugins overview](/ai/convex-plugins.md) for everything the plugin bundles.
 
 To install the plugin, run the following command in Claude Code:
 
@@ -26,8 +34,6 @@ claude "build me a todo app with Convex" --permission-mode auto
 
 Claude Code handles the rest. It runs `npm create convex@latest` and `npx convex dev --once`, which [auto-provisions a local backend](/cli/agent-mode.md#local-backend) without prompting for login because the agent's shell is non-interactive.
 
-After the initial setup, leave `npx convex dev` running in a separate terminal so Claude Code always sees up-to-date generated types. Without it the agent can get stuck in a linting loop.
-
 If you'd rather scaffold the project yourself first and then bring in Claude Code, the manual sequence is:
 
 ```
@@ -40,7 +46,7 @@ claude
 
 ## Adding to an existing project[​](#adding-to-an-existing-project "Direct link to Adding to an existing project")
 
-If your project already has Convex set up, [install the Convex plugin](#install-the-convex-plugin) to make Claude Code Convex-aware.
+If your project already has Convex set up, [install the Convex plugin](#install-the-convex-plugin-in-claude-code) to make Claude Code Convex-aware.
 
 Now start asking Claude Code questions like:
 

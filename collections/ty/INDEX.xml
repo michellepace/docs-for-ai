@@ -1,156 +1,156 @@
 <docs_index>
   <source>
     <title>Installing ty</title>
-    <description>Try ty without installing, pin one version for every project developer as a dev dependency, or install it globally or in Docker; plus upgrading and shell completion.</description>
+    <description>Try ty with `uvx`, pin it as a project dev dependency, or install it globally or in Docker; plus upgrading and shell completion.</description>
     <source_url>https://docs.astral.sh/ty/installation/index.md</source_url>
     <local_file>ty-installation-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Type checking</title>
     <description>Run `ty check` on a project or specific files, make it find your installed dependencies, and recheck changes incrementally with `--watch`.</description>
     <source_url>https://docs.astral.sh/ty/type-checking/index.md</source_url>
     <local_file>ty-type-checking-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Checking standalone scripts | ty</title>
-    <description>Resolve PEP 723 script imports via uv-installed dependencies (preview, off by default); an inline `[tool.ty]` table replaces project settings entirely.</description>
+    <description>Fix unresolved imports in PEP 723 scripts with uv-installed dependencies (preview, off by default), checked against each script's own `requires-python`; an inline `[tool.ty]` table replaces project settings.</description>
     <source_url>https://docs.astral.sh/ty/scripts</source_url>
     <local_file>ty-scripts.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Editor integration</title>
     <description>Connect ty's language server to your editor or any LSP client via `ty server`, including keeping Pylance for completions or replacing Zed's default basedpyright.</description>
     <source_url>https://docs.astral.sh/ty/editors/index.md</source_url>
     <local_file>ty-editors-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Coming from mypy, pyright | ty</title>
-    <description>Translate ignore comments and settings, approximate `--strict` (ty's defaults are already stricter), and search a large table mapping error codes to ty or Ruff rules.</description>
+    <description>Translate ignore comments and settings, approximate `--strict` (ty's defaults are already stricter), and search a large table mapping error codes to ty or Ruff rules, including checks ty lacks.</description>
     <source_url>https://docs.astral.sh/ty/coming-from-mypy-or-pyright</source_url>
     <local_file>ty-coming-from-mypy-or-pyright.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Configuration</title>
-    <description>Where ty finds `pyproject.toml`, `ty.toml` and user-level config, which wins when several exist, and how arrays merge across levels.</description>
+    <description>Where ty looks for `pyproject.toml`, `ty.toml` and user-level config, why a sibling `ty.toml` silently overrides `[tool.ty]`, and how levels merge, arrays included.</description>
     <source_url>https://docs.astral.sh/ty/configuration/index.md</source_url>
     <local_file>ty-configuration-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Module discovery</title>
     <description>Fix unresolved imports: where ty looks for your project's code, setting `environment.root` for custom layouts, and how it picks the Python environment for installed packages.</description>
     <source_url>https://docs.astral.sh/ty/modules/index.md</source_url>
     <local_file>ty-modules-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Python version</title>
     <description>How ty picks the target version for projects and scripts, guarding newer stdlib APIs with `sys.version_info`, and unreliable stdlib checks when targeting 3.7–3.9.</description>
     <source_url>https://docs.astral.sh/ty/python-version/index.md</source_url>
     <local_file>ty-python-version-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Excluding files</title>
     <description>Choose which files ty checks with anchored globs, re-include default-ignored directories, and stop CLI-passed paths or a custom-named venv bypassing exclusions.</description>
     <source_url>https://docs.astral.sh/ty/exclusions/index.md</source_url>
     <local_file>ty-exclusions-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Rules</title>
     <description>Set one check, or `all` at once, to `error`, `warn` or `ignore` via CLI flags or config; warnings still exit `1` by default.</description>
     <source_url>https://docs.astral.sh/ty/rules/index.md</source_url>
     <local_file>ty-rules-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Suppression</title>
-    <description>Silence specific violations per line, file or function, combine with mypy's `type: ignore` codes, and baseline legacy errors when adopting ty (preview).</description>
+    <description>Silence violations per line, file or function, share `type: ignore` comments with mypy, avoid unused-ignore warnings, and baseline existing errors when adopting ty (preview).</description>
     <source_url>https://docs.astral.sh/ty/suppression/index.md</source_url>
     <local_file>ty-suppression-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Type system</title>
-    <description>What ty does beyond the typing spec: narrowing yields intersection types, why `@final` sharpens them, runtime-safe `A &amp; B` annotations, redeclaring a variable's type, and type-inferred unreachable branches.</description>
+    <description>Beyond the typing spec: narrowing yields intersection types, why `@final` sharpens them, runtime-safe `A &amp; B` annotations, redeclaring a variable's type, and skipping branches written for other dependency versions.</description>
     <source_url>https://docs.astral.sh/ty/features/type-system/index.md</source_url>
     <local_file>ty-features-type-system-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Diagnostics</title>
     <description>Brief showcase of ty's error output: source context, related definitions, spelling fix suggestions, and explaining a missing module by target Python version.</description>
     <source_url>https://docs.astral.sh/ty/features/diagnostics/index.md</source_url>
     <local_file>ty-features-diagnostics-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Language server</title>
     <description>What ty's editor integration offers and which LSP methods it lacks (formatting is left to Ruff), plus the experimental `fullDiagnosticOutput` extension for client authors.</description>
     <source_url>https://docs.astral.sh/ty/features/language-server/index.md</source_url>
     <local_file>ty-features-language-server-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>pytest | ty</title>
     <description>Jump between tests and their fixtures in your editor, the order fixtures are resolved, and why plugin fixtures or some overrides aren't found.</description>
     <source_url>https://docs.astral.sh/ty/features/third-party/pytest</source_url>
     <local_file>ty-features-third-party-pytest.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Configuration</title>
-    <description>Large reference to search: every `[tool.ty]` or `ty.toml` setting with type, default and example, and how unset environment settings are discovered.</description>
+    <description>Large reference to search: every `[tool.ty]` or `ty.toml` setting with type, default and example, including per-file overrides and analysis switches for return-type inference and stricter narrowing.</description>
     <source_url>https://docs.astral.sh/ty/reference/configuration/index.md</source_url>
     <local_file>ty-reference-configuration-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Typing FAQ</title>
     <description>Decode puzzling types and errors like `Unknown`, `float*` and list invariance, fix unresolved imports, and see what ty lacks, like plugins or annotation warnings.</description>
     <source_url>https://docs.astral.sh/ty/reference/typing-faq/index.md</source_url>
     <local_file>ty-reference-typing-faq-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Rules</title>
-    <description>Large reference to search, not read: why each diagnostic code fires, its default level and fix, plus opt-in strict rules and renamed or split codes.</description>
+    <description>Large reference to search by diagnostic code: what each rule catches and how to fix it, its default level, renamed or split rules, and opt-in strictness checks.</description>
     <source_url>https://docs.astral.sh/ty/reference/rules/index.md</source_url>
     <local_file>ty-reference-rules-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>CLI Reference</title>
-    <description>Every ty subcommand and flag: rule severity overrides, exit-code control, CI output formats, watch mode, `--fix`, `--add-ignore`, diagnostic baselines, Python environment and version selection.</description>
+    <description>Reference to search for any `ty` subcommand or flag: accepted values, defaults, env-var equivalents, conflicting flags, and `--config` overrides that beat config files.</description>
     <source_url>https://docs.astral.sh/ty/reference/cli/index.md</source_url>
     <local_file>ty-reference-cli-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Exit codes</title>
-    <description>What exit codes 0, 1, 2 and 101 mean, and flags making warnings fail or pass CI: --exit-zero, --error-on-warning, --exit-zero-on-warning.</description>
+    <description>Warnings already fail with exit `1` by default; what `2` and `101` signal, and flags that let warnings or all violations pass CI.</description>
     <source_url>https://docs.astral.sh/ty/reference/exit-codes/index.md</source_url>
     <local_file>ty-reference-exit-codes-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Environment variables</title>
     <description>Control ty without CLI flags, including uv integration and profiling, plus color-variable precedence and how an active venv or Conda environment is detected.</description>
     <source_url>https://docs.astral.sh/ty/reference/environment/index.md</source_url>
     <local_file>ty-reference-environment-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Editor settings</title>
     <description>Per-setting reference with VS Code, Neovim and Zed examples: inline config overriding `ty.toml`, pairing with another language server, and restart-only initialization options.</description>
     <source_url>https://docs.astral.sh/ty/reference/editor-settings/index.md</source_url>
     <local_file>ty-reference-editor-settings-index.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

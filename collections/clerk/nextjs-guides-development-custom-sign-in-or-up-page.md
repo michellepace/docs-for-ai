@@ -10,51 +10,27 @@ To set up separate sign-in and sign-up pages, follow this guide, and then follow
 
    The following example demonstrates how to render the [<SignIn />](https://clerk.com/docs/nextjs/reference/components/authentication/sign-in.md) component on a dedicated page using the [Next.js optional catch-all route](https://nextjs.org/docs/pages/building-your-application/routing/dynamic-routes#catch-all-segments).
 
+   The component reads the URL from the request, so the example wraps it in React's [`<Suspense>`](https://react.dev/reference/react/Suspense). Without the boundary, `next build` fails in apps that use [Cache Components](https://clerk.com/docs/guides/development/rendering-modes.md?sdk=nextjs#prebuilt-components-on-catch-all-routes), which new Next.js apps enable by default.
+
    filename: app/sign-in/[[...sign-in]]/page.tsx
 
    ```tsx
    import { SignIn } from '@clerk/nextjs'
+   import { Suspense } from 'react'
 
    export default function Page() {
-     return <SignIn />
+     return (
+       <Suspense>
+         <SignIn />
+       </Suspense>
+     )
    }
    ```
-2. ## Make the sign-in-or-up route public
+2. ## Make the route public
 
-   By default, `clerkMiddleware()` makes all routes public. **This step is specifically for applications that have configured `clerkMiddleware()` to make [all routes protected](https://clerk.com/docs/nextjs/reference/nextjs/clerk-middleware.md#protect-all-routes).** If you have not configured `clerkMiddleware()` to protect all routes, you can skip this step.
+   Ensure the `/sign-in` route is accessible to all users, including unauthenticated users.
 
-   > If you're using Next.js ≤15, name your file `middleware.ts` instead of `proxy.ts`. The code itself remains the same; only the filename changes.
-
-   To make the sign-in route public:
-
-   - Navigate to your `proxy.ts` file.
-   - Create a new [route matcher](https://clerk.com/docs/nextjs/reference/nextjs/clerk-middleware.md#create-route-matcher) that matches the sign-in route, or you can add it to your existing route matcher that is making routes public.
-   - Create a check to see if the user's current route is a public route. If it is not a public route, use [auth.protect()](https://clerk.com/docs/nextjs/reference/nextjs/app-router/auth.md#auth-protect) to protect the route.
-
-   filename: proxy.ts
-
-   ```tsx
-   import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
-
-   const isPublicRoute = createRouteMatcher(['/sign-in(.*)'])
-
-   export default clerkMiddleware(async (auth, req) => {
-     if (!isPublicRoute(req)) {
-       await auth.protect()
-     }
-   })
-
-   export const config = {
-     matcher: [
-       // Skip Next.js internals and all static files, unless found in search params
-       '/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
-       // Always run for API routes
-       '/(api|trpc)(.*)',
-       // Always run for Clerk-specific frontend API routes
-       '/__clerk/(.*)',
-     ],
-   }
-   ```
+   If your `clerkMiddleware()` includes auth checks, this pattern is no longer recommended. See [Migrating away from Middleware-based auth checks](https://clerk.com/docs/guides/development/upgrading/upgrade-guides/migrate-from-create-route-matcher.md?sdk=nextjs).
 3. ## Update your environment variables
 
    - Set the `CLERK_SIGN_IN_URL` environment variable to tell Clerk where the `<SignIn />` component is being hosted.
@@ -85,8 +61,8 @@ To set up separate sign-in and sign-up pages, follow this guide, and then follow
 Learn more about Clerk components, how to use them to create custom pages, and how to use Clerk's client-side helpers using the following guides.
 
 - [Create a custom sign-up page](https://clerk.com/docs/nextjs/guides/development/custom-sign-up-page.md): Learn how to add a custom sign-up page to your Next.js app with Clerk components.
-- [Protect content and read user data](https://clerk.com/docs/nextjs/guides/users/reading.md): Learn how to use Clerk's hooks and helpers to protect content and read user data in your Next.js app.
-- [Client-side helpers](https://clerk.com/docs/reference/nextjs/overview.md?sdk=nextjs#client-side-helpers): Learn more about Clerk's client-side helpers and how to use them.
+- [Read user data](https://clerk.com/docs/nextjs/guides/users/reading.md): Learn how to use Clerk's hooks and helpers to read user data in your Next.js app.
+- [Client-side helpers](https://clerk.com/docs/nextjs/reference/overview.md#client-side-helpers): Learn more about Clerk's client-side helpers and how to use them.
 - [Prebuilt components](https://clerk.com/docs/reference/components/overview.md?sdk=nextjs): Learn how to quickly add authentication to your app using Clerk's suite of components.
 
 ---

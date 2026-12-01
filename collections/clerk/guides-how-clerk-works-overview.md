@@ -4,11 +4,11 @@ This guide provides a deep dive into Clerk's architecture and internal workings.
 
 ## The frontend API
 
-When you create a new application through the [Clerk Dashboard](https://dashboard.clerk.com/), Clerk provisions a dedicated frontend API (FAPI) instance for your application. It is hosted at `https://<slug>.clerk.accounts.dev` in development environments, where `<slug>` is a unique identifier generated for your application. You can find your application's FAPI URL in the [**Domains**](https://dashboard.clerk.com/~/domains) page of the Clerk Dashboard.
+When you create a new application through the [Clerk Dashboard](https://dashboard.clerk.com/), Clerk provisions a dedicated Frontend API (FAPI) instance for your application. It's hosted at `https://<slug>.clerk.accounts.dev` in development environments, where `<slug>` is a unique identifier generated for your application. Find your application's FAPI URL in the [**Domains**](https://dashboard.clerk.com/~/domains) page of the Clerk Dashboard.
 
 When configuring your Clerk app, you must provide a Publishable Key. The Publishable Key tells your app what your FAPI URL is, enabling your app to locate and communicate with your dedicated FAPI instance.
 
-The Clerk Publishable Key follows a specific format: it consists of your FAPI URL encoded in base64, prefixed with an environment identifier (e.g. `pk_test_` for development environments, `pk_live_` for production environments), and suffixed with a `$` delimiter for future extensibility. The base64-encoded URL enables your application to locate and communicate with your dedicated FAPI instance. You can verify this structure by decoding the key yourself:
+The Clerk Publishable Key follows a specific format: it consists of your FAPI URL encoded in base64, prefixed with an environment identifier (e.g., `pk_test_` for development environments, `pk_live_` for production environments), and suffixed with a `$` delimiter for future extensibility. The base64-encoded URL enables your application to locate and communicate with your dedicated FAPI instance. You can verify this structure by decoding the key yourself:
 
 ```js
 const publishableKey = 'pk_test_ZXhhbXBsZS5hY2NvdW50cy5kZXYk'
@@ -17,15 +17,15 @@ const keyWithoutPrefix = publishableKey.replace('pk_test_', '')
 atob(keyWithoutPrefix) // => example.accounts.dev$
 ```
 
-> In previous versions of Clerk, the FAPI URL was exposed directly rather than being encoded within a Publishable Key. This was a source of confusion for users, so we transitioned to encoding it as base64 and making it a key.
+> In previous versions of Clerk, the FAPI URL was exposed directly rather than being encoded within a Publishable Key. This was a source of confusion for users, so Clerk transitioned to encoding it as base64 and making it a key.
 
-FAPI manages authentication flows on a per-user basis. For instance, it handles flows for signing up a user, retrieving a user's active sessions, creating an Organization on behalf of a user, or fetching a user's Organization invites. You can find the complete FAPI documentation [here](https://clerk.com/docs/reference/frontend-api){{ target: '_blank' }}.
+FAPI manages authentication flows on a per-user basis. For instance, it handles flows for signing up a user, retrieving a user's active sessions, creating an Organization on behalf of a user, or fetching a user's Organization invites. You can find the [complete FAPI documentation](https://clerk.com/docs/reference/frontend-api).
 
 FAPI _does not_ handle administrative actions that impact multiple users, such as listing all users, banning users, or impersonating a user. These types of tasks are handled by [the backend API](#the-backend-api).
 
-Some tasks, such as [signing up a user](https://clerk.com/docs/reference/frontend-api/tag/sign-ups/post/v1/client/sign_ups){{ target: '_blank' }}, don't require authentication, as that would defeat the purpose of the endpoint. However, endpoints designed for authenticated users, like [updating a user's details](https://clerk.com/docs/reference/frontend-api/tag/user/patch/v1/me){{ target: '_blank' }}, require FAPI to first identify the user making the request and then verify their authorization. This ensures that users cannot modify another user's details. Typically, this is achieved by sending a signed token with the request, either as a cookie or a header. You can [learn more about Clerk's authentication tokens later in this guide](#stateful-authentication).
+Some tasks, such as [signing up a user](https://clerk.com/docs/reference/frontend-api/tag/sign-ups/POST/v1/client/sign_ups), don't require authentication, as that would defeat the purpose of the endpoint. However, endpoints designed for authenticated users, like [updating a user's details](https://clerk.com/docs/reference/frontend-api/tag/user/PATCH/v1/me), require FAPI to first identify the user making the request and then verify their authorization. This ensures that users cannot modify another user's details. Typically, this is achieved by sending a signed token with the request, either as a cookie or a header. You can learn more about [Clerk's authentication tokens](#stateful-authentication) later in this guide.
 
-While it's possible to build complete authentication flows directly on top of the frontend API, it involves significantly more work. Most users prefer our frontend SDKs, which provide higher-level abstractions like the [mountSignIn()](https://clerk.com/docs/reference/components/authentication/sign-in.md#mount-sign-in) method or the [<SignIn />](https://clerk.com/docs/reference/components/authentication/sign-in.md) component (for React-based SDKs). These abstractions offer a well-tested, thoughtfully designed, a11y-optimized, and customizable UI for authentication flows, handling all possible configurations of your authentication preferences out-of-the-box.
+While it's possible to build complete authentication flows directly on top of the frontend API, it involves significantly more work. Most users prefer our frontend SDKs, which provide higher-level abstractions like the `mountSignIn()` method (for the JavaScript SDK) or the [<SignIn />](https://clerk.com/docs/reference/components/authentication/sign-in.md) component (for React-based SDKs). These abstractions offer a well-tested, thoughtfully designed, a11y-optimized, and customizable UI for authentication flows, handling all possible configurations of your authentication preferences out-of-the-box.
 
 ## Levels of abstraction
 
@@ -39,7 +39,7 @@ Clerk's [prebuilt UI components](https://clerk.com/docs/reference/components/ove
 
 ### Custom flows
 
-Finally, if you need complete control over the authentication flow, Clerk provides low-level primitives that directly wrap our API endpoints. These primitives enable you to build fully custom authentication flows from scratch. Clerk refers to these as ["custom flows"](https://clerk.com/docs/guides/development/custom-flows/overview.md). While this approach offers maximum flexibility, it also requires significant development effort to implement and maintain. Custom flows should only be considered when you have specific requirements that cannot be met using the prebuilt components or Clerk Elements, as you'll need to handle all authentication logic, error states, and edge cases yourself.
+Finally, if you need complete control over the authentication flow, Clerk provides low-level primitives that directly wrap our API endpoints. These primitives enable you to build fully custom authentication flows from scratch. Clerk refers to these as ["custom flows"](https://clerk.com/docs/guides/development/custom-flows/overview.md). While this approach offers maximum flexibility, it also requires significant development effort to implement and maintain. Custom flows should only be considered when you have specific requirements that cannot be met using the prebuilt components, as you'll need to handle all authentication logic, error states, and edge cases yourself.
 
 > **Customizability:** You have full control over every part of the authentication flow, including HTML structure, CSS, and the logic/ordering of how the authentication flow works.
 
@@ -47,11 +47,11 @@ Finally, if you need complete control over the authentication flow, Clerk provid
 
 The frontend API (FAPI) is designed for use primarily from the frontend of your application. Its methods focus on signing in users and managing user-related resources and data once they are authenticated. However, as an application developer, you might also need to perform administrative tasks, such as modifying multiple user or Organization details, retrieving a list of all users, banning or impersonating a user, and more.
 
-To maintain security, these administrative tasks should only be executed on the server side using a secret key inaccessible to your users or the browser. These operations are handled by a separate API known as the backend API (BAPI). You can find the BAPI documentation [here](https://clerk.com/docs/reference/backend-api){{ target: '_blank' }}.
+To maintain security, these administrative tasks should only be executed on the server side using a secret key inaccessible to your users or the browser. These operations are handled by a separate API known as the backend API (BAPI). You can find the [BAPI documentation](https://clerk.com/docs/reference/backend-api).
 
 Although the administrative features of BAPI are useful for many applications, it's most commonly used to verify a user's authentication state when processing requests from your app's frontend. For instance, if a user submits a request to update some data associated with their account, **your server must ensure the user is authenticated and authorized to make this change.** Without proper validation, malicious actors could potentially take over user accounts.
 
-Like FAPI, while you can interact directly with BAPI, most developers opt to use Clerk's SDKs for smoother integration with their preferred language or framework. Documentation for Clerk's SDKs is available in [the left sidenav of the docs](https://clerk.com/docs.md). That being said, FAPI is a much more complex and nuanced API that relies on more custom logic outside of its endpoints to create a functional SDK on top of it. As such, **interacting directly with FAPI is not recommended**, whereas interacting directly with BAPI is generally reasonable.
+Like FAPI, while you can interact directly with BAPI, most developers opt to use Clerk's SDKs. See the [Clerk SDK documentation](https://clerk.com/docs.md) for guidance specific to your preferred language or framework. That being said, FAPI is a much more complex and nuanced API that relies on more custom logic outside of its endpoints to create a functional SDK on top of it. As such, **interacting directly with FAPI is not recommended**, whereas interacting directly with BAPI is generally reasonable.
 
 ## Stateful authentication
 
@@ -59,8 +59,8 @@ To understand how authentication works in Clerk, it's important to first underst
 
 A user's process of signing in would work as follows. This example assumes that the user already signed up and their credentials are stored in a database.
 
-1. The user initiates authentication by navigating to `example.com/sign-in`, entering their credentials (e.g. username/password), and submitting the form, usually by clicking a "submit" button. This makes a request to the server with the credentials.
-2. The server validates the credentials against a database. This is normally done by [hashing](https://clerk.com/glossary#hash) the password and comparing it with a stored password hash. Upon successful validation, it creates a new [session](https://clerk.com/glossary#session) in the database associated with the user.
+1. The user initiates authentication by navigating to `example.com/sign-in`, entering their credentials (e.g., username/password), and submitting the form, usually by clicking a "submit" button. This makes a request to the server with the credentials.
+2. The server validates the credentials against a database. This is normally done by [hashing](https://clerk.com/glossary.md#hash) the password and comparing it with a stored password hash. Upon successful validation, it creates a new [session](https://clerk.com/glossary.md#session) in the database associated with the user.
 3. The server responds to the browser's request by setting the session ID in a [`Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) header in the response, which sets a cookie with this value in the browser. This cookie will be automatically included in future requests from the browser in order to authenticate the user.
 
    [View video](https://clerk.com/docs/raw/_public/images/how-clerk-works/stateful-auth.mp4)
@@ -78,8 +78,8 @@ An alternative approach is "stateless" authentication, which addresses the scala
 
 The stateless authentication flow operates as follows. This example assumes that the user already signed up and their credentials are stored in a database.
 
-1. The user initiates authentication by navigating to `example.com/sign-in`, entering their credentials (e.g. username/password), and submitting the form, usually by clicking a "submit" button. This makes a request to the server with the credentials.
-2. The server validates the credentials against a database. Upon successful validation, it generates a [cryptographically signed token](https://clerk.com/docs/guides/how-clerk-works/tokens-and-signatures.md) containing essential user data like the user ID and any relevant [claims](https://clerk.com/glossary#claim). JSON Web Tokens (JWTs) are by far the most common form of signed tokens in the modern web.
+1. The user initiates authentication by navigating to `example.com/sign-in`, entering their credentials (e.g., username/password), and submitting the form, usually by clicking a "submit" button. This makes a request to the server with the credentials.
+2. The server validates the credentials against a database. Upon successful validation, it generates a [cryptographically signed token](https://clerk.com/docs/guides/how-clerk-works/tokens-and-signatures.md) containing essential user data like the user ID and any relevant [claims](https://clerk.com/glossary.md#claim). JSON Web Tokens (JWTs) are by far the most common form of signed tokens in the modern web.
 3. The server responds to the browser's request by sending the token in a [`Set-Cookie` header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) in the response. This token serves as a self-contained proof of authentication, and will be included in future requests from the browser in order to authenticate the user.
 
    [View video](https://clerk.com/docs/raw/_public/images/how-clerk-works/stateless-auth.mp4)
@@ -88,19 +88,6 @@ The stateless authentication flow operates as follows. This example assumes that
    [View video](https://clerk.com/docs/raw/_public/images/how-clerk-works/stateless-auth-2.mp4)
 
 While more complex to implement, this stateless model offers significant advantages. Because verifying the JWT doesn't require interacting with a database, the latency overhead and scaling challenges caused by database lookups are eliminated, leading to faster request processing.
-
-> [!QUIZ]
-> How exactly does stateless authentication mitigate database scaling challenges?
->
-> ***
->
-> When you are first building an application, a single database instance is often sufficient to handle your traffic. As your application grows, you'll need to scale your database to manage increased load. This typically involves creating multiple database copies or splitting the database into multiple instances through a process called [sharding](https://en.wikipedia.org/wiki/Shard_(database_architecture)).
->
-> Sharding involves dividing a database into smaller, more manageable databases (called shards), each handling a subset of the total data. To manage this complexity, a [load balancer](https://en.wikipedia.org/wiki/Load_balancing_(computing)) often serves as an entry point that directs traffic to ensure no single database instance becomes overwhelmed.
->
-> Keeping multiple database instances synchronized is a challenging problem that software engineers have grappled with for decades. The potential consequences of unsynchronized instances can be significant. For example, if a user signs in on one database instance and a subsequent request for that user's data is routed to an unsynchronized instance, the user might encounter a confusing authentication error.
->
-> Stateless authentication offers an elegant solution. By using [signed tokens](https://clerk.com/docs/guides/how-clerk-works/tokens-and-signatures.md) that contain all necessary authentication information, the server can verify a user's credentials **without direct database interaction**, effectively bypassing the synchronization complexities that arise in traditional, stateful authentication methods.
 
 However, this approach also comes with important technical tradeoffs. The most significant limitation is that **JWTs cannot be revoked** due to their self-contained nature. Since JWT validation happens locally without consulting a central authority (i.e., they never "phone home"), there's no direct mechanism to invalidate them before their natural expiration.
 
@@ -117,27 +104,18 @@ This limitation poses significant security risks, as it hampers your ability to 
 
 Clerk implements a hybrid authentication model that combines the benefits of both stateful and stateless approaches while mitigating their respective drawbacks, at the cost of adding a substantial amount of complexity to the implementation on Clerk's side. However, for a developer implementing Clerk, like you, this is all upside since the complexity is handled internally by Clerk.
 
-The hybrid model incorporates the same flow when signing in as the stateless flow, but with a key change: **the session token's expiration is decoupled from the session lifetime**. See the following section for more details.
+The hybrid model incorporates the same flow when signing in as the stateless flow, but with a key change: **the expiration of the session token is decoupled from the session lifetime**. See the following section for more details.
 
 ### Authentication flow
 
 This example assumes that the user already signed up and their credentials are stored in a database.
 
-1. The user initiates authentication by navigating to `example.com/sign-in`, entering their credentials (e.g. username/password), and submitting the form, usually by clicking a "submit" button. This makes a request to the server with the credentials.
+1. The user initiates authentication by navigating to `example.com/sign-in`, entering their credentials (e.g., username/password), and submitting the form, usually by clicking a "submit" button. This makes a request to the server with the credentials.
 2. The server validates the credentials against a database and, upon successful validation:
    - Creates a session record in the database (stateful component).
    - Generates a [signed JWT](https://clerk.com/docs/guides/how-clerk-works/tokens-and-signatures.md) with its expiration set to the session lifetime (stateless component) - this JWT is stored as a cookie on the FAPI domain, and is not accessible to the application. Clerk calls this the **client token**.
    - Generates a **second** signed JWT that expires after 60 seconds which is returned directly to the application and contains user data like the user ID and other claims. Clerk calls this the **session token**.
 3. The server responds to the browser's request by sending the **client token** in a [`Set-Cookie` header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) in the response, which is set on the FAPI domain. Clerk's client-side SDK then makes a request to FAPI to get a **session token** and sets it on your app's domain.
-
-   > [!QUIZ]
-   > Why doesn't Clerk set a **session token** using the `Set-Cookie` header when its setting the **client token**?
-   >
-   > ***
-   >
-   > This is a great test of your mastery of [how cookies work](https://clerk.com/docs/guides/how-clerk-works/cookies.md)!
-   >
-   > Remember, **the domain of a cookie can only be set as the domain of the server that set the cookie**. In this case, the server returning the request to your app is FAPI. For the **`__client` cookie**, this is ok, since the **`__client` cookie** needs to be set on FAPI. However, the **`__session` cookie** needs to be set on your app's domain, not on FAPI. So, FAPI returns the **JWT value** of the `__session` cookie in its response, and when the Clerk client-side SDK integrated in your app receives the response, it gets the **JWT value** and uses JavaScript to set the **`__session` cookie** on your app directly, since the JavaScript is running on your app's domain.
 
    [View video](https://clerk.com/docs/raw/_public/images/how-clerk-works/hybrid-auth.mp4)
 4. And just like stateless auth, the next time the browser sends a request to the server, it sends the cookie containing the **session token**. The server verifies the signature of the token to ensure that it's valid, and then uses the user ID within the token to fetch any required user data and process the request.
@@ -153,7 +131,7 @@ Clerk's model mitigates this issue by setting an extremely short session token l
 To maintain session continuity despite the 60-second token lifetime, Clerk's frontend SDKs implement an automatic refresh mechanism that:
 
 - Runs on a 50-second interval (allowing 10 seconds for network latency).
-- Makes requests to the [`/client/sessions/<id>/tokens` endpoint](https://clerk.com/docs/reference/frontend-api/tag/sessions/post/v1/client/sessions/%7Bsession_id%7D/tokens){{ target: '_blank' }}.
+- Makes requests to the [`/client/sessions/<id>/tokens` endpoint](https://clerk.com/docs/reference/frontend-api/tag/sessions/POST/v1/client/sessions/%7Bsession_id%7D/tokens).
 - Updates the session token before expiration.
 
 If you open the network tab in your browser's developer tools on a Clerk application, you will see this request being sent, and a session token being returned in the response.
@@ -199,13 +177,6 @@ In production, Clerk uses a [client token](https://clerk.com/docs/guides/how-cle
 
 However, in development, your app's frontend typically runs on a `localhost` domain, while FAPI for development instances is hosted on a domain ending with `accounts.dev`. As a result, requests from your app's frontend to FAPI are **cross-site**, and the client token cannot be securely and reliably stored or transmitted using cookies.
 
-> [!QUIZ]
-> Why can't the client token be securely and reliably stored and transmitted in a cookie when cross-site requests are made?
->
-> ***
->
-> In order for cookies to be sent cross-site, the cookie would need to be set with [`SameSite=None`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#none). In theory this would resolve the issue, but in reality, modern browsers are increasingly restrictive on cross-site cookie behavior due to the abuse of cookies for tracking and advertising. Safari specifically [does not support `SameSite=None` for cookies at all](https://support.apple.com/guide/iphone/browse-the-web-privately-iphb01fc3c85/ios) unless a browser flag is enabled. Other browsers also have restrictions around cross-site cookie behavior, which leads to a frustrating and unreliable experience for local development.
-
 To address these limitations, development instances use a different approach to maintain session state. An object called the "dev browser", which is linked directly to the client token within Clerk's internals, is used to maintain session state across the session lifetime, and is transmitted via querystring (`__clerk_db_jwt`) rather than via cookie. This strategy allows for a more reliable experience for local development, as it does not require the use of cross-site cookies.
 
 While this enables smooth local development workflows, it is not secure enough for production use. Including a sensitive value like the client token in a querystring is not a strong security practice, as it can be seen directly in server logs, browser history, internet providers' logs, and could be potentially intercepted by third-parties via malicious browser extensions or network interceptors. This is why the `__clerk_db_jwt` object is not used in production instances and the same-site cookie (`__client`) is used instead.
@@ -230,21 +201,6 @@ The session token is a short-lived token that is stored in the `__session` cooki
 
 When your app makes a request from the frontend to your backend, if the backend is on the same origin, the `__session` cookie will automatically be sent along with the request. Your backend can then [cryptographically verify](https://clerk.com/docs/guides/sessions/manual-jwt-verification.md) the session token's signature and extract the user ID and other claims.
 
-> [!QUIZ]
-> Why is the `__session` cookie not `HttpOnly`? Is this a security issue?
->
-> ***
->
-> Setting cookies as `HttpOnly` is generally recommended to prevent client-side JavaScript access, reducing the risk of cross-site scripting (XSS) attacks. However, due to Clerk's architecture, this approach wouldn't work.
->
-> Remember that FAPI is hosted on a different origin than your app. Let's say, in production, your app is `example.com`. Then FAPI is `clerk.example.com`. Since cookies are only sent to the domain that set them (or its subdomains, depending on the `Domain` attribute), any cookie set by FAPI would be scoped to `clerk.example.com` and would not be sent to `example.com`.
->
-> To work around this, Clerk returns the session token from FAPI after a user signs in, and the client-side SDK used by your app (e.g., React SDK) sets the `__session` cookie containing the session token on your app's domain **via JavaScript**. A benefit of this is that it allows the token's value and session claims to be accessed on the client-side. This is often quite valuable, as it allows developers to send the session token as a custom header in requests and also makes it possible to use a subdomain (like `api.example.com`) for your backend. However, because it's set client-side, it cannot be `HttpOnly`, making it more vulnerable to XSS attacks.
->
-> Clerk mitigates this risk substantially by setting the session token's expiration to a very short duration of 60 seconds. For an XSS attack to succeed, the developer would need to ship a vulnerability on their site, and the attacker would need to exfiltrate users' tokens and use them to take over accounts in an average of less than 30 seconds. This is an extremely difficult scenario and extremely unlikely to be an issue for the most common type of XSS attacks, which are broad sweeps across many sites to harvest tokens, typically after a CVE is disclosed, that can take advantage of those who didn't patch their sites in time. Additionally, Clerk's fast-expiring token provides an extra layer of protection against other attacks that `HttpOnly` cookies alone wouldn't mitigate.
->
-> Summary: Clerk's `__session` cookie is not `HttpOnly` because it needs to be accessible to the client-side SDKs. However, Clerk mitigates the risk of XSS attacks by setting the session token's expiration to a very short duration of 60 seconds.
-
 ## The Handshake
 
 The short-lived nature of session tokens introduces a case that requires special handling. Consider this scenario: A user signs in to your application and then closes their browser tab. When they return after five minutes by opening a new tab, their session token will have expired since the refresh mechanism could not run while the tab was closed. At this point, Clerk needs to determine the user's authentication status and potentially issue a new session token.
@@ -261,35 +217,6 @@ However, server-rendered applications present a unique challenge. Server-to-serv
 [View video](https://clerk.com/docs/raw/_public/images/how-clerk-works/handshake.mp4)
 
 This server → browser → FAPI request includes the client token, so FAPI is able to verify the user's auth state and issue a new session token securely. This handshake ensures secure token renewal while maintaining the benefits of server-side rendering.
-
-> [!QUIZ]
-> Why does handshake do a redirect? Why can't it make a fetch request to FAPI and get a new token back that way? Not needing to redirect would be a better user experience.
->
-> ***
->
-> First remember that with Clerk, the **session token** is the short-lived one that refreshes every 60 seconds, and the **client token** is the long-lived one whose expiration is your session's lifetime.
->
-> Now let's get back to the previous scenario: you open your server-rendered application after having closed the tab for a few minutes, and now you have an expired session token. Normally, to refresh your session token, you make a request to FAPI with the `__client` cookie that contains the long-lived client token. FAPI will validate the client token and check if there's an active session. If there is, it will mint a new session token and send it back.
->
-> But in this scenario, you have only an invalid (expired) session token, and since your app is rendering on the server, you cannot send a request with the client token since it's stored in a cookie in the browser and server-to-server requests don't flow through the browser. So the question becomes this: how do you get a new session token?
->
-> - You could send the expired session token, but then any attacker with an expired session token would be able to mint a new one and hijack your session.
-> - You could verify that the request only comes from your application's domain, but then any attacker could just send an `http` request with a spoofed domain value and get a token on your behalf.
->
-> Neither of these options are secure. Clerk's unique authentication model requires a new mechanism to get a new session token. This is where handshake comes in - here's how it works:
->
-> 1. A request is made to an application that uses Clerk on the server.
-> 2. The Clerk SDK used by your app determines the authentication state of the request: `signed-in` (valid session token), `signed-out` (no session token), or `handshake` (expired session token).
-> 3. If the authentication state is `handshake`, meaning Clerk knows the session token is expired but can't be sure if the user is signed in or out, the Clerk SDK responds with a 307 redirect to the handshake endpoint: `fapi/v1/client/handshake`.
-> 4. The handshake endpoint gets information about the current session and returns a handshake payload. The encoded handshake payload contains a list of `Set-Cookie` header directives to be passed along with the final response.
->    - If the session is active, a new, valid `__session` cookie is returned.
->    - If the session is inactive, the `__session` cookie is wiped and the request will be treated as signed out.
-> 5. The handshake endpoint redirects back to the host application along with the handshake payload, encoded either in the URL (development) or as a cookie (production).
-> 6. The handshake payload is parsed and `Set-Cookie` headers are set on the response by the Clerk SDK.
-> 7. If an updated `__session` cookie is returned, the JWT is verified. If verification is successful, the request is treated as signed in.
-> 8. If an updated `__session` cookie is not returned, the request is treated as signed out.
->
-> This makes it such that you can't provide proof of authentication via an API call - the proof comes from the **`__client` cookie** on FAPI which can't be tampered with by attackers since it's not set on the application domain and is `HttpOnly`.
 
 ---
 

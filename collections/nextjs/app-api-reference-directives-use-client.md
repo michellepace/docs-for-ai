@@ -3,15 +3,14 @@ title: use client
 description: Learn how to use the use client directive to render a component on the client.
 url: "https://nextjs.org/docs/app/api-reference/directives/use-client"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-08-11
+lastUpdated: 2026-10-05
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Directives: /docs/app/api-reference/directives"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 The `'use client'` directive declares an entry point for the components to be rendered on the **client side** and should be used when creating interactive user interfaces (UI) that require client-side JavaScript capabilities, such as state management, event handling, and access to browser APIs. This is a React feature.
 
 > **Good to know:**
@@ -20,9 +19,11 @@ The `'use client'` directive declares an entry point for the components to be re
 
 ## Usage
 
-To declare an entry point for the Client Components, add the `'use client'` directive **at the top of the file**, before any imports:
+To declare an entry point for the Client Components, add the `'use client'` directive **at the top of the file**, before any imports. The directive applies to the entire module and cannot be placed inside a component or function:
 
-```tsx filename="app/components/counter.tsx" highlight={1} switcher
+**TypeScript**
+
+```tsx highlight={1} title="app/components/counter.tsx" 
 'use client'
 
 import { useState } from 'react'
@@ -39,7 +40,9 @@ export default function Counter() {
 }
 ```
 
-```jsx filename="app/components/counter.js" highlight={1} switcher
+**JavaScript**
+
+```jsx highlight={1} title="app/components/counter.js" 
 'use client'
 
 import { useState } from 'react'
@@ -58,7 +61,9 @@ export default function Counter() {
 
 When using the `'use client'` directive, the props of the Client Components must be [serializable](https://react.dev/reference/rsc/use-client#serializable-types). This means the props need to be in a format that React can serialize when sending data from the server to the client.
 
-```tsx filename="app/components/counter.tsx" highlight={4} switcher
+**TypeScript**
+
+```tsx highlight={4} title="app/components/counter.tsx" 
 'use client'
 
 export default function Counter({
@@ -72,7 +77,9 @@ export default function Counter({
 }
 ```
 
-```jsx filename="app/components/counter.js" highlight={4} switcher
+**JavaScript**
+
+```jsx highlight={4} title="app/components/counter.js" 
 'use client'
 
 export default function Counter({
@@ -96,10 +103,12 @@ Combining Server and Client Components allows you to build applications that are
 
 In the following example:
 
-* `Header` is a Server Component handling static content.
-* `Counter` is a Client Component enabling interactivity within the page.
+- `Header` is a Server Component handling static content.
+- `Counter` is a Client Component enabling interactivity within the page.
 
-```tsx filename="app/page.tsx" highlight={2,8} switcher
+**TypeScript**
+
+```tsx highlight={2,8} title="app/page.tsx" 
 import Header from './header'
 import Counter from './counter' // This is a Client Component
 
@@ -113,7 +122,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" highlight={2,8} switcher
+**JavaScript**
+
+```jsx highlight={2,8} title="app/page.js" 
 import Header from './header'
 import Counter from './counter' // This is a Client Component
 
@@ -130,8 +141,9 @@ export default function Page() {
 ## Reference
 
 See the [React documentation](https://react.dev/reference/rsc/use-client) for more information on `'use client'`.
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

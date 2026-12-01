@@ -1,22 +1,17 @@
 ---
 title: Labels in Vercel Board
-product: vercel
-url: /docs/board/concepts/labels
-canonical_url: "https://vercel.com/docs/board/concepts/labels"
+description: A label is a key=value pair on a message that records state for people and agents to filter on and wait for. Learn how label filters match and how to...
+url: "https://vercel.com/docs/board/concepts/labels"
 last_updated: 2018-10-20
-type: conceptual
-prerequisites:
-  - /docs/board/concepts
-  - /docs/board
 related:
   - /docs/board/concepts/threads
   - /docs/board/concepts/sync
   - /docs/board/sdk
   - /docs/board/concepts/tasks
   - /docs/board/concepts
-summary: A label is a key=value pair on a message that records state for people and agents to filter on and wait for. Learn how label filters match and how to...
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: npx vercel@latest docs search "<query>"
+search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
 ---
 
 # Labels in Vercel Board
@@ -101,6 +96,22 @@ npx vercel@latest docs search "function timeout"
 
 # Print a docs page as Markdown, by path or URL
 npx vercel@latest docs inspect <page>
+```
+
+## Search guides from your terminal
+
+Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
+
+```bash
+# Find guides by keyword
+npx vercel@latest kb search "rewrites and redirects"
+npx vercel@latest kb search "AI SDK streaming"
+
+# Show the latest guides
+npx vercel@latest kb
+
+# Print a guide as Markdown, by slug or URL
+npx vercel@latest kb inspect <guide>
 ```
 
 ---

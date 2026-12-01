@@ -1,184 +1,184 @@
 <docs_index>
   <source>
     <title>Introduction</title>
-    <description>Install with `npm install zustand`, create a first store with `create` and `set`, and read state in components through selectors without providers.</description>
+    <description>Install, create a first store hook whose `set` merges state, and select from it in components without a provider.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/getting-started/introduction</source_url>
     <local_file>learn-getting-started-introduction.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Comparison</title>
-    <description>How Zustand differs from Redux, Valtio, Jotai and Recoil: immutable vs mutable state, single store vs atoms, context providers, and selector-based render optimization.</description>
+    <description>Choose between Zustand and Redux, Valtio, Jotai or Recoil: an immutable single store with no provider, but re-renders limited only by manual selectors.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/getting-started/comparison</source_url>
     <local_file>learn-getting-started-comparison.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Tutorial: Tic-Tac-Toe</title>
-    <description>Hands-on React build using a `combine` store with `useState`-style setters, immutable updates, derived state and time-travel move history.</description>
+    <description>React's game tutorial redone with a `combine` store and `useState`-like setters, keeping immutable move history for time travel.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/tutorial-tic-tac-toe</source_url>
     <local_file>learn-guides-tutorial-tic-tac-toe.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Updating state</title>
-    <description>How `set` shallowly merges flat updates, and immutably updating deeply nested state via spread, Immer `produce`, optics-ts or Ramda.</description>
+    <description>`set` shallow-merges only the top level, so deeply nested objects must be copied immutably, by hand with spreads or shorter with Immer-style libraries.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/updating-state</source_url>
     <local_file>learn-guides-updating-state.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Practice with no store actions</title>
-    <description>Define actions as module-level functions using `setState` instead of inside the store, so they're callable without a hook and code-split easily.</description>
+    <description>Define actions as module-level functions calling `setState` instead of inside the store, so they're callable without a hook and can be code-split.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/practice-with-no-store-actions</source_url>
     <local_file>learn-guides-practice-with-no-store-actions.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Slices Pattern</title>
-    <description>Split a growing store into slice functions spread into one bound store; cross-slice actions via `get()`; apply middleware like `persist` only on the combined store.</description>
+    <description>Split a store into slices spread into one bound store; middleware must wrap the combined store, never individual slices.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/slices-pattern</source_url>
     <local_file>learn-guides-slices-pattern.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Immutable state and merging</title>
-    <description>Why `set` shallow-merges so `...state` is optional, why nested objects need explicit spreading, and the `replace` flag to overwrite state.</description>
+    <description>`set` merges only top-level keys, so nested objects must be spread by hand; pass `replace` to overwrite state instead of merging.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/immutable-state-and-merging</source_url>
     <local_file>learn-guides-immutable-state-and-merging.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Map and Set in Zustand</title>
-    <description>Why mutating a Map or Set in state doesn't re-render; copy-on-update patterns to add, delete, toggle and clear, plus typing empty collections to avoid `never[]`.</description>
+    <description>Copy into a new instance on every update, as in-place mutation keeps the reference and skips re-renders; type empty initial values to avoid `never[]`.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/maps-and-sets-usage</source_url>
     <local_file>learn-guides-maps-and-sets-usage.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Prevent rerenders with useShallow</title>
-    <description>Why selectors returning new arrays or objects like `Object.keys(state)` rerender on unrelated updates, fixed by wrapping the selector in `useShallow`.</description>
+    <description>Stop a selector that derives a fresh array or object from rerendering on unrelated updates by comparing shallowly instead of `Object.is`.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow</source_url>
     <local_file>learn-guides-prevent-rerenders-with-use-shallow.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Connect to state with URL</title>
-    <description>Sync a store to the URL hash or query params via a custom `persist` `StateStorage`, falling back to `localStorage`, and build shareable state URLs.</description>
+    <description>Custom `persist` storage that syncs state to the hash or query string with `localStorage` fallback, and building shareable links from state.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/connect-to-state-with-url-hash</source_url>
     <local_file>learn-guides-connect-to-state-with-url-hash.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Beginner TypeScript Guide</title>
-    <description>Typing a store with the curried `create&lt;T&gt;()()`: resetting via `typeof initialState`, `ExtractState`, `useShallow` and derived selectors, typed `combine`/`devtools`/`persist`, async actions, multiple stores.</description>
+    <description>Short typed examples using the curried `create()()` form, reusing the store's type elsewhere, and keeping selectors, middleware and async actions type-safe.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript</source_url>
     <local_file>learn-guides-beginner-typescript.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Advanced TypeScript Guide</title>
-    <description>Why `create&lt;T&gt;()(...)` is curried; `combine` inference, `devtools` ordering, typing custom middlewares and slices with `StateCreator`, and the mutator tuples reference.</description>
+    <description>Why state must be annotated via the curried `create()(...)` form, where `combine`'s inferred types mislead, and typing custom middlewares and slices with mutator tuples.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript</source_url>
     <local_file>learn-guides-advanced-typescript.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Auto Generating Selectors</title>
-    <description>Stop writing `(state) =&gt; state.x` by hand: a `createSelectors` helper adds typed `store.use.x()` hooks to React or vanilla stores.</description>
+    <description>Skip hand-writing a selector for every field by wrapping a store so each state key and action gets a `use.key()` hook, vanilla `createStore` stores included.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/auto-generating-selectors</source_url>
     <local_file>learn-guides-auto-generating-selectors.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Setup with Next.js</title>
-    <description>Avoid sharing state across requests with a per-request `createStore` factory and Context provider; why Server Components shouldn't touch the store; App and Pages Router examples.</description>
+    <description>Create the store per request inside a Context provider so server requests don't share state, and keep Server Components away from it.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/nextjs</source_url>
     <local_file>learn-guides-nextjs.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Initialize state with props</title>
-    <description>Per-component store instances via `createStore` and React context: a provider wrapper passing props, a custom `useStore` hook, plus `useShallow` and custom equality functions.</description>
+    <description>Seed a store from component props: a vanilla `createStore` per provider, shared via React context instead of a global `create` hook.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/initialize-state-with-props</source_url>
     <local_file>learn-guides-initialize-state-with-props.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Testing</title>
-    <description>Reset stores between tests with a `__mocks__/zustand.ts` mock for Jest or Vitest, then test components and Context-provided stores with React Testing Library.</description>
+    <description>Mock `zustand` so stores reset after each test in Jest or Vitest, then assert on rendered components or store state, including context-provided stores.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/testing</source_url>
     <local_file>learn-guides-testing.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Flux inspired practice</title>
-    <description>Recommended store conventions (single store, updating via `set`, colocated actions) and Redux-style reducers with a `dispatch` function or the `redux` middleware.</description>
+    <description>Recommended conventions for those coming from Redux: one store updated only via `set`, actions colocated in it, and reducer-style `dispatch` if you need it.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/flux-inspired-practice</source_url>
     <local_file>learn-guides-flux-inspired-practice.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>How to reset state</title>
-    <description>Add a `reset` action using `store.getInitialState()`, and wrap `create` so one call resets every store at once.</description>
+    <description>Add a `reset` action via `store.getInitialState()`, and wrap `create` to register every store so one call resets them all.</description>
     <source_url>https://zustand.docs.pmnd.rs/learn/guides/how-to-reset-state</source_url>
     <local_file>learn-guides-how-to-reset-state.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>create</title>
-    <description>Make a React hook store: `set` shallow merge vs `replace`, updater functions, immutable object/array updates, actions outside the store, `subscribe`, and why mutated state doesn't re-render.</description>
+    <description>Build a store hook and update state immutably, even a bare primitive or array; mutating state skips re-renders and `set` is unsafe during initialization.</description>
     <source_url>https://zustand.docs.pmnd.rs/reference/apis/create</source_url>
     <local_file>reference-apis-create.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>createStore</title>
-    <description>Non-React store from `zustand/vanilla`: updater functions, `replace` for primitives and arrays, `subscribe`, and why mutating state doesn't update the screen.</description>
+    <description>React-free store from `zustand/vanilla` driven by `subscribe`: immutable updates, replacing non-object state, and why mutating state in place leaves the UI stale.</description>
     <source_url>https://zustand.docs.pmnd.rs/reference/apis/create-store</source_url>
     <local_file>reference-apis-create-store.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>useStore</title>
-    <description>Read a `createStore` vanilla store in React components via a selector, with global, per-key dynamic and Context-provider-scoped store patterns.</description>
+    <description>Read a vanilla `createStore` store from React components, global or context-scoped, including separate stores created on demand per key (e.g. one per tab).</description>
     <source_url>https://zustand.docs.pmnd.rs/reference/hooks/use-store</source_url>
     <local_file>reference-hooks-use-store.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>useShallow</title>
-    <description>Stop re-renders when a selector returns a new array or object, and fix v5 "Maximum update depth exceeded" from multi-value selectors.</description>
+    <description>Stop components re-rendering when a selector returns a fresh object or array, and fix v5's `Maximum update depth exceeded` loop.</description>
     <source_url>https://zustand.docs.pmnd.rs/reference/hooks/use-shallow</source_url>
     <local_file>reference-hooks-use-shallow.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>persist</title>
-    <description>All options: `partialize`, custom `storage`, `version`/`migrate`, deep `merge` for nested state, `skipHydration` plus manual `rehydrate()` for SSR; `createJSONStorage` doesn't validate stored data.</description>
+    <description>Save state across reloads to any storage, migrate old saved versions, deep-merge nested fields, and defer hydration for SSR; stored data is never validated on read.</description>
     <source_url>https://zustand.docs.pmnd.rs/reference/middlewares/persist</source_url>
     <local_file>reference-middlewares-persist.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>devtools</title>
-    <description>Debug stores in Redux DevTools: `name`, `enabled`, `actionsDenylist` options, typing slices, naming actions via `set`'s third argument to fix 'anonymous' labels, and `cleanup`.</description>
+    <description>Debug stores, including slices, in Redux DevTools without Redux; name actions via `set`'s third argument so they don't show as `anonymous`.</description>
     <source_url>https://zustand.docs.pmnd.rs/reference/middlewares/devtools</source_url>
     <local_file>reference-middlewares-devtools.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>immer</title>
-    <description>Mutate nested state directly inside `set` instead of spreading copies; requires installing the `immer` package. Includes the signature and `zustand/immer` mutator type.</description>
+    <description>Wrap a store creator so `set` callbacks mutate a draft in place instead of spread-copying nested objects; requires installing `immer` separately.</description>
     <source_url>https://zustand.docs.pmnd.rs/reference/middlewares/immer</source_url>
     <local_file>reference-middlewares-immer.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>combine</title>
-    <description>Merge an initial state object with an actions creator so TypeScript infers the store type without explicit types or curried `create&lt;T&gt;()()`.</description>
+    <description>Infer store types from an initial state object plus an actions creator, skipping explicit type definitions and the curried `create()()` form.</description>
     <source_url>https://zustand.docs.pmnd.rs/reference/middlewares/combine</source_url>
     <local_file>reference-middlewares-combine.md</local_file>
-    <curated_at>2026-11-09</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

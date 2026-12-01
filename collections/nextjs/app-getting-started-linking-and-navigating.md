@@ -3,18 +3,18 @@ title: Linking and Navigating
 description: Learn how the built-in navigation optimizations work, including prefetching, prerendering, and client-side navigation, and how to optimize navigation for dynamic routes and slow networks.
 url: "https://nextjs.org/docs/app/getting-started/linking-and-navigating"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-07-28
+lastUpdated: 2026-11-06
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
-  - app/api-reference/components/link
-  - app/api-reference/file-conventions/loading
-  - app/guides/prefetching
+  - /docs/app/api-reference/components/link
+  - /docs/app/api-reference/file-conventions/loading
+  - /docs/app/guides/optimizing-prefetching
+  - /docs/app/guides/prefetching
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 In Next.js, routes are rendered on the server by default. This often means the client has to wait for a server response before a new route can be shown. Next.js comes with built-in [prefetching](#prefetching), [streaming](#streaming), and [client-side transitions](#client-side-transitions) ensuring navigation stays fast and responsive.
 
 This guide explains how navigation works in Next.js and how you can optimize it for [dynamic routes](#dynamic-routes-without-loadingtsx) and [slow networks](#slow-networks).
@@ -23,10 +23,10 @@ This guide explains how navigation works in Next.js and how you can optimize it 
 
 To understand how navigation works in Next.js, it helps to be familiar with the following concepts:
 
-* [Server Rendering](#server-rendering)
-* [Prefetching](#prefetching)
-* [Streaming](#streaming)
-* [Client-side transitions](#client-side-transitions)
+- [Server Rendering](#server-rendering)
+- [Prefetching](#prefetching)
+- [Streaming](#streaming)
+- [Client-side transitions](#client-side-transitions)
 
 ### Server Rendering
 
@@ -34,12 +34,14 @@ In Next.js, [Layouts and Pages](/docs/app/getting-started/layouts-and-pages) are
 
 There are two types of server rendering, based on *when* it happens:
 
-* **Prerendering** happens at build time or during [revalidation](/docs/app/getting-started/revalidating) and the result is cached.
-* **Dynamic Rendering** happens at request time in response to a client request.
+- **Prerendering** happens at build time or during [revalidation](/docs/app/getting-started/revalidating) and the result is cached.
+- **Dynamic Rendering** happens at request time in response to a client request.
 
 The trade-off of server rendering is that the client must wait for the server to respond before the new route can be shown. Next.js addresses this delay by [prefetching](#prefetching) routes the user is likely to visit and performing [client-side transitions](#client-side-transitions).
 
-> **Good to know**: HTML is also generated for the initial visit.
+> **Good to know:**
+>
+> HTML is also generated for the initial visit.
 
 ### Prefetching
 
@@ -47,7 +49,9 @@ Prefetching is the process of loading a route in the background before the user 
 
 Next.js automatically prefetches routes linked with the [`<Link>` component](/docs/app/api-reference/components/link) when they enter the user's viewport.
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import Link from 'next/link'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -67,7 +71,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import Link from 'next/link'
 
 export default function Layout({ children }) {
@@ -89,14 +95,16 @@ export default function Layout({ children }) {
 
 How much of the route is prefetched depends on whether it's static or dynamic:
 
-* **Static Route**: the full route is prefetched.
-* **Dynamic Route**: prefetching is skipped, or the route is partially prefetched if [`loading.tsx`](/docs/app/api-reference/file-conventions/loading) is present.
+- **Static Route**: the full route is prefetched.
+- **Dynamic Route**: prefetching is skipped, or the route is partially prefetched if [`loading.tsx`](/docs/app/api-reference/file-conventions/loading) is present.
 
 By skipping or partially prefetching dynamic routes, Next.js avoids unnecessary work on the server for routes the users may never visit. However, waiting for a server response before navigation can give the users the impression that the app is not responding.
 
 ![Server Rendering without Streaming](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/server-rendering-without-streaming.png)
 
-> **Good to know:** See the [Prefetching guide](/docs/app/guides/prefetching) for the full behavior, including how to control prefetching per link and how it changes when you adopt [Partial Prefetching](/docs/app/guides/adopting-partial-prefetching).
+> **Good to know:**
+>
+> See the [Prefetching guide](/docs/app/guides/prefetching) for the full behavior, including how to control prefetching per link and how it changes when you adopt [Partial Prefetching](/docs/app/guides/adopting-partial-prefetching). To include URL-dependent content in a link's prefetch, see [Optimizing prefetching](/docs/app/guides/optimizing-prefetching).
 
 To improve the navigation experience to dynamic routes, you can use [streaming](#streaming).
 
@@ -112,14 +120,18 @@ To use streaming, create a `loading.tsx` in your route folder:
 
 ![loading.js special file](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/loading-special-file.png)
 
-```tsx filename="app/dashboard/loading.tsx" switcher
+**TypeScript**
+
+```tsx title="app/dashboard/loading.tsx" 
 export default function Loading() {
   // Add fallback UI that will be shown while the route is loading.
   return <LoadingSkeleton />
 }
 ```
 
-```jsx filename="app/dashboard/loading.js" switcher
+**JavaScript**
+
+```jsx title="app/dashboard/loading.js" 
 export default function Loading() {
   // Add fallback UI that will be shown while the route is loading.
   return <LoadingSkeleton />
@@ -128,13 +140,15 @@ export default function Loading() {
 
 Behind the scenes, Next.js will automatically wrap the `page.tsx` contents in a `<Suspense>` boundary. The prefetched fallback UI will be shown while the route is loading, and swapped for the actual content once ready.
 
-> **Good to know**: You can also use [`<Suspense>`](https://react.dev/reference/react/Suspense) to create loading UI for nested components.
+> **Good to know:**
+>
+> You can also use [`<Suspense>`](https://react.dev/reference/react/Suspense) to create loading UI for nested components.
 
 Benefits of `loading.tsx`:
 
-* Immediate navigation and visual feedback for the user.
-* Shared layouts remain interactive and navigation is interruptible.
-* Improved Core Web Vitals: [TTFB](https://web.dev/articles/ttfb), [FCP](https://web.dev/articles/fcp), and [TTI](https://web.dev/articles/tti).
+- Immediate navigation and visual feedback for the user.
+- Shared layouts remain interactive and navigation is interruptible.
+- Improved Core Web Vitals: [TTFB](https://web.dev/articles/ttfb), [FCP](https://web.dev/articles/fcp), and [TTI](https://web.dev/articles/tti).
 
 To further improve the navigation experience, Next.js performs a [client-side transition](#client-side-transitions) with the `<Link>` component.
 
@@ -144,10 +158,10 @@ Traditionally, navigation to a server-rendered page triggers a full page load. T
 
 Next.js avoids this with client-side transitions using the `<Link>` component. Instead of reloading the page, it updates the content dynamically by:
 
-* Keeping any shared layouts and UI.
-* Replacing the current page with the prefetched loading state or a new page if available.
+- Keeping any shared layouts and UI.
+- Replacing the current page with the prefetched loading state or a new page if available.
 
-Client-side transitions are what makes a server-rendered apps *feel* like client-rendered apps. And when paired with [prefetching](#prefetching) and [streaming](#streaming), it enables fast transitions, even for dynamic routes.
+Client-side transitions make server-rendered apps *feel* like client-rendered apps. And when paired with [prefetching](#prefetching) and [streaming](#streaming), they enable fast transitions, even for dynamic routes.
 
 Next.js also handles [scrolling to the top of the page](/docs/app/api-reference/components/link#scroll) during client-side transitions. If content scrolls behind a sticky or fixed header after navigation, you can fix this with CSS [`scroll-padding-top`](/docs/app/api-reference/components/link#scroll-offset-with-sticky-headers).
 
@@ -161,19 +175,25 @@ When navigating to a dynamic route, the client must wait for the server response
 
 We recommend adding `loading.tsx` to dynamic routes to enable partial prefetching, trigger immediate navigation, and display a loading UI while the route renders.
 
-```tsx filename="app/blog/[slug]/loading.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/[slug]/loading.tsx" 
 export default function Loading() {
   return <LoadingSkeleton />
 }
 ```
 
-```jsx filename="app/blog/[slug]/loading.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/[slug]/loading.js" 
 export default function Loading() {
   return <LoadingSkeleton />
 }
 ```
 
-> **Good to know**: In development mode, you can use the Next.js Devtools to identify if the route is static or dynamic. See [`devIndicators`](/docs/app/api-reference/config/next-config-js/devIndicators) for more information.
+> **Good to know:**
+>
+> In development mode, you can use the Next.js Devtools to identify if the route is static or dynamic. See [`devIndicators`](/docs/app/api-reference/config/next-config-js/devIndicators) for more information.
 
 ### Dynamic segments without `generateStaticParams`
 
@@ -181,7 +201,9 @@ If a [dynamic segment](/docs/app/api-reference/file-conventions/dynamic-routes) 
 
 Ensure the route is statically generated at build time by adding `generateStaticParams`:
 
-```tsx filename="app/blog/[slug]/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/[slug]/page.tsx" 
 export async function generateStaticParams() {
   const posts = await fetch('https://.../posts').then((res) => res.json())
 
@@ -200,7 +222,9 @@ export default async function Page({
 }
 ```
 
-```jsx filename="app/blog/[slug]/page.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/[slug]/page.js" 
 export async function generateStaticParams() {
   const posts = await fetch('https://.../posts').then((res) => res.json())
 
@@ -221,7 +245,9 @@ On slow or unstable networks, prefetching may not finish before the user clicks 
 
 To improve perceived performance, you can use the [`useLinkStatus` hook](/docs/app/api-reference/functions/use-link-status) to show immediate feedback while the transition is in progress.
 
-```tsx filename="app/ui/loading-indicator.tsx" switcher
+**TypeScript**
+
+```tsx title="app/ui/loading-indicator.tsx" 
 'use client'
 
 import { useLinkStatus } from 'next/link'
@@ -234,7 +260,9 @@ export default function LoadingIndicator() {
 }
 ```
 
-```jsx filename="app/ui/loading-indicator.js" switcher
+**JavaScript**
+
+```jsx title="app/ui/loading-indicator.js" 
 'use client'
 
 import { useLinkStatus } from 'next/link'
@@ -249,9 +277,13 @@ export default function LoadingIndicator() {
 
 You can "debounce" the hint by adding an initial animation delay (e.g. 100ms) and starting as invisible (e.g. `opacity: 0`). This means the loading indicator will only be shown if the navigation takes longer than the specified delay. See the [`useLinkStatus` reference](/docs/app/api-reference/functions/use-link-status#gracefully-handling-fast-navigation) for a CSS example.
 
-> **Good to know**: An **experimental** [`useOffline`](/docs/app/api-reference/config/next-config-js/useOffline) hook can keep prefetched routes navigable during connectivity drops. See the [offline support guide](/docs/app/guides/offline-support).
+> **Good to know:**
+>
+> An **experimental** [`useOffline`](/docs/app/api-reference/config/next-config-js/useOffline) hook can keep prefetched routes navigable during connectivity drops. See the [offline support guide](/docs/app/guides/offline-support).
 
-> **Good to know**: You can use other visual feedback patterns like a progress bar. View an example [here](https://github.com/vercel/react-transition-progress).
+> **Good to know:**
+>
+> You can use other visual feedback patterns like a progress bar. View an example [here](https://github.com/vercel/react-transition-progress).
 
 ### Disabling prefetching
 
@@ -265,12 +297,14 @@ You can opt out of prefetching by setting the `prefetch` prop to `false` on the 
 
 However, disabling prefetching comes with trade-offs:
 
-* **Static routes** will only be fetched when the user clicks the link.
-* **Dynamic routes** will need to be rendered on the server first before the client can navigate to it.
+- **Static routes** will only be fetched when the user clicks the link.
+- **Dynamic routes** will need to be rendered on the server first before the client can navigate to it.
 
 To reduce resource usage without fully disabling prefetch, you can prefetch only on hover. This limits prefetching to routes the user is more *likely* to visit, rather than all links in the viewport.
 
-```tsx filename="app/ui/hover-prefetch-link.tsx" switcher
+**TypeScript**
+
+```tsx title="app/ui/hover-prefetch-link.tsx" 
 'use client'
 
 import Link from 'next/link'
@@ -297,7 +331,9 @@ function HoverPrefetchLink({
 }
 ```
 
-```jsx filename="app/ui/hover-prefetch-link.js" switcher
+**JavaScript**
+
+```jsx title="app/ui/hover-prefetch-link.js" 
 'use client'
 
 import Link from 'next/link'
@@ -324,8 +360,8 @@ function HoverPrefetchLink({ href, children }) {
 
 React mitigates this with Selective Hydration and you can further improve this by:
 
-* Using the [`@next/bundle-analyzer`](/docs/app/guides/package-bundling#nextbundle-analyzer-for-webpack) plugin to identify and reduce bundle size by removing large dependencies.
-* Moving logic from the client to the server where possible. See the [Server and Client Components](/docs/app/getting-started/server-and-client-components) docs for guidance.
+- Using the [`@next/bundle-analyzer`](/docs/app/guides/package-bundling#nextbundle-analyzer-for-webpack) plugin to identify and reduce bundle size by removing large dependencies.
+- Moving logic from the client to the server where possible. See the [Server and Client Components](/docs/app/getting-started/server-and-client-components) docs for guidance.
 
 ## Examples
 
@@ -333,22 +369,20 @@ React mitigates this with Selective Hydration and you can further improve this b
 
 Next.js allows you to use the native [`window.history.pushState`](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState) and [`window.history.replaceState`](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState) methods to update the browser's history stack without reloading the page.
 
-`pushState` and `replaceState` calls integrate into the Next.js Router, allowing you to sync with [`usePathname`](/docs/app/api-reference/functions/use-pathname) and [`useSearchParams`](/docs/app/api-reference/functions/use-search-params).
+Next.js integrates `pushState` and `replaceState` calls into the router, so components that render with [`usePathname`](/docs/app/api-reference/functions/use-pathname) or [`useSearchParams`](/docs/app/api-reference/functions/use-search-params) update when the URL changes. When an event handler is the only place a component needs the URL, read `window.location` in the handler instead of calling `usePathname` or `useSearchParams`. Both hooks affect [prerendering](/docs/app/api-reference/functions/use-search-params#prerendering).
 
 #### `window.history.pushState`
 
 Use it to add a new entry to the browser's history stack. The user can navigate back to the previous state. For example, to sort a list of products:
 
-```tsx fileName="app/ui/sort-products.tsx" switcher
+**TypeScript**
+
+```tsx title="app/ui/sort-products.tsx" 
 'use client'
 
-import { useSearchParams } from 'next/navigation'
-
 export default function SortProducts() {
-  const searchParams = useSearchParams()
-
   function updateSorting(sortOrder: string) {
-    const params = new URLSearchParams(searchParams.toString())
+    const params = new URLSearchParams(window.location.search)
     params.set('sort', sortOrder)
     window.history.pushState(null, '', `?${params.toString()}`)
   }
@@ -362,16 +396,14 @@ export default function SortProducts() {
 }
 ```
 
-```jsx fileName="app/ui/sort-products.js" switcher
+**JavaScript**
+
+```jsx title="app/ui/sort-products.js" 
 'use client'
 
-import { useSearchParams } from 'next/navigation'
-
 export default function SortProducts() {
-  const searchParams = useSearchParams()
-
   function updateSorting(sortOrder) {
-    const params = new URLSearchParams(searchParams.toString())
+    const params = new URLSearchParams(window.location.search)
     params.set('sort', sortOrder)
     window.history.pushState(null, '', `?${params.toString()}`)
   }
@@ -389,17 +421,15 @@ export default function SortProducts() {
 
 Use it to replace the current entry on the browser's history stack. The user is not able to navigate back to the previous state. For example, to switch the application's locale:
 
-```tsx fileName="app/ui/locale-switcher.tsx" switcher
+**TypeScript**
+
+```tsx title="app/ui/locale-switcher.tsx" 
 'use client'
 
-import { usePathname } from 'next/navigation'
-
 export function LocaleSwitcher() {
-  const pathname = usePathname()
-
   function switchLocale(locale: string) {
     // e.g. '/en/about' or '/fr/contact'
-    const newPath = `/${locale}${pathname}`
+    const newPath = `/${locale}${window.location.pathname}`
     window.history.replaceState(null, '', newPath)
   }
 
@@ -412,17 +442,15 @@ export function LocaleSwitcher() {
 }
 ```
 
-```jsx fileName="app/ui/locale-switcher.js" switcher
+**JavaScript**
+
+```jsx title="app/ui/locale-switcher.js" 
 'use client'
 
-import { usePathname } from 'next/navigation'
-
 export function LocaleSwitcher() {
-  const pathname = usePathname()
-
   function switchLocale(locale) {
     // e.g. '/en/about' or '/fr/contact'
-    const newPath = `/${locale}${pathname}`
+    const newPath = `/${locale}${window.location.pathname}`
     window.history.replaceState(null, '', newPath)
   }
 
@@ -434,15 +462,14 @@ export function LocaleSwitcher() {
   )
 }
 ```
-- [Link Component](/docs/app/api-reference/components/link)
-  - Enable fast client-side navigation with the built-in `next/link` component.
-- [loading.js](/docs/app/api-reference/file-conventions/loading)
-  - API reference for the loading.js file.
-- [Prefetching](/docs/app/guides/prefetching)
-  - Learn how to configure prefetching in Next.js
+
+- [Link Component](/docs/app/api-reference/components/link): Enable fast client-side navigation with the built-in \`next/link\` component.
+- [loading.js](/docs/app/api-reference/file-conventions/loading): API reference for the loading.js file.
+- [Optimizing prefetching](/docs/app/guides/optimizing-prefetching): Resolve per-link URL data, include session data in the App Shell, or defer expensive work to a later navigation stage.
+- [Prefetching](/docs/app/guides/prefetching): Learn how to configure prefetching in Next.js
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

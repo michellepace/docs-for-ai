@@ -3,23 +3,24 @@ title: Font Optimization
 description: Learn how to optimize fonts in Next.js
 url: "https://nextjs.org/docs/app/getting-started/fonts"
 docs_index: /docs/llms.txt
-version: 16.3.0
 lastUpdated: 2026-05-27
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
-  - app/api-reference/components/font
+  - /docs/app/api-reference/components/font
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 The [`next/font`](/docs/app/api-reference/components/font) module automatically optimizes your fonts and removes external network requests for improved privacy and performance.
 
 It includes **built-in self-hosting** for any font file. This means you can optimally load web fonts with no layout shift.
 
 To start using `next/font`, import it from [`next/font/local`](#local-fonts) or [`next/font/google`](#google-fonts), call it as a function with the appropriate options, and set the `className` of the element you want to apply the font to. For example:
 
-```tsx filename="app/layout.tsx" highlight={1,3-5,9} switcher
+**TypeScript**
+
+```tsx highlight={1,3-5,9} title="app/layout.tsx" 
 import { Geist } from 'next/font/google'
 
 const geist = Geist({
@@ -35,7 +36,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-```jsx filename="app/layout.js" highlight={1,3-5,9} switcher
+**JavaScript**
+
+```jsx highlight={1,3-5,9} title="app/layout.js" 
 import { Geist } from 'next/font/google'
 
 const geist = Geist({
@@ -59,7 +62,9 @@ You can automatically self-host any Google Font. Fonts are included as static as
 
 To start using a Google Font, import your chosen font from `next/font/google`:
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import { Geist } from 'next/font/google'
 
 const geist = Geist({
@@ -79,7 +84,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import { Geist } from 'next/font/google'
 
 const geist = Geist({
@@ -97,7 +104,9 @@ export default function RootLayout({ children }) {
 
 We recommend using [variable fonts](https://fonts.google.com/variablefonts) for the best performance and flexibility. But if you can't use a variable font, you will need to specify a weight:
 
-```tsx filename="app/layout.tsx" highlight={4} switcher
+**TypeScript**
+
+```tsx highlight={4} title="app/layout.tsx" 
 import { Roboto } from 'next/font/google'
 
 const roboto = Roboto({
@@ -118,7 +127,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js"  highlight={4} switcher
+**JavaScript**
+
+```jsx highlight={4} title="app/layout.js" 
 import { Roboto } from 'next/font/google'
 
 const roboto = Roboto({
@@ -139,7 +150,9 @@ export default function RootLayout({ children }) {
 
 To use a local font, import the `localFont` function from `next/font/local` and specify the [`src`](/docs/app/api-reference/components/font#src) of your local font file. The path is resolved relative to the file where `localFont` is called. Fonts can be stored anywhere in the project, including the [`public`](/docs/app/api-reference/file-conventions/public-folder) folder or co-located inside the `app` folder. For example, to use a font stored in `app/fonts/`:
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import localFont from 'next/font/local'
 
 const myFont = localFont({
@@ -159,7 +172,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import localFont from 'next/font/local'
 
 const myFont = localFont({
@@ -203,15 +218,15 @@ const roboto = localFont({
   ],
 })
 ```
+
 ## API Reference
 
 See the API Reference for the full feature set of Next.js Font
 
-- [Font](/docs/app/api-reference/components/font)
-  - Optimizing loading web fonts with the built-in `next/font` loaders.
+- [Font](/docs/app/api-reference/components/font): Optimizing loading web fonts with the built-in \`next/font\` loaders.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

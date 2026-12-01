@@ -1,268 +1,268 @@
 <docs_index>
   <source>
-    <title>How to set up your Next.js project for AI coding agents</title>
-    <description>Learn how to configure your Next.js project so AI coding agents use up-to-date documentation instead of outdated training data.</description>
+    <title>How Next.js supports AI coding agents</title>
+    <description>Stop agents coding from stale training data, let them verify changes, and hand migrations to Skills; why `next dev` keeps re-adding its `AGENTS.md` block.</description>
     <source_url>https://nextjs.org/docs/app/guides/ai-agents</source_url>
     <local_file>app-guides-ai-agents.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Project structure and organization</title>
-    <description>Learn the folder and file conventions in Next.js, and how to organize your project.</description>
+    <description>Cheat sheet of every special file and folder name, plus colocating non-route code and scoping layouts or `loading` with route groups.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/project-structure</source_url>
     <local_file>app-getting-started-project-structure.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Layouts and Pages</title>
-    <description>Learn how to create your first pages and layouts, and link between them with the Link component.</description>
+    <description>How folders become routes wrapped by nested layouts, and reading dynamic `params` and search params (the `searchParams` prop forces dynamic rendering), typed via `PageProps`.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/layouts-and-pages</source_url>
     <local_file>app-getting-started-layouts-and-pages.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Linking and Navigating</title>
-    <description>Learn how the built-in navigation optimizations work, including prefetching, prerendering, and client-side navigation, and how to optimize navigation for dynamic routes and slow networks.</description>
+    <description>How prefetching, streaming and client-side transitions speed up navigation, fixing transitions that still feel slow (e.g. dynamic routes without `loading.tsx`), and updating the URL via `window.history`.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/linking-and-navigating</source_url>
     <local_file>app-getting-started-linking-and-navigating.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Server and Client Components</title>
-    <description>Learn how you can use React Server and Client Components to render parts of your application on the server or the client.</description>
+    <description>Decide what renders on server versus client, keep `'use client'` boundaries small, nest server UI via `children`, and fix context, third-party and `server-only` gotchas.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/server-and-client-components</source_url>
     <local_file>app-getting-started-server-and-client-components.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Fetching Data</title>
-    <description>Learn how to fetch data and stream content that depends on data.</description>
+    <description>Fetch on server or client, stream slow data instead of blocking the page, avoid request waterfalls, and why uncached layout data bypasses `loading.js`.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/fetching-data</source_url>
     <local_file>app-getting-started-fetching-data.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Caching</title>
-    <description>Cache Components with `use cache`: caching data or UI, streaming uncached data in Suspense, runtime APIs, static shell prerendering, and prefetching.</description>
+    <description>Cache Components model: what `use cache` and `&lt;Suspense&gt;` put in the prerendered static shell, fixing blocking-route dev errors, and why cached entries don't persist.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/caching</source_url>
     <local_file>app-getting-started-caching.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Font Optimization</title>
-    <description>Self-host Google and local fonts with next/font to avoid layout shift and requests to Google, applied app-wide via the root layout.</description>
+    <description>Self-host Google or local fonts with `next/font`, avoiding browser requests to Google and layout shift; non-variable fonts need an explicit `weight`.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/fonts</source_url>
     <local_file>app-getting-started-fonts.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Image Optimization</title>
-    <description>Serve resized, lazy-loaded images with next/image: local and remote sources, width and height to stop layout shift, remotePatterns allowlisting.</description>
+    <description>Render local and remote images with `next/image`: when `width`/`height` are inferred, even from a dynamic `import()`, versus required, and allowlisting remote hosts with `remotePatterns`.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/images</source_url>
     <local_file>app-getting-started-images.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Proxy</title>
-    <description>Formerly Middleware: run code before a request completes to rewrite, redirect or modify headers, scoped by a matcher; not for full auth.</description>
+    <description>Formerly Middleware: intercept requests from one root `proxy.ts` to rewrite, redirect or set headers, and why `use cache`, `fetch` caching and full auth don't work there.</description>
     <source_url>https://nextjs.org/docs/app/getting-started/proxy</source_url>
     <local_file>app-getting-started-proxy.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Caching and Revalidating (Previous Model)</title>
-    <description>Learn how to cache and revalidate data using fetch options, unstable_cache, and route segment configs for projects not using Cache Components.</description>
+    <description>Without `cacheComponents`: cache `fetch` and DB queries, force routes static or dynamic, and resolve conflicting per-segment cache settings.</description>
     <source_url>https://nextjs.org/docs/app/guides/caching-without-cache-components</source_url>
     <local_file>app-guides-caching-without-cache-components.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>How to optimize your Next.js application for production</title>
-    <description>Recommendations to ensure the best performance and user experience before taking your Next.js application to production.</description>
+    <description>Pre-launch checklist pointing to deeper guides: what's already automatic, what to adopt for performance, security and SEO, and pitfalls like unauthenticated Server Actions.</description>
     <source_url>https://nextjs.org/docs/app/guides/production-checklist</source_url>
     <local_file>app-guides-production-checklist.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Testing</title>
-    <description>Learn how to set up Next.js with four commonly used testing tools — Cypress, Playwright, Vitest, and Jest.</description>
+    <description>Short overview matching test types to Cypress, Playwright, Vitest or Jest; test `async` Server Components end-to-end, as unit-test tools don't fully support them.</description>
     <source_url>https://nextjs.org/docs/app/guides/testing</source_url>
     <local_file>app-guides-testing.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>How to set up Jest with Next.js</title>
-    <description>Learn how to set up Jest with Next.js for Unit Testing and Snapshot Testing.</description>
+    <description>Unit and snapshot test components with React Testing Library via `next/jest`, including path alias mapping; `async` Server Components aren't supported, so use E2E.</description>
     <source_url>https://nextjs.org/docs/app/guides/testing/jest</source_url>
     <local_file>app-guides-testing-jest.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>How to set up Playwright with Next.js</title>
-    <description>Learn how to set up Playwright with Next.js for End-to-End (E2E) Testing.</description>
+    <description>Write a first E2E test and run it against a production build or in CI; with Cache Components, hidden preserved routes can match locators, and `instant()` asserts pre-streaming UI.</description>
     <source_url>https://nextjs.org/docs/app/guides/testing/playwright</source_url>
     <local_file>app-guides-testing-playwright.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>How to set up Vitest with Next.js</title>
-    <description>Learn how to set up Vitest with Next.js for Unit Testing.</description>
+    <description>Unit test components with React Testing Library in `jsdom`; `async` Server Components aren't supported, so test those end-to-end instead.</description>
     <source_url>https://nextjs.org/docs/app/guides/testing/vitest</source_url>
     <local_file>app-guides-testing-vitest.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>use cache</title>
-    <description>Learn how to use the "use cache" directive to cache data in your Next.js application.</description>
+    <description>Cache an async function, component or route's output: how cache keys form, why `cookies()` or runtime Promises error or hang the build, and why entries don't persist on serverless.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/directives/use-cache</source_url>
     <local_file>app-api-reference-directives-use-cache.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>use cache: private</title>
-    <description>Learn how to use the "use cache: private" directive to cache functions that access runtime request APIs.</description>
+    <description>Cache functions that read cookies or headers; results never persist server-side across production requests, and `stale` time can shorten the route's client cache.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/directives/use-cache-private</source_url>
     <local_file>app-api-reference-directives-use-cache-private.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>use cache: remote</title>
-    <description>Learn how to use the "use cache: remote" directive for persistent, shared caching using remote cache handlers.</description>
+    <description>Share cache entries across server instances when in-memory `use cache` keeps missing at request time; pick low-cardinality keys, and expect entries to reset every deploy.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/directives/use-cache-remote</source_url>
     <local_file>app-api-reference-directives-use-cache-remote.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>use client</title>
-    <description>Learn how to use the use client directive to render a component on the client.</description>
+    <description>Mark a file's exports as client entry points; needed only where Server Components render them directly, and their props must be serializable (no functions).</description>
     <source_url>https://nextjs.org/docs/app/api-reference/directives/use-client</source_url>
     <local_file>app-api-reference-directives-use-client.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>use server</title>
-    <description>Learn how to use the use server directive to execute code on the server.</description>
+    <description>Make a file's exports or one inline function callable from Client Components, securing them with auth checks and trimmed return values; ignored in Proxy.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/directives/use-server</source_url>
     <local_file>app-api-reference-directives-use-server.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>generateMetadata</title>
-    <description>Learn how to add Metadata to your Next.js application for improved search engine optimization (SEO) and web shareability.</description>
+    <description>Large reference to search: set page `&lt;head&gt;` tags statically or from route data, with gotchas on title templates, relative URLs, shallow segment merging, streaming and Cache Components errors.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/functions/generate-metadata</source_url>
     <local_file>app-api-reference-functions-generate-metadata.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>redirect</title>
-    <description>Redirect with a 307 from components, Route Handlers or Server Actions; why it must sit outside try/catch and can't run in event handlers.</description>
+    <description>Redirect during render or from Server Actions: it throws (keep outside `try/catch`), fails in event handlers, and its status code and history entry vary by context.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/functions/redirect</source_url>
     <local_file>app-api-reference-functions-redirect.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>permanentRedirect</title>
-    <description>Redirect with a 308 from Server and Client Components, Route Handlers or Server Actions, choosing push or replace history behaviour.</description>
+    <description>Issue a 308 redirect rather than `redirect`'s 307; it throws `NEXT_REDIRECT`, so call it outside `try/catch`, and pick push or replace history.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/functions/permanentRedirect</source_url>
     <local_file>app-api-reference-functions-permanentredirect.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>loading.js</title>
-    <description>Instant loading UI while a route segment streams via Suspense; why no fallback shows for layouts reading runtime data, and soft 404s.</description>
+    <description>Show a fallback while a route segment streams in, why uncached layout data blocks it, and why streamed 404s return `200`.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/file-conventions/loading</source_url>
     <local_file>app-api-reference-file-conventions-loading.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Metadata Files API Reference</title>
-    <description>Favicon, icon, Open Graph image, robots.txt, sitemap and manifest as static or code-generated files, and excluding them from the Proxy matcher.</description>
+    <description>Landing page on static vs code-generated files; gotchas: `openGraph.images` exports override file images, they're cached by default, and `proxy.ts` matchers must exclude them.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/file-conventions/metadata</source_url>
     <local_file>app-api-reference-file-conventions-metadata.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Font Module</title>
-    <description>Every next/font option such as weight, subsets, display and variable, plus multiple fonts, Tailwind CSS variables and a shared font definitions file.</description>
+    <description>Complete option reference for Google and local font loaders, plus Tailwind setup, loading each font once in a shared file, and which routes preload it.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/components/font</source_url>
     <local_file>app-api-reference-components-font.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>TypeScript</title>
-    <description>Next.js provides a TypeScript-first development experience for building your React application.</description>
+    <description>Add TypeScript and control how `next build` type-checks it, with gotchas for typed links, ESM `next.config.ts`, generated `next-env.d.ts` and async component type errors.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/config/typescript</source_url>
     <local_file>app-api-reference-config-typescript.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>next.config.js</title>
-    <description>Write the config as CommonJS, ESM or TypeScript, or as an async function per build phase, and unit test its redirects and rewrites.</description>
+    <description>Write the config as ESM, TypeScript or a phase-aware async function (`.cjs` unsupported), unit-test its routing rules, and find every option in a one-line index.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/config/next-config-js</source_url>
     <local_file>app-api-reference-config-next-config-js.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>devIndicators</title>
-    <description>Configuration options for the on-screen indicator that gives context about the current route you're viewing during development.</description>
+    <description>Move or hide the dev-mode route indicator, and diagnose why an expected-static route shows as dynamic; old `buildActivity` options were removed in v16.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/config/next-config-js/devIndicators</source_url>
     <local_file>app-api-reference-config-next-config-js-devindicators.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>redirects</title>
-    <description>Map old paths to new ones in next.config.js: 307 vs 308, wildcard and regex matching, header, cookie and query conditions.</description>
+    <description>Redirect paths in `next.config.js` using wildcard, regex and header/cookie/query/host conditions, why 307/308 replace 301/302, and avoiding infinite redirect loops.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects</source_url>
     <local_file>app-api-reference-config-next-config-js-redirects.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>serverComponentsHmrCache</title>
-    <description>Configure whether fetch responses in Server Components are cached across HMR refresh requests.</description>
+    <description>Why `cache: 'no-store'` fetches stay stale across dev HMR refreshes until navigation or reload, and turning off this default-on cache.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/config/next-config-js/serverComponentsHmrCache</source_url>
     <local_file>app-api-reference-config-next-config-js-servercomponentshmrcache.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Turbopack</title>
-    <description>Turbopack is an incremental bundler optimized for JavaScript and TypeScript, written in Rust, and built into Next.js.</description>
+    <description>What the default bundler supports, what breaks when migrating from webpack and when to fall back with `--webpack`, plus Vite-style `import.meta.glob` and experimental flags.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/turbopack</source_url>
     <local_file>app-api-reference-turbopack.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Uncached data was accessed outside of `&lt;Suspense&gt;`</title>
-    <description>PLACEHOLDER</description>
+    <description>Fix the `cacheComponents` prerender error: cache the data or move request access under Suspense; awaited `params` and too-short `cacheLife` also trigger it.</description>
     <source_url>https://nextjs.org/docs/messages/blocking-route</source_url>
     <local_file>messages-blocking-route.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Missing Suspense boundary with useSearchParams</title>
-    <description>PLACEHOLDER</description>
+    <description>Why the whole page bails out to client-side rendering, fixes that keep the route static or make it dynamic, and tracing the offending component.</description>
     <source_url>https://nextjs.org/docs/messages/missing-suspense-with-csr-bailout</source_url>
     <local_file>messages-missing-suspense-with-csr-bailout.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>How to use fonts</title>
-    <description>Pages Router: self-host Google and local fonts with next/font in pages/_app to avoid layout shift and requests to Google.</description>
+    <description>Pages Router: self-host Google or local font files with `next/font`, apply them app-wide in `pages/_app`; non-variable fonts need an explicit `weight`.</description>
     <source_url>https://nextjs.org/docs/pages/getting-started/fonts</source_url>
     <local_file>pages-getting-started-fonts.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>ESLint Plugin</title>
-    <description>Learn how to use and configure the ESLint plugin to catch common issues and problems in a Next.js application.</description>
+    <description>Lint via the ESLint CLI since `next lint` was removed, merge into existing configs without plugin clashes, and fix TypeScript 7 breaking config loading.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/config/eslint</source_url>
     <local_file>app-api-reference-config-eslint.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>create-next-app</title>
-    <description>Create Next.js apps using one command with the create-next-app CLI.</description>
+    <description>Scaffold a project via prompts or flags, what the recommended defaults turn on (Cache Components, `AGENTS.md`, agent feedback), or start from a GitHub example.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/cli/create-next-app</source_url>
     <local_file>app-api-reference-cli-create-next-app.md</local_file>
-    <curated_at>2026-08-14</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

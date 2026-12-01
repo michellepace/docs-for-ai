@@ -18,7 +18,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > Before starting, ensure your system meets these requirements:
 >
-> * Mac or Windows computer
+> * macOS, Windows, or Linux computer
 > * Latest Python version installed
 > * Latest version of `uv` installed
 > * You must use the Python MCP SDK 2.0.0 or higher
@@ -108,7 +108,11 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > load_dotenv()  # load environment variables from .env
 >
-> MODEL = "claude-opus-5"
+> MODEL = "claude-haiku-5-5"
+> # The model thinks adaptively unless told otherwise, and max_tokens caps thinking
+> # plus the reply, so leave room for both.
+> MAX_TOKENS = 10000
+> MAX_TOOL_TURNS = 10
 > anthropic = Anthropic()
 > ```
 >
@@ -158,32 +162,37 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >         "input_schema": tool.input_schema
 >     } for tool in tool_list.tools]
 >
+>     final_text = []
+>
 >     # Initial Claude API call
 >     response = anthropic.messages.create(
 >         model=MODEL,
->         max_tokens=1000,
+>         max_tokens=MAX_TOKENS,
 >         messages=messages,
 >         tools=available_tools
 >     )
 >
->     # Process response and handle tool calls
->     final_text = []
->     tool_results = []
+>     for _ in range(MAX_TOOL_TURNS):
+>         # Process response and collect tool calls
+>         tool_uses = []
+>         for content in response.content:
+>             if content.type == 'text':
+>                 final_text.append(content.text)
+>             elif content.type == 'tool_use':
+>                 tool_uses.append(content)
 >
->     for content in response.content:
->         if content.type == 'text':
->             final_text.append(content.text)
->         elif content.type == 'tool_use':
->             tool_name = content.name
->             tool_args = content.input
+>         if not tool_uses:
+>             return "\n".join(final_text)
 >
+>         tool_results = []
+>         for tool_use in tool_uses:
 >             # Execute tool call
->             result = await client.call_tool(tool_name, tool_args)
->             final_text.append(f"[Calling tool {tool_name} with args {tool_args}]")
+>             result = await client.call_tool(tool_use.name, tool_use.input)
+>             final_text.append(f"[Calling tool {tool_use.name} with args {tool_use.input}]")
 >
 >             tool_results.append({
 >                 "type": "tool_result",
->                 "tool_use_id": content.id,
+>                 "tool_use_id": tool_use.id,
 >                 "content": "\n".join(
 >                     block.text
 >                     for block in result.content
@@ -192,26 +201,30 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >                 "is_error": result.is_error
 >             })
 >
->     if tool_results:
+>         # Replay the assistant turn as returned, then answer all of its
+>         # tool calls in a single user message
 >         messages.append({"role": "assistant", "content": response.content})
 >         messages.append({"role": "user", "content": tool_results})
 >
 >         # Get next response from Claude
 >         response = anthropic.messages.create(
 >             model=MODEL,
->             max_tokens=1000,
+>             max_tokens=MAX_TOKENS,
 >             messages=messages,
 >             tools=available_tools
 >         )
 >
->         for content in response.content:
->             if content.type == 'text':
->                 final_text.append(content.text)
->
+>     # The turn cap was hit. Keep the last response's text. If it asked for
+>     # more tools, say they were not run.
+>     final_text.extend(content.text for content in response.content if content.type == 'text')
+>     if any(content.type == 'tool_use' for content in response.content):
+>         final_text.append(f"[Stopped after {MAX_TOOL_TURNS} tool-use turns]")
 >     return "\n".join(final_text)
 > ```
 >
 > `call_tool` returns a `CallToolResult`. Its `content` is a list of blocks, which is why we narrow to `TextContent` before reading `.text`. A tool that raises does not raise here: it answers with `is_error` set, and passing that flag on lets Claude read the message and try something else.
+>
+> Each turn replays the assistant message exactly as Claude returned it, thinking blocks included, and answers every `tool_use` block of that turn in one user message. The Messages API rejects a conversation where those two do not line up. `tools` goes on every call so Claude can keep calling tools, and the loop runs until Claude answers without one or `MAX_TOOL_TURNS` is reached, at which point the client reports that it stopped.
 >
 > ### Interactive Chat Interface
 >
@@ -248,7 +261,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > ```python theme={null}
 > async def main() -> None:
 >     if len(sys.argv) < 2:
->         print("Usage: python client.py <path_to_server_script>")
+>         print("Usage: uv run client.py <path_to_server_script>")
 >         sys.exit(1)
 >
 >     async with Client(stdio_client(server_params(sys.argv[1]))) as client:
@@ -284,9 +297,10 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > ### 3. Query Processing
 >
-> * Maintains conversation context
+> * Starts a new conversation for each query
 > * Handles Claude's responses and tool calls
-> * Manages the message flow between Claude and tools
+> * Runs every tool call of a turn, then answers them all in one message
+> * Keeps looping while Claude asks for tools, up to `MAX_TOOL_TURNS`
 > * Combines results into a coherent response
 >
 > ### 4. Interactive Interface
@@ -306,6 +320,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > 1. **Tool Handling**
 >    * Modify `process_query()` to handle specific tool types
+>    * Adjust `MAX_TOOL_TURNS` to allow more or fewer rounds of tool calls per query
 >    * Add custom error handling for tool calls
 >    * Implement tool-specific response formatting
 > 2. **Response Processing**
@@ -328,7 +343,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > > [!NOTE]
 > >
-> > If you're continuing [the weather tutorial from the server quickstart](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-python), your command might look something like this: `python client.py .../quickstart-resources/weather-server-python/weather.py`
+> > If you're continuing [the weather tutorial from the server quickstart](https://github.com/modelcontextprotocol/quickstart-resources/tree/main/weather-server-python), your command might look something like this: `uv run client.py .../quickstart-resources/weather-server-python/weather.py`
 >
 > The client will:
 >
@@ -351,7 +366,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > 2. Your query is sent to Claude along with tool descriptions
 > 3. Claude decides which tools (if any) to use
 > 4. The client executes any requested tool calls through the server
-> 5. Results are sent back to Claude
+> 5. Results are sent back to Claude, and steps 3 to 5 repeat while Claude keeps asking for tools, up to `MAX_TOOL_TURNS`
 > 6. Claude provides a natural language response
 > 7. The response is displayed to you
 >
@@ -359,6 +374,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > 1. **Error Handling**
 >    * Check `result.is_error` rather than expecting a failing tool to raise
+>    * Keep the tool loop capped so a query that never settles still returns
 >    * Provide meaningful error messages
 >    * Gracefully handle connection issues
 > 2. **Resource Management**
@@ -410,8 +426,8 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > If you see:
 >
-> * `FileNotFoundError`: Check your server path
-> * `Connection refused`: Ensure the server is running and the path is correct
+> * `FileNotFoundError`: Ensure the command (`python`, `node`) is available
+> * `Connection closed`: Check your server path, and run the server command directly to see whether it starts
 > * `Tool execution failed`: Verify the tool's required environment variables are set
 > * `Timeout error`: Consider raising `read_timeout_seconds` on the `Client`
 
@@ -423,7 +439,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > Before starting, ensure your system meets these requirements:
 >
-> * Mac or Windows computer
+> * macOS, Windows, or Linux computer
 > * Node.js 20 or higher installed
 > * Latest version of `npm` installed
 > * Anthropic API key (Claude)
@@ -474,7 +490,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > {
 >   "type": "module",
 >   "scripts": {
->     "build": "tsc && chmod 755 build/index.js"
+>     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\""
 >   }
 > }
 > ```
@@ -529,8 +545,11 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > ```typescript theme={null}
 > import { Anthropic } from "@anthropic-ai/sdk";
 > import {
+>   ContentBlockParam,
 >   MessageParam,
 >   Tool,
+>   ToolResultBlockParam,
+>   ToolUseBlock,
 > } from "@anthropic-ai/sdk/resources/messages/messages.mjs";
 > import { Client } from "@modelcontextprotocol/client";
 > import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
@@ -544,6 +563,12 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >   throw new Error("ANTHROPIC_API_KEY is not set");
 > }
 >
+> const MODEL = "claude-haiku-5-5";
+> // The model thinks adaptively unless told otherwise, and max_tokens caps
+> // thinking plus the reply, so leave room for both.
+> const MAX_TOKENS = 10000;
+> const MAX_TOOL_TURNS = 10;
+>
 > class MCPClient {
 >   private mcp: Client;
 >   private anthropic: Anthropic;
@@ -554,7 +579,12 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >     this.anthropic = new Anthropic({
 >       apiKey: ANTHROPIC_API_KEY,
 >     });
->     this.mcp = new Client({ name: "mcp-client-cli", version: "1.0.0" });
+>     // 'auto' probes server/discover, falling back to the 2025-11-25 handshake.
+>     // The SDK's default is 'legacy'.
+>     this.mcp = new Client(
+>       { name: "mcp-client-cli", version: "1.0.0" },
+>       { versionNegotiation: { mode: "auto" } },
+>     );
 >   }
 >   // methods will go here
 > }
@@ -616,55 +646,85 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >     },
 >   ];
 >
->   const response = await this.anthropic.messages.create({
->     model: "claude-opus-5",
->     max_tokens: 1000,
+>   let response = await this.anthropic.messages.create({
+>     model: MODEL,
+>     max_tokens: MAX_TOKENS,
 >     messages,
 >     tools: this.tools,
 >   });
 >
->   const finalText = [];
+>   const finalText: string[] = [];
 >
->   for (const content of response.content) {
->     if (content.type === "text") {
->       finalText.push(content.text);
->     } else if (content.type === "tool_use") {
->       const toolName = content.name;
->       const toolArgs = content.input as { [x: string]: unknown } | undefined;
+>   for (let turn = 0; turn < MAX_TOOL_TURNS; turn++) {
+>     const toolUses: ToolUseBlock[] = [];
 >
->       const result = await this.mcp.callTool({
->         name: toolName,
->         arguments: toolArgs,
->       });
+>     for (const block of response.content) {
+>       if (block.type === "text") {
+>         finalText.push(block.text);
+>       } else if (block.type === "tool_use") {
+>         toolUses.push(block);
+>       }
+>     }
+>
+>     if (toolUses.length === 0) {
+>       return finalText.join("\n");
+>     }
+>
+>     const toolResults: ToolResultBlockParam[] = [];
+>     for (const toolUse of toolUses) {
+>       const toolArgs = toolUse.input as { [x: string]: unknown } | undefined;
 >       finalText.push(
->         `[Calling tool ${toolName} with args ${JSON.stringify(toolArgs)}]`
+>         `[Calling tool ${toolUse.name} with args ${JSON.stringify(toolArgs)}]`
 >       );
 >
->       messages.push({
->         role: "user",
+>       const result = await this.mcp.callTool({
+>         name: toolUse.name,
+>         arguments: toolArgs,
+>       });
+>
+>       toolResults.push({
+>         type: "tool_result",
+>         tool_use_id: toolUse.id,
 >         content: result.content
 >           .filter((block) => block.type === "text")
 >           .map((block) => block.text)
 >           .join("\n"),
+>         is_error: result.isError === true,
 >       });
->
->       const response = await this.anthropic.messages.create({
->         model: "claude-opus-5",
->         max_tokens: 1000,
->         messages,
->       });
->
->       for (const block of response.content) {
->         if (block.type === "text") {
->           finalText.push(block.text);
->         }
->       }
 >     }
+>
+>     messages.push({
+>       role: "assistant",
+>       content: response.content as unknown as ContentBlockParam[],
+>     });
+>     messages.push({ role: "user", content: toolResults });
+>
+>     response = await this.anthropic.messages.create({
+>       model: MODEL,
+>       max_tokens: MAX_TOKENS,
+>       messages,
+>       tools: this.tools,
+>     });
 >   }
 >
+>   // The turn cap was hit. Keep the last response's text. If it asked for
+>   // more tools, say they were not run.
+>   let wantsTools = false;
+>   for (const block of response.content) {
+>     if (block.type === "text") {
+>       finalText.push(block.text);
+>     } else if (block.type === "tool_use") {
+>       wantsTools = true;
+>     }
+>   }
+>   if (wantsTools) {
+>     finalText.push(`[Stopped after ${MAX_TOOL_TURNS} tool-use turns]`);
+>   }
 >   return finalText.join("\n");
 > }
 > ```
+>
+> Each turn collects every `tool_use` block before calling the server, then sends the whole assistant turn back as returned (thinking blocks included) followed by one user message holding a `tool_result` block per call. `callTool` returns a `CallToolResult` whose `content` is a list of blocks, which is why the code narrows to `text` blocks before reading `.text`. A tool that fails does not throw here: it answers with `isError` set, and passing that flag on as `is_error` lets Claude read the message and try something else. Every request carries `tools`, so Claude can keep calling tools until it has an answer, up to `MAX_TOOL_TURNS` rounds.
 >
 > ### Interactive Chat Interface
 >
@@ -676,13 +736,26 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >     input: process.stdin,
 >     output: process.stdout,
 >   });
+>   // rl.question() doesn't reject on stdin EOF on its own. Wire its close
+>   // event to an AbortSignal so EOF (Ctrl-D) and SIGINT both unblock it.
+>   const ac = new AbortController();
+>   const onClose = () => ac.abort();
+>   rl.on("close", onClose);
+>   const onSigint = () => rl.close();
+>   process.once("SIGINT", onSigint);
 >
 >   try {
 >     console.log("\nMCP Client Started!");
 >     console.log("Type your queries or 'quit' to exit.");
 >
 >     while (true) {
->       const message = await rl.question("\nQuery: ");
+>       let message: string;
+>       try {
+>         message = await rl.question("\nQuery: ", { signal: ac.signal });
+>       } catch {
+>         break;
+>       }
+>
 >       if (message.toLowerCase() === "quit") {
 >         break;
 >       }
@@ -690,6 +763,8 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >       console.log("\n" + response);
 >     }
 >   } finally {
+>     process.off("SIGINT", onSigint);
+>     rl.off("close", onClose);
 >     rl.close();
 >   }
 > }
@@ -699,6 +774,8 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > }
 > ```
 >
+> Closing stdin (Ctrl-D) or pressing Ctrl-C aborts the pending `rl.question()` and breaks out of the loop, so the client reaches `cleanup()` and exits with status 0 instead of failing with `ERR_USE_AFTER_CLOSE`.
+>
 > ### Main Entry Point
 >
 > Finally, we'll add the main execution logic:
@@ -706,7 +783,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > ```typescript theme={null}
 > async function main() {
 >   if (process.argv.length < 3) {
->     console.log("Usage: node index.ts <path_to_server_script>");
+>     console.log("Usage: node build/index.js <path_to_server_script>");
 >     return;
 >   }
 >   const mcpClient = new MCPClient();
@@ -759,16 +836,16 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > 1. The client gets the list of available tools from the server
 > 2. Your query is sent to Claude along with tool descriptions
 > 3. Claude decides which tools (if any) to use
-> 4. The client executes any requested tool calls through the server
-> 5. Results are sent back to Claude
-> 6. Claude provides a natural language response
+> 4. The client executes every requested tool call through the server
+> 5. The assistant turn and all tool results go back to Claude in one request, with the tools attached again
+> 6. Claude either requests more tools (the loop allows up to `MAX_TOOL_TURNS` rounds) or provides a natural language response
 > 7. The response is displayed to you
 >
 > ## Best practices
 >
 > 1. **Error Handling**
 >    * Use TypeScript's type system for better error detection
->    * Wrap tool calls in try-catch blocks
+>    * Check `result.isError` rather than expecting a failing tool to throw
 >    * Provide meaningful error messages
 >    * Gracefully handle connection issues
 > 2. **Security**
@@ -814,7 +891,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > If you see:
 >
 > * `Error: Cannot find module`: Check your build folder and ensure TypeScript compilation succeeded
-> * `Connection refused`: Ensure the server is running and the path is correct
+> * `Connection closed`: Check your server path, and run the server command directly to see whether it starts
 > * `Tool execution failed`: Verify the tool's required environment variables are set
 > * `ANTHROPIC_API_KEY is not set`: Check your .env file and environment variables
 > * `TypeError`: Ensure you're using the correct types for tool arguments
@@ -840,19 +917,13 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > * Java 17 or higher
 > * Maven 3.6+
-> * npx package manager
+> * npm
 > * Anthropic API key (Claude)
 > * Brave Search API key
 >
 > ## Setting Up Your Environment
 >
-> 1. Install npx (Node Package eXecute):
->    First, make sure to install [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
->    and then run:
->
->    ```bash theme={null}
->    npm install -g npx
->    ```
+> 1. Install [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm), which includes `npx`.
 >
 > 2. Clone the repository:
 >
@@ -933,7 +1004,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >   "mcpServers": {
 >     "brave-search": {
 >       "command": "npx",
->       "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+>       "args": ["-y", "@modelcontextprotocol/server-brave-search@0.6.2"],
 >       "env": {
 >         "BRAVE_API_KEY": "<PUT YOUR BRAVE API KEY>"
 >       }
@@ -1011,13 +1082,17 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 
 > [tab] Kotlin
 >
+> > [!NOTE]
+> >
+> > This client uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Kotlin SDK. It connects to servers that accept that version, but not to servers that accept only 2026-07-28. See [backward compatibility](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning.md#backward-compatibility-with-initialization-based-versions).
+>
 > [You can find the complete code for this tutorial here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/kotlin-mcp-client)
 >
 > ## System Requirements
 >
 > Before starting, ensure your system meets these requirements:
 >
-> * JDK 11 or higher
+> * JDK 17 or higher
 > * Anthropic API key (Claude)
 >
 > ## Setting up your environment
@@ -1057,7 +1132,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > ```kotlin build.gradle.kts theme={null}
 > // Check latest versions at https://github.com/modelcontextprotocol/kotlin-sdk/releases
-> val mcpVersion = "0.9.0"
+> val mcpVersion = "0.16.0"
 > val ktorVersion = "3.2.3"
 > val anthropicVersion = "2.15.0"
 > val slf4jVersion = "2.0.17"
@@ -1066,6 +1141,12 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >     kotlin("jvm") version "2.3.20"
 >     id("com.gradleup.shadow") version "8.3.9"
 >     application
+> }
+>
+> version = "0.1.0"
+>
+> repositories {
+>     mavenCentral()
 > }
 >
 > application {
@@ -1107,6 +1188,12 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > First, let's create the basic client class:
 >
 > ```kotlin theme={null}
+> private const val MODEL = "claude-haiku-5-5"
+> // The model thinks adaptively unless told otherwise, and max_tokens caps thinking
+> // plus the reply, so leave room for both.
+> private const val MAX_TOKENS = 10_000L
+> private const val MAX_TOOL_TURNS = 10
+>
 > class MCPClient(apiKey: String) : AutoCloseable {
 >     private val anthropic = AnthropicOkHttpClient.builder()
 >         .apiKey(apiKey)
@@ -1190,7 +1277,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > ### Query processing logic
 >
-> Now let's add the core functionality for processing queries and handling tool calls:
+> Now let's add the core functionality for processing queries and handling tool calls. Claude can request several tools in one turn and can request more after reading their results, so the client runs a loop: it executes every requested tool, sends all of the results back in one message, and repeats until Claude answers without tool calls or `MAX_TOOL_TURNS` is reached:
 >
 > ```kotlin theme={null}
 > suspend fun processQuery(query: String): String {
@@ -1201,60 +1288,89 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >             .build(),
 >     )
 >
->     val response = anthropic.messages().create(
+>     var response = anthropic.messages().create(
 >         MessageCreateParams.builder()
->             .model("claude-opus-5")
->             .maxTokens(1024)
+>             .model(MODEL)
+>             .maxTokens(MAX_TOKENS)
 >             .messages(messages)
 >             .tools(tools)
 >             .build(),
 >     )
 >
 >     val finalText = mutableListOf<String>()
->     response.content().forEach { content ->
->         when {
->             content.isText() -> finalText.add(content.text().get().text())
 >
->             content.isToolUse() -> {
->                 val toolName = content.toolUse().get().name()
->                 val toolArgs =
->                     content.toolUse().get()._input().convert(object : TypeReference<Map<String, JsonValue>>() {})
->
->                 val result = mcp.callTool(
->                     name = toolName,
->                     arguments = toolArgs ?: emptyMap(),
->                 )
->                 finalText.add("[Calling tool $toolName with args $toolArgs]")
->
->                 messages.add(
->                     MessageParam.builder()
->                         .role(MessageParam.Role.USER)
->                         .content(
->                             result.content
->                                 .filterIsInstance<TextContent>()
->                                 .joinToString("\n") { it.text }
->                         )
->                         .build(),
->                 )
->
->                 val aiResponse = anthropic.messages().create(
->                     MessageCreateParams.builder()
->                         .model("claude-opus-5")
->                         .maxTokens(1024)
->                         .messages(messages)
->                         .build(),
->                 )
->
->                 aiResponse.content().forEach { block ->
->                     if (block.isText()) finalText.add(block.text().get().text())
->                 }
+>     repeat(MAX_TOOL_TURNS) {
+>         val toolUses = mutableListOf<ToolUseBlock>()
+>         response.content().forEach { block ->
+>             when {
+>                 block.isText() -> finalText.add(block.text().get().text())
+>                 block.isToolUse() -> toolUses.add(block.toolUse().get())
 >             }
 >         }
+>
+>         if (toolUses.isEmpty()) return finalText.joinToString("\n")
+>
+>         val toolResults = toolUses.map { toolUse ->
+>             val toolArgs = toolUse._input().convert(object : TypeReference<Map<String, JsonValue>>() {})
+>             finalText.add("[Calling tool ${toolUse.name()} with args $toolArgs]")
+>
+>             val result = mcp.callTool(
+>                 name = toolUse.name(),
+>                 arguments = toolArgs ?: emptyMap(),
+>             )
+>
+>             // content is a list of block types, so forward only the text ones. MCP
+>             // and Anthropic block shapes differ, so other kinds need converting.
+>             ContentBlockParam.ofToolResult(
+>                 ToolResultBlockParam.builder()
+>                     .toolUseId(toolUse.id())
+>                     .content(result.content.filterIsInstance<TextContent>().joinToString("\n") { it.text })
+>                     .apply { if (result.isError == true) isError(true) }
+>                     .build(),
+>             )
+>         }
+>
+>         // Replay the full assistant turn, tool_use blocks included, then send
+>         // every tool result of this turn in one user message.
+>         messages.add(
+>             MessageParam.builder()
+>                 .role(MessageParam.Role.ASSISTANT)
+>                 .contentOfBlockParams(response.content().map { it.toParam() })
+>                 .build(),
+>         )
+>         messages.add(
+>             MessageParam.builder()
+>                 .role(MessageParam.Role.USER)
+>                 .contentOfBlockParams(toolResults)
+>                 .build(),
+>         )
+>
+>         response = anthropic.messages().create(
+>             MessageCreateParams.builder()
+>                 .model(MODEL)
+>                 .maxTokens(MAX_TOKENS)
+>                 .messages(messages)
+>                 .tools(tools)
+>                 .build(),
+>         )
 >     }
+>
+>     // The turn cap was hit. Keep the last response's text. If it asked for
+>     // more tools, say they were not run.
+>     var wantsTools = false
+>     response.content().forEach { block ->
+>         when {
+>             block.isText() -> finalText.add(block.text().get().text())
+>             block.isToolUse() -> wantsTools = true
+>         }
+>     }
+>     if (wantsTools) finalText.add("[Stopped after $MAX_TOOL_TURNS tool-use turns]")
 >
 >     return finalText.joinToString("\n")
 > }
 > ```
+>
+> `callTool` returns a `CallToolResult`. Its `content` is a list of blocks, which is why the code narrows to `TextContent` before reading `.text`. A tool that fails does not throw here: it answers with `isError` set, and passing that flag on through `ToolResultBlockParam` lets Claude read the message and try something else. Every tool result carries the `id` of the `tool_use` block it answers, and the assistant turn goes back exactly as returned, so the conversation stays valid for the next call.
 >
 > ### Interactive chat
 >
@@ -1350,12 +1466,14 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >     User->>Client: Send query
 >     Client<<->>MCP_Server: Get available tools
 >     Client->>Claude: Send query with tool descriptions
->     Claude-->>Client: Decide tool execution
->     Client->>MCP_Server: Request tool execution
->     MCP_Server->>Tools: Execute chosen tools
->     Tools-->>MCP_Server: Return results
->     MCP_Server-->>Client: Send results
->     Client->>Claude: Send tool results
+>     loop Until Claude answers without tool_use blocks, or MAX_TOOL_TURNS is reached
+>         Claude-->>Client: Return tool_use blocks
+>         Client->>MCP_Server: Request every tool execution
+>         MCP_Server->>Tools: Execute chosen tools
+>         Tools-->>MCP_Server: Return results
+>         MCP_Server-->>Client: Send results
+>         Client->>Claude: Replay assistant turn, send all tool results in one message
+>     end
 >     Claude-->>Client: Provide final response
 >     Client-->>User: Display response
 > ```
@@ -1365,14 +1483,16 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > 1. The client gets the list of available tools from the server
 > 2. Your query is sent to Claude along with tool descriptions
 > 3. Claude decides which tools (if any) to use
-> 4. The client executes any requested tool calls through the server
-> 5. Results are sent back to Claude
-> 6. Claude provides a natural language response
+> 4. The client executes every requested tool call through the server and forwards the `isError` flag of any call that failed
+> 5. The client replays the assistant turn and sends all tool results back to Claude in one message, with the tool descriptions attached again
+> 6. Steps 3 to 5 repeat until Claude answers without tool calls or `MAX_TOOL_TURNS` is reached
 > 7. The response is displayed to you
 >
 > ## Best practices
 >
 > 1. **Error Handling**
+>    * Check `result.isError` on every tool result and forward it with `isError(true)`, since a failing tool answers with that flag instead of throwing
+>    * Keep `MAX_TOOL_TURNS` in place so a run that keeps requesting tools stops with a visible message
 >    * Leverage Kotlin's type system to model errors explicitly
 >    * Wrap external tool and API calls in `try-catch` blocks when exceptions are possible
 >    * Provide clear and meaningful error messages
@@ -1399,20 +1519,20 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > ```bash theme={null}
 > # Relative path
-> java -jar build/libs/client.jar ./server/build/libs/server.jar
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar ./server/build/libs/server.jar
 >
 > # Absolute path
-> java -jar build/libs/client.jar /Users/username/projects/mcp-server/build/libs/server.jar
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar /Users/username/projects/mcp-server/build/libs/server.jar
 >
 > # Windows path (either format works)
-> java -jar build/libs/client.jar C:/projects/mcp-server/build/libs/server.jar
-> java -jar build/libs/client.jar C:\\projects\\mcp-server\\build\\libs\\server.jar
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar C:/projects/mcp-server/build/libs/server.jar
+> java -jar build/libs/kotlin-mcp-client-0.1.0-all.jar C:\\projects\\mcp-server\\build\\libs\\server.jar
 > ```
 >
 > ### Build Issues
 >
 > * Use `./gradlew build` or `./gradlew shadowJar` (not `./gradlew jar`) to create the shadow JAR with all dependencies
-> * If you get JDK version errors, ensure your installed JDK version matches or exceeds the `jvmToolchain` setting in `build.gradle.kts`
+> * If you get JDK version errors, ensure your installed JDK is version 17 or higher
 >
 > ### Response Timing
 >
@@ -1428,8 +1548,9 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > If you see:
 >
-> * `Connection refused`: Ensure the server is running and the path is correct
+> * `Connection closed`: Check your server path, and run the server command directly to see whether it starts
 > * `Tool execution failed`: Verify the tool's required environment variables are set
+> * `[Stopped after 10 tool-use turns]`: Claude was still requesting tools when `MAX_TOOL_TURNS` ran out, so raise the cap or narrow the query
 > * `ANTHROPIC_API_KEY is not set`: Check your environment variables
 
 > [tab] C#
@@ -1440,7 +1561,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > Before starting, ensure your system meets these requirements:
 >
-> * .NET 8.0 or higher
+> * .NET 10.0 or higher
 > * Anthropic API key (Claude)
 > * Windows, Linux, or macOS
 >
@@ -1456,8 +1577,8 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > Then, add the required dependencies to your project:
 >
 > ```bash theme={null}
-> dotnet add package ModelContextProtocol --prerelease
-> dotnet add package Anthropic.SDK
+> dotnet add package ModelContextProtocol
+> dotnet add package Anthropic
 > dotnet add package Microsoft.Extensions.Hosting
 > dotnet add package Microsoft.Extensions.AI
 > ```
@@ -1478,7 +1599,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > First, let's setup the basic client class in the file `Program.cs`:
 >
 > ```csharp theme={null}
-> using Anthropic.SDK;
+> using Anthropic;
 > using Microsoft.Extensions.AI;
 > using Microsoft.Extensions.Configuration;
 > using Microsoft.Extensions.Hosting;
@@ -1536,16 +1657,15 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > Now let's add the core functionality for processing queries and handling tool calls:
 >
 > ```csharp theme={null}
-> using var anthropicClient = new AnthropicClient(new APIAuthentication(builder.Configuration["ANTHROPIC_API_KEY"]))
->     .Messages
+> using var anthropicClient = new AnthropicClient(new() { ApiKey = builder.Configuration["ANTHROPIC_API_KEY"] })
+>     .AsIChatClient("claude-haiku-5-5")
 >     .AsBuilder()
 >     .UseFunctionInvocation()
 >     .Build();
 >
 > var options = new ChatOptions
 > {
->     MaxOutputTokens = 1000,
->     ModelId = "claude-opus-5",
+>     MaxOutputTokens = 10000,
 >     Tools = [.. tools]
 > };
 >
@@ -1597,9 +1717,9 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > * Leverages [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/ai-extensions) for the chat client.
 > * Configures the `IChatClient` to use automatic tool (function) invocation.
-> * The client reads user input and sends it to the server.
-> * The server processes the query and returns a response.
-> * The response is displayed to the user.
+> * The client reads user input and sends it to Claude.
+> * When Claude asks for a tool, the client calls it on the server and sends the result back to Claude.
+> * The client displays Claude's response to the user.
 >
 > ## Running the Client
 >
@@ -1621,7 +1741,6 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > 2. List available tools
 > 3. Start an interactive chat session where you can:
 >    * Enter queries
->    * See tool executions
 >    * Get responses from Claude
 > 4. Exit the session when done
 >
@@ -1637,7 +1756,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > Before starting, ensure your system meets these requirements:
 >
-> * Mac or Windows computer
+> * macOS, Windows, or Linux computer
 > * Ruby 3.2.0 or higher installed (required by the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-ruby))
 > * Anthropic API key (Claude)
 >
@@ -1708,7 +1827,11 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > require "mcp"
 >
 > class MCPClient
->   ANTHROPIC_MODEL = "claude-opus-5"
+>   ANTHROPIC_MODEL = "claude-haiku-5-5"
+>   # The model thinks adaptively unless told otherwise, and max_tokens caps thinking
+>   # plus the reply, so leave room for both.
+>   MAX_TOKENS = 10000
+>   MAX_TOOL_TURNS = 10
 >
 >   def initialize
 >     @mcp_client = nil
@@ -1748,11 +1871,9 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > ### Query Processing Logic
 >
-> Now let's add the core functionality for processing queries and handling tool calls:
+> Now let's add the core functionality for processing queries and handling tool calls. Each turn runs every tool Claude asks for, sends all of the results back in one message, and calls Claude again with the tools attached, until Claude answers without a tool call or `MAX_TOOL_TURNS` is reached:
 >
 > ```ruby theme={null}
-> private
->
 > def process_query(query)
 >   messages = [{ role: "user", content: query }]
 >
@@ -1760,34 +1881,33 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >     { name: tool.name, description: tool.description, input_schema: tool.input_schema }
 >   end
 >
->   # Initial Claude API call.
->   response = chat(messages, tools: available_tools)
+>   final_text = []
 >
->   # Process response and handle tool calls.
->   if response.content.any?(Anthropic::Models::ToolUseBlock)
->     assistant_content = response.content.filter_map do |content_block|
->       case content_block
+>   # Initial Claude API call with tools.
+>   response = chat(messages, available_tools)
+>
+>   # Keep calling tools until Claude answers without one, up to a cap.
+>   MAX_TOOL_TURNS.times do
+>     tool_uses = []
+>     response.content.each do |block|
+>       case block
 >       when Anthropic::Models::TextBlock
->         { type: "text", text: content_block.text }
+>         final_text << block.text
 >       when Anthropic::Models::ToolUseBlock
->         { type: "tool_use", id: content_block.id, name: content_block.name, input: content_block.input }
+>         tool_uses << block
 >       end
 >     end
->     messages << { role: "assistant", content: assistant_content }
->   end
 >
->   response_parts = []
->   tool_results = []
+>     return final_text.join("\n") if tool_uses.empty?
 >
->   response.content.each do |content|
->     case content
->     when Anthropic::Models::TextBlock
->       response_parts << content.text
->     when Anthropic::Models::ToolUseBlock
->       # Execute tool call via MCP.
->       result = @mcp_client.call_tool(name: content.name, arguments: content.input)
->       response_parts << "[Calling tool #{content.name} with args #{content.input.to_json}]"
+>     # Execute every tool call in this response and collect the results.
+>     tool_results = tool_uses.map do |tool_use|
+>       result = @mcp_client.call_tool(name: tool_use.name, arguments: tool_use.input)
+>       final_text << "[Calling tool #{tool_use.name} with args #{tool_use.input.to_json}]"
 >
+>       is_error = result.dig("result", "isError") == true
+>
+>       # content is a list of block types, so forward only the text ones.
 >       tool_result_content = result.dig("result", "content")
 >       result_text = if tool_result_content.is_a?(Array)
 >         tool_result_content.filter_map { |content_item| content_item["text"] }.join("\n")
@@ -1795,40 +1915,32 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >         tool_result_content.to_s
 >       end
 >
->       tool_results << { type: "tool_result", tool_use_id: content.id, content: result_text }
+>       { type: "tool_result", tool_use_id: tool_use.id, content: result_text, is_error: is_error }
 >     end
->   end
 >
->   unless tool_results.empty?
->     # Every tool_use block needs a matching tool_result in a single user message.
+>     # Append the assistant's response and all tool results, in one user
+>     # message, to the history. Every tool_use needs a matching tool_result.
+>     messages << { role: "assistant", content: assistant_content(response) }
 >     messages << { role: "user", content: tool_results }
 >
->     # Get next response from Claude.
->     response = chat(messages)
->
->     response.content.each do |content_block|
->       response_parts << content_block.text if content_block.is_a?(Anthropic::Models::TextBlock)
->     end
+>     response = chat(messages, available_tools)
 >   end
 >
->   response_parts.join("\n")
-> end
->
-> def chat(messages, tools: nil)
->   params = { model: ANTHROPIC_MODEL, max_tokens: 1000, messages: messages }
->   params[:tools] = tools if tools
->
->   anthropic_client.messages.create(**params)
-> end
->
-> def anthropic_client
->   @anthropic_client ||= Anthropic::Client.new(api_key: ENV["ANTHROPIC_API_KEY"])
+>   # The turn cap was hit. Keep the last response's text. If it asked for
+>   # more tools, say they were not run.
+>   response.content.each do |block|
+>     final_text << block.text if block.is_a?(Anthropic::Models::TextBlock)
+>   end
+>   if response.content.any?(Anthropic::Models::ToolUseBlock)
+>     final_text << "[Stopped after #{MAX_TOOL_TURNS} tool-use turns]"
+>   end
+>   final_text.join("\n")
 > end
 > ```
 >
 > ### Interactive Chat Interface
 >
-> Now we'll add the chat loop and cleanup functionality:
+> Now we'll add the chat loop and cleanup functionality, followed by the private helpers that `process_query` relies on:
 >
 > ```ruby theme={null}
 > def chat_loop
@@ -1857,6 +1969,40 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > def cleanup
 >   @transport&.close
+> end
+>
+> private
+>
+> # Convert a response's content blocks back into request parameters. Thinking
+> # blocks must go back unchanged, signature included, or the API rejects the
+> # follow-up request.
+> def assistant_content(response)
+>   response.content.filter_map do |block|
+>     case block
+>     when Anthropic::Models::TextBlock
+>       { type: "text", text: block.text }
+>     when Anthropic::Models::ToolUseBlock
+>       { type: "tool_use", id: block.id, name: block.name, input: block.input }
+>     when Anthropic::Models::ThinkingBlock
+>       { type: "thinking", thinking: block.thinking, signature: block.signature }
+>     when Anthropic::Models::RedactedThinkingBlock
+>       { type: "redacted_thinking", data: block.data }
+>     end
+>   end
+> end
+>
+> # Tools are passed on every call so Claude can keep calling them across turns.
+> def chat(messages, tools)
+>   anthropic_client.messages.create(
+>     model: ANTHROPIC_MODEL,
+>     max_tokens: MAX_TOKENS,
+>     messages: messages,
+>     tools: tools
+>   )
+> end
+>
+> def anthropic_client
+>   @anthropic_client ||= Anthropic::Client.new(api_key: ENV["ANTHROPIC_API_KEY"])
 > end
 > ```
 >
@@ -1914,11 +2060,12 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > * Maps MCP tools to Anthropic tool format (`name`, `description`, `input_schema`)
 > * Uses `Anthropic::Models::TextBlock` and `Anthropic::Models::ToolUseBlock` for pattern matching
-> * Builds assistant content once before iterating tool calls
+> * Loops up to `MAX_TOOL_TURNS` times, running every tool call in each response
 > * Executes tool calls via `@mcp_client.call_tool`
-> * Uses `chat` helper method to wrap Anthropic API calls
-> * Extracts tool result content with `result.dig("result", "content")`
-> * Passes tool results back to Claude for a final response
+> * Extracts tool result content with `result.dig("result", "content")` and the error flag with `result.dig("result", "isError")`
+> * Sends all of a turn's `tool_result` blocks in a single user message, each with its `tool_use_id` and `is_error`
+> * Replays the assistant turn with `assistant_content`, which round-trips thinking blocks with their signatures intact
+> * Uses the `chat` helper, which passes `tools` and `MAX_TOKENS` on every API call
 >
 > ### 4. Interactive Interface
 >
@@ -1963,20 +2110,23 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > 1. The client gets the list of available tools from the server
 > 2. Your query is sent to Claude along with tool descriptions
 > 3. Claude decides which tools (if any) to use
-> 4. The client executes any requested tool calls through the server
-> 5. Results are sent back to Claude
-> 6. Claude provides a natural language response
-> 7. The response is displayed to you
+> 4. The client executes every requested tool call through the server
+> 5. The assistant turn and all tool results are sent back to Claude, with the tools attached again
+> 6. Steps 3 to 5 repeat until Claude answers without a tool call or `MAX_TOOL_TURNS` is reached
+> 7. Claude provides a natural language response
+> 8. The response is displayed to you
 >
 > ## Best practices
 >
 > 1. **Error Handling**
 >    * Wrap tool calls in `begin`...`rescue` blocks
+>    * Check `isError` on each tool result and forward it as `is_error` rather than expecting a failing tool to raise
 >    * Provide meaningful error messages
 >    * Gracefully handle connection issues
 > 2. **Resource Management**
 >    * Always close the transport when done
 >    * Use `begin`...`ensure` for proper cleanup
+>    * Cap tool-use turns with `MAX_TOOL_TURNS` so one query cannot loop indefinitely
 >    * Handle server disconnections
 > 3. **Security**
 >    * Store API keys securely in `.env`
@@ -2023,10 +2173,11 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >
 > If you see:
 >
-> * `Errno::ENOENT`: Check your server path and ensure the command (`ruby`, `python3`, `node`) is available
-> * `Connection refused`: Ensure the server is running and the path is correct
+> * `Failed to spawn server process`: Ensure the command (`ruby`, `python3`, `node`) is available
+> * `Server process has exited` or `Failed to write to server process`: Check your server path, and run the server command directly to see whether it starts
 > * `Tool execution failed`: Verify the tool's required environment variables are set
 > * `Anthropic::Errors::AuthenticationError`: Check your `.env` file has a valid `ANTHROPIC_API_KEY`
+> * `[Stopped after 10 tool-use turns]`: Claude kept asking for tools, so the client stopped at `MAX_TOOL_TURNS` and returned the text collected so far
 
 > [tab] Rust
 >
@@ -2123,7 +2274,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > use tokio::io::{self, AsyncBufReadExt, BufReader};
 > use tokio::process::Command;
 >
-> const MODEL_ANTHROPIC: &str = "claude-opus-5";
+> const MODEL_ANTHROPIC: &str = "claude-haiku-5-5";
 > /// The model may think before answering, and max_tokens caps thinking
 > /// plus the reply, so leave room for both.
 > const MAX_TOKENS: u32 = 10000;
@@ -2775,3 +2926,6 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > [card] [Example servers](https://modelcontextprotocol.io/examples.md)
 >
 > Check out our gallery of official MCP servers and implementations
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

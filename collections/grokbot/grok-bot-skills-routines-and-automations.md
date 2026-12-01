@@ -266,8 +266,8 @@ channel can use a week of usage in a day. If your **Weekly usage limit** is
 running out faster than you expect, pause routines you don't need, then ask the
 Bot to widen schedules and narrow Slack triggers before you raise a plan or an
 on-demand limit. A routine that never runs doesn't spend usage; **Test** does,
-because it performs the work. See [Plans and
-billing](https://grok.com/help/grok-bot/plans) for weekly usage and the
+because it performs the work. See [How much does Grok Bot
+cost?](/grok-bot/faq#how-much-does-grok-bot-cost) for weekly usage and the
 on-demand monthly limit.
 
 To control unattended usage, Grok Bot may ask whether to keep routines running
@@ -286,6 +286,6 @@ routines when you return.
 * Re-test after a website, app, or source format changes.
 
 For more on schedules, Slack triggers, and webhooks, see
-[Routines](https://grok.com/help/grok-bot/routines). See [Settings and notifications](/grok-bot/settings-and-notifications) for time zone
+[Schedules and time zones](#schedules-and-time-zones) and [Trigger work from an event](#trigger-work-from-an-event). See [Settings and notifications](/grok-bot/settings-and-notifications) for time zone
 and usage controls, and [Approvals, security, and
 privacy](/grok-bot/approvals-security-and-privacy) for automation boundaries.

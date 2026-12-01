@@ -3,36 +3,46 @@ title: How to set up Jest with Next.js
 description: Learn how to set up Jest with Next.js for Unit Testing and Snapshot Testing.
 url: "https://nextjs.org/docs/app/guides/testing/jest"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-02-11
+lastUpdated: 2026-08-25
+navTitle: "Jest"
 prerequisites:
   - "Guides: /docs/app/guides"
   - "Testing: /docs/app/guides/testing"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 Jest and React Testing Library are frequently used together for **Unit Testing** and **Snapshot Testing**. This guide will show you how to set up Jest with Next.js and write your first tests.
 
-> **Good to know:** Since `async` Server Components are new to the React ecosystem, Jest currently does not support them. While you can still run **unit tests** for synchronous Server and Client Components, we recommend using an **E2E tests** for `async` components.
+> **Good to know:**
+>
+> Since `async` Server Components are new to the React ecosystem, Jest currently does not support them. While you can still run **unit tests** for synchronous Server and Client Components, we recommend using an **E2E tests** for `async` components.
 
 ## Quickstart
 
 You can use `create-next-app` with the Next.js [with-jest](https://github.com/vercel/next.js/tree/canary/examples/with-jest) example to quickly get started:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm create next-app --example with-jest with-jest-app
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npx create-next-app@latest --example with-jest with-jest-app
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn create next-app --example with-jest with-jest-app
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun create next-app --example with-jest with-jest-app
 ```
 
@@ -42,45 +52,63 @@ Since the release of [Next.js 12](https://nextjs.org/blog/next-12), Next.js now 
 
 To set up Jest, install `jest` and the following packages as dev dependencies:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm add -D jest jest-environment-jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom ts-node @types/jest
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npm install -D jest jest-environment-jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom ts-node @types/jest
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn add -D jest jest-environment-jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom ts-node @types/jest
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun add -D jest jest-environment-jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom ts-node @types/jest
 ```
 
 Generate a basic Jest configuration file by running the following command:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm create jest@latest
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npm init jest@latest
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn create jest@latest
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun create jest@latest
 ```
 
-This will take you through a series of prompts to setup Jest for your project, including automatically creating a `jest.config.ts|js` file.
+This will take you through a series of prompts to set up Jest for your project, including automatically creating a `jest.config.ts|js` file.
 
 Update your config file to use `next/jest`. This transformer has all the necessary configuration options for Jest to work with Next.js:
 
-```ts filename="jest.config.ts" switcher
+**TypeScript**
+
+```ts title="jest.config.ts" 
 import type { Config } from 'jest'
 import nextJest from 'next/jest.js'
 
@@ -101,7 +129,9 @@ const config: Config = {
 export default createJestConfig(config)
 ```
 
-```js filename="jest.config.js" switcher
+**JavaScript**
+
+```js title="jest.config.js" 
 const nextJest = require('next/jest')
 
 /** @type {import('jest').Config} */
@@ -124,20 +154,22 @@ module.exports = createJestConfig(config)
 
 Under the hood, `next/jest` is automatically configuring Jest for you, including:
 
-* Setting up `transform` using the [Next.js Compiler](/docs/architecture/nextjs-compiler).
-* Auto mocking stylesheets (`.css`, `.module.css`, and their scss variants), image imports and [`next/font`](/docs/app/api-reference/components/font).
-* Loading `.env` (and all variants) into `process.env`.
-* Ignoring `node_modules` from test resolving and transforms.
-* Ignoring `.next` from test resolving.
-* Loading `next.config.js` for flags that enable SWC transforms.
+- Setting up `transform` using the [Next.js Compiler](/docs/architecture/nextjs-compiler).
+- Auto mocking stylesheets (`.css`, `.module.css`, and their scss variants), image imports and [`next/font`](/docs/app/api-reference/components/font).
+- Loading `.env` (and all variants) into `process.env`.
+- Ignoring `node_modules` from test resolving and transforms.
+- Ignoring `.next` from test resolving.
+- Loading `next.config.js` for flags that enable SWC transforms.
 
-> **Good to know**: To test environment variables directly, load them manually in a separate setup script or in your `jest.config.ts` file. For more information, please see [Test Environment Variables](/docs/app/guides/environment-variables#test-environment-variables).
+> **Good to know:**
+>
+> To test environment variables directly, load them manually in a separate setup script or in your `jest.config.ts` file. For more information, please see [Test Environment Variables](/docs/app/guides/environment-variables#test-environment-variables).
 
 ## Optional: Handling Absolute Imports and Module Path Aliases
 
 If your project is using [Module Path Aliases](/docs/app/getting-started/installation#set-up-absolute-imports-and-module-path-aliases), you will need to configure Jest to resolve the imports by matching the paths option in the `jsconfig.json` file with the `moduleNameMapper` option in the `jest.config.js` file. For example:
 
-```json filename="tsconfig.json or jsconfig.json"
+```json title="tsconfig.json or jsconfig.json"
 {
   "compilerOptions": {
     "module": "esnext",
@@ -150,7 +182,7 @@ If your project is using [Module Path Aliases](/docs/app/getting-started/install
 }
 ```
 
-```js filename="jest.config.js"
+```js title="jest.config.js"
 moduleNameMapper: {
   // ...
   '^@/components/(.*)$': '<rootDir>/components/$1',
@@ -161,25 +193,35 @@ moduleNameMapper: {
 
 `@testing-library/jest-dom` includes a set of convenient [custom matchers](https://github.com/testing-library/jest-dom#custom-matchers) such as `.toBeInTheDocument()` making it easier to write tests. You can import the custom matchers for every test by adding the following option to the Jest configuration file:
 
-```ts filename="jest.config.ts" switcher
+**TypeScript**
+
+```ts title="jest.config.ts" 
 setupFilesAfterEnv: ['<rootDir>/jest.setup.ts']
 ```
 
-```js filename="jest.config.js" switcher
+**JavaScript**
+
+```js title="jest.config.js" 
 setupFilesAfterEnv: ['<rootDir>/jest.setup.js']
 ```
 
 Then, inside `jest.setup`, add the following import:
 
-```ts filename="jest.setup.ts" switcher
+**TypeScript**
+
+```ts title="jest.setup.ts" 
 import '@testing-library/jest-dom'
 ```
 
-```js filename="jest.setup.js" switcher
+**JavaScript**
+
+```js title="jest.setup.js" 
 import '@testing-library/jest-dom'
 ```
 
-> **Good to know:** [`extend-expect` was removed in `v6.0`](https://github.com/testing-library/jest-dom/releases/tag/v6.0.0), so if you are using `@testing-library/jest-dom` before version 6, you will need to import `@testing-library/jest-dom/extend-expect` instead.
+> **Good to know:**
+>
+> [`extend-expect` was removed in `v6.0`](https://github.com/testing-library/jest-dom/releases/tag/v6.0.0), so if you are using `@testing-library/jest-dom` before version 6, you will need to import `@testing-library/jest-dom/extend-expect` instead.
 
 If you need to add more setup options before each test, you can add them to the `jest.setup` file above.
 
@@ -187,7 +229,7 @@ If you need to add more setup options before each test, you can add them to the 
 
 Finally, add a Jest `test` script to your `package.json` file:
 
-```json filename="package.json" highlight={6-7}
+```json highlight={6-7} title="package.json"
 {
   "scripts": {
     "dev": "next dev",
@@ -207,7 +249,7 @@ Your project is now ready to run tests. Create a folder called `__tests__` in yo
 
 For example, we can add a test to check if the `<Page />` component successfully renders a heading:
 
-```jsx filename="app/page.js"
+```jsx title="app/page.js"
 import Link from 'next/link'
 
 export default function Page() {
@@ -220,7 +262,7 @@ export default function Page() {
 }
 ```
 
-```jsx filename="__tests__/page.test.jsx"
+```jsx title="__tests__/page.test.jsx"
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
 import Page from '../app/page'
@@ -238,7 +280,7 @@ describe('Page', () => {
 
 Optionally, add a [snapshot test](https://jestjs.io/docs/snapshot-testing) to keep track of any unexpected changes in your component:
 
-```jsx filename="__tests__/snapshot.js"
+```jsx title="__tests__/snapshot.js"
 import { render } from '@testing-library/react'
 import Page from '../app/page'
 
@@ -252,19 +294,27 @@ it('renders homepage unchanged', () => {
 
 Then, run the following command to run your tests:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm test
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npm run test
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn test
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun run test
 ```
 
@@ -272,12 +322,13 @@ bun run test
 
 For further reading, you may find these resources helpful:
 
-* [Next.js with Jest example](https://github.com/vercel/next.js/tree/canary/examples/with-jest)
-* [Jest Docs](https://jestjs.io/docs/getting-started)
-* [React Testing Library Docs](https://testing-library.com/docs/react-testing-library/intro/)
-* [Testing Playground](https://testing-playground.com/) - use good testing practices to match elements.
+- [Next.js with Jest example](https://github.com/vercel/next.js/tree/canary/examples/with-jest)
+- [Jest Docs](https://jestjs.io/docs/getting-started)
+- [React Testing Library Docs](https://testing-library.com/docs/react-testing-library/intro/)
+- [Testing Playground](https://testing-playground.com/) - use good testing practices to match elements.
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

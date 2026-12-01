@@ -4,326 +4,41 @@
 
 # Introduction
 
-> Search the web, scrape any page, and interact with it, all through one API.
+> Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
 
-export const McpClientSelector = () => {
-  const writeClipboard = async text => {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.top = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-      let copied = false;
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        copied = false;
-      }
-      document.body.removeChild(textarea);
-      return copied;
-    }
-  };
-  const mcpUrl = "https://mcp.firecrawl.dev/v2/mcp";
-  const cursorInstallUrl = "cursor://anysphere.cursor-deeplink/mcp/install?name=firecrawl&config=eyJ1cmwiOiJodHRwczovL21jcC5maXJlY3Jhd2wuZGV2L3YyL21jcCJ9";
-  const cursorConfig = `{
-  "mcpServers": {
-    "firecrawl": {
-      "url": "${mcpUrl}"
-    }
-  }
-}`;
-  const opencodeConfig = `{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "firecrawl": {
-      "type": "remote",
-      "url": "${mcpUrl}",
-      "enabled": true
-    }
-  }
-}`;
-  const clients = [{
-    id: "claude-code",
-    name: "Claude Code",
-    detail: "Run in terminal",
-    icon: "/images/agent-clients/claude-code.svg",
-    iconClassName: "",
-    command: `claude mcp add --transport http firecrawl ${mcpUrl}`,
-    description: "Run this in your terminal to add Firecrawl as a remote MCP server in Claude Code.",
-    hint: <>
-          Then run <code>/mcp</code> and confirm <strong>firecrawl</strong> is connected.
-        </>
-  }, {
-    id: "codex",
-    name: "Codex",
-    detail: "Run in terminal",
-    icon: "/images/agent-clients/codex.svg",
-    iconClassName: "",
-    command: `codex mcp add firecrawl --url ${mcpUrl}`,
-    description: "Run this in your terminal to add Firecrawl as a remote MCP server in Codex.",
-    hint: <>
-          Then run <code>codex mcp list</code> and confirm <strong>firecrawl</strong> is
-          enabled.
-        </>
-  }, {
-    id: "cursor",
-    name: "Cursor",
-    detail: "One-click + JSON",
-    icon: "/images/agent-clients/cursor.svg",
-    iconClassName: "fc-client-icon-mono",
-    code: cursorConfig,
-    codeLabel: "mcp.json",
-    codeClassName: "",
-    installUrl: cursorInstallUrl,
-    description: "Install the hosted MCP server in one click, or copy the configuration below.",
-    hint: <>
-          Open <strong>Cursor Settings</strong>, select <strong>MCP</strong>, and confirm{" "}
-          <strong>firecrawl</strong> is connected.
-        </>
-  }, {
-    id: "opencode",
-    name: "OpenCode",
-    detail: "Copy config",
-    icon: "/images/agent-clients/opencode.svg",
-    iconClassName: "fc-client-icon-mono",
-    code: opencodeConfig,
-    codeLabel: "opencode.json",
-    codeClassName: "",
-    description: "Add this remote server configuration to your global or project config.",
-    hint: <>
-          Then run <code>opencode mcp list</code> and confirm{" "}
-          <strong>firecrawl</strong> is connected.
-        </>
-  }];
-  const [activeId, setActiveId] = useState(clients[0].id);
-  const [copiedId, setCopiedId] = useState(null);
-  const [status, setStatus] = useState("");
-  const tabRefs = useRef([]);
-  const timeoutRef = useRef(null);
-  useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
-  const copy = async (id, text, label) => {
-    const copied = await writeClipboard(text);
-    if (copied) {
-      window.clearTimeout(timeoutRef.current);
-      setCopiedId(id);
-      setStatus(`${label} copied to clipboard.`);
-      timeoutRef.current = window.setTimeout(() => {
-        setCopiedId(null);
-        setStatus("");
-      }, 2000);
-    } else {
-      setCopiedId(null);
-      setStatus(`Could not copy ${label.toLowerCase()}.`);
-    }
-  };
-  const copyIcon = () => <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="14" height="14" x="8" y="8" rx="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </svg>;
-  const checkIcon = () => <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m20 6-11 11-5-5" />
-    </svg>;
-  const arrowIcon = () => <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12h14" />
-      <path d="m13 6 6 6-6 6" />
-    </svg>;
-  const curvyCorners = () => {
-    const path = "M11 1L11 11L10 11L10 7C10 3.68629 7.31371 1 4 1L0 1L0 0L11 0L11 1Z";
-    return <span className="fc-curvy-corners" aria-hidden="true">
-        <svg className="fc-curve fc-curve-tl" viewBox="0 0 11 11">
-          <path d={path} />
-        </svg>
-        <svg className="fc-curve fc-curve-tr" viewBox="0 0 11 11">
-          <path d={path} />
-        </svg>
-        <svg className="fc-curve fc-curve-bl" viewBox="0 0 11 11">
-          <path d={path} />
-        </svg>
-        <svg className="fc-curve fc-curve-br" viewBox="0 0 11 11">
-          <path d={path} />
-        </svg>
-      </span>;
-  };
-  const copyButton = ({id, text, label}) => {
-    const copied = copiedId === id;
-    return <button type="button" className={`fc-copy-button${copied ? " is-copied" : ""}`} onClick={() => copy(id, text, label)} aria-label={copied ? `${label} copied` : `Copy ${label}`}>
-        {copied ? checkIcon() : copyIcon()}
-        <span>{copied ? "Copied" : "Copy"}</span>
-      </button>;
-  };
-  const commandRow = ({id, command, label, prompt}) => <div className="fc-command-row">
-      <div className="fc-command-scroll" tabIndex={0}>
-        {prompt && <span className="fc-command-prompt" aria-hidden="true">
-            $
-          </span>}
-        <code>{command}</code>
-      </div>
-      {copyButton({
-    id,
-    text: command,
-    label
-  })}
-    </div>;
-  const codeBlock = ({client}) => <div className={`fc-code-block ${client.codeClassName || ""}`.trim()}>
-      <div className="fc-code-header">
-        <span>{client.codeLabel}</span>
-        {copyButton({
-    id: `code-${client.id}`,
-    text: client.code,
-    label: client.codeLabel
-  })}
-      </div>
-      <pre>
-        <code>{client.code}</code>
-      </pre>
-    </div>;
-  const selectTab = index => {
-    const client = clients[index];
-    setActiveId(client.id);
-    tabRefs.current[index]?.focus();
-  };
-  const handleKeyDown = (event, index) => {
-    let nextIndex = index;
-    if (event.key === "ArrowRight") nextIndex = (index + 1) % clients.length; else if (event.key === "ArrowLeft") nextIndex = (index - 1 + clients.length) % clients.length; else if (event.key === "Home") nextIndex = 0; else if (event.key === "End") nextIndex = clients.length - 1; else return;
-    event.preventDefault();
-    selectTab(nextIndex);
-  };
-  return <section className="fc-agent-first not-prose" aria-labelledby="fc-mcp-heading">
-      {curvyCorners()}
-      <div className="fc-agent-first-header">
-        <div>
-          <h3 id="fc-mcp-heading">Setup Firecrawl MCP Server</h3>
-          <p>No API key required. Sign up only when you need more.</p>
-        </div>
-        <a className="fc-all-options-link" href="/mcp-server">
-          See all setup options {arrowIcon()}
-        </a>
-      </div>
+Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In [Alexandria](https://docs.firecrawl.dev/features/alexandria.md), it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one account and one key, and it works in the tools you already use.
 
-      <div className="fc-client-tabs" role="tablist" aria-label="Choose an MCP client">
-        {clients.map((client, index) => {
-    const selected = activeId === client.id;
-    return <button key={client.id} id={`fc-tab-${client.id}`} ref={element => {
-      tabRefs.current[index] = element;
-    }} type="button" role="tab" className={`fc-client-tab${selected ? " is-active" : ""}`} aria-selected={selected} aria-controls={`fc-panel-${client.id}`} tabIndex={selected ? 0 : -1} onClick={() => setActiveId(client.id)} onKeyDown={event => handleKeyDown(event, index)}>
-              <span className={`fc-client-icon ${client.iconClassName}`} style={{
-      backgroundImage: `url("${client.icon}")`
-    }} aria-hidden="true" />
-              <span className="fc-client-tab-copy">
-                <strong>{client.name}</strong>
-                <span>{client.detail}</span>
-              </span>
-            </button>;
-  })}
-      </div>
-
-      <div className="fc-client-panels">
-        {clients.map(client => {
-    const selected = activeId === client.id;
-    return <div key={client.id} id={`fc-panel-${client.id}`} role="tabpanel" aria-labelledby={`fc-tab-${client.id}`} hidden={!selected} className="fc-client-panel">
-              <p className="fc-client-description">{client.description}</p>
-              {client.installUrl && <a className="fc-install-button" href={client.installUrl}>
-                  Add to Cursor {arrowIcon()}
-                </a>}
-              {client.command ? commandRow({
-      id: `code-${client.id}`,
-      command: client.command,
-      label: "Command",
-      prompt: true
-    }) : codeBlock({
-      client
-    })}
-              <p className="fc-client-hint">{client.hint}</p>
-            </div>;
-  })}
-      </div>
-      <div className="fc-agent-first-footer">
-        <p className="fc-footer-lead">Using another MCP client? Point it at:</p>
-        {commandRow({
-    id: "endpoint-url",
-    command: mcpUrl,
-    label: "Endpoint URL"
-  })}
-      </div>
-      <span className="fc-sr-only" aria-live="polite">
-        {status}
-      </span>
-    </section>;
-};
-
-export const AgentSetupButton = () => {
-  const prompt = "Read and follow https://www.firecrawl.dev/agent-onboarding/SKILL.md";
-  const writeClipboard = async text => {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.top = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-      let copied = false;
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        copied = false;
-      }
-      document.body.removeChild(textarea);
-      return copied;
-    }
-  };
-  const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState("");
-  const timeoutRef = useRef(null);
-  useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
-  const copyPrompt = async () => {
-    const copied = await writeClipboard(prompt);
-    if (copied) {
-      window.clearTimeout(timeoutRef.current);
-      setCopied(true);
-      setStatus("Agent setup prompt copied to clipboard.");
-      timeoutRef.current = window.setTimeout(() => {
-        setCopied(false);
-        setStatus("");
-      }, 2000);
-    } else {
-      setCopied(false);
-      setStatus("Could not copy the agent setup prompt.");
-    }
-  };
-  const icon = copied ? <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m20 6-11 11-5-5" />
-    </svg> : <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="14" height="14" x="8" y="8" rx="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </svg>;
-  return <div className="fc-agent-prompt not-prose">
-      <button type="button" className={`fc-agent-prompt-button${copied ? " is-copied" : ""}`} onClick={copyPrompt} aria-label={copied ? "Copied agent setup prompt" : "Setup for agents"}>
-        {icon}
-        <span>{copied ? "Copied" : "Setup for agents"}</span>
-      </button>
-      <span className="fc-sr-only" aria-live="polite">
-        {status}
-      </span>
-    </div>;
-};
-
-<Note>
-  **For AI agents:** Use [llms.txt](/llms.txt) for a full index of all documentation.
-</Note>
+Connect through the [MCP server](https://docs.firecrawl.dev/mcp-server.md), the [CLI](https://docs.firecrawl.dev/sdks/cli.md), the [SDKs](https://docs.firecrawl.dev/sdks/overview.md) or the [API](https://docs.firecrawl.dev/api-reference/v2-introduction.md), all with one key. In Alexandria, discover a data tool, check its inputs and price, then run it.
 
 ## Get started
 
-<McpClientSelector />
+Connect over Streamable HTTP. The keyless server URL (Search, Scrape, and Parse; no credential required) is `https://mcp.firecrawl.dev/v2/mcp`.
+
+* Codex CLI: `codex mcp add firecrawl --url https://mcp.firecrawl.dev/v2/mcp`
+* Claude Code: `claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp`
+* Cursor or any JSON-config client: `{"mcpServers": {"firecrawl": {"url": "https://mcp.firecrawl.dev/v2/mcp"}}}`
+* OpenCode (`opencode.json`): `{"mcp": {"firecrawl": {"type": "remote", "url": "https://mcp.firecrawl.dev/v2/mcp", "enabled": true}}}`
+* ChatGPT or Claude.ai: use the native Firecrawl connector — [ChatGPT](https://chatgpt.com/plugins?q=firecrawl) or [Claude](https://claude.ai/directory/connectors/firecrawl).
+
+Both setup paths and API-key setup: [MCP Get Started](https://docs.firecrawl.dev/mcp-server.md), [For Agents](https://docs.firecrawl.dev/mcp-server/keyless.md), and [For Humans](https://docs.firecrawl.dev/mcp-server/oauth.md).
+
+### Build directly with the API
+
+Scrape your first page now. No account or API key is required for this request.
+
+```bash cURL theme={null}
+# No API key needed to get started — add -H "Authorization: Bearer $FIRECRAWL_API_KEY" for higher rate limits:
+curl -s -X POST "https://api.firecrawl.dev/v2/scrape" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://firecrawl.dev",
+    "formats": ["markdown", "html"]
+  }'
+```
+
+Add an [API key](https://www.firecrawl.dev/app/api-keys) when you need higher limits. See the [Python SDK](https://docs.firecrawl.dev/sdks/python.md), [Node SDK](https://docs.firecrawl.dev/sdks/node.md), or [API reference](https://docs.firecrawl.dev/api-reference/endpoint/scrape.md) to build it into your application.
+
+## Other ways to get started
 
 ### Install the Firecrawl CLI
 
@@ -333,381 +48,464 @@ One command installs the Firecrawl CLI, authenticates in your browser, and adds 
 npx -y firecrawl-cli@latest init --all --browser
 ```
 
-<Note>
-  Restart your coding agent after setup so it can discover the new skills. See
-  [Skills + CLI](/sdks/cli) for the full setup.
-</Note>
+> [!NOTE]
+>
+> Restart your coding agent after setup so it can discover the new skills. See
+> [CLI](https://docs.firecrawl.dev/sdks/cli.md) for the full setup.
 
 ### Set up with an agent
 
-Provide your agent with this Firecrawl setup prompt.
+Provide your agent with this Firecrawl setup prompt, or see [all MCP setup options](https://docs.firecrawl.dev/mcp-server.md).
 
-<AgentSetupButton />
+> [!NOTE]
+>
+> **For AI agents:** Use [llms.txt](https://docs.firecrawl.dev/llms.txt) for an index of the documentation, or [llms-full.txt](https://docs.firecrawl.dev/llms-full.txt) for the full text.
 
 ### Build and test directly
 
-<CardGroup cols={2}>
-  <Card title="Get your API key" icon="key" href="https://www.firecrawl.dev/app/api-keys">
-    Create a free account for direct API access and higher limits
-  </Card>
+> [card] [Get your API key](https://www.firecrawl.dev/app/api-keys)
+>
+> Create a free account for direct API access and higher limits
 
-  <Card title="Try it in the Playground" icon="play" href="https://www.firecrawl.dev/playground">
-    Test Firecrawl in the browser without writing code
-  </Card>
-</CardGroup>
+> [card] [Try it in the Playground](https://www.firecrawl.dev/playground)
+>
+> Test Firecrawl in the browser without writing code
 
 ***
 
 ## What can Firecrawl do?
 
-<CardGroup cols={3}>
-  <Card title="Search" icon="magnifying-glass" href="#search">
-    Search the web and get full page content from results
-  </Card>
+The web and Alexandria, with one API key.
 
-  <Card title="Scrape" icon="file-lines" href="#scrape">
-    Extract content from any URL as markdown, HTML, or structured JSON
-  </Card>
+**The web.** Search, scrape and interact with any page.
 
-  <Card title="Interact" icon="hand-pointer" href="#interact">
-    Continue working with any scraped page: click, fill forms, extract dynamic
-    content
-  </Card>
-</CardGroup>
+> [card] [Search](#search)
+>
+> Search the web and get full page content from results.
+
+> [card] [Scrape](#scrape)
+>
+> Any URL as Markdown, HTML or structured JSON.
+
+> [card] [Interact](#interact)
+>
+> Keep working with a page. Click, fill forms, go deeper.
+
+**Alexandria.** Data providers your agent can call, from company filings to court records.
+
+> [card] [Alexandria](#alexandria)
+>
+> Discover a data tool, check its inputs and price, then run it.
 
 ### Why Firecrawl?
 
-* **LLM-ready output**: Clean markdown, structured JSON, screenshots, and more.
-* **Handles the hard stuff**: Proxies, anti-bot, JavaScript rendering, and dynamic content.
-* **Reliable**: Built for production with high uptime and consistent results.
-* **Fast**: Results in seconds, optimized for high throughput.
-* **MCP Server**: Connect Firecrawl to any AI tool via the [Model Context Protocol](/mcp-server).
+* **Clean output**: Markdown, structured JSON, screenshots and more.
+* **Handles the hard parts**: JavaScript rendering, retries and dynamic content, and it respects robots.txt.
+* **From the source**: When a data provider has the answer, Alexandria returns structured records with a link to where they came from.
+* **Works where your agent works**: The [MCP server](https://docs.firecrawl.dev/mcp-server.md), [CLI](https://docs.firecrawl.dev/sdks/cli.md), [SDKs](https://docs.firecrawl.dev/sdks/overview.md) and [API](https://docs.firecrawl.dev/api-reference/v2-introduction.md) all use the same key.
+* **Open source**: Read the code, run it locally or [self-host it](https://docs.firecrawl.dev/contributing/open-source-or-cloud.md).
+
+Bounty: 5,000 credit reward
+&#x20;for solid feedback on Alexandria
+
+To qualify, complete a high-signal interview (thoughtful, concrete use cases, etc) with our Firecrawl Feedback Assistant. Only takes a few minutes, can be stopped at any time, and is both human/agent-friendly (just paste the link into your agentic harness!). Haven't used Alexandria yet? Your take still counts.
+
+[Start the interview](https://www.firecrawl.dev/survey/uilpn?src=docs-alexandria)
+
+Include your email to be eligible. Interviews are reviewed for quality at the end of each week.
 
 ***
 
 ## Search
 
-Search the web and get full page content from results in one call. See the [Search feature docs](/features/search) for all options.
+Search the web and get full page content from results in one call. See the [Search feature docs](https://docs.firecrawl.dev/features/search.md) for all options.
 
-<CodeGroup>
-  ```python Python theme={null}
-  from firecrawl import Firecrawl
+```python Python theme={null}
+from firecrawl import Firecrawl
 
-  firecrawl = Firecrawl(
-    # No API key needed to get started — add one for higher rate limits:
-    # api_key="fc-YOUR-API-KEY",
-  )
+firecrawl = Firecrawl(
+  # No API key needed to get started — add one for higher rate limits:
+  # api_key="fc-YOUR-API-KEY",
+)
 
-  results = firecrawl.search(
-      query="firecrawl",
-      limit=3,
-  )
-  print(results)
-  ```
+results = firecrawl.search(
+    query="firecrawl",
+    limit=3,
+)
+print(results)
+```
 
-  ```js Node theme={null}
-  import { Firecrawl } from 'firecrawl';
+```js Node theme={null}
+import { Firecrawl } from 'firecrawl';
 
-  const firecrawl = new Firecrawl({
-    // No API key needed to get started — add one for higher rate limits:
-    // apiKey: "fc-YOUR-API-KEY",
-  });
+const firecrawl = new Firecrawl({
+  // No API key needed to get started — add one for higher rate limits:
+  // apiKey: "fc-YOUR-API-KEY",
+});
 
-  const results = await firecrawl.search('firecrawl', {
-    limit: 3,
-    scrapeOptions: { formats: ['markdown'] }
-  });
-  console.log(results);
-  ```
+const results = await firecrawl.search('firecrawl', {
+  limit: 3,
+  scrapeOptions: { formats: ['markdown'] }
+});
+console.log(results);
+```
 
-  ```bash cURL theme={null}
-  # No API key needed to get started — add -H "Authorization: Bearer $FIRECRAWL_API_KEY" for higher rate limits:
-  curl -s -X POST "https://api.firecrawl.dev/v2/search" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "query": "firecrawl",
-      "limit": 3
-    }'
-  ```
+```bash cURL theme={null}
+# No API key needed to get started — add -H "Authorization: Bearer $FIRECRAWL_API_KEY" for higher rate limits:
+curl -s -X POST "https://api.firecrawl.dev/v2/search" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "firecrawl",
+    "limit": 3
+  }'
+```
 
-  ```bash CLI theme={null}
-  # Search the web
-  firecrawl search "firecrawl web scraping" --limit 5 --pretty
-  ```
-</CodeGroup>
+```bash CLI theme={null}
+# Search the web
+firecrawl search "firecrawl web scraping" --limit 5 --pretty
+```
 
-<Accordion title="Response">
-  SDKs will return the data object directly. cURL will return the complete payload.
-
-  ```json JSON theme={null}
-  {
-    "success": true,
-    "data": {
-      "web": [
-        {
-          "url": "https://www.firecrawl.dev/",
-          "title": "Firecrawl - The Web Data API for AI",
-          "description": "The web crawling, scraping, and search API for AI. Built for scale. Firecrawl delivers the entire internet to AI agents and builders.",
-          "position": 1
-        },
-        {
-          "url": "https://github.com/firecrawl/firecrawl",
-          "title": "mendableai/firecrawl: Turn entire websites into LLM-ready ... - GitHub",
-          "description": "Firecrawl is an API service that takes a URL, crawls it, and converts it into clean markdown or structured data.",
-          "position": 2
-        },
-        ...
-      ],
-      "images": [
-        {
-          "title": "Quickstart | Firecrawl",
-          "imageUrl": "https://mintlify.s3.us-west-1.amazonaws.com/firecrawl/logo/logo.png",
-          "imageWidth": 5814,
-          "imageHeight": 1200,
-          "url": "https://docs.firecrawl.dev/",
-          "position": 1
-        },
-        ...
-      ],
-      "news": [
-        {
-          "title": "Y Combinator startup Firecrawl is ready to pay $1M to hire three AI agents as employees",
-          "url": "https://techcrunch.com/2025/05/17/y-combinator-startup-firecrawl-is-ready-to-pay-1m-to-hire-three-ai-agents-as-employees/",
-          "snippet": "It's now placed three new ads on YC's job board for “AI agents only” and has set aside a $1 million budget total to make it happen.",
-          "date": "3 months ago",
-          "position": 1
-        },
-        ...
-      ]
-    }
-  }
-  ```
-</Accordion>
+> [accordion] Response
+>
+> SDKs will return the data object directly. cURL will return the complete payload.
+>
+> ```json JSON theme={null}
+> {
+>   "success": true,
+>   "data": {
+>     "web": [
+>       {
+>         "url": "https://www.firecrawl.dev/",
+>         "title": "Firecrawl - The context API for AI agents",
+>         "description": "The web crawling, scraping, and search API for AI. Built for scale. Firecrawl delivers the entire internet to AI agents and builders.",
+>         "position": 1
+>       },
+>       {
+>         "url": "https://github.com/firecrawl/firecrawl",
+>         "title": "firecrawl/firecrawl: Turn entire websites into LLM-ready ... - GitHub",
+>         "description": "Firecrawl is an API service that takes a URL, crawls it, and converts it into clean markdown or structured data.",
+>         "position": 2
+>       },
+>       ...
+>     ],
+>     "images": [
+>       {
+>         "title": "Quickstart | Firecrawl",
+>         "imageUrl": "https://mintlify.s3.us-west-1.amazonaws.com/firecrawl/logo/logo.png",
+>         "imageWidth": 5814,
+>         "imageHeight": 1200,
+>         "url": "https://docs.firecrawl.dev/",
+>         "position": 1
+>       },
+>       ...
+>     ],
+>     "news": [
+>       {
+>         "title": "Y Combinator startup Firecrawl is ready to pay $1M to hire three AI agents as employees",
+>         "url": "https://techcrunch.com/2025/05/17/y-combinator-startup-firecrawl-is-ready-to-pay-1m-to-hire-three-ai-agents-as-employees/",
+>         "snippet": "It's now placed three new ads on YC's job board for “AI agents only” and has set aside a $1 million budget total to make it happen.",
+>         "date": "3 months ago",
+>         "position": 1
+>       },
+>       ...
+>     ]
+>   }
+> }
+> ```
 
 ## Scrape
 
-Scrape any URL and get its content in markdown, HTML, or other formats. See the [Scrape feature docs](/features/scrape) for all options.
+Scrape any URL and get its content in markdown, HTML, or other formats. See the [Scrape feature docs](https://docs.firecrawl.dev/features/scrape.md) for all options.
 
-<CodeGroup>
-  ```python Python theme={null}
-  from firecrawl import Firecrawl
+```python Python theme={null}
+from firecrawl import Firecrawl
 
-  firecrawl = Firecrawl(
-    # No API key needed to get started — add one for higher rate limits:
-    # api_key="fc-YOUR-API-KEY",
-  )
+firecrawl = Firecrawl(
+  # No API key needed to get started — add one for higher rate limits:
+  # api_key="fc-YOUR-API-KEY",
+)
 
-  # Scrape a website:
-  doc = firecrawl.scrape("https://firecrawl.dev", formats=["markdown", "html"])
-  print(doc)
-  ```
+# Scrape a website:
+doc = firecrawl.scrape("https://firecrawl.dev", formats=["markdown", "html"])
+print(doc)
+```
 
-  ```js Node theme={null}
-  import { Firecrawl } from 'firecrawl';
+```js Node theme={null}
+import { Firecrawl } from 'firecrawl';
 
-  const firecrawl = new Firecrawl({
-    // No API key needed to get started — add one for higher rate limits:
-    // apiKey: "fc-YOUR-API-KEY",
-  });
+const firecrawl = new Firecrawl({
+  // No API key needed to get started — add one for higher rate limits:
+  // apiKey: "fc-YOUR-API-KEY",
+});
 
-  // Scrape a website:
-  const doc = await firecrawl.scrape('https://firecrawl.dev', { formats: ['markdown', 'html'] });
-  console.log(doc);
-  ```
+// Scrape a website:
+const doc = await firecrawl.scrape('https://firecrawl.dev', { formats: ['markdown', 'html'] });
+console.log(doc);
+```
 
-  ```bash cURL theme={null}
-  # No API key needed to get started — add -H "Authorization: Bearer $FIRECRAWL_API_KEY" for higher rate limits:
-  curl -s -X POST "https://api.firecrawl.dev/v2/scrape" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "url": "https://firecrawl.dev",
-      "formats": ["markdown", "html"]
-    }'
-  ```
+```bash cURL theme={null}
+# No API key needed to get started — add -H "Authorization: Bearer $FIRECRAWL_API_KEY" for higher rate limits:
+curl -s -X POST "https://api.firecrawl.dev/v2/scrape" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://firecrawl.dev",
+    "formats": ["markdown", "html"]
+  }'
+```
 
-  ```bash CLI theme={null}
-  # Scrape a URL and get markdown
-  firecrawl https://firecrawl.dev
+```bash CLI theme={null}
+# Scrape a URL and get markdown
+firecrawl https://firecrawl.dev
 
-  # With multiple formats (returns JSON)
-  firecrawl https://firecrawl.dev --format markdown,html,links --pretty
-  ```
-</CodeGroup>
+# With multiple formats (returns JSON)
+firecrawl https://firecrawl.dev --format markdown,html,links --pretty
+```
 
-<Accordion title="Response">
-  SDKs will return the data object directly. cURL will return the payload exactly as shown below.
-
-  ```json theme={null}
-  {
-    "success": true,
-    "data" : {
-      "markdown": "Launch Week I is here! [See our Day 2 Release 🚀](https://www.firecrawl.dev/blog/launch-week-i-day-2-doubled-rate-limits)[💥 Get 2 months free...",
-      "html": "<!DOCTYPE html><html lang=\"en\" class=\"light\" style=\"color-scheme: light;\"><body class=\"__variable_36bd41 __variable_d7dc5d font-inter ...",
-      "metadata": {
-        "title": "Home - Firecrawl",
-        "description": "Firecrawl crawls and converts any website into clean markdown.",
-        "language": "en",
-        "keywords": "Firecrawl,Markdown,Data,Mendable,Langchain",
-        "robots": "follow, index",
-        "ogTitle": "Firecrawl",
-        "ogDescription": "Turn any website into LLM-ready data.",
-        "ogUrl": "https://www.firecrawl.dev/",
-        "ogImage": "https://www.firecrawl.dev/og.png?123",
-        "ogLocaleAlternate": [],
-        "ogSiteName": "Firecrawl",
-        "sourceURL": "https://firecrawl.dev",
-        "statusCode": 200,
-        "contentType": "text/html"
-      }
-    }
-  }
-  ```
-</Accordion>
+> [accordion] Response
+>
+> SDKs will return the data object directly. cURL will return the payload exactly as shown below.
+>
+> ```json theme={null}
+> {
+>   "success": true,
+>   "data" : {
+>     "markdown": "Launch Week I is here! [See our Day 2 Release 🚀](https://www.firecrawl.dev/blog/launch-week-i-day-2-doubled-rate-limits)[💥 Get 2 months free...",
+>     "html": "<!DOCTYPE html><html lang=\"en\" class=\"light\" style=\"color-scheme: light;\"><body class=\"__variable_36bd41 __variable_d7dc5d font-inter ...",
+>     "metadata": {
+>       "title": "Home - Firecrawl",
+>       "description": "Firecrawl crawls and converts any website into clean markdown.",
+>       "language": "en",
+>       "keywords": "Firecrawl,Markdown,Data,Mendable,Langchain",
+>       "robots": "follow, index",
+>       "ogTitle": "Firecrawl",
+>       "ogDescription": "The API to search, scrape, and interact with the web at scale.",
+>       "ogUrl": "https://www.firecrawl.dev/",
+>       "ogImage": "https://www.firecrawl.dev/og.png?123",
+>       "ogLocaleAlternate": [],
+>       "ogSiteName": "Firecrawl",
+>       "sourceURL": "https://firecrawl.dev",
+>       "statusCode": 200,
+>       "contentType": "text/html"
+>     }
+>   }
+> }
+> ```
 
 ## Interact
 
-Scrape a page, then keep working with it: click buttons, fill forms, extract dynamic content, or navigate deeper. Describe what you want in plain English or write code for full control. See the [Interact feature docs](/features/interact) for all options.
+Scrape a page, then keep working with it: click buttons, fill forms, extract dynamic content, or navigate deeper. Describe what you want in plain English or write code for full control. See the [Interact feature docs](https://docs.firecrawl.dev/features/interact.md) for all options.
 
-<CodeGroup>
-  ```python Python theme={null}
-  from firecrawl import Firecrawl
+```python Python theme={null}
+from firecrawl import Firecrawl
 
-  app = Firecrawl(
-    # No API key needed to get started — add one for higher rate limits:
-    # api_key="fc-YOUR-API-KEY",
-  )
+app = Firecrawl(
+  # No API key needed to get started — add one for higher rate limits:
+  # api_key="fc-YOUR-API-KEY",
+)
 
-  # 1. Scrape Amazon's homepage
-  result = app.scrape("https://www.amazon.com", formats=["markdown"])
-  scrape_id = result.metadata.scrape_id
+# 1. Scrape Amazon's homepage
+result = app.scrape("https://www.amazon.com", formats=["markdown"])
+scrape_id = result.metadata.scrape_id
 
-  # 2. Interact — search for a product and get its price
-  app.interact(scrape_id, prompt="Search for iPhone 16 Pro Max")
-  response = app.interact(scrape_id, prompt="Click on the first result and tell me the price")
-  print(response.output)
+# 2. Interact — search for a product and get its price
+app.interact(scrape_id, prompt="Search for iPhone 16 Pro Max")
+response = app.interact(scrape_id, prompt="Click on the first result and tell me the price")
+print(response.output)
 
-  # 3. Stop the session
-  app.stop_interaction(scrape_id)
-  ```
+# 3. Stop the session
+app.stop_interaction(scrape_id)
+```
 
-  ```js Node theme={null}
-  import { Firecrawl } from 'firecrawl';
+```js Node theme={null}
+import { Firecrawl } from 'firecrawl';
 
-  const app = new Firecrawl({
-    // No API key needed to get started — add one for higher rate limits:
-    // apiKey: 'fc-YOUR-API-KEY',
-  });
+const app = new Firecrawl({
+  // No API key needed to get started — add one for higher rate limits:
+  // apiKey: 'fc-YOUR-API-KEY',
+});
 
-  // 1. Scrape Amazon's homepage
-  const result = await app.scrape('https://www.amazon.com', { formats: ['markdown'] });
-  const scrapeId = result.metadata?.scrapeId;
+// 1. Scrape Amazon's homepage
+const result = await app.scrape('https://www.amazon.com', { formats: ['markdown'] });
+const scrapeId = result.metadata?.scrapeId;
 
-  // 2. Interact — search for a product and get its price
-  await app.interact(scrapeId, { prompt: 'Search for iPhone 16 Pro Max' });
-  const response = await app.interact(scrapeId, { prompt: 'Click on the first result and tell me the price' });
-  console.log(response.output);
+// 2. Interact — search for a product and get its price
+await app.interact(scrapeId, { prompt: 'Search for iPhone 16 Pro Max' });
+const response = await app.interact(scrapeId, { prompt: 'Click on the first result and tell me the price' });
+console.log(response.output);
 
-  // 3. Stop the session
-  await app.stopInteraction(scrapeId);
-  ```
+// 3. Stop the session
+await app.stopInteraction(scrapeId);
+```
 
-  ```bash cURL theme={null}
-  # 1. Scrape Amazon's homepage
-  # No API key needed to get started — add -H "Authorization: Bearer $FIRECRAWL_API_KEY" for higher rate limits:
-  RESPONSE=$(curl -s -X POST "https://api.firecrawl.dev/v2/scrape" \
-    -H "Content-Type: application/json" \
-    -d '{"url": "https://www.amazon.com", "formats": ["markdown"]}')
+```bash cURL theme={null}
+# 1. Scrape Amazon's homepage
+# No API key needed to get started — add -H "Authorization: Bearer $FIRECRAWL_API_KEY" for higher rate limits:
+RESPONSE=$(curl -s -X POST "https://api.firecrawl.dev/v2/scrape" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://www.amazon.com", "formats": ["markdown"]}')
 
-  SCRAPE_ID=$(echo $RESPONSE | jq -r '.data.metadata.scrapeId')
+SCRAPE_ID=$(echo $RESPONSE | jq -r '.data.metadata.scrapeId')
 
-  # 2. Interact — search for a product and get its price
-  curl -s -X POST "https://api.firecrawl.dev/v2/scrape/$SCRAPE_ID/interact" \
-    -H "Content-Type: application/json" \
-    -d '{"prompt": "Search for iPhone 16 Pro Max"}'
+# 2. Interact — search for a product and get its price
+curl -s -X POST "https://api.firecrawl.dev/v2/scrape/$SCRAPE_ID/interact" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "Search for iPhone 16 Pro Max"}'
 
-  curl -s -X POST "https://api.firecrawl.dev/v2/scrape/$SCRAPE_ID/interact" \
-    -H "Content-Type: application/json" \
-    -d '{"prompt": "Click on the first result and tell me the price"}'
+curl -s -X POST "https://api.firecrawl.dev/v2/scrape/$SCRAPE_ID/interact" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "Click on the first result and tell me the price"}'
 
-  # 3. Stop the session
-  curl -s -X DELETE "https://api.firecrawl.dev/v2/scrape/$SCRAPE_ID/interact"
-  ```
+# 3. Stop the session
+curl -s -X DELETE "https://api.firecrawl.dev/v2/scrape/$SCRAPE_ID/interact"
+```
 
-  ```bash CLI theme={null}
-  # 1. Scrape Amazon's homepage (scrape ID is saved automatically)
-  firecrawl scrape https://www.amazon.com
+```bash CLI theme={null}
+# 1. Scrape Amazon's homepage (scrape ID is saved automatically)
+firecrawl scrape https://www.amazon.com
 
-  # 2. Interact — search for a product and get its price
-  firecrawl interact "Search for iPhone 16 Pro Max"
-  firecrawl interact "Click on the first result and tell me the price"
+# 2. Interact — search for a product and get its price
+firecrawl interact "Search for iPhone 16 Pro Max"
+firecrawl interact "Click on the first result and tell me the price"
 
-  # 3. Stop the session
-  firecrawl interact stop
-  ```
-</CodeGroup>
+# 3. Stop the session
+firecrawl interact stop
+```
 
-<Accordion title="Response">
-  ```json Response theme={null}
+> [accordion] Response
+>
+> ```json Response theme={null}
+> {
+>   "success": true,
+>   "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=...",
+>   "liveViewUrl": "https://hangar.firecrawl.dev/live#...",
+>   "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#...",
+>   "output": "The iPhone 16 Pro Max (256GB) is priced at $1,199.00.",
+>   "exitCode": 0,
+>   "killed": false
+> }
+> ```
+
+## Alexandria
+
+Discover a data tool, check its inputs and pricing, then run it. Same key as everything above. See the [Alexandria docs](https://docs.firecrawl.dev/features/alexandria.md) for finding tools, pricing and provider terms.
+
+```python Python theme={null}
+from firecrawl import Firecrawl
+
+firecrawl = Firecrawl(api_key="fc-YOUR-API-KEY")
+
+# Discover data tools alongside web results.
+result = firecrawl.search(
+    "podcast conversations about AI agents",
+    sources=["web", "alexandria"],
+    limit=2,
+)
+
+# Run a tool with the inputs from its contract.
+episodes = firecrawl.scrape(
+    alexandria={
+        "provider": "particle",
+        "capability": "podcasts/episodes/search",
+        "options": {
+            "semantic_search": "AI agents",
+            "limit": 2,
+        },
+    },
+)
+print(episodes.alexandria[0].data)
+```
+
+```js Node theme={null}
+import { Firecrawl } from 'firecrawl';
+
+const firecrawl = new Firecrawl({ apiKey: "fc-YOUR-API-KEY" });
+
+// Discover data tools alongside web results.
+const result = await firecrawl.search(
+  "podcast conversations about AI agents",
   {
-    "success": true,
-    "cdpUrl": "wss://browser.firecrawl.dev/...",
-    "liveViewUrl": "https://liveview.firecrawl.dev/...",
-    "interactiveLiveViewUrl": "https://liveview.firecrawl.dev/...",
-    "output": "The iPhone 16 Pro Max (256GB) is priced at $1,199.00.",
-    "exitCode": 0,
-    "killed": false
-  }
-  ```
-</Accordion>
+    sources: ["web", "alexandria"],
+    limit: 2,
+  },
+);
+
+// Run a tool with the inputs from its contract.
+const episodes = await firecrawl.scrape({
+  alexandria: {
+    provider: "particle",
+    capability: "podcasts/episodes/search",
+    options: {
+      semantic_search: "AI agents",
+      limit: 2,
+    },
+  },
+});
+
+console.log(episodes.alexandria[0].data);
+```
+
+```bash CLI theme={null}
+# Find tools alongside web results.
+firecrawl search "podcast conversations about AI agents" --sources web,alexandria --domain-tools --limit 2
+
+# Inspect inputs and pricing.
+firecrawl find-tools --options '{"providers":["particle"],"level":"tools","expand":["options","response"]}' --include-costs
+
+# Run the tool.
+firecrawl scrape particle/podcasts/episodes/search --options '{"keyword_search":"AI agents","limit":2}'
+```
 
 ***
 
 ## More capabilities
 
-<CardGroup cols={2}>
-  <Card title="Agent" icon="robot" href="/features/agent">
-    Autonomous web data gathering powered by AI
-  </Card>
+> [card] [Agent](https://docs.firecrawl.dev/features/agent.md)
+>
+> Autonomous web data gathering powered by AI
 
-  <Card title="Interact" icon="hand-pointer" href="/features/interact">
-    Click, fill forms, extract dynamic content
-  </Card>
+> [card] [Interact](https://docs.firecrawl.dev/features/interact.md)
+>
+> Click, fill forms, extract dynamic content
 
-  <Card title="Webhooks" icon="webhook" href="/webhooks">
-    Async event delivery
-  </Card>
+> [card] [Webhooks](https://docs.firecrawl.dev/webhooks.md)
+>
+> Async event delivery
 
-  <Card title="Browser Sandbox" icon="browser" href="/features/browser">
-    Managed browser sessions for interactive workflows
-  </Card>
+> [card] [Browser Sandbox](https://docs.firecrawl.dev/features/browser.md)
+>
+> Managed browser sessions for interactive workflows
 
-  <Card title="Map" icon="map" href="/features/map">
-    Discover all URLs on a website
-  </Card>
+> [card] [Parse](https://docs.firecrawl.dev/features/parse.md)
+>
+> Turn local PDFs, DOCX, XLSX, HTML, and more into Markdown or structured JSON
 
-  <Card title="Crawl" icon="spider-web" href="/features/crawl">
-    Recursively gather content from entire sites
-  </Card>
-</CardGroup>
+> [card] [Map](https://docs.firecrawl.dev/features/map.md)
+>
+> Discover all URLs on a website
+
+> [card] [Crawl](https://docs.firecrawl.dev/features/crawl.md)
+>
+> Recursively gather content from entire sites
 
 ***
 
 ## Resources
 
-<CardGroup cols={2}>
-  <Card title="API Reference" icon="code" href="/api-reference/v2-introduction">
-    Complete API documentation with interactive examples
-  </Card>
+> [card] [API Reference](https://docs.firecrawl.dev/api-reference/v2-introduction.md)
+>
+> Complete API documentation with interactive examples
 
-  <Card title="SDKs" icon="boxes-stacked" href="/sdks/overview">
-    Python, Node.js, CLI, and community SDKs
-  </Card>
+> [card] [SDKs](https://docs.firecrawl.dev/sdks/overview.md)
+>
+> Python, Node.js, CLI, and community SDKs
 
-  <Card title="Open Source" icon="github" href="/contributing/open-source-or-cloud">
-    Self-host Firecrawl or contribute to the project
-  </Card>
+> [card] [Open Source](https://docs.firecrawl.dev/contributing/open-source-or-cloud.md)
+>
+> Self-host Firecrawl or contribute to the project
 
-  <Card title="Integrations" icon="puzzle-piece" href="/developer-guides/llm-sdks-and-frameworks/openai">
-    LangChain, LlamaIndex, OpenAI, and more
-  </Card>
-</CardGroup>
+> [card] [Integrations](https://docs.firecrawl.dev/developer-guides/llm-sdks-and-frameworks/openai.md)
+>
+> LangChain, LlamaIndex, OpenAI, and more
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

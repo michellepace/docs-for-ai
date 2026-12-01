@@ -116,7 +116,7 @@ how fast you use your usage depends on the kind of work you give Grok Bot and
 how much effort each task takes.
 
 Your team's Cursor
-[model allowlist or blocklist](https://cursor.com/docs/enterprise/model-and-integration-management#model-access-control)
+[model allowlist or blocklist](/build/agents-window/enterprise/model-and-integration-management#model-access-control)
 does not apply to Grok Bot. Teams with a model allowlist see this notice when
 they [enable Grok Bot](/grok-bot/teams-and-enterprises#enabling-grok-bot-for-your-team).
 Only providers on the sub-processor list can process your data, and the set of
@@ -161,8 +161,7 @@ SuperGrok Heavy, or X Premium+ subscription. **Pro** includes weekly usage,
 if on-demand is enabled, billed through Cursor. Grok Bot usage is metered on
 your Cursor account, not on Grok or X, and macOS and iOS share the same usage.
 
-See [Grok Bot on The X Subscription](/x-subscription/grok-bot) and
-[Plans and billing](https://grok.com/help/grok-bot/plans). Enterprise
+See [Grok Bot on The X Subscription](/x-subscription/grok-bot). Enterprise
 customers should contact their Cursor account team.
 
 ## Which Grok plans can I link?
@@ -175,15 +174,14 @@ Grok account that holds the seat. Grok Bot usage matches the license on your
 seat: a **SuperGrok** license gets SuperGrok usage, and a **SuperGrok Heavy**
 license gets SuperGrok Heavy usage. If an admin removes your seat, Grok Bot
 access from the seat ends. On The X Subscription there's nothing to link: Grok
-Bot draws from your plan's shared weekly pool. See
-[Link SuperGrok for Grok Bot](https://grok.com/help/grok-bot/supergrok).
+Bot draws from your plan's shared weekly pool.
 
 If you see an error that the Grok account is already linked to another Cursor
 account, or you still don't have access after signing in with the right Grok
 account, [contact support](/grok-bot/troubleshooting#before-contacting-support)
 with your Cursor account email and the Grok account email.
 
-## I don't see Link Grok Account.
+## I don't see link Grok account.
 
 **Link Grok Account** is on the **Get Started with Grok Bot** page at
 [cursor.com/bot/onboarding](https://cursor.com/bot/onboarding), and on the
@@ -224,7 +222,7 @@ limit under **Additional usage credits** at
 [grok.com/dashboard/billing](https://grok.com/dashboard/billing). On a legacy
 Cursor plan, turn off on-demand or set a cap: in Grok Bot, open
 **Settings → Usage & billing → On-demand monthly limit**, or on the web go to
-[cursor.com/dashboard](https://cursor.com/dashboard) and set **Monthly Limit**
+[grok.com/dashboard](https://grok.com/dashboard) and set **Monthly Limit**
 under **Spending**. The cap does not stop a Bot in the middle of a run, so a
 running task can go a little past it. If on-demand is off, Grok Bot stops when
 weekly usage runs out and resumes when weekly usage resets.
@@ -256,7 +254,7 @@ refund path. On The X Subscription, refunds follow
 [Invoices and refunds](/x-subscription/invoices-and-refunds), and prepaid
 credit you've already spent isn't refundable. On a legacy Cursor plan,
 subscription refunds follow Cursor's
-[Refunds](https://cursor.com/help/account-and-billing/refunds) policy;
+[Refunds](/x-subscription/invoices-and-refunds) policy;
 on-demand usage Grok Bot has already consumed and mid-cycle downgrades with
 usage are not refundable. Apple or Google handles refunds for store purchases.
 SuperGrok and X Premium+ are billed by SpaceXSI or X, not Cursor; see the
@@ -278,7 +276,7 @@ link. See
 
 No. The email on a Cursor account cannot change. To use a different email, make
 a new account. See
-[Change your email address](https://cursor.com/help/account-and-billing/change-email).
+[Change your email address](/build/agents-window/help/account-and-billing/change-email).
 
 ## Can I dictate or talk to a Bot?
 
@@ -323,7 +321,7 @@ On desktop, open the account menu and choose **Switch account** or
 * Android 9 or later
 
 The iOS app also runs on iPad with iPadOS 18 or later. Get the desktop app from
-the Grok Bot page at [cursor.com/dashboard/bot](https://cursor.com/dashboard/bot).
+the Grok Bot page at [grok.com/dashboard/grok-bot](https://grok.com/dashboard/grok-bot).
 
 ## What is the difference between a skill and a routine?
 
@@ -374,7 +372,7 @@ without deleting your Cursor account.
   your account, then tap **Delete Account** and confirm. In the browser page
   that opens, sign in, type **Delete**, and confirm again.
 * **On desktop or the web:** cancel your subscription first if it is active.
-  Then go to [cursor.com/dashboard](https://cursor.com/dashboard), open
+  Then go to [grok.com/dashboard](https://grok.com/dashboard), open
   **Settings**, find **Delete Account** in **More**, choose **Delete**, and
   confirm. Desktop Grok Bot can sign you out, but it doesn't delete the
   account.

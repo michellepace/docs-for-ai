@@ -1,205 +1,205 @@
 <docs_index>
   <source>
     <title>Grok Bot</title>
-    <description>What Bots can do: teamwork, a shared cloud computer, voice, app and MCP connections, and prebuilt marketplace Bots.</description>
+    <description>Landing-page tour of what Bots can do and how several share a cloud computer and pass work between them.</description>
     <source_url>https://docs.x.ai/grok-bot/overview</source_url>
     <local_file>grok-bot-overview.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Get started</title>
-    <description>Install the app, which plans include it, SSO and Grok account sign-in, and a first task set to repeat.</description>
+    <description>Go from install to a first scheduled task, including which plans grant access, linking a Grok account, and the Privacy Mode (Legacy) sign-in blocker.</description>
     <source_url>https://docs.x.ai/grok-bot/get-started</source_url>
     <local_file>grok-bot-get-started.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Use Cases</title>
-    <description>Starter prompts for app-connected tasks, single-job Bots like sales or invoicing, and multi-Bot teams like month-end close.</description>
+    <title>Use cases</title>
+    <description>Starter prompts that grow from an assistant over connected apps, to one-job Bots for repeated tasks, to multi-Bot teams.</description>
     <source_url>https://docs.x.ai/grok-bot/use-cases</source_url>
     <local_file>grok-bot-use-cases.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>How Grok Bot Works</title>
-    <description>One request traced end to end: per-Bot vs shared memory, login lookup order, Auto Review, and why Bots aren't isolated.</description>
+    <title>How Grok Bot works</title>
+    <description>Traces one request through memory, sign-in, payment and approval; all your Bots share one computer, sign-ins and saved cards.</description>
     <source_url>https://docs.x.ai/grok-bot/how-grok-bot-works</source_url>
     <local_file>grok-bot-how-grok-bot-works.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Message and collaborate</title>
-    <description>Voice chat, disabling email and Slack drafts, group chats and Bot handoffs, stopping Bot-to-Bot messaging, shopping, hotel booking, phone calls, keyboard shortcuts.</description>
+    <description>Everyday Bot chat, from voice and reviewing drafts to group chats, Bot-to-Bot handoffs, shopping and phone calls, plus X Chat access fixes and desktop shortcuts.</description>
     <source_url>https://docs.x.ai/grok-bot/chat-and-collaboration</source_url>
     <local_file>grok-bot-chat-and-collaboration.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Files and results</title>
-    <description>Attachment size limits, moving files via Drive or email, image and video generation, pages, the Library, Cloud Agent outputs.</description>
+    <description>Get files in and reviewable work out: attachment limits, generating images and clips (and why it gets blocked), and sharing pages publicly.</description>
     <source_url>https://docs.x.ai/grok-bot/files-and-results</source_url>
     <local_file>grok-bot-files-and-results.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Use the computer and apps</title>
-    <description>Connect apps, custom MCP servers or 1Password; fix Google or Microsoft admin blocks; claim a `mail.grokbot.com` address; recover an unreachable computer.</description>
+    <description>The cloud computer all your Bots share: sign-in handoffs, what persists, connected-app limits and Google/Microsoft admin blocks, a `mail.grokbot.com` inbox, and recovering it when unreachable.</description>
     <source_url>https://docs.x.ai/grok-bot/computer-and-apps</source_url>
     <local_file>grok-bot-computer-and-apps.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Create and manage Bots</title>
-    <description>Setting a primary Bot, renaming, hiding vs deleting, sharing templates, and viewing, correcting, forgetting or importing what a Bot remembers.</description>
+    <description>Shape a Bot's job and memory through chat alone, choose a primary, share templates safely; deleting erases memory and breaks shared template links.</description>
     <source_url>https://docs.x.ai/grok-bot/bots</source_url>
     <local_file>grok-bot-bots.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Skills and routines</title>
-    <description>Save, publish or demonstrate skills; trigger routines from Slack, webhooks or email; why one didn't run; rate limits and usage.</description>
+    <description>Turn a proven task into a skill, automate it by schedule or event, and fix routines that don't run or drain usage.</description>
     <source_url>https://docs.x.ai/grok-bot/skills-routines-and-automations</source_url>
     <local_file>grok-bot-skills-routines-and-automations.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Approvals, security, and privacy</title>
-    <description>Answer approval cards and why they expire, write Ask first or Allow automatically rules, allow local-computer commands, and revoke access.</description>
+    <description>Gate risky actions with approval cards and Auto Review rules, pass secrets without exposing them, and why separate Bots aren't a security boundary.</description>
     <source_url>https://docs.x.ai/grok-bot/approvals-security-and-privacy</source_url>
     <local_file>grok-bot-approvals-security-and-privacy.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Vault and secure sign-in</title>
-    <description>CSV import, API key and Team Bot secrets, approving every payment, order cards, and why saved values look blank or deleted.</description>
+    <description>What Bots can see when signing in and paying, why saved secrets look deleted, Team Bots lacking your Vault, and saved cards charging without per-payment approval.</description>
     <source_url>https://docs.x.ai/grok-bot/vault</source_url>
     <local_file>grok-bot-vault.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Team Bots</title>
-    <description>Who can change a shared Bot, why lessons need approval, and whose apps and usage apply in shared chats.</description>
+    <description>Who can change a shared Bot, Manager-reviewed team learning, and whose apps, computer and usage each chat uses; shared connectors let anyone act as that account.</description>
     <source_url>https://docs.x.ai/grok-bot/team-bots</source_url>
     <local_file>grok-bot-team-bots.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Create and share a Team Bot</title>
-    <description>Publish and share it, connect it to Slack or Microsoft Teams, approve its learnings, and share one app account.</description>
+    <title>Create and share a team Bot</title>
+    <description>Review what teammates teach it, connect Slack or Microsoft Teams, and why sharing your login lets everyone act as you.</description>
     <source_url>https://docs.x.ai/grok-bot/create-a-team-bot</source_url>
     <local_file>grok-bot-create-a-team-bot.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Grok Bot for Mobile</title>
-    <description>Cancelling App Store or Google Play subscriptions, Siri shortcuts, and letting Bots use your phone's Calendar, Contacts or Home.</description>
+    <title>Grok Bot for mobile</title>
+    <description>Let a Bot use your phone's calendar, contacts and alarms (only while the app is open), avoid double-buying in-store subscriptions, and what's desktop-only.</description>
     <source_url>https://docs.x.ai/grok-bot/mobile</source_url>
     <local_file>grok-bot-mobile.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Use Grok Bot in Microsoft Teams</title>
-    <description>Admin approval, linking your Microsoft account, files via OneDrive, and fixing "Waiting on admin approval" or blocked custom apps.</description>
+    <description>Connect a Team Bot via two admin approvals (Microsoft doesn't notify the approver), wait out the hour-long setup, and diagnose why it's missing.</description>
     <source_url>https://docs.x.ai/grok-bot/microsoft-teams</source_url>
     <local_file>grok-bot-microsoft-teams.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Add a Bot to Your Meetings</title>
-    <description>Join Google Meet, Zoom or Teams calls by link or calendar; mute or remove the Bot; summaries, transcripts and plan availability.</description>
+    <title>Add a Bot to your meetings</title>
+    <description>Have a Bot join calls for notes, chat answers and summaries; routine-sent Bots stay silent, and muting can't be undone mid-call.</description>
     <source_url>https://docs.x.ai/grok-bot/meetings</source_url>
     <local_file>grok-bot-meetings.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>When Your Bot Takes Initiative</title>
-    <description>What the primary Bot does unprompted, like offering tasks or flagging signed-out apps, and how to mute its alerts.</description>
+    <title>When your Bot takes initiative</title>
+    <description>Which Bot offers work and flags signed-out apps unprompted, and why muting notifications doesn't stop its check-ins.</description>
     <source_url>https://docs.x.ai/grok-bot/initiative</source_url>
     <local_file>grok-bot-initiative.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Tag @bot on X</title>
-    <description>Account and region requirements (not UK, EU or Australia), what each @bot reply means, and why @bot stayed silent.</description>
+    <description>Send an X post to your main Bot, decode its replies, and why it stays silent: account-country region blocks, videos, or `@grok` tags.</description>
     <source_url>https://docs.x.ai/grok-bot/tag-on-x</source_url>
     <local_file>grok-bot-tag-on-x.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Grok Bot for teams and enterprises</title>
-    <description>Large admin reference: every dashboard control and which are Enterprise only, group overrides, Team Secrets, retention, Action Recording, recommended baseline.</description>
+    <description>Roll out to a team as an admin: what blocks enabling, which dashboard controls are Enterprise-only, why group settings only widen team policy, and a hardened baseline.</description>
     <source_url>https://docs.x.ai/grok-bot/teams-and-enterprises</source_url>
     <local_file>grok-bot-teams-and-enterprises.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Deploy Grok Bot to your organization</title>
-    <description>Push installers with MDM or `.deb`/`.rpm`, pin a version, why auto-updates can't be turned off, and the Update required screen.</description>
+    <description>Push pinned installers via MDM or Linux repos; admins can't disable desktop updates, stale builds get locked out, and MDM never reaches hosted computers.</description>
     <source_url>https://docs.x.ai/grok-bot/deployment</source_url>
     <local_file>grok-bot-deployment.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Configure identity and access</title>
-    <description>Fix "User is not assigned to this application" in Okta or Entra ID, and IdP device rules blocking the Bot's computer.</description>
+    <description>Widen Okta or Entra ID assignment on the existing Cursor app beyond engineering, and add a Linux rule so the unmanaged computer passes device-trust policies.</description>
     <source_url>https://docs.x.ai/grok-bot/identity-and-access</source_url>
     <local_file>grok-bot-identity-and-access.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Connect to private networks</title>
-    <description>Reach intranet or VPC services by installing Tailscale or Cloudflare Tunnel with Team Setup Scripts and Team Secrets.</description>
+    <description>Pick how Bot computers reach internal services; mostly installing a networking client fleet-wide via Enterprise Team Setup Scripts. Desktop routing only changes public IP.</description>
     <source_url>https://docs.x.ai/grok-bot/private-networks</source_url>
     <local_file>grok-bot-private-networks.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Configure TLS-inspecting proxies</title>
-    <description>Hosted computer setup failing behind Zscaler or other gateways: the `*.*.cursorvm.com` allowlist and TLS inspection exemptions.</description>
+    <description>Why the hosted computer won't connect behind Zscaler-like gateways though chat works: usually a missing nested `*.*.cursorvm.com` wildcard, or exemptions skipped off-network.</description>
     <source_url>https://docs.x.ai/grok-bot/proxies</source_url>
     <local_file>grok-bot-proxies.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Grok Bot security</title>
-    <description>Network policy modes, blocked sites and connector hosts, credential handling, audit logs and data residency.</description>
+    <description>Vet Bots for your organization and limit their egress, actions and data; network allowlists skip MCP servers unless `Apply to MCP servers` is on.</description>
     <source_url>https://docs.x.ai/grok-bot/security</source_url>
     <local_file>grok-bot-security.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Grok Bot security FAQ</title>
-    <description>Quick answers for security reviews: microVM isolation, egress IPs, Zscaler hangs, model restrictions, data residency, certifications.</description>
+    <description>Answers security-review questions, flagging Enterprise-only controls and gaps: blocked apps stay reachable by browser, egress IPs are shared, model allowlists don't apply.</description>
     <source_url>https://docs.x.ai/grok-bot/security-faq</source_url>
     <local_file>grok-bot-security-faq.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Settings and notifications</title>
-    <description>Where each option lives, why alerts reach desktop not phone, and routing traffic through your desktop.</description>
+    <description>Tour of every settings pane, plus why notifications land on desktop instead of phone and what admin-locked toggles mean.</description>
     <source_url>https://docs.x.ai/grok-bot/settings-and-notifications</source_url>
     <local_file>grok-bot-settings-and-notifications.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Deep links</title>
-    <description>Build `grokbot://` links that prefill a Bot's message from shortcuts or other apps, plus plugin install links.</description>
+    <description>Open a Bot chat with prefilled, unsent text or a plugin ready to add; text only fills an empty box, and custom connectors have no link.</description>
     <source_url>https://docs.x.ai/grok-bot/deep-links</source_url>
     <local_file>grok-bot-deep-links.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Troubleshooting</title>
-    <description>Sign-in loops, outages, an unreachable computer (Recover vs Reset), plugin auth failures, sites timing out, and what to send support.</description>
+    <description>Look up a symptom for its least destructive fix, including when `Recover` or `Reset` is warranted and what they lose, and what support needs.</description>
     <source_url>https://docs.x.ai/grok-bot/troubleshooting</source_url>
     <local_file>grok-bot-troubleshooting.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Frequently asked questions</title>
-    <description>Grab-bag answers: Grok app vs Grok Bot, no model picker, SuperGrok linking, usage caps, trials, refunds, account deletion.</description>
+    <description>Mostly plans and billing: why SuperGrok and Cursor usage don't add up, irreversible links, capping overage, and account deletion taking Cursor with it.</description>
     <source_url>https://docs.x.ai/grok-bot/faq</source_url>
     <local_file>grok-bot-faq.md</local_file>
-    <curated_at>2026-11-30</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

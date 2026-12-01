@@ -11,7 +11,7 @@ You can also [reorder default routes](https://clerk.com/docs/nextjs/guides/custo
 
 Before you start, it's important to understand how the `<OrganizationProfile />` can be accessed:
 
-- As a modal: When a user selects the [<OrganizationSwitcher />](https://clerk.com/docs/nextjs/reference/components/organization/organization-switcher.md) component and then selects the **Manage Organization** option, the `<OrganizationProfile />` will open as a modal by default.
+- As a modal: When a user selects the [<OrganizationSwitcher />](https://clerk.com/docs/nextjs/reference/components/organization/organization-switcher.md) component and then selects **Manage**, the `<OrganizationProfile />` will open as a modal by default.
 - As a dedicated page: You can embed the `<OrganizationProfile />` component itself in a dedicated page.
 
 This guide includes examples for both use cases. On the code examples, you can select one of the following two tabs to see the implementation for your preferred use case:
@@ -34,10 +34,10 @@ To add a custom page to the `<OrganizationProfile />` component, you will need t
 
 | Name      | Type               | Description                                                                                                                                                                                                                                    |
 | --------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children  | React.ReactElement | The content to be rendered inside the custom page.                                                                                                                                                                                             |
 | label     | string             | The name that will be displayed in the navigation sidenav for the custom page.                                                                                                                                                                 |
 | labelIcon | React.ReactElement | An icon displayed next to the label in the navigation sidenav.                                                                                                                                                                                 |
 | url       | string             | The path segment that will be used to navigate to the custom page. For example, if the <OrganizationProfile /> component is rendered at /organization, then the custom page will be accessed at /organization/{url} when using path routing. |
-| children  | React.ReactElement | The content to be rendered inside the custom page.                                                                                                                                                                                             |
 
 ### Example
 

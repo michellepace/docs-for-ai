@@ -2,7 +2,7 @@
 
 Paste one prompt into your agent and you're set up. Then pick where to go next.
 
-UI SDK is a library of behaviors, like popups, lists and typeahead, that your agent puts together into components. It works with React, Vue, Svelte, Solid and Web Components.
+UI SDK is a library of behaviors, like popups, lists and typeahead, that your agent puts together into components. It works with React, Vue, Svelte, Solid, Web Components and Angular.
 
 New here? The [Introduction](/docs/core) shows how it all works.
 
@@ -58,6 +58,16 @@ Set up ui-sdk in this Web Components project. Each component registers its tags 
 
 1. Install @ui-sdk/web and @ui-sdk/core with the project's package manager. If a release-age policy blocks the install, stop and ask me instead of changing it.
 2. Add a note to AGENTS.md, creating it if needed: before using ui-sdk, follow the ui-sdk skill if it's installed, and read node_modules/@ui-sdk/web/docs/llms.txt. To build a new component, also search node_modules/@ui-sdk/web/docs/core.md by heading, and read rendering.md next to it.
+3. If you support skills, run: npx skills@latest add vercel-labs/ui --skill ui-sdk
+```
+
+**Angular**
+
+```text prompt
+Set up ui-sdk in this Angular project. It needs Angular 21 or newer.
+
+1. Install @ui-sdk/angular and @ui-sdk/core with the project's package manager. If a release-age policy blocks the install, stop and ask me instead of changing it.
+2. Add a note to AGENTS.md, creating it if needed: before using ui-sdk, follow the ui-sdk skill if it's installed, and read node_modules/@ui-sdk/angular/docs/llms.txt. To build a new component, also search node_modules/@ui-sdk/angular/docs/core.md by heading, and read rendering.md next to it.
 3. If you support skills, run: npx skills@latest add vercel-labs/ui --skill ui-sdk
 ```
 

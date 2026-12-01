@@ -21,13 +21,70 @@ export default function Page() {
 }
 ```
 
+## Methods
+
+The methods in this section are available on instances of the [Clerk](https://clerk.com/docs/nextjs/reference/objects/clerk.md) class and are used to render and control the `<GoogleOneTap />` component.
+
+### `openGoogleOneTap()`
+
+Opens the `<GoogleOneTap />` component.
+
+```typescript
+function openGoogleOneTap(props?: GoogleOneTapProps): void
+```
+
+- See [GoogleOneTapProps](https://clerk.com/docs/nextjs/reference/components/authentication/google-one-tap.md#properties)
+
+### `closeGoogleOneTap()`
+
+Closes the `<GoogleOneTap />` component.
+
+```typescript
+function closeGoogleOneTap(): void
+```
+
+### `authenticateWithGoogleOneTap()`
+
+Authenticates user using a Google token generated from Google identity services.
+
+```typescript
+function authenticateWithGoogleOneTap(params: AuthenticateWithGoogleOneTapParams): Promise<SignInResource | SignUpResource>
+```
+
+#### `AuthenticateWithGoogleOneTapParams`
+
+| Property                                    | Type      | Description                                                                                                                                                |
+| ------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <a id="legalaccepted"></a> `legalAccepted?` | `boolean` | A boolean indicating whether the user has agreed to the [legal compliance](https://clerk.com/docs/guides/secure/legal-compliance.md?sdk=nextjs) documents. |
+| <a id="token"></a> `token`                  | `string`  | The Google credential token from the Google Identity Services response.                                                                                    |
+
+### `handleGoogleOneTapCallback()`
+
+Completes a Google One Tap redirection flow started by [authenticateWithGoogleOneTap()](https://clerk.com/docs/nextjs/reference/components/authentication/google-one-tap.md#authenticatewithgoogleonetap). Also calls [Clerk.setActive()](https://clerk.com/docs/nextjs/reference/objects/clerk.md#setactive) and performs a custom navigation if given a custom navigation function.
+
+```typescript
+function handleGoogleOneTapCallback(
+  signInOrUp: SignInResource | SignUpResource,
+  params: HandleOAuthCallbackParams,
+  customNavigate?: (to: string) => Promise<unknown>,
+): Promise<unknown>
+```
+
+#### `handleGoogleOneTapCallback()` params
+
+| Name            | Type                              | Description                                                                                                                                                          |
+| --------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| customNavigate? | (to: string) => Promise<unknown> | A function that overrides Clerk's default navigation behavior, allowing custom handling of navigation during sign-up and sign-in flows.                              |
+| params          | HandleOAuthCallbackParams         | An object containing redirect URLs. Useful if you want to set URLs specific to Google One Tap. Otherwise, consider using environment variables to set redirect URLs. |
+| signInOrUp      | SignInResource | SignUpResource  | The SignIn or SignUp object returned from authenticateWithGoogleOneTap().                                                                                            |
+
 ## Properties
 
 | Name                    | Type    | Description                                                                                                                                                                                                                                      |
 | ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | cancelOnTapOutside?     | boolean | If true, the One Tap prompt closes automatically if the user clicks outside of the prompt. Defaults to true.                                                                                                                                     |
-| itpSupport?             | boolean | If true, enables the ITP-specific UX when One Tap is rendered on ITP browsers such as Chrome on iOS, Safari, and FireFox. Defaults to true.                                                                                                      |
 | fedCmSupport?           | boolean | If true, enables Google One Tap to use the FedCM API to sign users in. See Google's docs on best practices when disabling FedCM support. Defaults to true                                                                                        |
+| itpSupport?             | boolean | If true, enables the ITP-specific UX when One Tap is rendered on ITP browsers such as Chrome on iOS, Safari, and FireFox. Defaults to true.                                                                                                      |
 | signInForceRedirectUrl? | string  | Useful if you want to redirect to a path specific to Google One Tap users. If provided, this URL will always be redirected to after the user signs in, overriding any <ClerkProvider> redirect URL props or redirect URL environment variables. |
 | signUpForceRedirectUrl? | string  | Useful if you want to redirect to a path specific to Google One Tap users. If provided, this URL will always be redirected to after the user signs up, overriding any <ClerkProvider> redirect URL props or redirect URL environment variables. |
 

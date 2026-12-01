@@ -3,24 +3,23 @@ title: Turbopack
 description: Turbopack is an incremental bundler optimized for JavaScript and TypeScript, written in Rust, and built into Next.js.
 url: "https://nextjs.org/docs/app/api-reference/turbopack"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-08-11
+lastUpdated: 2026-11-06
 prerequisites:
   - "API Reference: /docs/app/api-reference"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 Turbopack is an **incremental bundler** optimized for JavaScript and TypeScript, written in Rust, and built into **Next.js**. You can use Turbopack with both the Pages and App Router for a **much faster** local development experience.
 
 ## Why Turbopack?
 
 We built Turbopack to push the performance of Next.js, including:
 
-* **Unified Graph:** Next.js supports multiple output environments (e.g., client and server). Managing multiple compilers and stitching bundles together can be tedious. Turbopack uses a **single, unified graph** for all environments.
-* **Bundling vs Native ESM:** Some tools skip bundling in development and rely on the browser's native ESM. This works well for small apps but can slow down large apps due to excessive network requests. Turbopack **bundles** in dev, but in an optimized way to keep large apps fast.
-* **Incremental Computation:** Turbopack parallelizes work across cores and **caches** results down to the function level. Once a piece of work is done, Turbopack won’t repeat it. Results persist to disk between runs.
-* **Lazy Bundling:** Turbopack only bundles what is actually requested by the dev server. This lazy approach can reduce initial compile times and memory usage.
+- **Unified Graph:** Next.js supports multiple output environments (e.g., client and server). Managing multiple compilers and stitching bundles together can be tedious. Turbopack uses a **single, unified graph** for all environments.
+- **Bundling vs Native ESM:** Some tools skip bundling in development and rely on the browser's native ESM. This works well for small apps but can slow down large apps due to excessive network requests. Turbopack **bundles** in dev, but in an optimized way to keep large apps fast.
+- **Incremental Computation:** Turbopack parallelizes work across cores and **caches** results down to the function level. Once a piece of work is done, Turbopack won’t repeat it. Results persist to disk between runs.
+- **Lazy Bundling:** Turbopack only bundles what is actually requested by the dev server. This lazy approach can reduce initial compile times and memory usage.
 
 ## Supported platforms
 
@@ -44,7 +43,7 @@ next build --webpack
 
 Turbopack is now the **default bundler** in Next.js. No configuration is needed to use Turbopack:
 
-```json filename="package.json" highlight={3}
+```json highlight={3} title="package.json"
 {
   "scripts": {
     "dev": "next dev",
@@ -58,7 +57,7 @@ Turbopack is now the **default bundler** in Next.js. No configuration is needed 
 
 If you need to use Webpack instead of Turbopack, you can opt-in with the `--webpack` flag:
 
-```json filename="package.json"
+```json title="package.json"
 {
   "scripts": {
     "dev": "next dev --webpack",
@@ -159,7 +158,7 @@ Turbopack supports built-in environment metadata through `import.meta.env`:
 
 These values are statically analyzed, so Turbopack can remove unreachable branches:
 
-```ts filename="app/example.ts"
+```ts title="app/example.ts"
 if (import.meta.env.DEV) {
   console.log('development mode')
 }
@@ -167,12 +166,14 @@ if (import.meta.env.DEV) {
 
 You can also read the whole object, destructure it, or use static bracket access:
 
-```ts filename="app/example.ts"
+```ts title="app/example.ts"
 const { MODE, SSR } = import.meta.env
 const baseUrl = import.meta.env['BASE_URL']
 ```
 
-> **Good to know**: `import.meta.env` requires Turbopack. Custom `VITE_*` variables, Vite custom modes, `envPrefix`, and `envDir` are not supported. `BASE_URL` reflects the Next.js [`basePath`](/docs/app/api-reference/config/next-config-js/basePath) configuration and includes a trailing slash to match Vite's format.
+> **Good to know:**
+>
+> `import.meta.env` requires Turbopack. Custom `VITE_*` variables, Vite custom modes, `envPrefix`, and `envDir` are not supported. `BASE_URL` reflects the Next.js [`basePath`](/docs/app/api-reference/config/next-config-js/basePath) configuration and includes a trailing slash to match Vite's format.
 
 ## import.meta.glob
 
@@ -186,7 +187,28 @@ const modules = import.meta.glob('./dir/*.js')
 // }
 ```
 
-> **Good to know:** `import.meta.glob` requires Turbopack. It is not available when using webpack.
+> **Good to know:**
+>
+> `import.meta.glob` requires Turbopack. It is not available when using webpack.
+
+### Patterns
+
+A pattern is either relative to the importing file (`./`, `../`) or absolute from the project root (`/`):
+
+```js
+// Relative to the importing file
+const siblings = import.meta.glob('./dir/*.js')
+const parent = import.meta.glob('../docs/*.js')
+
+// Absolute from the project root
+const content = import.meta.glob('/content/*.md')
+```
+
+The keys of the result follow the pattern: relative patterns produce relative keys (`'./dir/foo.js'`, `'../docs/intro.js'`), project-root-absolute patterns produce project-root-absolute keys (`'/content/alpha.md'`).
+
+`node_modules` is matched like any other directory, so a broad pattern such as `import.meta.glob('/**/*.js')` walks your dependencies as well and can take seconds. Narrow the pattern, or exclude what you don't need with a negative pattern. The build output directory (`.next`) is never traversed.
+
+The keys are always sorted, deterministically and identically in development and production. The sort is a bytewise comparison of the key, so it is not a natural or display order — `'10-ten.js'` sorts before `'2-two.js'`, uppercase before `_` before lowercase, and files in subdirectories are interleaved with their siblings rather than grouped. Multiple patterns are merged into a single sorted object, not concatenated in pattern order.
 
 ### Lazy loading (default)
 
@@ -244,7 +266,7 @@ const modules = import.meta.glob('./*.ts', {
 
 The query is passed through to the module rules, it has no meaning on its own. Unlike Vite, Turbopack has no built-in `?raw` or `?url` handling, so match the query with a [rule](/docs/app/api-reference/config/next-config-js/turbopack#module-types) to decide how those files are loaded:
 
-```ts filename="next.config.ts"
+```ts title="next.config.ts"
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
@@ -269,6 +291,18 @@ const modules = import.meta.glob(['./dir/*.js', './other/*.js'])
 
 // Exclude specific files
 const withoutTests = import.meta.glob(['./src/**/*.js', '!**/*.test.js'])
+```
+
+### Base path
+
+Use the `base` option to resolve the patterns against a different directory. The keys of the result are then relative to `base` rather than to the importing file:
+
+```js
+const modules = import.meta.glob('**/*.md', { base: '../../content' })
+// {
+//   './alpha.md': () => import('../../content/alpha.md'),
+//   './nested/deep.md': () => import('../../content/nested/deep.md'),
+// }
 ```
 
 ### TypeScript
@@ -302,15 +336,17 @@ const eager = import.meta.glob<Mod>('./dir/*.ts', { eager: true })
 
 ### Options reference
 
-| Option          | Type                                          | Default     | Description                                                                |
-| --------------- | --------------------------------------------- | ----------- | -------------------------------------------------------------------------- |
-| `eager`         | `boolean`                                     | `false`     | Import modules synchronously instead of returning thunks.                  |
-| `import`        | `string`                                      | `undefined` | Named export to select from each matched module (e.g. `'default'`).        |
-| `query`         | `string \| Record<string, string \| boolean>` | `undefined` | Query string (or object) to append to each import.                         |
-| `base`          | `string`                                      | `undefined` | Override the base path used for resolving patterns and keying results.     |
-| `caseSensitive` | `boolean`                                     | `true`      | Match glob patterns case-sensitively. Set to `false` to ignore ASCII case. |
+| Option          | Type                                          | Default     | Description                                                                                                     |
+| --------------- | --------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
+| `eager`         | `boolean`                                     | `false`     | Import modules synchronously instead of returning thunks.                                                       |
+| `import`        | `string`                                      | `undefined` | Named export to select from each matched module (e.g. `'default'`).                                             |
+| `query`         | `string \| Record<string, string \| boolean>` | `undefined` | Query string (or object) to append to each import.                                                              |
+| `base`          | `string`                                      | `undefined` | Directory the patterns are resolved against, relative to the importing file. Result keys become relative to it. |
+| `caseSensitive` | `boolean`                                     | `true`      | Match glob patterns case-sensitively. Set to `false` to ignore ASCII case.                                      |
 
-> **Note:** The `as` option (deprecated in Vite 5) is not supported. Use `query` together with a matching rule instead, as shown in [Query strings](#query-strings). The legacy `import.meta.globEager()` API is also not supported — use `import.meta.glob('...', { eager: true })` instead.
+> **Note:**
+>
+> The `as` option (deprecated in Vite 5) is not supported. Use `query` together with a matching rule instead, as shown in [Query strings](#query-strings). The legacy `import.meta.globEager()` API is also not supported — use `import.meta.glob('...', { eager: true })` instead.
 
 ## Known gaps with webpack
 
@@ -320,15 +356,15 @@ There are a number of non-trivial behavior differences between webpack and Turbo
 
 Turbopack uses the root directory to resolve modules. Files outside of the project root are not resolved.
 
-For example, when linking dependencies outside the project root (via `npm link`, `yarn link`, `pnpm link`, etc.), those linked files will not be resolved by default. To resolve these files, you must configure the root option to the parent directory of both the project and the linked dependencies.
+For example, linked dependencies outside the project root (via `npm link`, `yarn link`, `pnpm link`, etc.) are not resolved by default. Configure [`experimental.turbopackAdditionalRoots`](/docs/app/api-reference/config/next-config-js/turbopack#additional-roots-experimental) for symlinked dependencies.
 
-You can configure the filesystem root using [turbopack.root](/docs/app/api-reference/config/next-config-js/turbopack#root-directory) option in `next.config.js`.
+Use [`turbopack.root`](/docs/app/api-reference/config/next-config-js/turbopack#root-directory) when your application directly imports files outside the detected root rather than reaching them through symlinks.
 
 ### CSS Module Ordering
 
 Turbopack will follow JS import order to order [CSS modules](/docs/app/getting-started/css#css-modules) which are not otherwise ordered. For example:
 
-```jsx filename="components/BlogPost.jsx"
+```jsx title="components/BlogPost.jsx"
 import utilStyles from './utils.module.css'
 import buttonStyles from './button.module.css'
 export default function BlogPost() {
@@ -352,19 +388,19 @@ Turbopack supports importing `node_modules` Sass files out of the box. Webpack s
 
 From:
 
-```scss filename="styles/globals.scss"
+```scss title="styles/globals.scss"
 @import '~bootstrap/dist/css/bootstrap.min.css';
 ```
 
 To:
 
-```scss filename="styles/globals.scss"
+```scss title="styles/globals.scss"
 @import 'bootstrap/dist/css/bootstrap.min.css';
 ```
 
 If you can't update the imports, you can add a `turbopack.resolveAlias` configuration to map the `~` syntax to the actual path:
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   turbopack: {
     resolveAlias: {
@@ -378,8 +414,8 @@ module.exports = {
 
 Turbopack uses [Lightning CSS](https://lightningcss.dev/) to compile CSS. Lightning CSS uses 5 digits of decimal precision for numeric CSS values, while webpack uses 10 digits. This applies to both plain CSS and Sass/SCSS output. For example, a value that evaluates to `25/17` produces:
 
-* **Webpack:** `line-height: 1.4705882353` (10 digits)
-* **Turbopack:** `line-height: 1.47059` (5 digits)
+- **Webpack:** `line-height: 1.4705882353` (10 digits)
+- **Turbopack:** `line-height: 1.47059` (5 digits)
 
 This can lead to subtle rendering differences when migrating from webpack to Turbopack, especially for properties like `line-height`, `letter-spacing`, or other calculated values where high precision matters.
 
@@ -391,25 +427,25 @@ Turbopack does not support webpack plugins. This affects third-party tools that 
 
 Some features are not yet implemented or not planned:
 
-* **Legacy CSS Modules features**
-  * Standalone `:local` and `:global` pseudo-classes (only the function variant `:global(...)` is supported).
-  * The `@value` rule (superseded by CSS variables).
-  * `:import` and `:export` ICSS rules.
-  * `composes` in `.module.css` composing a `.css` file. In webpack this would treat the `.css` file as a CSS Module, with Turbopack the `.css` file will always be global. This means that if you want to use `composes` in a CSS Module, you need to change the `.css` file to a `.module.css` file.
-  * `@import` in CSS Modules importing `.css` as a CSS Module. In webpack this would treat the `.css` file as a CSS Module, with Turbopack the `.css` file will always be global. This means that if you want to use `@import` in a CSS Module, you need to change the `.css` file to a `.module.css` file.
-* **`sassOptions.functions`**
+- **Legacy CSS Modules features**
+  - Standalone `:local` and `:global` pseudo-classes (only the function variant `:global(...)` is supported).
+  - The `@value` rule (superseded by CSS variables).
+  - `:import` and `:export` ICSS rules.
+  - `composes` in `.module.css` composing a `.css` file. In webpack this would treat the `.css` file as a CSS Module, with Turbopack the `.css` file will always be global. This means that if you want to use `composes` in a CSS Module, you need to change the `.css` file to a `.module.css` file.
+  - `@import` in CSS Modules importing `.css` as a CSS Module. In webpack this would treat the `.css` file as a CSS Module, with Turbopack the `.css` file will always be global. This means that if you want to use `@import` in a CSS Module, you need to change the `.css` file to a `.module.css` file.
+- **`sassOptions.functions`**
   Custom Sass functions defined in `sassOptions.functions` are not supported. This feature allows defining JavaScript functions that can be called from Sass code during compilation. Turbopack's Rust-based architecture cannot directly execute JavaScript functions passed through `sassOptions.functions`, unlike webpack's Node.js-based sass-loader which runs entirely in JavaScript. If you're using custom Sass functions, you'll need to use webpack instead of Turbopack.
-* **`webpack()` configuration** in `next.config.js`
+- **`webpack()` configuration** in `next.config.js`
   Turbopack replaces webpack, so `webpack()` configs are not recognized. Use the [`turbopack` config](/docs/app/api-reference/config/next-config-js/turbopack) instead.
-* **Yarn PnP**
+- **Yarn PnP**
   Not planned for Turbopack support in Next.js.
-* **`experimental.urlImports`**
+- **`experimental.urlImports`**
   Not planned for Turbopack.
-* **`experimental.esmExternals`**
+- **`experimental.esmExternals`**
   Not planned. Turbopack does not support the legacy `esmExternals` configuration in Next.js.
-* **Some Next.js Experimental Flags**
-  * `experimental.nextScriptWorkers`
-  * `experimental.fallbackNodePolyfills`
+- **Some Next.js Experimental Flags**
+  - `experimental.nextScriptWorkers`
+  - `experimental.fallbackNodePolyfills`
     We plan to implement these in the future.
 
 For a full, detailed breakdown of each feature flag and its status, see the [Turbopack API Reference](/docs/app/api-reference/config/next-config-js/turbopack).
@@ -418,37 +454,44 @@ For a full, detailed breakdown of each feature flag and its status, see the [Tur
 
 Turbopack can be configured via `next.config.js` (or `next.config.ts`) under the `turbopack` key. Configuration options include:
 
-* **`rules`**
+- **`rules`**
   Define additional [webpack loaders](/docs/app/api-reference/config/next-config-js/turbopack#configuring-webpack-loaders) for file transformations.
-* **`resolveAlias`**
+- **`resolveAlias`**
   Create manual aliases (like `resolve.alias` in webpack).
-* **`resolveExtensions`**
+- **`resolveExtensions`**
   Change or extend file extensions for module resolution.
-* **[`ignoreIssue`](/docs/app/api-reference/config/next-config-js/turbopackIgnoreIssue)**
+- **[`ignoreIssue`](/docs/app/api-reference/config/next-config-js/turbopackIgnoreIssue)**
   Suppress specific Turbopack errors and warnings from the CLI output and error overlay.
 
 Additionally, the following experimental options are available under `experimental` in `next.config.js`:
 
-| Option                                                                                                       | Description                                                                                                                                  | Default (dev) | Default (build)               |
-| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ----------------------------- |
-| [`turbopackFileSystemCacheForDev`](/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache)   | Enable filesystem cache for the dev server.                                                                                                  | `true`        | N/A                           |
-| [`turbopackFileSystemCacheForBuild`](/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache) | Enable filesystem cache for builds.                                                                                                          | N/A           | `true`1            |
-| `turbopackMinify`                                                                                            | Enable minification. Accepts a boolean, or `{ server, client, edge }` to configure each environment separately.                              | `false`       | `true`                        |
-| `turbopackSourceMaps`                                                                                        | Enable source maps.                                                                                                                          | `true`        | `productionBrowserSourceMaps` |
-| `turbopackInputSourceMaps`                                                                                   | Enable extraction of source maps from input files.                                                                                           | `true`        | `true`                        |
-| `turbopackModuleFragments`                                                                                   | Currently in active development. This splits modules into fragments and chunks only import the used fragments of the modules.                | `false`       | `false`                       |
-| `turbopackRemoveUnusedImports`                                                                               | Enable removing unused imports. Requires `turbopackRemoveUnusedExports`.                                                                     | `false`       | `true`                        |
-| `turbopackRemoveUnusedExports`                                                                               | Enable removing unused exports.                                                                                                              | `false`       | `true`                        |
-| `turbopackInferModuleSideEffects`                                                                            | Enable local analysis to infer side-effect-free modules for better tree shaking.                                                             | `true`        | `true`                        |
-| `turbopackScopeHoisting`                                                                                     | Enable scope hoisting. Always disabled in dev mode.                                                                                          | `false`       | `true`                        |
-| `turbopackClientSideNestedAsyncChunking`                                                                     | Enable nested async chunking for client-side assets.                                                                                         | `false`       | `true`                        |
-| `turbopackServerSideNestedAsyncChunking`                                                                     | Enable nested async chunking for server-side assets.                                                                                         | `false`       | `false`                       |
-| `turbopackImportTypeBytes`                                                                                   | Enable support for `with {type: "bytes"}` for ESM imports.                                                                                   | `false`       | `false`                       |
-| `turbopackUseBuiltinBabel`                                                                                   | Enable automatic Babel loader configuration when a Babel config file is present.                                                             | `true`        | `true`                        |
-| `turbopackUseBuiltinSass`                                                                                    | Enable automatic Sass loader configuration.                                                                                                  | `true`        | `true`                        |
-| `turbopackModuleIds`                                                                                         | Module ID strategy: `'named'` or `'deterministic'`.                                                                                          | `'named'`     | `'deterministic'`             |
-| [`turbopackLocalPostcssConfig`](/docs/app/api-reference/config/next-config-js/turbopackLocalPostcssConfig)   | Resolve `postcss.config.js` from the CSS file's directory first, then the project root.                                                      | `false`       | `false`                       |
-| `turbopackWorkerAssetPrefix`                                                                                 | Custom asset prefix for Web Worker URLs (entrypoint + module chunks), overriding `assetPrefix`. Mirrors webpack's `output.workerPublicPath`. | `undefined`   | `undefined`                   |
+| Option                                                                                                           | Description                                                                                                                                                                                                                      | Default (dev)      | Default (build)               |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------------------- |
+| [`turbopackFileSystemCacheForDev`](/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache)       | Enable filesystem cache for the dev server.                                                                                                                                                                                      | `true`             | N/A                           |
+| [`turbopackFileSystemCacheForBuild`](/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache)     | Enable filesystem cache for builds.                                                                                                                                                                                              | N/A                | `true`<sup>1</sup>            |
+| [`turbopackGc`](/docs/app/api-reference/config/next-config-js/turbopackGc)                                       | Remove unreachable work from memory and the persistent cache.                                                                                                                                                                    | `false`            | `false`                       |
+| [`turbopackLazyDynamicImports`](/docs/app/api-reference/config/next-config-js/turbopackLazyDynamicImports)       | Compile client-side dynamic import targets when the browser first requests them.                                                                                                                                                 | `false`            | N/A                           |
+| [`turbopackLazyDynamicImportsSSR`](/docs/app/api-reference/config/next-config-js/turbopackLazyDynamicImportsSSR) | Compile dynamic import targets when server rendering first reaches them.                                                                                                                                                         | `false`            | N/A                           |
+| [`turbopackPluginRuntimeStrategy`](/docs/app/api-reference/config/next-config-js/turbopackPluginRuntimeStrategy) | Choose whether Node.js evaluation runs in child processes or worker threads.                                                                                                                                                     | `'childProcesses'` | `'childProcesses'`            |
+| `turbopackMinify`                                                                                                | Enable minification. Accepts a boolean, or `{ server, client, edge }` to configure each environment separately.                                                                                                                  | `false`            | `true`                        |
+| `turbopackSourceMaps`                                                                                            | Enable source maps.                                                                                                                                                                                                              | `true`             | `productionBrowserSourceMaps` |
+| `turbopackInputSourceMaps`                                                                                       | Enable extraction of source maps from input files.                                                                                                                                                                               | `true`             | `true`                        |
+| `turbopackModuleFragments`                                                                                       | Currently in active development. This splits modules into fragments and chunks only import the used fragments of the modules.                                                                                                    | `false`            | `false`                       |
+| `turbopackRemoveUnusedImports`                                                                                   | Enable removing unused imports. Requires `turbopackRemoveUnusedExports`.                                                                                                                                                         | `false`            | `true`                        |
+| `turbopackRemoveUnusedExports`                                                                                   | Enable removing unused exports.                                                                                                                                                                                                  | `false`            | `true`                        |
+| `turbopackMangleExportNames`                                                                                     | Shorten the export names modules expose to each other, to reduce bundle size. A module whose export names can be observed (an escaping namespace object, a dynamic `import()`, a CommonJS `require()`) keeps its original names. | `false`            | `true`                        |
+| `turbopackMangleViaMaterializedNamespaceObject`                                                                  | Allow export mangling through a materialized namespace facade. Defaults to `true` when `turbopackMangleExportNames` is explicitly `true`.                                                                                        | `false`            | `false`                       |
+| `turbopackInferModuleSideEffects`                                                                                | Enable local analysis to infer side-effect-free modules for better tree shaking.                                                                                                                                                 | `true`             | `true`                        |
+| `turbopackScopeHoisting`                                                                                         | Enable scope hoisting. Always disabled in dev mode.                                                                                                                                                                              | `false`            | `true`                        |
+| `turbopackSharedRuntime`                                                                                         | Share the browser runtime across routes in a single `runtime.js` asset. Only applies to production builds.                                                                                                                       | N/A                | `true`                        |
+| `turbopackClientSideNestedAsyncChunking`                                                                         | Enable nested async chunking for client-side assets.                                                                                                                                                                             | `false`            | `true`                        |
+| `turbopackServerSideNestedAsyncChunking`                                                                         | Enable nested async chunking for server-side assets.                                                                                                                                                                             | `false`            | `false`                       |
+| `turbopackImportTypeBytes`                                                                                       | Enable support for `with {type: "bytes"}` for ESM imports.                                                                                                                                                                       | `false`            | `false`                       |
+| `turbopackUseBuiltinBabel`                                                                                       | Enable automatic Babel loader configuration when a Babel config file is present.                                                                                                                                                 | `true`             | `true`                        |
+| `turbopackUseBuiltinSass`                                                                                        | Enable automatic Sass loader configuration.                                                                                                                                                                                      | `true`             | `true`                        |
+| `turbopackModuleIds`                                                                                             | Module ID strategy: `'named'` or `'deterministic'`.                                                                                                                                                                              | `'named'`          | `'deterministic'`             |
+| [`turbopackLocalPostcssConfig`](/docs/app/api-reference/config/next-config-js/turbopackLocalPostcssConfig)       | Resolve `postcss.config.js` from the CSS file's directory first, then the project root.                                                                                                                                          | `false`            | `false`                       |
+| `turbopackWorkerAssetPrefix`                                                                                     | Custom asset prefix for Web Worker URLs (entrypoint + module chunks), overriding `assetPrefix`. Mirrors webpack's `output.workerPublicPath`.                                                                                     | `undefined`        | `undefined`                   |
 
 **Table notes:**
 
@@ -456,13 +499,22 @@ Additionally, the following experimental options are available under `experiment
 
 For example, to configure an alias and a custom file extension under the `turbopack` key:
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   turbopack: {
     resolveAlias: {
       underscore: 'lodash',
     },
-    resolveExtensions: ['.mdx', '.tsx', '.ts', '.jsx', '.js', '.json'],
+    resolveExtensions: [
+      '.mdx',
+      '.tsx',
+      '.ts',
+      '.jsx',
+      '.js',
+      '.mjs',
+      '.node',
+      '.json',
+    ],
   },
 }
 ```
@@ -485,14 +537,16 @@ Turbopack is a **Rust-based**, **incremental** bundler designed to make local de
 
 ## Version Changes
 
-| Version   | Changes                                                                                                            |
-| --------- | ------------------------------------------------------------------------------------------------------------------ |
-| `v16.0.0` | Turbopack becomes the default bundler for Next.js. Automatic support for Babel when a configuration file is found. |
-| `v15.5.0` | Turbopack support for `build` beta                                                                                 |
-| `v15.3.0` | Experimental support for `build`                                                                                   |
-| `v15.0.0` | Turbopack for `dev` stable                                                                                         |
+| Version   | Changes                                                                                                                                                           |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `v16.4.0` | With the [`base`](#base-path) option, `import.meta.glob` keys are relative to `base` (`'./alpha.md'`) instead of the importing file (`'../../content/alpha.md'`). |
+| `v16.0.0` | Turbopack support for `build` is stable, and Turbopack becomes the default bundler for Next.js. Automatic support for Babel when a configuration file is found.   |
+| `v15.5.0` | Turbopack support for `build` beta                                                                                                                                |
+| `v15.3.0` | Experimental support for `build`                                                                                                                                  |
+| `v15.0.0` | Turbopack for `dev` stable                                                                                                                                        |
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

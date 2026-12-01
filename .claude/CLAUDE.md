@@ -39,6 +39,8 @@ CLIs, run directly or called by the skills above:
 uv run curate-doc --help          # Fetch a doc from a URL into a collection
 uv run sync-index --help          # Re-sync a collection to its INDEX.xml
 uv run update-descriptions --help # Pipe file|description lines into INDEX.xml
+
+scripts/run-parallel.sh --help    # Write multiple descriptions with `claude -p`
 ```
 
 ## Development
@@ -74,5 +76,4 @@ uv run pytest                     # runs on pre-push
 ## Rules
 
 - Never run firecrawl tests unless asked — paid API
-- Never hand-edit `INDEX.xml` — the CLIs above write it
 - Ignore `xdocs/` unless I reference it — personal notes, often stale

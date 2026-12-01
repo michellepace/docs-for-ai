@@ -1,366 +1,366 @@
 <docs_index>
   <source>
     <title>Why Vitest</title>
-    <description>Rationale for a Vite-native runner: shares `vite.config.js` and plugins with your app, Jest-compatible API for drop-in migration, parallel workers, watch-by-default.</description>
+    <description>Motivation: tests reuse your app's Vite config and plugins instead of a separate Jest pipeline, with a Jest-compatible drop-in API.</description>
     <source_url>https://vitest.dev/guide/why</source_url>
     <local_file>guide-why.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Getting Started</title>
-    <description>Install Vitest and run a first test: Vite/Node version requirements, `.test.`/`.spec.` file naming, `bun run test` vs `bun test`, plus example projects per framework.</description>
+    <description>Install and pass a first test; notes minimum Vite/Node versions, required `.test.`/`.spec.` filenames, and why `bun test` runs the wrong runner.</description>
     <source_url>https://vitest.dev/guide</source_url>
     <local_file>guide.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Configuring Vitest</title>
-    <description>Choosing `vitest.config` versus `vite.config`, the `test` property, extending defaults with `configDefaults` or `mergeConfig`, and skipping dependency install prompts.</description>
+    <description>Set up a Vitest config file; a `vitest.config` makes `vite.config` ignored unless merged via `mergeConfig`, and Vite options belong outside `test`.</description>
     <source_url>https://vitest.dev/config</source_url>
     <local_file>config.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Features</title>
-    <description>High-level capability tour; notably why only `VITE_` env vars load, `.concurrent` tests needing local `expect`, and handling unhandled errors.</description>
+    <description>Overview tour of capabilities linking to deeper guides; gotchas include concurrent tests needing context `expect` and `.env` loading only `VITE_` vars.</description>
     <source_url>https://vitest.dev/guide/features</source_url>
     <local_file>guide-features.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Writing Tests</title>
-    <description>Test basics: `describe` grouping, default test file patterns, TypeScript without type-checking, `.only`/`.skip`/`.todo`, `test.for` parameterized cases versus `test.each`, and `globals: true` setup.</description>
+    <description>Beginner tour of structuring tests and reading failures; gotchas: TypeScript isn't type-checked, prefer `test.for` over `test.each`, tests within a file run sequentially.</description>
     <source_url>https://vitest.dev/guide/learn/writing-tests</source_url>
     <local_file>guide-learn-writing-tests.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Using Matchers</title>
-    <description>Choosing between `toBe`, `toEqual` and `toStrictEqual`, float rounding with `toBeCloseTo`, partial object matching, asymmetric matchers, why `toThrow` needs a wrapper function, and `expect.soft`.</description>
+    <description>Pick the right everyday assertion: identity vs deep vs strict equality, float rounding, partial-shape checks, and why `toThrow` needs a wrapped call.</description>
     <source_url>https://vitest.dev/guide/learn/matchers</source_url>
     <local_file>guide-learn-matchers.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Testing Asynchronous Code</title>
-    <description>Await promises or use `.resolves`/`.rejects`, wrap callbacks, guard skipped assertions with `expect.assertions`, raise the 5s timeout, and fix unhandled rejection failures.</description>
+    <description>Make tests wait on promises and callbacks, and the traps: assertions that silently never run, the 5-second timeout, and unhandled rejections failing passing runs.</description>
     <source_url>https://vitest.dev/guide/learn/async</source_url>
     <local_file>guide-learn-async.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Setup and Teardown</title>
-    <description>Beginner intro to `beforeEach`/`afterAll` hooks, `describe` scoping and nested execution order, `onTestFinished` cleanup, `test.extend` fixtures, and `setupFiles`.</description>
+    <description>Stop state leaking between tests, run costly setup once per file, understand nested hook order, and know when fixtures or setup files fit better.</description>
     <source_url>https://vitest.dev/guide/learn/setup-teardown</source_url>
     <local_file>guide-learn-setup-teardown.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Mock Functions</title>
-    <description>Beginner intro to `vi.fn`, `vi.spyOn` and `vi.mock`: stubbing return values, asserting calls, `mockClear` vs `mockReset` vs `mockRestore`, and why `.mock.calls` sees mutated arguments.</description>
+    <description>Beginner walkthrough of faking and spying on functions and modules, resetting them between tests, and why `mock.calls` shows arguments mutated after the call.</description>
     <source_url>https://vitest.dev/guide/learn/mock-functions</source_url>
     <local_file>guide-learn-mock-functions.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Snapshot Testing</title>
-    <description>Beginner intro to `toMatchSnapshot`, inline and file snapshots, updating with `vitest -u`, ignoring timestamps/IDs via property matchers, and snapshotting thrown errors.</description>
+    <description>Beginner guide: when snapshots beat targeted assertions, picking inline, `.snap` or file storage, reviewing updates, and masking timestamps or IDs.</description>
     <source_url>https://vitest.dev/guide/learn/snapshots</source_url>
     <local_file>guide-learn-snapshots.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Testing in Practice</title>
-    <description>Deciding what to test, when to mock versus use real dependencies, edge cases, reproducing bugs with failing tests, and organizing test files with `describe`.</description>
+    <description>What to assert and when to mock, reproducing bugs test-first, organizing test files, and how shared module state makes tests order-dependent.</description>
     <source_url>https://vitest.dev/guide/learn/testing-in-practice</source_url>
     <local_file>guide-learn-testing-in-practice.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Debugging Failing Tests</title>
-    <description>Beginner walkthrough of reading failure diffs and isolating a test, then fixing tests that pass alone but fail in the suite, missing `await`, leaked mocks and "document is not defined".</description>
+    <description>Beginner triage: read the failure diff, isolate the test, and fix tests failing only in the full suite or falsely passing without `await`.</description>
     <source_url>https://vitest.dev/guide/learn/debugging-tests</source_url>
     <local_file>guide-learn-debugging-tests.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Writing Tests with AI</title>
-    <description>Prompting AI agents for good tests and reviewing their output: Jest APIs like `jest.fn()` slipping in, over-mocking, leaked mocks, weak assertions, and watch mode hanging agents (use `vitest run`).</description>
+    <description>Prompt an AI with the right context, then catch weak assertions, over-mocking, Jest APIs, leaked mocks and agents hanging in watch mode.</description>
     <source_url>https://vitest.dev/guide/learn/writing-tests-with-ai</source_url>
     <local_file>guide-learn-writing-tests-with-ai.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Why Browser Mode</title>
-    <description>Real browser versus jsdom or happy-dom simulation and its false results; drawbacks: slower startup and no replacement for end-to-end runners.</description>
+    <description>Why simulated `jsdom` or `happy-dom` environments can give false test results, plus drawbacks: slower startup, not a replacement for end-to-end runners.</description>
     <source_url>https://vitest.dev/guide/browser/why</source_url>
     <local_file>guide-browser-why.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Browser Mode {#browser-mode}</title>
-    <description>Start here for Browser Mode: installing a provider, configuration, how headless and the two UIs combine, and why some spies and dialogs fail.</description>
+    <description>Set up tests in a real browser and render framework components; gotchas: `preview` provider can't run in CI or headless, `vi.spyOn` on module exports throws, how `headless`, `browser.ui`, `--ui` interact.</description>
     <source_url>https://vitest.dev/guide/browser</source_url>
     <local_file>guide-browser.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Configuring Playwright</title>
-    <description>Set up `@vitest/browser-playwright` and pass `launchOptions`, `contextOptions`, `actionTimeout` or `persistentContext`; connect to a remote or Docker Playwright server via `wsEndpoint`.</description>
+    <description>Set up the Playwright provider, connect to a remote or Docker Playwright server, and why browser state leaks between tests and files.</description>
     <source_url>https://vitest.dev/config/browser/playwright</source_url>
     <local_file>config-browser-playwright.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Configuring Preview</title>
-    <description>Set up the `@vitest/browser-preview` provider in your default browser, and its limits: no headless mode, duplicate browser instances, CDP, or real `userEvent` integration.</description>
+    <description>Watch tests run in a visible local browser; it lacks headless mode, CDP and real `userEvent` input, so automate with Playwright instead.</description>
     <source_url>https://vitest.dev/config/browser/preview</source_url>
     <local_file>config-browser-preview.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Multiple Setups</title>
-    <description>Run tests across chromium, firefox and webkit with `browser.instances`, vary `setupFiles` or `provide` per instance, and filter by `--project` name.</description>
+    <description>Run tests across several browsers or per-instance configs on one shared Vite server; reusing a browser needs a unique `name` for `--project` filtering.</description>
     <source_url>https://vitest.dev/guide/browser/multiple-setups</source_url>
     <local_file>guide-browser-multiple-setups.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Component Testing</title>
-    <description>Patterns for testing UI components in Browser Mode: mocking children and APIs with MSW, forms, error boundaries, accessibility, debugging failing selectors, using Testing Library via `page.elementLocator()`, and migrating from Jest.</description>
+    <description>Example patterns for testing components by user-facing behavior, using Testing Library for unsupported frameworks, debugging unmatched selectors, and migrating from Jest.</description>
     <source_url>https://vitest.dev/guide/browser/component-testing</source_url>
     <local_file>guide-browser-component-testing.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Visual Regression Testing</title>
-    <description>Screenshot testing with `toMatchScreenshot`: creating and updating references, reading diffs, thresholds and custom comparators, fixing flaky font or size mismatches, and consistent references via CI, Azure or Chromatic.</description>
+    <description>Screenshot tests with `toMatchScreenshot`: why references break across machines, taming flaky diffs, and generating references in CI or cloud browsers.</description>
     <source_url>https://vitest.dev/guide/browser/visual-regression-testing</source_url>
     <local_file>guide-browser-visual-regression-testing.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Trace View 5.0.0</title>
-    <description>Replay a failed browser test step by step with page snapshots in Vitest UI or HTML reports; Vitest's built-in alternative to Playwright traces.</description>
+    <description>Replay a browser test's steps against page snapshots to see why it failed, and why images, canvases, iframes or fonts come out blank or missing.</description>
     <source_url>https://vitest.dev/guide/browser/trace-view</source_url>
     <local_file>guide-browser-trace-view.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Playwright Traces</title>
-    <description>Enable the `trace` option to record trace files on failure or retry, set `tracesDir`, add `page.mark()` timeline markers, and open them with `npx playwright show-trace`.</description>
+    <description>Record per-test or failure-only traces (Playwright provider only), find them in `__traces__`, label timeline steps, and open them in Trace Viewer.</description>
     <source_url>https://vitest.dev/guide/browser/playwright-traces</source_url>
     <local_file>guide-browser-playwright-traces.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>ARIA Snapshots  4.1.4 {#aria-snapshots}</title>
-    <description>Assert accessibility trees with `toMatchAriaSnapshot()`: the YAML-like format, regex patterns surviving `--update`, doubled backslash escaping, and `/children` partial or exact matching.</description>
+    <description>Catch accessibility regressions by snapshotting an element's accessibility tree; extra children pass by default, and hand-edited regex survives `--update` but needs doubled backslashes.</description>
     <source_url>https://vitest.dev/guide/browser/aria-snapshots</source_url>
     <local_file>guide-browser-aria-snapshots.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Test Context</title>
-    <description>Built-in context (`expect`, `skip`, `signal`, `bench`) and custom fixtures via `test.extend`: `onCleanup` teardown, worker/file scopes, `test.override`, and fixture-aware `test.beforeAll`.</description>
+    <description>Share setup across tests with `test.extend` fixtures: cleanup, test/file/worker scopes, per-suite overrides, why global `beforeAll` can't see them; plus built-in helpers like concurrent-safe `expect`.</description>
     <source_url>https://vitest.dev/guide/test-context</source_url>
     <local_file>guide-test-context.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Test Run Lifecycle</title>
-    <description>Execution order of `globalSetup`, setup files, workers and hooks (incl. nested `aroundEach`/`beforeEach`), which run in main process vs worker, and watch-mode reruns.</description>
+    <description>When and in which process each phase runs, the exact hook order in nested suites, and why tests can't see `globalSetup` variables.</description>
     <source_url>https://vitest.dev/guide/lifecycle</source_url>
     <local_file>guide-lifecycle.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Snapshot</title>
-    <description>Inline and `toMatchFileSnapshot` snapshots, updating with `-u`, why CI fails on obsolete snapshots, custom serializers, matchers and domain adapters, and Jest output differences.</description>
+    <description>Record and update snapshots, why CI fails on missing or obsolete ones, write custom serializers or semantic-comparison matchers, and Jest migration differences.</description>
     <source_url>https://vitest.dev/guide/snapshot</source_url>
     <local_file>guide-snapshot.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Test Tags 4.1.0 {#test-tags}</title>
-    <description>Label tests to share `timeout`/`retry` options and run subsets with `--tags-filter` expressions; covers `@module-tag`, priority conflicts, `strictTags` errors and `TestRunner.matchesTags`.</description>
+    <description>Give cross-cutting test categories shared timeout/retry options and select runs with boolean `--tags-filter` expressions; covers conflicting-option priority and the file-wide `@module-tag` gotcha.</description>
     <source_url>https://vitest.dev/guide/test-tags</source_url>
     <local_file>guide-test-tags.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Test Annotations</title>
-    <description>Attach messages and file attachments to tests with `annotate`, and why annotations only appear on failure in the default reporter versus `verbose`, `junit`, `github-actions` and `tap`.</description>
+    <description>Attach messages or files to a test with `annotate` and see how each reporter displays them; `default` shows them only on failure, `junit` and `tap` drop files.</description>
     <source_url>https://vitest.dev/guide/test-annotations</source_url>
     <local_file>guide-test-annotations.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Extending Matchers</title>
-    <description>Write custom matchers with `expect.extend`, type them via the `Matchers` interface, handle async matchers, and use `this` helpers like `isNot`, `equals` and `utils`.</description>
+    <description>Write and type a custom `expect.extend` matcher using its `this` context, including async matchers, `Map`/`Set`-aware equality and `this.task` in concurrent tests.</description>
     <source_url>https://vitest.dev/guide/extending-matchers</source_url>
     <local_file>guide-extending-matchers.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Testing Types</title>
-    <description>Write `*.test-d.ts` type tests with `expectTypeOf` or `assertType`, enable `--typecheck`, decode cryptic mismatch errors, and catch false-passing `@ts-expect-error` typos.</description>
+    <description>`*.test-d.ts` files run under `--typecheck` but are only compiled, so dynamic test names aren't evaluated; decoding cryptic `expectTypeOf` errors and `@ts-expect-error` false positives.</description>
     <source_url>https://vitest.dev/guide/testing-types</source_url>
     <local_file>guide-testing-types.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Benchmarking</title>
-    <description>Write `bench` fixture benchmarks, run via `vitest bench`, compare with `bench.compare()`, assert `toBeFasterThan`, store baselines, and avoid misleading results.</description>
+    <description>Benchmark with the `bench` fixture (only in `*.bench.ts` files), assert one is faster, replay stored baselines, and avoid misleading results from dead-code elimination or module-runner getters.</description>
     <source_url>https://vitest.dev/guide/benchmarking</source_url>
     <local_file>guide-benchmarking.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>In-Source Testing</title>
-    <description>Write tests inside source files via `import.meta.vitest` and `includeSource` to reach private state; strip them from production builds with `define` (Vite, Rollup, webpack) and add `vitest/importMeta` types.</description>
+    <description>Put tests inside the source file to reach unexported internals, and strip them from production bundles by defining `import.meta.vitest` as `undefined`.</description>
     <source_url>https://vitest.dev/guide/in-source</source_url>
     <local_file>guide-in-source.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Command Line Interface</title>
-    <description>Large reference of every command and flag with defaults; look up an exact option here, or how to rerun only failed or changed tests.</description>
+    <description>Large reference to search: every flag with its config key and default, plus subcommands like `doctor` and `related`; `file:line` filters need full filenames and lint-staged needs `--run`.</description>
     <source_url>https://vitest.dev/guide/cli</source_url>
     <local_file>guide-cli.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Test Filtering</title>
-    <description>Run one file, test name (`-t`), line number or tag; `.only`, `.skip`, `.todo`, why `.only` fails CI, and why filtered runs stay slow.</description>
+    <description>Run only the tests you're working on via CLI or in-file markers; why filters still run every file unless given a path, and `.only` failing CI.</description>
     <source_url>https://vitest.dev/guide/filtering</source_url>
     <local_file>guide-filtering.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Test Projects</title>
-    <description>Run monorepo or multi-config setups (formerly `workspace`) in one process: glob patterns, inline configs, `extends` inheritance, unsupported project options, `--project` filtering, nested projects and `DEBUG=vitest:projects`.</description>
+    <description>Run monorepo packages or differing configs in one process (formerly `workspace`), including which root options each project inherits and which stay root-only.</description>
     <source_url>https://vitest.dev/guide/projects</source_url>
     <local_file>guide-projects.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Test Environment</title>
-    <description>Choosing `node`, `jsdom`, `happy-dom` or `edge-runtime`, per-file `@vitest-environment` comments, fixing `unknown extension .css` errors, and writing custom environments.</description>
+    <description>Simulate a browser or edge runtime project-wide or per file via `// @vitest-environment`, fix dependency `unknown extension .css` errors, and build custom environments; Browser Mode isn't one.</description>
     <source_url>https://vitest.dev/guide/environment</source_url>
     <local_file>guide-environment.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Reporters</title>
-    <description>Choose and combine output formats without losing defaults (`configDefaults.reporters`), set `outputFile`, customise JUnit names, GitHub Actions job summaries, merge sharded `blob` reports, debug hanging processes.</description>
+    <description>Choose and combine terminal, file and CI test output; setting `reporters` replaces the auto-selected defaults. Also where reports are written, JUnit naming and merging sharded runs.</description>
     <source_url>https://vitest.dev/guide/reporters</source_url>
     <local_file>guide-reporters.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Vitest UI</title>
-    <description>Run `--ui` live or a static `html` reporter for CI and `singleFile` sharing; module graph shows slow imports and transformed code.</description>
+    <description>Browse results live with `--ui` or as a read-only `html` report shared from CI, and find slow imports in the module graph; `html` drops terminal output.</description>
     <source_url>https://vitest.dev/guide/ui</source_url>
     <local_file>guide-ui.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>IDE Integrations</title>
-    <description>Links to the official VS Code extension, built-in JetBrains support (WebStorm, IntelliJ, PhpStorm), and the paid Wallaby.js run-as-you-type plugin.</description>
+    <description>Links only, no setup steps: the official VS Code extension, JetBrains' built-in support, and paid Wallaby.js for as-you-type inline results.</description>
     <source_url>https://vitest.dev/guide/ide</source_url>
     <local_file>guide-ide.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Coverage</title>
-    <description>Choosing between the v8 and istanbul providers, getting untested files into the report, ignore comments that survive TypeScript, and writing custom reporters or providers.</description>
+    <description>Choose `v8` or `istanbul`, report files no test imports, and keep ignore hints from being stripped in TypeScript with `@preserve`.</description>
     <source_url>https://vitest.dev/guide/coverage</source_url>
     <local_file>guide-coverage.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Database Transaction per Test</title>
-    <description>Roll back each test's DB writes via `aroundEach` and a file-scoped `db` fixture; share one connection per worker with `isolate: false`.</description>
+    <description>Give each test a clean database without truncating tables, then share one connection per worker with `isolate: false`, which risks leaking module state across files.</description>
     <source_url>https://vitest.dev/guide/recipes/db-transaction</source_url>
     <local_file>guide-recipes-db-transaction.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Cancellable Test Resources</title>
-    <description>Stop hung tests on `timeout`, `--bail` or Ctrl+C by passing the test context `signal` to `fetch`, child processes, timers and polling helpers.</description>
+    <description>Stop fetches, child processes and polling loops outliving a cancelled test (timeout, `--bail`, Ctrl+C) by forwarding the context's `signal` into them and your helpers.</description>
     <source_url>https://vitest.dev/guide/recipes/cancellable</source_url>
     <local_file>guide-recipes-cancellable.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Waiting for Async Conditions</title>
-    <description>Choose between `expect.poll`, `vi.waitFor` and `vi.waitUntil` to replace flaky `setTimeout` sleeps: retry semantics, `timeout`/`interval` defaults, fake timers.</description>
+    <description>Replace flaky `setTimeout` sleeps by polling until an assertion passes, a call stops throwing or a value turns truthy, including which matchers can't be polled.</description>
     <source_url>https://vitest.dev/guide/recipes/wait-for</source_url>
     <local_file>guide-recipes-wait-for.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Type Narrowing in Tests</title>
-    <description>Replace `as` casts and `!` with `expect.assert` on possibly-undefined values; why `toBeTruthy`/`toBeDefined` don't narrow types, plus `typeof`/`instanceof` narrowing.</description>
+    <description>Fail on a missing value and narrow its type in one `expect.assert` call instead of `!` or `as`, and why `toBeTruthy` doesn't narrow.</description>
     <source_url>https://vitest.dev/guide/recipes/type-narrowing</source_url>
     <local_file>guide-recipes-type-narrowing.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Custom Assertion Helpers</title>
-    <description>Make failures in reusable helpers that call `expect` point at the test's call site, not the helper's internals, using `vi.defineHelper`.</description>
+    <description>Wrap a reusable `expect` helper in `vi.defineHelper` so failures point at the calling test line instead of inside the helper.</description>
     <source_url>https://vitest.dev/guide/recipes/custom-assertions</source_url>
     <local_file>guide-recipes-custom-assertions.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Watching Non-Imported Files</title>
-    <description>Why watch mode misses edits to templates, fixtures or files read via `fs`; map them to tests with `watchTriggerPatterns` instead of `forceRerunTriggers`.</description>
+    <description>Map changes to templates or fixtures read without `import` onto the tests to rerun in watch mode, instead of rerunning everything.</description>
     <source_url>https://vitest.dev/guide/recipes/watch-templates</source_url>
     <local_file>guide-recipes-watch-templates.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Domain Locators</title>
-    <description>Add custom browser locator methods with `locators.extend` when `getByRole` can't express a query: Playwright selector strings, chained/filtered locators, interaction helpers, and `LocatorSelectors` type augmentation.</description>
+    <description>Wrap app-specific queries that ARIA can't express as `locators.extend` methods that keep auto-retry, guard interaction helpers against `page`, and type them.</description>
     <source_url>https://vitest.dev/guide/recipes/browser-locators</source_url>
     <local_file>guide-recipes-browser-locators.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Schema-Driven Assertions</title>
-    <description>Reuse Zod, Valibot or ArkType schemas in tests via `expect.schemaMatching`, e.g. checking mock call arguments or generated UUIDs and timestamps.</description>
+    <description>Use `expect.schemaMatching` to check values and mock-call arguments against existing Zod, Valibot or ArkType schemas, validating generated UUIDs or timestamps by format.</description>
     <source_url>https://vitest.dev/guide/recipes/schema-matching</source_url>
     <local_file>guide-recipes-schema-matching.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Auto-Cleanup with `using`</title>
-    <description>Auto-restore `vi.spyOn`, `vi.fn` and `vi.doMock` at block exit without `afterEach`, mock for part of a test only, TypeScript/Node version requirements, and the `onTestFinished` fallback.</description>
+    <description>Restore spies and mocks automatically when a block exits, even mid-test; needs Node 24+ or TypeScript 5.2+, else fall back to `onTestFinished`.</description>
     <source_url>https://vitest.dev/guide/recipes/explicit-resources</source_url>
     <local_file>guide-recipes-explicit-resources.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Conditional Mocking with `vi.when`</title>
-    <description>Return different values per argument with `calledWith` and `thenResolve`/`thenThrowOnce`, including action and matcher ordering, `onUnmatched`, and `toHaveBeenExhausted`.</description>
+    <description>Give a mock different results per argument, decide what unmatched calls do, and avoid traps: stacked actions run last-in-first-out, and broad matchers absorb later specific ones.</description>
     <source_url>https://vitest.dev/guide/recipes/conditional-mocking</source_url>
     <local_file>guide-recipes-conditional-mocking.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Per-File Isolation Settings</title>
-    <description>Speed up unit tests with `isolate: false` via `projects` while keeping integration tests isolated; which files are unsafe to deisolate and checking with `--shuffle`.</description>
+    <description>Speed up pure unit tests by disabling `isolate` in their own project, spot files unsafe to share state, and catch leaks with `--shuffle`.</description>
     <source_url>https://vitest.dev/guide/recipes/disable-isolation</source_url>
     <local_file>guide-recipes-disable-isolation.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Comparisons with Other Test Runners</title>
-    <description>Whether to choose Vitest over Jest, Mocha or uvu, and how it pairs with Playwright, Cypress or WebdriverIO for E2E and real-browser tests.</description>
+    <description>Whether Vitest replaces a runner like Jest or Mocha or pairs with a real-browser one for E2E, as `jsdom` lacks layout and some browser APIs.</description>
     <source_url>https://vitest.dev/guide/comparisons</source_url>
     <local_file>guide-comparisons.md</local_file>
-    <curated_at>2026-11-06</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

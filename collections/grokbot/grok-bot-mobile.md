@@ -1,6 +1,6 @@
 #### Use Grok Bot
 
-# Grok Bot for Mobile
+# Grok Bot for mobile
 
 Use Grok Bot on iPhone or Android to start work, answer questions, approve
 steps, and review results away from your desk.
@@ -17,7 +17,7 @@ the app is closed.
   plan and Cursor Teams include Grok Bot, and you can also link an individual
   SuperGrok, SuperGrok Plus, SuperGrok Heavy, or X Premium+ subscription. See
   [Grok Bot on The X Subscription](/x-subscription/grok-bot) and
-  [Plans and billing](https://grok.com/help/grok-bot/plans).
+  [How much does Grok Bot cost?](/grok-bot/faq#how-much-does-grok-bot-cost).
 * Internet connection
 
 The iOS app also runs on iPad (iPadOS 18 or later).
@@ -95,7 +95,7 @@ mobile app:
 
 Only monthly individual plans are available through the mobile app. For yearly
 billing, Teams, or Enterprise plans, subscribe on
-[cursor.com](https://cursor.com/dashboard/billing). If you subscribed in the
+[grok.com](https://grok.com/dashboard/billing). If you subscribed in the
 app and want on-demand usage, enable it on the web.
 
 ### Manage or cancel a phone subscription
@@ -173,7 +173,7 @@ header. See
 When a Bot prepares an email or [Slack](https://x.ai/bot/plugin/674) message, the conversation can show a
 draft you can edit. Choose **Send** or **Discard**.
 
-## Use Siri, Shortcuts, and Live Activities on iPhone
+## Use Siri, shortcuts, and live activities on iPhone
 
 Grok Bot adds shortcuts you can run from Siri, Spotlight, or the Shortcuts app:
 **List Bots**, **Send Message**, **Start Dictation**, and **Start Voice Chat**.
@@ -346,7 +346,7 @@ Use search from the home screen to find results across **Messages**, **Bots**,
 **Group Chats**, **Files**, and **Routines**, or **All** at once. Conversation
 actions provide quick access to common controls such as pin and hide.
 
-## Pages and the Library
+## Pages and the library
 
 Tap a page's card in a conversation to open it. To change who can view a page
 you own, tap the share button at the top of the open page; see

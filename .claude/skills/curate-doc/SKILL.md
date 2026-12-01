@@ -19,22 +19,15 @@ Existing collections: !`printf '<existing_collections>\n'; find ~/.claude/docs-f
 
 ## Step 1. Validate user input
 
-User input:
-
-- collection: `$collection`
-- source URL: `$source_url`
-
-Weigh `$collection` and `$source_url` against the existing collections. Spot what the user likely got wrong and steer them to what they *intended*. Suggest what makes sense in a few words, make it quick and easy to read. Await confirmation.
-
-If something's off:
+Weigh collection `$collection` and URL `$source_url` against the existing collections. If something looks off, steer the user to what they likely *intended* and await confirmation:
 
 ```markdown
-## 🤔 {short and easy to scan}
+## 🤔 {the problem, short}
 
-{Just enough info to help the user confirm a recommendation}
+{just enough to confirm your recommendation}
 ```
 
-Otherwise if the input is sane, print a success message and move on:
+Otherwise move on:
 
 ```markdown
 ## 🙂 Super! Curating Shiny doc to collections/shiny/ collection...
@@ -50,16 +43,9 @@ Errors print actionable info. Propose fixes but await user approval; proceed ONL
 
 ## Step 3. Write the description
 
-Run this step only if `description:` says `PLACEHOLDER (pending)`; otherwise go to Step 4.
+Skip to Step 4 unless `description:` says `PLACEHOLDER (pending)`.
 
-Two reads feed the write:
-
-1. `~/.claude/docs-for-ai/.claude/skills/curate-doc/description-rules.md` — the rules to follow.
-2. The **full** curated doc (however large) — what you're describing.
-
-The report's `title:` line is the `<title>` your description must complement.
-
-Then pipe the description straight in — the quoted `<<'EOF'` keeps apostrophes and backticks shell-safe:
+Read `~/.claude/docs-for-ai/.claude/skills/curate-doc/description-rules.md` and the **whole** curated doc. Write a description to sit beside the report's `title:`, then pipe it in:
 
 ```shell
 uv run --directory ~/.claude/docs-for-ai update-descriptions "collections/$collection" <<'EOF'
@@ -69,9 +55,7 @@ EOF
 
 ## Step 4. Report success
 
-Report completion in this format, filling each slot from the scripts' output:
-
-<report_format>
+Use this format, filling each slot from the scripts' output:
 
 ```markdown
 ## ✨ Curation Success!
@@ -85,5 +69,3 @@ Report completion in this format, filling each slot from the scripts' output:
 
 "*<description, if written>*"
 ```
-
-</report_format>

@@ -3,22 +3,23 @@ title: Server and Client Components
 description: Learn how you can use React Server and Client Components to render parts of your application on the server or the client.
 url: "https://nextjs.org/docs/app/getting-started/server-and-client-components"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-08-11
+lastUpdated: 2026-10-05
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
-  - app/api-reference/directives/use-client
-  - app/guides/server-and-client-boundary
+  - /docs/app/api-reference/directives/use-client
+  - /docs/app/guides/server-and-client-boundary
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 By default, layouts and pages are [Server Components](https://react.dev/reference/rsc/server-components), which lets you fetch data and render parts of your UI on the server, optionally cache the result, and stream it to the client. When you need interactivity or browser APIs, you can use [Client Components](https://react.dev/reference/rsc/use-client) to layer in functionality.
 
 This page explains how Server and Client Components work in Next.js and when to use them, with examples of how to compose them together in your application.
 
-> **Good to know:** For an explanation of where each component type runs and how the boundary works, see [The Server and Client Boundary](/docs/app/guides/server-and-client-boundary).
+> **Good to know:**
+>
+> For an explanation of where each component type runs and how the boundary works, see [The Server and Client Boundary](/docs/app/guides/server-and-client-boundary).
 
 ## When to use Server and Client Components?
 
@@ -26,21 +27,23 @@ The client and server environments have different capabilities. Server and Clien
 
 Use **Client Components** when you need:
 
-* [State](https://react.dev/learn/managing-state) and [event handlers](https://react.dev/learn/responding-to-events). E.g. `onClick`, `onChange`.
-* [Lifecycle logic](https://react.dev/learn/lifecycle-of-reactive-effects). E.g. `useEffect`.
-* Browser-only APIs. E.g. `localStorage`, `window`, `Navigator.geolocation`, etc.
-* [Custom hooks](https://react.dev/learn/reusing-logic-with-custom-hooks).
+- [State](https://react.dev/learn/managing-state) and [event handlers](https://react.dev/learn/responding-to-events). E.g. `onClick`, `onChange`.
+- [Lifecycle logic](https://react.dev/learn/lifecycle-of-reactive-effects). E.g. `useEffect`.
+- Browser-only APIs. E.g. `localStorage`, `window`, `navigator.geolocation`, etc.
+- [Custom hooks](https://react.dev/learn/reusing-logic-with-custom-hooks).
 
 Use **Server Components** when you need:
 
-* Fetch data from databases or APIs close to the source.
-* Use API keys, tokens, and other secrets without exposing them to the client.
-* Reduce the amount of JavaScript sent to the browser.
-* Improve the [First Contentful Paint (FCP)](https://web.dev/fcp/), and stream content progressively to the client.
+- Fetch data from databases or APIs close to the source.
+- Use API keys, tokens, and other secrets without exposing them to the client.
+- Reduce the amount of JavaScript sent to the browser.
+- Improve the [First Contentful Paint (FCP)](https://web.dev/fcp/), and stream content progressively to the client.
 
 For example, the `<Page>` component is a Server Component that fetches data about a post, and passes it as props to the `<LikeButton>` which handles client-side interactivity.
 
-```tsx filename="app/[id]/page.tsx" highlight={1,17} switcher
+**TypeScript**
+
+```tsx highlight={1,17} title="app/[id]/page.tsx" 
 import LikeButton from '@/app/ui/like-button'
 import { getPost } from '@/lib/data'
 
@@ -64,12 +67,25 @@ export default async function Page({
 }
 ```
 
-```jsx filename="app/[id]/page.js" highlight={1,12} switcher
+```tsx highlight={1} title="app/ui/like-button.tsx" 
+'use client'
+
+import { useState } from 'react'
+
+export default function LikeButton({ likes }: { likes: number }) {
+  // ...
+}
+```
+
+**JavaScript**
+
+```jsx highlight={1,13} title="app/[id]/page.js" 
 import LikeButton from '@/app/ui/like-button'
 import { getPost } from '@/lib/data'
 
 export default async function Page({ params }) {
-  const post = await getPost(params.id)
+  const { id } = await params
+  const post = await getPost(id)
 
   return (
     <div>
@@ -83,17 +99,7 @@ export default async function Page({ params }) {
 }
 ```
 
-```tsx filename="app/ui/like-button.tsx" highlight={1} switcher
-'use client'
-
-import { useState } from 'react'
-
-export default function LikeButton({ likes }: { likes: number }) {
-  // ...
-}
-```
-
-```jsx filename="app/ui/like-button.js" highlight={1} switcher
+```jsx highlight={1} title="app/ui/like-button.js" 
 'use client'
 
 import { useState } from 'react'
@@ -109,16 +115,16 @@ export default function LikeButton({ likes }) {
 
 On the server, Next.js uses React's APIs to orchestrate rendering. The rendering work is split into chunks, by individual route segments ([layouts and pages](/docs/app/getting-started/layouts-and-pages)), including [parallel route slots](/docs/app/api-reference/file-conventions/parallel-routes) whether or not they are displayed:
 
-* **Server Components** are rendered into a special data format called the React Server Component Payload (RSC Payload).
-* **Client Components** and the RSC Payload are used to [prerender](/docs/app/glossary#prerendering) HTML.
+- **Server Components** are rendered into a special data format called the React Server Component Payload (RSC Payload).
+- **Client Components** and the RSC Payload are used to [prerender](/docs/app/glossary#prerendering) HTML.
 
 > **What is the React Server Component Payload (RSC)?**
 >
 > The RSC Payload is a compact, serialized representation of the rendered React Server Components tree. It's used by React on the client to update the browser's DOM. The RSC Payload contains:
 >
-> * The rendered result of Server Components
-> * Placeholders for where Client Components should be rendered and references to their JavaScript files
-> * Any props passed from a Server Component to a Client Component
+> - The rendered result of Server Components
+> - Placeholders for where Client Components should be rendered and references to their JavaScript files
+> - Any props passed from a Server Component to a Client Component
 
 ### On the client (first load)
 
@@ -136,16 +142,18 @@ Then, on the client:
 
 On subsequent navigations:
 
-* The **RSC Payload** is prefetched and cached for instant navigation.
-* **Client Components** are rendered entirely on the client, without the server-rendered HTML.
+- The **RSC Payload** is prefetched and cached for instant navigation.
+- **Client Components** are rendered entirely on the client, without the server-rendered HTML.
 
 ## Examples
 
 ### Using Client Components
 
-You can create a Client Component by adding the [`"use client"`](https://react.dev/reference/react/use-client) directive at the top of the file, above your imports.
+You can create a Client Component by adding the [`"use client"`](https://react.dev/reference/rsc/use-client) directive at the top of the file, above your imports.
 
-```tsx filename="app/ui/counter.tsx" highlight={1} switcher
+**TypeScript**
+
+```tsx highlight={1} title="app/ui/counter.tsx" 
 'use client'
 
 import { useState } from 'react'
@@ -162,7 +170,9 @@ export default function Counter() {
 }
 ```
 
-```jsx filename="app/ui/counter.js" highlight={1} switcher
+**JavaScript**
+
+```jsx highlight={1} title="app/ui/counter.js" 
 'use client'
 
 import { useState } from 'react'
@@ -189,11 +199,13 @@ See [Interleaving Server and Client Components](/docs/app/getting-started/server
 
 ### Reducing JS bundle size
 
-To reduce the size of your client JavaScript bundles, add `'use client'` to specific interactive components instead of marking large parts of your UI as Client Components.
+To reduce the size of your client JavaScript bundles, add `'use client'` at the top of the files that define your interactive components instead of marking large parts of your UI as Client Components.
 
 For example, the `<Layout>` component contains mostly static elements like a logo and navigation links, but includes an interactive search bar. `<Search />` needs to be a Client Component, while the rest of the layout can stay a Server Component.
 
-```tsx filename="app/layout.tsx" highlight={12} switcher
+**TypeScript**
+
+```tsx highlight={12} title="app/layout.tsx" 
 // Client Component
 import Search from './search'
 // Server Component
@@ -213,7 +225,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-```jsx filename="app/layout.js" highlight={12} switcher
+```tsx highlight={1} title="app/ui/search.tsx" 
+'use client'
+
+export default function Search() {
+  // ...
+}
+```
+
+**JavaScript**
+
+```jsx highlight={12} title="app/layout.js" 
 // Client Component
 import Search from './search'
 // Server Component
@@ -233,15 +255,7 @@ export default function Layout({ children }) {
 }
 ```
 
-```tsx filename="app/ui/search.tsx" highlight={1} switcher
-'use client'
-
-export default function Search() {
-  // ...
-}
-```
-
-```jsx filename="app/ui/search.js" highlight={1} switcher
+```jsx highlight={1} title="app/ui/search.js" 
 'use client'
 
 export default function Search() {
@@ -253,7 +267,9 @@ export default function Search() {
 
 You can pass data from Server Components to Client Components using props.
 
-```tsx filename="app/[id]/page.tsx" highlight={1,12} switcher
+**TypeScript**
+
+```tsx highlight={1,12} title="app/[id]/page.tsx" 
 import LikeButton from '@/app/ui/like-button'
 import { getPost } from '@/lib/data'
 
@@ -269,18 +285,7 @@ export default async function Page({
 }
 ```
 
-```jsx filename="app/[id]/page.js" highlight={1,7} switcher
-import LikeButton from '@/app/ui/like-button'
-import { getPost } from '@/lib/data'
-
-export default async function Page({ params }) {
-  const post = await getPost(params.id)
-
-  return <LikeButton likes={post.likes} />
-}
-```
-
-```tsx filename="app/ui/like-button.tsx" highlight={1} switcher
+```tsx highlight={1} title="app/ui/like-button.tsx" 
 'use client'
 
 export default function LikeButton({ likes }: { likes: number }) {
@@ -288,7 +293,21 @@ export default function LikeButton({ likes }: { likes: number }) {
 }
 ```
 
-```jsx filename="app/ui/like-button.js" highlight={1} switcher
+**JavaScript**
+
+```jsx highlight={1,8} title="app/[id]/page.js" 
+import LikeButton from '@/app/ui/like-button'
+import { getPost } from '@/lib/data'
+
+export default async function Page({ params }) {
+  const { id } = await params
+  const post = await getPost(id)
+
+  return <LikeButton likes={post.likes} />
+}
+```
+
+```jsx highlight={1} title="app/ui/like-button.js" 
 'use client'
 
 export default function LikeButton({ likes }) {
@@ -298,7 +317,9 @@ export default function LikeButton({ likes }) {
 
 Alternatively, you can stream data from a Server Component to a Client Component with the [`use` API](https://react.dev/reference/react/use). See an [example](/docs/app/getting-started/fetching-data#streaming-data-with-the-use-api).
 
-> **Good to know**: Props passed to Client Components need to be [serializable](https://react.dev/reference/react/use-server#serializable-parameters-and-return-values) by React.
+> **Good to know:**
+>
+> Props passed to Client Components need to be [serializable](https://react.dev/reference/react/use-server#serializable-parameters-and-return-values) by React.
 
 ### Interleaving Server and Client Components
 
@@ -306,7 +327,9 @@ You can pass Server Components as a prop to a Client Component. This allows you 
 
 A common pattern is to use `children` to create a *slot* in a `<ClientComponent>`. For example, a `<Cart>` component that fetches data on the server, inside a `<Modal>` component that uses client state to toggle visibility.
 
-```tsx filename="app/ui/modal.tsx" switcher
+**TypeScript**
+
+```tsx title="app/ui/modal.tsx" 
 'use client'
 
 export default function Modal({ children }: { children: React.ReactNode }) {
@@ -314,7 +337,9 @@ export default function Modal({ children }: { children: React.ReactNode }) {
 }
 ```
 
-```jsx filename="app/ui/modal.js" switcher
+**JavaScript**
+
+```jsx title="app/ui/modal.js" 
 'use client'
 
 export default function Modal({ children }) {
@@ -324,7 +349,9 @@ export default function Modal({ children }) {
 
 Then, in a parent Server Component (e.g.`<Page>`), you can pass a `<Cart>` as the child of the `<Modal>`:
 
-```tsx filename="app/page.tsx"  highlight={7} switcher
+**TypeScript**
+
+```tsx highlight={7} title="app/page.tsx" 
 import Modal from './ui/modal'
 import Cart from './ui/cart'
 
@@ -337,7 +364,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" highlight={7} switcher
+**JavaScript**
+
+```jsx highlight={7} title="app/page.js" 
 import Modal from './ui/modal'
 import Cart from './ui/cart'
 
@@ -358,7 +387,9 @@ In this pattern, Server Components are rendered on the server ahead of time, eve
 
 To use context, create a Client Component that accepts `children`:
 
-```tsx filename="app/theme-provider.tsx" switcher
+**TypeScript**
+
+```tsx title="app/theme-provider.tsx" 
 'use client'
 
 import { createContext } from 'react'
@@ -374,7 +405,9 @@ export default function ThemeProvider({
 }
 ```
 
-```jsx filename="app/theme-provider.js" switcher
+**JavaScript**
+
+```jsx title="app/theme-provider.js" 
 'use client'
 
 import { createContext } from 'react'
@@ -388,7 +421,9 @@ export default function ThemeProvider({ children }) {
 
 Then, import it into a Server Component (e.g. `layout`):
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import ThemeProvider from './theme-provider'
 
 export default function RootLayout({
@@ -406,7 +441,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import ThemeProvider from './theme-provider'
 
 export default function RootLayout({ children }) {
@@ -422,7 +459,9 @@ export default function RootLayout({ children }) {
 
 Your Server Component will now be able to directly render your provider, and all other Client Components throughout your app will be able to consume this context.
 
-> **Good to know**: You should render providers as deep as possible in the tree – notice how `ThemeProvider` only wraps `{children}` instead of the entire `<html>` document. This makes it easier for Next.js to optimize the static parts of your Server Components.
+> **Good to know:**
+>
+> You should render providers as deep as possible in the tree – notice how `ThemeProvider` only wraps `{children}` instead of the entire `<html>` document. This makes it easier for Next.js to optimize the static parts of your Server Components.
 
 To pass server-fetched data through context and read it in Client Components with `use()`, see [Using React's `use` within a Context Provider](/docs/app/guides/single-page-applications#using-reacts-use-within-a-context-provider).
 
@@ -430,11 +469,13 @@ To pass server-fetched data through context and read it in Client Components wit
 
 When using a third-party component that relies on client-only features, you can wrap it in a Client Component to ensure it works as expected.
 
-For example, the `<Carousel />` can be imported from the `acme-carousel` package. This component uses `useState`, but it doesn't yet have the `"use client"` directive.
+For example, the `<Carousel />` can be imported from the `acme-carousel` package. This component uses `useState`, but the module that defines it doesn't yet have the `"use client"` directive.
 
 If you use `<Carousel />` within a Client Component, it will work as expected:
 
-```tsx filename="app/gallery.tsx" switcher
+**TypeScript**
+
+```tsx title="app/gallery.tsx" 
 'use client'
 
 import { useState } from 'react'
@@ -453,7 +494,9 @@ export default function Gallery() {
 }
 ```
 
-```jsx filename="app/gallery.js" switcher
+**JavaScript**
+
+```jsx title="app/gallery.js" 
 'use client'
 
 import { useState } from 'react'
@@ -476,7 +519,9 @@ However, if you try to use it directly within a Server Component, you'll see an 
 
 To fix this, you can wrap third-party components that rely on client-only features in your own Client Components:
 
-```tsx filename="app/carousel.tsx" switcher
+**TypeScript**
+
+```tsx title="app/carousel.tsx" 
 'use client'
 
 import { Carousel } from 'acme-carousel'
@@ -484,7 +529,9 @@ import { Carousel } from 'acme-carousel'
 export default Carousel
 ```
 
-```jsx filename="app/carousel.js" switcher
+**JavaScript**
+
+```jsx title="app/carousel.js" 
 'use client'
 
 import { Carousel } from 'acme-carousel'
@@ -494,7 +541,9 @@ export default Carousel
 
 Now, you can use `<Carousel />` directly within a Server Component:
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import Carousel from './carousel'
 
 export default function Page() {
@@ -508,7 +557,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" switcher
+**JavaScript**
+
+```jsx title="app/page.js" 
 import Carousel from './carousel'
 
 export default function Page() {
@@ -532,7 +583,9 @@ export default function Page() {
 
 JavaScript modules can be shared between both Server and Client Components modules. This means it's possible to accidentally import server-only code into the client. For example, consider the following function:
 
-```ts filename="lib/data.ts" switcher
+**TypeScript**
+
+```ts title="lib/data.ts" 
 export async function getData() {
   const res = await fetch('https://external-service.com/data', {
     headers: {
@@ -544,7 +597,9 @@ export async function getData() {
 }
 ```
 
-```js filename="lib/data.js" switcher
+**JavaScript**
+
+```js title="lib/data.js" 
 export async function getData() {
   const res = await fetch('https://external-service.com/data', {
     headers: {
@@ -566,7 +621,7 @@ To prevent accidental usage in Client Components, you can use the [`server-only`
 
 Then, import the package into a file that contains server-only code:
 
-```js filename="lib/data.js"
+```js title="lib/data.js"
 import 'server-only'
 
 export async function getData() {
@@ -586,36 +641,43 @@ The corresponding [`client-only` package](https://www.npmjs.com/package/client-o
 
 In Next.js, installing `server-only` or `client-only` is **optional**. However, if your linting rules flag extraneous dependencies, you may install them to avoid issues.
 
-```bash package="npm"
+**npm**
+
+```bash
 npm install server-only
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn add server-only
 ```
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm add server-only
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun add server-only
 ```
 
 Next.js handles `server-only` and `client-only` imports internally to provide clearer error messages when a module is used in the wrong environment. The contents of these packages from NPM are not used by Next.js.
 
 Next.js also provides its own type declarations for `server-only` and `client-only`, for TypeScript configurations where [`noUncheckedSideEffectImports`](https://www.typescriptlang.org/tsconfig/#noUncheckedSideEffectImports) is active.
+
 ## Next Steps
 
 Learn more about the APIs mentioned in this page.
 
-- [use client](/docs/app/api-reference/directives/use-client)
-  - Learn how to use the use client directive to render a component on the client.
-- [Server and Client Boundary](/docs/app/guides/server-and-client-boundary)
-  - Learn where Server and Client Components run in the App Router and how the boundary between them works.
+- [use client](/docs/app/api-reference/directives/use-client): Learn how to use the use client directive to render a component on the client.
+- [Server and Client Boundary](/docs/app/guides/server-and-client-boundary): Learn where Server and Client Components run in the App Router and how the boundary between them works.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

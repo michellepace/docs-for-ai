@@ -3,21 +3,20 @@ title: Fetching Data
 description: Learn how to fetch data and stream content that depends on data.
 url: "https://nextjs.org/docs/app/getting-started/fetching-data"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-08-11
+lastUpdated: 2026-09-01
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
-  - app/guides/single-page-applications
-  - app/guides/data-security
-  - app/api-reference/functions/fetch
-  - app/api-reference/file-conventions/loading
-  - app/api-reference/config/next-config-js/logging
-  - app/api-reference/config/next-config-js/taint
+  - /docs/app/guides/single-page-applications
+  - /docs/app/guides/data-security
+  - /docs/app/api-reference/functions/fetch
+  - /docs/app/api-reference/file-conventions/loading
+  - /docs/app/api-reference/config/next-config-js/logging
+  - /docs/app/api-reference/config/next-config-js/taint
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 This page will walk you through how you can fetch data in [Server](#server-components) and [Client](#client-components) Components, and how to [stream](#streaming) components that depend on uncached data.
 
 ## Fetching data
@@ -33,7 +32,9 @@ You can fetch data in Server Components using any asynchronous I/O, such as:
 
 To fetch data with the `fetch` API, turn your component into an asynchronous function, and await the `fetch` call. For example:
 
-```tsx filename="app/blog/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/page.tsx" 
 export default async function Page() {
   const data = await fetch('https://api.vercel.app/blog')
   const posts = await data.json()
@@ -47,7 +48,9 @@ export default async function Page() {
 }
 ```
 
-```jsx filename="app/blog/page.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/page.js" 
 export default async function Page() {
   const data = await fetch('https://api.vercel.app/blog')
   const posts = await data.json()
@@ -63,15 +66,17 @@ export default async function Page() {
 
 > **Good to know:**
 >
-> * Identical `fetch` requests in a React component tree are [memoized](/docs/app/glossary#memoization) by default, so you can fetch data in the component that needs it instead of drilling props.
-> * `fetch` requests are not cached by default and will block the page from rendering until the request is complete. Use the [`use cache`](/docs/app/api-reference/directives/use-cache) directive to cache results, or wrap the fetching component in [`<Suspense>`](/docs/app/getting-started/caching#streaming-uncached-data) to stream fresh data at request time. See [caching](/docs/app/getting-started/caching) for details.
-> * During development, you can log `fetch` calls for better visibility and debugging. See the [`logging` API reference](/docs/app/api-reference/config/next-config-js/logging).
+> - Identical `fetch` requests in a React component tree are [memoized](/docs/app/glossary#memoization) by default, so you can fetch data in the component that needs it instead of drilling props.
+> - `fetch` requests are not cached by default and will block the page from rendering until the request is complete. Use the [`use cache`](/docs/app/api-reference/directives/use-cache) directive to cache results, or wrap the fetching component in [`<Suspense>`](/docs/app/getting-started/caching#streaming-uncached-data) to stream fresh data at request time. See [caching](/docs/app/getting-started/caching) for details.
+> - During development, you can log `fetch` calls for better visibility and debugging. See the [`logging` API reference](/docs/app/api-reference/config/next-config-js/logging).
 
 #### With an ORM or database
 
 Since Server Components are rendered on the server, credentials and query logic will not be included in the client bundle so you can safely make database queries using an ORM or database client.
 
-```tsx filename="app/blog/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/page.tsx" 
 import { db, posts } from '@/lib/db'
 
 export default async function Page() {
@@ -86,7 +91,9 @@ export default async function Page() {
 }
 ```
 
-```jsx filename="app/blog/page.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/page.js" 
 import { db, posts } from '@/lib/db'
 
 export default async function Page() {
@@ -116,7 +123,9 @@ There are two ways you can use streaming in your application:
 1. Wrapping a page with a [`loading.js` file](#with-loadingjs)
 2. Wrapping a component with [`<Suspense>`](#with-suspense)
 
-> **Good to know:** Bots and crawlers are served differently from browsers. Next.js waits for data fetching to finish and sends the fully rendered page instead of streaming it progressively. See [Bots and crawlers](/docs/app/guides/streaming#bots-and-crawlers).
+> **Good to know:**
+>
+> Bots and crawlers are served differently from browsers. Next.js waits for data fetching to finish and sends the fully rendered page instead of streaming it progressively. See [Bots and crawlers](/docs/app/guides/streaming#bots-and-crawlers).
 
 #### With `loading.js`
 
@@ -124,14 +133,18 @@ You can create a `loading.js` file in the same folder as your page to stream the
 
 ![Blog folder structure with loading.js file](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/loading-file.png)
 
-```tsx filename="app/blog/loading.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/loading.tsx" 
 export default function Loading() {
   // Define the Loading UI here
   return <div>Loading...</div>
 }
 ```
 
-```jsx filename="app/blog/loading.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/loading.js" 
 export default function Loading() {
   // Define the Loading UI here
   return <div>Loading...</div>
@@ -156,7 +169,9 @@ This is why, while `loading.js` works well for streaming route segments, using `
 
 `<Suspense>` allows you to be more granular about what parts of the page to stream. For example, you can immediately show any page content that falls outside of the `<Suspense>` boundary, and stream in the list of blog posts inside the boundary.
 
-```tsx filename="app/blog/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/page.tsx" 
 import { Suspense } from 'react'
 import BlogList from '@/components/BlogList'
 import BlogListSkeleton from '@/components/BlogListSkeleton'
@@ -180,7 +195,9 @@ export default function BlogPage() {
 }
 ```
 
-```jsx filename="app/blog/page.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/page.js" 
 import { Suspense } from 'react'
 import BlogList from '@/components/BlogList'
 import BlogListSkeleton from '@/components/BlogListSkeleton'
@@ -221,7 +238,9 @@ There are two ways to fetch data in Client Components, using:
 
 You can use React's [`use` API](https://react.dev/reference/react/use) to [stream](#streaming) data from the server to client. Start by fetching data in your Server component, and pass the promise to your Client Component as prop:
 
-```tsx filename="app/blog/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/page.tsx" 
 import Posts from '@/app/ui/posts'
 import { Suspense } from 'react'
 
@@ -237,7 +256,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/blog/page.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/page.js" 
 import Posts from '@/app/ui/posts'
 import { Suspense } from 'react'
 
@@ -255,7 +276,9 @@ export default function Page() {
 
 Then, in your Client Component, use the `use` API to read the promise:
 
-```tsx filename="app/ui/posts.tsx" switcher
+**TypeScript**
+
+```tsx title="app/ui/posts.tsx" 
 'use client'
 import { use } from 'react'
 
@@ -276,7 +299,9 @@ export default function Posts({
 }
 ```
 
-```jsx filename="app/ui/posts.js" switcher
+**JavaScript**
+
+```jsx title="app/ui/posts.js" 
 'use client'
 import { use } from 'react'
 
@@ -301,7 +326,9 @@ You can resolve a promise on the server with `await` or in a Client Component wi
 
 You can use a community library like [SWR](https://swr.vercel.app/) or [React Query](https://tanstack.com/query/latest) to fetch data in Client Components. These libraries have their own semantics for caching, streaming, and other features. For example, with SWR:
 
-```tsx filename="app/blog/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/page.tsx" 
 'use client'
 import useSWR from 'swr'
 
@@ -326,7 +353,9 @@ export default function BlogPage() {
 }
 ```
 
-```jsx filename="app/blog/page.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/page.js" 
 'use client'
 
 import useSWR from 'swr'
@@ -362,7 +391,9 @@ Sequential data fetching happens when one request depends on data from another.
 
 For example, `<Playlists>` can only fetch data after `getArtist()` resolves because it needs the `artistID`:
 
-```tsx filename="app/artist/[username]/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/artist/[username]/page.tsx" 
 export default async function Page({
   params,
 }: {
@@ -398,7 +429,9 @@ async function Playlists({ artistID }: { artistID: string }) {
 }
 ```
 
-```jsx filename="app/artist/[username]/page.js" switcher
+**JavaScript**
+
+```jsx title="app/artist/[username]/page.js" 
 export default async function Page({ params }) {
   const { username } = await params
   // Get artist information
@@ -442,7 +475,7 @@ By default, [layouts and pages](/docs/app/getting-started/layouts-and-pages) are
 
 However, within *any* component, multiple `async`/`await` requests can still be sequential if placed after the other. For example, `getAlbums` will be blocked until `getArtist` is resolved:
 
-```tsx filename="app/artist/[username]/page.tsx" switcher
+```tsx title="app/artist/[username]/page.tsx" 
 import { getArtist, getAlbums } from '@/app/lib/data'
 
 export default async function Page({ params }) {
@@ -456,7 +489,9 @@ export default async function Page({ params }) {
 
 Start multiple requests by calling `fetch`, then await them with [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all). Requests begin as soon as `fetch` is called.
 
-```tsx filename="app/artist/[username]/page.tsx" highlight={3,8,24} switcher
+**TypeScript**
+
+```tsx highlight={3,8,24} title="app/artist/[username]/page.tsx" 
 import Albums from './albums'
 
 async function getArtist(username: string) {
@@ -491,7 +526,9 @@ export default async function Page({
 }
 ```
 
-```jsx filename="app/artist/[username]/page.js" highlight={3,8,20} switcher
+**JavaScript**
+
+```jsx highlight={3,8,20} title="app/artist/[username]/page.js" 
 import Albums from './albums'
 
 async function getArtist(username) {
@@ -522,72 +559,185 @@ export default async function Page({ params }) {
 }
 ```
 
-> **Good to know:** If one request fails when using `Promise.all`, the entire operation will fail. To handle this, you can use the [`Promise.allSettled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled) method instead.
+> **Good to know:**
+>
+> If one request fails when using `Promise.all`, the entire operation will fail. To handle this, you can use the [`Promise.allSettled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled) method instead.
 
 ### Reusing data with `React.cache`
 
-Wrap a data-fetching function in [`React.cache`](https://react.dev/reference/react/cache) so multiple components in the same request share one result instead of refetching:
+For data access that does not use `fetch`, such as an ORM or database query, wrap the function in [`React.cache`](https://react.dev/reference/react/cache). Multiple components can then call the function within the same request while sharing one result:
 
-```ts filename="app/lib/user.ts" switcher
+**TypeScript**
+
+```ts title="app/lib/user.ts" 
 import { cache } from 'react'
+import { db, eq, users } from '@/lib/db'
 
-export const getUser = cache(async () => {
-  const res = await fetch('https://api.example.com/user')
-  return res.json()
+export const getUser = cache(async (id: string) => {
+  return db.query.users.findFirst({
+    where: eq(users.id, id),
+  })
 })
 ```
 
-```js filename="app/lib/user.js" switcher
-import { cache } from 'react'
+**JavaScript**
 
-export const getUser = cache(async () => {
-  const res = await fetch('https://api.example.com/user')
-  return res.json()
+```js title="app/lib/user.js" 
+import { cache } from 'react'
+import { db, eq, users } from '@/lib/db'
+
+export const getUser = cache(async (id) => {
+  return db.query.users.findFirst({
+    where: eq(users.id, id),
+  })
 })
 ```
 
 Server Components can call `getUser()` directly:
 
-```tsx filename="app/dashboard/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/dashboard/page.tsx" 
 import { getUser } from '../lib/user'
 
 export default async function DashboardPage() {
-  const user = await getUser() // Cached - same request, no duplicate fetch
+  const user = await getUser('1')
+
+  if (!user) {
+    return null
+  }
+
   return <h1>Dashboard for {user.name}</h1>
 }
 ```
 
-```jsx filename="app/dashboard/page.js" switcher
+**JavaScript**
+
+```jsx title="app/dashboard/page.js" 
 import { getUser } from '../lib/user'
 
 export default async function DashboardPage() {
-  const user = await getUser() // Cached - same request, no duplicate fetch
+  const user = await getUser('1')
+
+  if (!user) {
+    return null
+  }
+
   return <h1>Dashboard for {user.name}</h1>
 }
 ```
 
-Since `getUser` is wrapped with `React.cache`, multiple calls within the same request return the same memoized result, whether called directly in Server Components or resolved via context in Client Components.
+Since `getUser` is wrapped with `React.cache`, calls with the same `id` within one request return the same memoized result.
 
-> **Good to know**: `React.cache` is scoped to the current request only. Each request gets its own memoization scope with no sharing between requests.
+> **Good to know:**
+>
+> [`React.cache`](https://react.dev/reference/react/cache#caveats) is scoped to the current request only. Each request gets its own memoization scope with no sharing between requests.
+
+### Preloading data
+
+When a component renders after other blocking work, its data request starts late even if the request inputs are already available. Preloading starts the request earlier so it can run in parallel with that work and avoid a request waterfall.
+
+To preload data, call the data-fetching function without `await` before blocking work, then call the same function in the component that consumes the result.
+
+The data-fetching function must deduplicate matching calls so the component can reuse the request started during preloading. Use one of the following approaches:
+
+- For `fetch`, [identical requests are memoized automatically](/docs/app/api-reference/functions/fetch#memoization).
+- For an ORM or database, wrap the data-fetching function in [`React.cache`](#reusing-data-with-reactcache).
+- With Cache Components, add [`'use cache'`](/docs/app/api-reference/directives/use-cache) to the data-fetching function. If the function reads request APIs such as `cookies()` or `headers()`, use [`'use cache: private'`](/docs/app/api-reference/directives/use-cache-private).
+
+In production, matching calls to a private Cache Function can reuse the same result within one request. This lets a component reuse a request started during preloading without storing the result in a server cache across requests.
+
+Keep the preload function next to the component that consumes the data. This makes the dependency easier to find if you move or remove the component:
+
+**TypeScript**
+
+```tsx title="app/item/[id]/item.tsx" 
+async function getItem(id: string) {
+  const res = await fetch(`https://api.example.com/items/${id}`)
+  return res.json()
+}
+
+export const preload = (id: string) => {
+  void getItem(id)
+}
+
+export default async function Item({ id }: { id: string }) {
+  const item = await getItem(id)
+  return <div>{item.name}</div>
+}
+```
+
+**JavaScript**
+
+```jsx title="app/item/[id]/item.js" 
+async function getItem(id) {
+  const res = await fetch(`https://api.example.com/items/${id}`)
+  return res.json()
+}
+
+export const preload = (id) => {
+  void getItem(id)
+}
+
+export default async function Item({ id }) {
+  const item = await getItem(id)
+  return <div>{item.name}</div>
+}
+```
+
+Call `preload()` before another blocking request to start loading the item earlier:
+
+**TypeScript**
+
+```tsx title="app/item/[id]/page.tsx" 
+import Item, { preload } from './item'
+import { checkIsAvailable } from '@/app/lib/data'
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+
+  preload(id)
+  const isAvailable = await checkIsAvailable(id)
+
+  return isAvailable ? <Item id={id} /> : null
+}
+```
+
+**JavaScript**
+
+```jsx title="app/item/[id]/page.js" 
+import Item, { preload } from './item'
+import { checkIsAvailable } from '@/app/lib/data'
+
+export default async function Page({ params }) {
+  const { id } = await params
+
+  preload(id)
+  const isAvailable = await checkIsAvailable(id)
+
+  return isAvailable ? <Item id={id} /> : null
+}
+```
+
+The item request continues while `checkIsAvailable()` runs. If the page renders `<Item>`, the identical `fetch` call reuses the request that `preload()` started.
+
 ## Next steps
 
 Learn more about advanced data-fetching patterns and the features mentioned in this page.
 
-- [SPAs](/docs/app/guides/single-page-applications)
-  - Next.js fully supports building Single-Page Applications (SPAs).
-- [Data Security](/docs/app/guides/data-security)
-  - Learn the built-in data security features in Next.js and learn best practices for protecting your application's data.
-- [fetch](/docs/app/api-reference/functions/fetch)
-  - API reference for the extended fetch function.
-- [loading.js](/docs/app/api-reference/file-conventions/loading)
-  - API reference for the loading.js file.
-- [logging](/docs/app/api-reference/config/next-config-js/logging)
-  - Configure logging behavior in the terminal when running Next.js in development mode, including fetch logging, incoming requests, and forwarding browser console logs to the terminal.
-- [taint](/docs/app/api-reference/config/next-config-js/taint)
-  - Enable tainting Objects and Values.
+- [SPAs](/docs/app/guides/single-page-applications): Next.js fully supports building Single-Page Applications (SPAs).
+- [Data Security](/docs/app/guides/data-security): Learn the built-in data security features in Next.js and learn best practices for protecting your application's data.
+- [fetch](/docs/app/api-reference/functions/fetch): API reference for the extended fetch function.
+- [loading.js](/docs/app/api-reference/file-conventions/loading): API reference for the loading.js file.
+- [logging](/docs/app/api-reference/config/next-config-js/logging): Configure logging behavior in the terminal when running Next.js in development mode, including fetch logging, incoming requests, and forwarding browser console logs to the terminal.
+- [taint](/docs/app/api-reference/config/next-config-js/taint): Enable tainting Objects and Values.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

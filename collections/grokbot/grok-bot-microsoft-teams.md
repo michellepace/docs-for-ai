@@ -26,7 +26,7 @@ The row then shows that Microsoft Teams is enabled for your organization. Bot
 owners on the team can now connect their own Bots. **Revoke** turns it off. A
 Microsoft Teams admin still approves each Bot in the Teams admin center.
 
-## How do I add a Team Bot to Microsoft Teams?
+## How do I add a team Bot to Microsoft Teams?
 
 The owner or a Manager connects it, after publishing:
 

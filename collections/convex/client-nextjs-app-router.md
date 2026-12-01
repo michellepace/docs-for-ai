@@ -1,5 +1,7 @@
 # Next.js
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 [Next.js](https://nextjs.org/) is a React web development framework. When used with Convex, Next.js provides:
 
 * File-system based routing
@@ -92,7 +94,7 @@ export function ConvexClientProvider({ children }: { children: ReactNode }) {
 }
 ```
 
-Custom loading and logged out views can be built with the helper `Authenticated`, `Unauthenticated`, `AuthLoading` and `AuthRefreshing` components from `convex/react`, see the [Convex Next.js demo](https://github.com/get-convex/convex-demos/tree/main/nextjs-pages-router/pages/_app.tsx) for an example.
+Custom loading and logged out views can be built with the helper `Authenticated`, `Unauthenticated`, `AuthLoading` and `AuthRefreshing` components from `convex/react`, see the [Convex Next.js demo](https://github.com/convex/convex-demos/tree/main/nextjs-pages-router/pages/_app.tsx) for an example.
 
 If only some routes of your app require login, the same helpers can be used directly in page components that do require login instead of being shared between all pages from `app/ConvexClientProvider.tsx`. Share a single [ConvexReactClient](/api/classes/react.ConvexReactClient.md) instance between pages to avoid needing to reconnect to Convex on client-side page navigation.
 

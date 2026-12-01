@@ -1,45 +1,20 @@
 ---
 title: Agent Skills
-product: vercel
-url: /docs/agent-resources/skills
-canonical_url: "https://vercel.com/docs/agent-resources/skills"
+description: Install skills to enhance AI coding agents with specialized capabilities for React, Next.js, deployment, and more.
+url: "https://vercel.com/docs/agent-resources/skills"
 last_updated: 2026-09-15
-type: reference
-prerequisites:
-  - /docs/agent-resources
 related:
   - /docs/frameworks/agents/eve
   - /docs/agent-resources/vercel-plugin
   - /docs/sandbox/quickstart
-summary: Install skills to enhance AI coding agents with specialized capabilities for React, Next.js, deployment, and more.
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
+search_with_vercel_cli: npx vercel@latest docs search "<query>"
+search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
 ---
 
 # Agent Skills
 
 An agent skill is a packaged capability that extends an AI agent with a specific, production ready behavior such as data access, automation, or domain logic. Skills give agents secure, structured ways to take action across your stack, so they can move beyond chat and reliably execute real workflows. They are modular, composable, and built to plug directly into modern web infrastructure.
-
-
-<!-- docsgraph:related -->
-## Related pages
-
-> **For AI agents:** Follow these links to understand how this page connects to the rest of the Vercel ecosystem. For the full cross-link map (inbound, outbound, prerequisites, and semantic neighbors), see the .graph.md link below.
-
-- [Agent skills explained: An FAQ](https://vercel.com/blog/agent-skills-explained-an-faq)
-- [Agent Skills: Creating, Installing, and Sharing Reusable Agent Context](https://vercel.com/kb/guide/agent-skills-creating-installing-and-sharing-reusable-agent-context) — This guide will cover what skills are, how to create custom skills for yourself and your team, and how to publish them t
-- [Add skills to your AI SDK agents](https://vercel.com/kb/guide/ai-sdk-skill-uploads) — Use uploadSkill and provider references in the AI SDK to bundle a SKILL.md and supporting files, then attach the skill t
-- [Introducing skills, the open agent skills ecosystem](https://vercel.com/changelog/introducing-skills-the-open-agent-skills-ecosystem)
-- [Skills v1.1.1: Interactive discovery, open source release, and agent support](https://vercel.com/changelog/skills-v1-1-1-interactive-discovery-open-source-release-and-agent-support)
-- [Using TanStack Intent to ship and consume agent skills](https://vercel.com/kb/guide/tanstack-intent) — TanStack Intent is a CLI for shipping and consuming agent skills, markdown files that teach AI coding agents how to use
-- [Skills Night: 69,000+ ways agents are getting smarter](https://vercel.com/blog/skills-night-69000-ways-agents-are-getting-smarter)
-- [Skills](https://eve.dev/docs/skills) — Author load-on-demand procedures the model pulls into context with eve__skill.
-- [Adding keyboard shortcuts to React apps with TanStack Hotkeys](https://vercel.com/kb/guide/adding-keyboard-shortcuts-to-react-apps-with-tanstack-hotkeys) — Add cross-platform keyboard shortcuts to your React app with TanStack Hotkeys. Install, register, scope, and display sho
-- [Vercel Plugin for AI Coding Agents](https://vercel.com/docs/agent-resources/vercel-plugin) — Install the Vercel plugin to give supported AI coding tools Vercel context, skills, specialist agents, slash commands, a
-- [Getting started with Vercel](https://vercel.com/docs/getting-started-with-vercel) — Install the Vercel CLI, add the Vercel Plugin or agent skills, connect Vercel MCP, and deploy your first project.
-- [Getting Started with Vercel Flags](https://vercel.com/docs/flags/vercel-flags/quickstart) — Create your first feature flag and evaluate it in your application using the Flags SDK, OpenFeature, or the core library
-
-Full cross-link map for this page: [/docs/agent-resources/skills.graph.md](/docs/agent-resources/skills.graph.md)
-<!-- /docsgraph:related -->
 
 The directory below lists Vercel-published skills by category.
 
@@ -225,6 +200,34 @@ Continue with these guides:
 - [Choosing between TanStack Intent and skills](/kb/guide/tanstack-intent-vs-skills)
 - [TanStack Intent consumer quickstart](https://tanstack.com/intent/latest/docs/getting-started/quick-start-consumers)
 
+## Search the docs from your terminal
+
+Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
+
+```bash
+# Find docs pages by keyword
+npx vercel@latest docs search "environment variables"
+npx vercel@latest docs search "function timeout"
+
+# Print a docs page as Markdown, by path or URL
+npx vercel@latest docs inspect <page>
+```
+
+## Search guides from your terminal
+
+Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
+
+```bash
+# Find guides by keyword
+npx vercel@latest kb search "rewrites and redirects"
+npx vercel@latest kb search "AI SDK streaming"
+
+# Show the latest guides
+npx vercel@latest kb
+
+# Print a guide as Markdown, by slug or URL
+npx vercel@latest kb inspect <guide>
+```
 
 ---
 

@@ -2,26 +2,26 @@
 > Fetch the complete documentation index at: https://docs.firecrawl.dev/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Skills + CLI
+# CLI
 
-> Firecrawl skills are an easy way for AI agents such as Claude Code, Antigravity and OpenCode to use Firecrawl through the CLI.
+> Firecrawl skills are an easy way for AI agents such as Codex, Claude Code, Cursor, and OpenCode to use Firecrawl through the CLI.
 
-Search, scrape, interact, crawl, map, and run agent jobs directly from the terminal. The Firecrawl CLI works standalone or with skills that AI coding agents like Claude Code, Antigravity, and OpenCode can discover and use automatically.
+Search, scrape, parse, crawl, map, interact, run agent jobs, and monitor changes directly from the terminal. The Firecrawl CLI brings Firecrawl to your terminal and to any coding agent. It works standalone, or with skills that AI coding agents like Codex, Claude Code, Cursor, Hermes Agent, and OpenCode can discover and use automatically.
 
 ## Installation
 
-If you are using an AI agent like Claude Code, you can install the Firecrawl skills below and the agent will set them up for you.
+If you are using an AI agent like Codex, Claude Code, Cursor, or OpenCode, you can install the Firecrawl skills below and the agent will set them up for you.
 
 ```bash theme={null}
 npx -y firecrawl-cli@latest init --all --browser
 ```
 
-* `--all` installs every Firecrawl skill segment (CLI, build, workflows) to every detected AI coding agent
+* `--all` skips agent selection and initializes every detected agent
 * `--browser` opens the browser for Firecrawl authentication automatically
 
-<Note>
-  After installing the skills, restart your agent for it to discover them.
-</Note>
+> [!NOTE]
+>
+> After installing the skills, restart your agent for it to discover them.
 
 You can also manually install the Firecrawl CLI globally using npm:
 
@@ -34,9 +34,9 @@ npm install -g firecrawl-cli
 
 Before using the CLI, you need to authenticate with your Firecrawl API key.
 
-<Note>
-  **Some CLI commands work without logging in.** With no API key configured, supported commands fall back to the keyless free tier — free, but rate-limited per IP. See [Rate Limits](/rate-limits#keyless-no-api-key) for the current keyless command list and caveats. [Sign up for a free key](https://firecrawl.dev) for 1,000 credits and higher limits; the CLI uses it automatically once configured.
-</Note>
+> [!NOTE]
+>
+> **Some CLI commands work without logging in.** With no API key configured, supported commands fall back to the keyless free tier — free, but rate-limited per IP. See [Rate Limits](https://docs.firecrawl.dev/rate-limits.md#keyless-no-api-key) for the current keyless command list and caveats. [Sign up for a free key](https://firecrawl.dev) for 1,000 credits and higher limits; the CLI uses it automatically once configured.
 
 ### Login
 
@@ -68,9 +68,9 @@ firecrawl view-config
 firecrawl logout
 ```
 
-### Self-Hosted / Local Development
+### Connect the CLI to self-hosted Firecrawl
 
-For self-hosted Firecrawl instances or local development, use the `--api-url` option:
+First, get one scrape working with the [self-hosting guide](https://docs.firecrawl.dev/contributing/self-host.md). Then point the CLI at that API with `--api-url` or `FIRECRAWL_API_URL`:
 
 ```bash CLI theme={null}
 # Use a local Firecrawl instance (no API key required)
@@ -84,7 +84,15 @@ firecrawl scrape https://example.com
 firecrawl config --api-url http://localhost:3002
 ```
 
-When using a custom API URL (anything other than `https://api.firecrawl.dev`), API key authentication is automatically skipped, allowing you to use local instances without an API key.
+When you use a custom API URL instead of `https://api.firecrawl.dev`, the CLI skips Firecrawl Cloud API-key authentication. That matches the trusted-network quickstart, where `USE_DB_AUTHENTICATION=false`.
+
+> [!WARNING]
+>
+> Keep an unauthenticated API on a trusted network. If you add an authentication
+> proxy or another access-control layer, verify that the CLI can send the
+> credentials that layer requires before depending on this path.
+
+The CLI can call only the capabilities enabled in your deployment. Check [self-hosted feature support](https://docs.firecrawl.dev/contributing/self-host.md#self-hosted-feature-support) before using Cloud-only or provider-dependent commands.
 
 ### Check Status
 
@@ -109,19 +117,19 @@ Output when ready:
 
 ## Commands
 
-<Note>
-  The hidden `firecrawl browser` command is deprecated for agent workflows. Use `firecrawl scrape <url>` first, then `firecrawl interact ...` with the resulting scrape session.
-</Note>
+> [!NOTE]
+>
+> The hidden `firecrawl browser` command is deprecated for agent workflows. Use `firecrawl scrape <url>` first, then `firecrawl interact ...` with the resulting scrape session.
 
 ### Scrape
 
 Scrape a single URL and extract its content in various formats.
 
-<Tip>
-  Use `--only-main-content` to get clean output without navigation, footers, and
-  ads. This is recommended for most use cases where you want just the article or
-  main page content.
-</Tip>
+> [!TIP]
+>
+> Use `--only-main-content` to get clean output without navigation, footers, and
+> ads. This is recommended for most use cases where you want just the article or
+> main page content.
 
 ```bash CLI theme={null}
 # Scrape a URL (default: markdown output)
@@ -198,27 +206,31 @@ firecrawl https://example.com --timing
 
 **Available Options:**
 
-| Option                   | Short | Description                                                                                                                                                     |
-| ------------------------ | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--url <url>`            | `-u`  | URL to scrape (alternative to positional argument)                                                                                                              |
-| `--format <formats>`     | `-f`  | Output formats (comma-separated): `markdown`, `html`, `rawHtml`, `links`, `screenshot`, `json`, `images`, `summary`, `changeTracking`, `attributes`, `branding` |
-| `--html`                 | `-H`  | Shortcut for `--format html`                                                                                                                                    |
-| `--only-main-content`    |       | Extract only main content                                                                                                                                       |
-| `--wait-for <ms>`        |       | Wait time in milliseconds for JS rendering                                                                                                                      |
-| `--screenshot`           |       | Take a screenshot                                                                                                                                               |
-| `--full-page-screenshot` |       | Take a full page screenshot                                                                                                                                     |
-| `--include-tags <tags>`  |       | HTML tags to include (comma-separated)                                                                                                                          |
-| `--exclude-tags <tags>`  |       | HTML tags to exclude (comma-separated)                                                                                                                          |
-| `--schema <json>`        |       | JSON schema for structured extraction                                                                                                                           |
-| `--schema-file <path>`   |       | Path to JSON schema file                                                                                                                                        |
-| `--actions <json>`       |       | JSON actions array to run during scrape                                                                                                                         |
-| `--actions-file <path>`  |       | Path to JSON actions file                                                                                                                                       |
-| `--proxy <proxy>`        |       | Proxy mode for scraping (for example, `auto` or `basic`)                                                                                                        |
-| `--redact-pii`           |       | Redact personally identifiable information from returned content                                                                                                |
-| `--output <path>`        | `-o`  | Save output to file                                                                                                                                             |
-| `--json`                 |       | Force JSON output even with single format                                                                                                                       |
-| `--pretty`               |       | Pretty print JSON output                                                                                                                                        |
-| `--timing`               |       | Show request timing and other useful information                                                                                                                |
+| Option | Short | Description |
+| - | - | - |
+| `--url <url>` | `-u` | URL to scrape (alternative to positional argument) |
+| `--format <formats>` | `-f` | Output formats (comma-separated): `markdown`, `html`, `rawHtml`, `links`, `screenshot`, `json`, `images`, `summary`, `changeTracking`, `attributes`, `branding` |
+| `--html` | `-H` | Shortcut for `--format html` |
+| `--only-main-content` | | Extract only main content |
+| `--wait-for <ms>` | | Wait time in milliseconds for JS rendering |
+| `--screenshot` | | Take a screenshot |
+| `--full-page-screenshot` | | Take a full page screenshot |
+| `--include-tags <tags>` | | HTML tags to include (comma-separated) |
+| `--exclude-tags <tags>` | | HTML tags to exclude (comma-separated) |
+| `--schema <json>` | | JSON schema for structured extraction |
+| `--schema-file <path>` | | Path to JSON schema file |
+| `--actions <json>` | | JSON actions array to run during scrape |
+| `--actions-file <path>` | | Path to JSON actions file |
+| `--proxy <proxy>` | | Proxy mode for scraping (for example, `auto` or `basic`) |
+| `--redact-pii` | | Redact personally identifiable information from returned content |
+| `--output <path>` | `-o` | Save output to file |
+| `--json` | | Force JSON output even with single format |
+| `--pretty` | | Pretty print JSON output |
+| `--timing` | | Show request timing and other useful information |
+| `--alexandria <tool>` | | Run an [Alexandria](https://docs.firecrawl.dev/features/alexandria.md) tool, given as `provider/capability`, instead of scraping a URL. Repeat to run more than one tool |
+| `--options <json>` | | JSON input for each Alexandria tool, in the same order |
+| `--request-id <id>` | | Request ID for an Alexandria run. Use the same ID to recover the same run |
+| `--domain-tools` | | Also return Alexandria tools that match the scraped URL. The tools do not run |
 
 ***
 
@@ -244,7 +256,7 @@ firecrawl search "machine learning" --pretty
 firecrawl search "AI" --sources web,news,images
 
 # Search with category filters
-firecrawl search "react hooks" --categories github
+firecrawl search "react hooks" --categories developer
 firecrawl search "machine learning" --categories research,pdf
 
 # Time-based filtering
@@ -266,22 +278,106 @@ firecrawl search "firecrawl" --pretty -o results.json
 
 **Available Options:**
 
-| Option                       | Description                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------- |
-| `--limit <number>`           | Maximum results (default: 5, max: 100)                                                      |
-| `--sources <sources>`        | Sources to search: `web`, `images`, `news` (comma-separated)                                |
-| `--categories <categories>`  | Filter by category: `github`, `research`, `pdf` (comma-separated)                           |
-| `--tbs <value>`              | Time filter: `qdr:h` (hour), `qdr:d` (day), `qdr:w` (week), `qdr:m` (month), `qdr:y` (year) |
-| `--location <location>`      | Geo-targeting (e.g., "Berlin,Germany")                                                      |
-| `--country <code>`           | ISO country code (default: US)                                                              |
-| `--timeout <ms>`             | Timeout in milliseconds (default: 60000)                                                    |
-| `--ignore-invalid-urls`      | Exclude URLs invalid for other Firecrawl endpoints                                          |
-| `--scrape`                   | Scrape search results                                                                       |
-| `--scrape-formats <formats>` | Formats for scraped content (default: markdown)                                             |
-| `--only-main-content`        | Include only main content when scraping (default: true)                                     |
-| `--json`                     | Output as JSON                                                                              |
-| `--output <path>`            | Save output to file                                                                         |
-| `--pretty`                   | Pretty print JSON output                                                                    |
+| Option | Description |
+| - | - |
+| `--limit <number>` | Maximum results (default: 5, max: 100) |
+| `--sources <sources>` | Sources to search: `web`, `images`, `news`, `alexandria` (comma-separated, default: `web,alexandria`). Use `web` to omit Alexandria tools |
+| `--domain-tools` | Include Alexandria tools for the domains in web results (on by default with `alexandria`) |
+| `--no-domain-tools` | Turn off domain matching for Alexandria tools |
+| `--tool-detail <detail>` | Alexandria tool detail: `compact` (default), `summary`, or `full` (includes contracts) |
+| `--categories <categories>` | Filter by category: `research`, `pdf`, `developer`, `gov` (comma-separated) |
+| `--tbs <value>` | Time filter: `qdr:h` (hour), `qdr:d` (day), `qdr:w` (week), `qdr:m` (month), `qdr:y` (year) |
+| `--location <location>` | Geo-targeting (e.g., "Berlin,Germany") |
+| `--country <code>` | ISO country code (default: US) |
+| `--timeout <ms>` | Timeout in milliseconds (default: 60000) |
+| `--ignore-invalid-urls` | Exclude URLs invalid for other Firecrawl endpoints |
+| `--scrape` | Scrape search results |
+| `--scrape-formats <formats>` | Formats for scraped content (default: markdown) |
+| `--only-main-content` | Include only main content when scraping (default: true) |
+| `--json` | Output as JSON |
+| `--output <path>` | Save output to file |
+| `--pretty` | Pretty print JSON output |
+
+***
+
+### Alexandria
+
+Find and run data tools from [Alexandria](https://docs.firecrawl.dev/features/alexandria.md), the Firecrawl catalogue of third-party data providers. Discovery is free. A tool run costs the price listed on the tool.
+
+```bash CLI theme={null}
+# Find tools for a task (tools only, no web results)
+firecrawl search alexandria "podcast conversations about AI agents"
+
+# Browse categories, then providers and their tools
+firecrawl alexandria list
+firecrawl list particle
+
+# Read the inputs and response of one tool
+firecrawl find-tools --options '{"providers":["particle"],"capabilities":["podcasts/episodes/search"],"level":"tools","expand":["options","response"]}' --json
+
+# Run the tool
+firecrawl scrape particle/podcasts/episodes/search --options '{"semantic_search":"AI agents","limit":2}'
+```
+
+`firecrawl scrape provider/capability` is a short form of `firecrawl scrape --alexandria provider/capability`. Tool addresses go directly to Alexandria. They never fall back to a URL scrape.
+
+#### Provider terms
+
+When a provider returns `THIRD_PARTY_DATA_TERMS_REQUIRED`, read its terms first:
+
+```bash CLI theme={null}
+firecrawl alexandria terms show particle --pretty
+```
+
+An org admin accepts terms at the link in the error or at [Data sources settings](https://www.firecrawl.dev/app/settings?tab=data-sources). The CLI cannot accept terms. After acceptance, run the original command again.
+
+Use `firecrawl alexandria feedback` to report issues or request capabilities, within 20 minutes of your last Alexandria search, discovery, or execution. Each submission refunds 1 credit, up to 10 credits per website and 100 credits per team each UTC day. Run `firecrawl alexandria feedback --help` for options.
+
+***
+
+### Developer
+
+Search the [Developer Index](https://docs.firecrawl.dev/features/developer.md) — issues, merged pull requests, and READMEs from public code repositories, alongside curated documentation sites.
+
+```bash CLI theme={null}
+firecrawl developer "how do I configure retries" --limit 10
+```
+
+**Available Options:**
+
+| Option | Description |
+| - | - |
+| `--limit <number>` | Number of results to return (default: 10, max: 100) |
+| `--skills-only` | Search only indexed agent-skill files (default: false) |
+| `--json` | Output as compact JSON |
+| `--output <path>` | Save output to file |
+| `--pretty` | Pretty print JSON output |
+
+***
+
+### Government
+
+Search the [Firecrawl Government Index](https://docs.firecrawl.dev/features/gov.md) — statutes, regulations, codes, court opinions, and other government publications from US federal, state, and local government sources.
+
+```bash CLI theme={null}
+firecrawl gov "food labeling requirements for allergens" --limit 10
+```
+
+**Available Options:**
+
+| Option | Description |
+| - | - |
+| `--limit <number>` | Number of results to return (default: 10, max: 100) |
+| `--json` | Output as compact JSON |
+| `--pretty` | Pretty print JSON output |
+| `--output <path>` | Save output to file |
+| `--jurisdiction <code>` | Keep one jurisdiction: `us` or `us-` plus a state or territory code, such as `us-ca` |
+| `--court <id>` | Keep one court, by CourtListener court id, such as `scotus` |
+| `--court-type <type>` | Keep one type of court, such as `federal-appellate` or `state-supreme` |
+| `--cites <citation>` | Keep pages that cite one law or case, such as `"42 U.S.C. § 1983"` |
+| `--domain <domain>` | Keep pages from one site, such as `irs.gov` |
+
+Filters keep only pages the index has labeled, so a filtered search can leave out relevant pages, and no results does not mean none exist.
 
 ***
 
@@ -327,19 +423,19 @@ firecrawl map https://example.com --json --pretty -o urls.json
 
 **Available Options:**
 
-| Option                      | Description                                     |
-| --------------------------- | ----------------------------------------------- |
-| `--url <url>`               | URL to map (alternative to positional argument) |
-| `--limit <number>`          | Maximum URLs to discover                        |
-| `--search <query>`          | Filter URLs by search query                     |
-| `--sitemap <mode>`          | Sitemap handling: `include`, `skip`, `only`     |
-| `--include-subdomains`      | Include subdomains                              |
-| `--ignore-query-parameters` | Treat URLs with different params as same        |
-| `--wait`                    | Wait for map to complete                        |
-| `--timeout <seconds>`       | Timeout in seconds                              |
-| `--json`                    | Output as JSON                                  |
-| `--output <path>`           | Save output to file                             |
-| `--pretty`                  | Pretty print JSON output                        |
+| Option | Description |
+| - | - |
+| `--url <url>` | URL to map (alternative to positional argument) |
+| `--limit <number>` | Maximum URLs to discover |
+| `--search <query>` | Filter URLs by search query |
+| `--sitemap <mode>` | Sitemap handling: `include`, `skip`, `only` |
+| `--include-subdomains` | Include subdomains |
+| `--ignore-query-parameters` | Treat URLs with different params as same |
+| `--wait` | Wait for map to complete |
+| `--timeout <seconds>` | Timeout in seconds |
+| `--json` | Output as JSON |
+| `--output <path>` | Save output to file |
+| `--pretty` | Pretty print JSON output |
 
 ***
 
@@ -361,17 +457,17 @@ firecrawl interact stop
 
 **Available Options:**
 
-| Option                 | Description                                    |
-| ---------------------- | ---------------------------------------------- |
-| `-p, --prompt <text>`  | AI prompt (alternative to positional argument) |
-| `-c, --code <code>`    | Code to execute in the live page session       |
-| `-s, --scrape-id <id>` | Scrape job ID (default: last scrape)           |
-| `--python`             | Execute code as Python/Playwright              |
-| `--node`               | Execute code as Node.js/Playwright (default)   |
-| `--bash`               | Execute code as Bash                           |
-| `--timeout <seconds>`  | Timeout in seconds (1-300, default: 30)        |
-| `--output <path>`      | Save output to file                            |
-| `--json`               | Output as JSON format                          |
+| Option | Description |
+| - | - |
+| `-p, --prompt <text>` | AI prompt (alternative to positional argument) |
+| `-c, --code <code>` | Code to execute in the live page session |
+| `-s, --scrape-id <id>` | Scrape job ID (default: last scrape) |
+| `--python` | Execute code as Python/Playwright |
+| `--node` | Execute code as Node.js/Playwright (default) |
+| `--bash` | Execute code as Bash |
+| `--timeout <seconds>` | Timeout in seconds (1-300, default: 30) |
+| `--output <path>` | Save output to file |
+| `--json` | Output as JSON format |
 
 ***
 
@@ -439,31 +535,31 @@ firecrawl crawl https://example.com --wait --pretty -o results.json
 
 **Available Options:**
 
-| Option                         | Description                                       |
-| ------------------------------ | ------------------------------------------------- |
-| `--url <url>`                  | URL to crawl (alternative to positional argument) |
-| `--wait`                       | Wait for crawl to complete                        |
-| `--progress`                   | Show progress indicator while waiting             |
-| `--poll-interval <seconds>`    | Polling interval (default: 5)                     |
-| `--timeout <seconds>`          | Timeout when waiting                              |
-| `--status`                     | Check status of existing crawl job                |
-| `--limit <number>`             | Maximum pages to crawl                            |
-| `--max-depth <number>`         | Maximum crawl depth                               |
-| `--include-paths <paths>`      | Paths to include (comma-separated)                |
-| `--exclude-paths <paths>`      | Paths to exclude (comma-separated)                |
-| `--sitemap <mode>`             | Sitemap handling: `include`, `skip`, `only`       |
-| `--allow-subdomains`           | Include subdomains                                |
-| `--allow-external-links`       | Follow external links                             |
-| `--crawl-entire-domain`        | Crawl entire domain                               |
-| `--ignore-query-parameters`    | Treat URLs with different params as same          |
-| `--delay <ms>`                 | Delay between requests                            |
-| `--max-concurrency <n>`        | Maximum concurrent requests                       |
-| `--scrape-options <json>`      | JSON scrape options passed to each page           |
-| `--scrape-options-file <path>` | Path to scrape options JSON file                  |
-| `--webhook <url-or-json>`      | Webhook URL or configuration                      |
-| `--cancel`                     | Cancel an active crawl job by job ID              |
-| `--output <path>`              | Save output to file                               |
-| `--pretty`                     | Pretty print JSON output                          |
+| Option | Description |
+| - | - |
+| `--url <url>` | URL to crawl (alternative to positional argument) |
+| `--wait` | Wait for crawl to complete |
+| `--progress` | Show progress indicator while waiting |
+| `--poll-interval <seconds>` | Polling interval (default: 5) |
+| `--timeout <seconds>` | Timeout when waiting |
+| `--status` | Check status of existing crawl job |
+| `--limit <number>` | Maximum pages to crawl |
+| `--max-depth <number>` | Maximum crawl depth |
+| `--include-paths <paths>` | Paths to include (comma-separated) |
+| `--exclude-paths <paths>` | Paths to exclude (comma-separated) |
+| `--sitemap <mode>` | Sitemap handling: `include`, `skip`, `only` |
+| `--allow-subdomains` | Include subdomains |
+| `--allow-external-links` | Follow external links |
+| `--crawl-entire-domain` | Crawl entire domain |
+| `--ignore-query-parameters` | Treat URLs with different params as same |
+| `--delay <ms>` | Delay between requests |
+| `--max-concurrency <n>` | Maximum concurrent requests |
+| `--scrape-options <json>` | JSON scrape options passed to each page |
+| `--scrape-options-file <path>` | Path to scrape options JSON file |
+| `--webhook <url-or-json>` | Webhook URL or configuration |
+| `--cancel` | Cancel an active crawl job by job ID |
+| `--output <path>` | Save output to file |
+| `--pretty` | Pretty print JSON output |
 
 ***
 
@@ -489,22 +585,22 @@ Monitor goals should stay short and faithful to the user's intent: say what shou
 
 **Available Options:**
 
-| Option                    | Description                                          |
-| ------------------------- | ---------------------------------------------------- |
-| `--name <name>`           | Monitor name                                         |
-| `--goal <goal>`           | Goal for meaningful-change judging                   |
-| `--cron <expression>`     | Cron schedule, for example `*/30 * * * *`            |
-| `--schedule <text>`       | Natural-language schedule, for example `hourly`      |
-| `--timezone <tz>`         | Schedule timezone, default `UTC`                     |
-| `--page <url>`            | Single page URL to scrape on each check              |
-| `--scrape-urls <list>`    | Comma-separated page URLs to scrape on each check    |
-| `--crawl-url <url>`       | Root URL for a crawl target                          |
-| `--webhook-url <url>`     | Webhook destination                                  |
-| `--webhook-events <list>` | Comma-separated monitor events                       |
-| `--email <list>`          | Comma-separated email recipients                     |
-| `--retention-days <n>`    | Snapshot retention window                            |
-| `--page-status <state>`   | Filter pages on `monitor check`                      |
-| `--state <state>`         | Set monitor state on `monitor update`: active/paused |
+| Option | Description |
+| - | - |
+| `--name <name>` | Monitor name |
+| `--goal <goal>` | Goal for meaningful-change judging |
+| `--cron <expression>` | Cron schedule, for example `*/30 * * * *` |
+| `--schedule <text>` | Natural-language schedule, for example `hourly` |
+| `--timezone <tz>` | Schedule timezone, default `UTC` |
+| `--page <url>` | Single page URL to scrape on each check |
+| `--scrape-urls <list>` | Comma-separated page URLs to scrape on each check |
+| `--crawl-url <url>` | Root URL for a crawl target |
+| `--webhook-url <url>` | Webhook destination |
+| `--webhook-events <list>` | Comma-separated monitor events |
+| `--email <list>` | Comma-separated email recipients |
+| `--retention-days <n>` | Snapshot retention window |
+| `--page-status <state>` | Filter pages on `monitor check` |
+| `--state <state>` | Set monitor state on `monitor update`: active/paused |
 
 ***
 
@@ -529,8 +625,10 @@ firecrawl agent "Get product details" --urls https://example.com --schema-file s
 #### Agent Options
 
 ```bash CLI theme={null}
-# Use Spark 1 Pro for higher accuracy
-firecrawl agent "Competitive analysis across multiple domains" --model spark-1-pro --wait
+# Spark 2 is the default — every run executes on it
+firecrawl agent "Competitive analysis across multiple domains" --model spark-2 --wait
+
+# Deprecated: Spark 1 model names are still accepted, but route to spark-2.
 
 # Set max credits to limit costs
 firecrawl agent "Gather contact information from company websites" --max-credits 100 --wait
@@ -553,21 +651,21 @@ firecrawl agent "Find pricing information" --urls https://example.com --wait -o 
 
 **Available Options:**
 
-| Option                      | Description                                                                            |
-| --------------------------- | -------------------------------------------------------------------------------------- |
-| `--urls <urls>`             | Optional list of URLs to focus the agent on (comma-separated)                          |
-| `--model <model>`           | Model to use: `spark-1-mini` (default, 60% cheaper) or `spark-1-pro` (higher accuracy) |
-| `--schema <json>`           | JSON schema for structured output (inline JSON string)                                 |
-| `--schema-file <path>`      | Path to JSON schema file for structured output                                         |
-| `--max-credits <number>`    | Maximum credits to spend (job fails if limit reached)                                  |
-| `--webhook <url-or-json>`   | Webhook URL or configuration                                                           |
-| `--status`                  | Check status of existing agent job                                                     |
-| `--cancel`                  | Cancel an active agent job by job ID                                                   |
-| `--wait`                    | Wait for agent to complete before returning results                                    |
-| `--poll-interval <seconds>` | Polling interval when waiting (default: 5)                                             |
-| `--timeout <seconds>`       | Timeout when waiting (default: no timeout)                                             |
-| `--output <path>`           | Save output to file                                                                    |
-| `--json`                    | Output as JSON format                                                                  |
+| Option | Description |
+| - | - |
+| `--urls <urls>` | Optional list of URLs to focus the agent on (comma-separated) |
+| `--model <model>` | Model to use. Defaults to `spark-2`, the model every run executes on. Spark 1 models are deprecated and route to `spark-2` |
+| `--schema <json>` | JSON schema for structured output (inline JSON string) |
+| `--schema-file <path>` | Path to JSON schema file for structured output |
+| `--max-credits <number>` | Maximum credits to spend (job fails if limit reached) |
+| `--webhook <url-or-json>` | Webhook URL or configuration |
+| `--status` | Check status of existing agent job |
+| `--cancel` | Cancel an active agent job by job ID |
+| `--wait` | Wait for agent to complete before returning results |
+| `--poll-interval <seconds>` | Polling interval when waiting (default: 5) |
+| `--timeout <seconds>` | Timeout when waiting (default: no timeout) |
+| `--output <path>` | Save output to file |
+| `--json` | Output as JSON format |
 
 ***
 
@@ -599,13 +697,15 @@ firecrawl --version
 
 These options are available for all commands:
 
-| Option            | Short | Description                                            |
-| ----------------- | ----- | ------------------------------------------------------ |
-| `--status`        |       | Show version, auth, concurrency, and credits           |
-| `--api-key <key>` | `-k`  | Override stored API key for this command               |
-| `--api-url <url>` |       | Use custom API URL (for self-hosted/local development) |
-| `--help`          | `-h`  | Show help for a command                                |
-| `--version`       | `-V`  | Show CLI version                                       |
+| Option | Short | Description |
+| - | - | - |
+| `--status` | | Show version, auth, concurrency, and credits |
+| `--api-key <key>` | `-k` | Override stored API key for this command |
+| `--api-url <url>` | | Use custom API URL (for self-hosted/local development) |
+| `--help` | `-h` | Show help for a command |
+| `--version` | `-V` | Show CLI version |
+
+`init` also accepts `--skip-auth`, `--skip-install`, `--skip-skills`, and `--agent <name>`. See `firecrawl init --help`.
 
 ## Output Handling
 
@@ -687,8 +787,8 @@ jq -r '.data.web[].url' search-results.json
 # Get titles from search results
 jq -r '.data.web[] | "\(.title): \(.url)"' search-results.json
 
-# Extract links and process with jq
-firecrawl https://example.com --format links | jq '.links[].url'
+# Extract links as JSON and print one URL per line
+firecrawl https://example.com --format links --json | jq -r '.links[]'
 
 # Count URLs from map
 firecrawl map https://example.com | wc -l
@@ -718,3 +818,6 @@ The Firecrawl CLI and all three skill segments are open source on GitHub:
 * [`firecrawl/firecrawl-workflows`](https://github.com/firecrawl/firecrawl-workflows) — workflow skills (repeatable deliverables such as research briefs, SEO audits, lead lists, and design clones)
 
 > Are you an AI agent that needs a Firecrawl API key? See [firecrawl.dev/agent-onboarding/SKILL.md](https://www.firecrawl.dev/agent-onboarding/SKILL.md) for automated onboarding instructions.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

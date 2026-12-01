@@ -125,7 +125,7 @@ request, or open the computer and choose **Take control**, complete only that
 step, then choose **I'm done** and tell the Bot to continue. The signed-in
 session stays on the computer for future tasks and is shared across your Bots.
 
-## Secure Forms
+## Secure forms
 
 When a page needs something only you should provide, the Bot shows a **Secure
 Form** in the chat, one form per step. The form names the site it fills, such
@@ -252,4 +252,3 @@ reconnect Link, then ask the Bot again.
 * [Use the computer and apps](/grok-bot/computer-and-apps)
 * [Team Bots](/grok-bot/team-bots)
 * [Approvals, security, and privacy](/grok-bot/approvals-security-and-privacy)
-* [Store secrets securely](https://grok.com/help/grok-bot/secrets)

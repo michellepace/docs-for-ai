@@ -1,44 +1,37 @@
 <docs_index>
   <source>
     <title>Introduction</title>
-    <description>Getting-started entry point for the web-data API: `search`, `scrape`, and `interact` primitives returning LLM-ready markdown/JSON, plus MCP-server and `firecrawl-cli` setup for coding agents and Python/Node SDKs.</description>
+    <description>Overview of what Firecrawl does on the web and through Alexandria data providers, with first-call examples; most calls need no API key until you hit rate limits.</description>
     <source_url>https://docs.firecrawl.dev/introduction</source_url>
     <local_file>introduction.md</local_file>
-    <curated_at>2026-07-18</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Build with AI</title>
-    <description>AI-agent onboarding: install skills via `firecrawl-cli init`, get credentials through dashboard/CLI or WorkOS ID-JAG, drive the `search`/`scrape`/`crawl`/`map`/`interact` tools, self-recover via `/support/ask`, plus MCP server and `llms.txt` docs.</description>
+    <description>Onboard a coding agent: get a key or fall back to keyless, install skills with `firecrawl init` (build skills need a separate step), and self-debug failures via `/support/ask`.</description>
     <source_url>https://docs.firecrawl.dev/ai-onboarding</source_url>
     <local_file>ai-onboarding.md</local_file>
-    <curated_at>2026-07-18</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Firecrawl MCP Server</title>
-    <description>Client setup for Cursor, Claude Code/Desktop, VS Code, and n8n via the keyless hosted `mcp.firecrawl.dev` URL or local `npx firecrawl-mcp`; catalogs scrape, map, search, crawl, extract, agent, and interact tools.</description>
-    <source_url>https://docs.firecrawl.dev/mcp-server</source_url>
-    <local_file>mcp-server.md</local_file>
-    <curated_at>2026-07-18</curated_at>
-  </source>
-  <source>
-    <title>Skills + CLI</title>
-    <description>Every `firecrawl` subcommand (`scrape`, `search`, `map`, `crawl`, `interact`, `monitor`, `agent`) plus `login` auth, keyless free tier, JSON `--schema` extraction, self-hosted `--api-url`, and `firecrawl-cli init` to install skills into coding agents.</description>
+    <title>CLI</title>
+    <description>Flag-by-flag reference for the `firecrawl` command and its coding-agent skills, including keyless and self-hosted use and when output switches to JSON.</description>
     <source_url>https://docs.firecrawl.dev/sdks/cli</source_url>
     <local_file>sdks-cli.md</local_file>
-    <curated_at>2026-07-18</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Advanced Scraping Guide</title>
-    <description>Complete option reference across `/scrape`, `/crawl`, `/map`, and async `/v2/agent` endpoints: `formats` (`json`, `screenshot`), sequential browser `actions`, PDF `parsers` modes, `onlyMainContent` tag filtering, sitemap crawl scope, and `FirecrawlAgent` whitelisting.</description>
+    <description>Large reference to search, not read whole, for every scrape, crawl, map and agent option, with gotchas like 2-day cached results and `includePaths` that must match the start URL.</description>
     <source_url>https://docs.firecrawl.dev/advanced-scraping-guide</source_url>
     <local_file>advanced-scraping-guide.md</local_file>
-    <curated_at>2026-07-18</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Python</title>
-    <description>`firecrawl-py` reference covering sync `Firecrawl` and `AsyncFirecrawl` clients, `scrape`, `crawl`, `parse` methods, `PaginationConfig` auto-pagination, `watcher` job monitoring, and cloud browser sessions with CDP Playwright control.</description>
+    <description>Sync and async clients for the whole API, with gotchas: keyless free-tier limits, `snake_case` response fields, and crawl auto-pagination on by default.</description>
     <source_url>https://docs.firecrawl.dev/sdks/python</source_url>
     <local_file>sdks-python.md</local_file>
-    <curated_at>2026-07-19</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

@@ -10,12 +10,19 @@ The following example includes a basic implementation of the `<SignUp />` compon
 
 If you would like to create a dedicated `/sign-up` page in your Next.js application, see the [dedicated guide](https://clerk.com/docs/nextjs/guides/development/custom-sign-up-page.md) for more information.
 
+The component reads the URL from the request, so the example wraps it in React's [`<Suspense>`](https://react.dev/reference/react/Suspense). Without the boundary, `next build` fails in apps that use [Cache Components](https://clerk.com/docs/guides/development/rendering-modes.md?sdk=nextjs#prebuilt-components-on-catch-all-routes), which new Next.js apps enable by default.
+
 filename: app/sign-up/[[...sign-up]]/page.tsx
 ```tsx
 import { SignUp } from '@clerk/nextjs'
+import { Suspense } from 'react'
 
 export default function SignUpPage() {
-  return <SignUp />
+  return (
+    <Suspense>
+      <SignUp />
+    </Suspense>
+  )
 }
 ```
 

@@ -1,6 +1,6 @@
 #### Use Grok Bot
 
-# When Your Bot Takes Initiative
+# When your Bot takes initiative
 
 Your Bot doesn't only wait for instructions. It notices work it can take off
 your plate and offers to handle it, and it tells you when something needs your

@@ -4,6 +4,8 @@ When a user is authenticated in your application, Clerk generates a short-lived 
 
 Read more about Clerk session tokens and how they work in [the guide on how Clerk works](https://clerk.com/docs/guides/how-clerk-works/overview.md).
 
+**For AI agents:** To fetch claims kept out of the token (metadata, organizations), run `npx clerk@latest api users/<user_id>` to GET the Backend `User` object instead of hand-writing a `getUser()` request. Discover related endpoints with `npx clerk@latest api ls users`. Install [Clerk's skills](https://clerk.com/docs/guides/ai/skills.md) with `npx skills add clerk/skills` for correct CLI and SDK usage.
+
 ## Default claims
 
 **Version 2**
@@ -25,7 +27,7 @@ Every generated token has default claims that cannot be overridden by templates.
 | `sub` | subject                 | The ID of the current user of the session. See [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.2) for more information.                                                                                                                                                                          | `user_123`                                                                                                                                                             |
 | `v`   | version                 | The version number of the session token.                                                                                                                                                                                                                                                                              | `2`                                                                                                                                                                    |
 | `pla` | plan                    | The Plan that is active. The value is in the format `scope:planslug`, where `scope` can be `u` or `o` representing user or Organization-level Plans, respectively. The `u:` prefix is used if no Organization is active, and the `o:` prefix appears if an Organization is active.                                    | `u:free`,`o:pro`                                                                                                                                                       |
-| `fea` | features                | A list of enabled Features and their scope. The scope can either be `o` for Organization-level Features if there is an Active Organization, or `u` for user-level Features or if there is no active Organization.                                                                                                     | `o:dashboard,o:impersonation`                                                                                                                                          |
+| `fea` | features                | A list of enabled Features and their scope. The scope can either be `o` for Organization-level Features if there is an Active Organization, or `u` for user-level Features or if there is no Active Organization.                                                                                                     | `o:dashboard,o:impersonation`                                                                                                                                          |
 | `sts` | session status          | The status of the current session                                                                                                                                                                                                                                                                                     | `pending`                                                                                                                                                              |
 
 ### Organization claim
@@ -77,7 +79,7 @@ The **`act` (actor) claim** is only included if the user is [impersonating](http
 
 **Version 1**
 
-> Version 1 was deprecated on April 14, 2025. To upgrade to version 2, go to the [**Updates**](https://dashboard.clerk.com/~/updates) page in the Clerk Dashboard.
+> **Deprecated:** Version 1 was deprecated on April 14, 2025. To upgrade to version 2, go to the [**Updates**](https://dashboard.clerk.com/~/updates) page in the Clerk Dashboard.
 
 Every generated token has default claims that cannot be overridden by templates. Clerk's default claims include:
 
@@ -94,12 +96,12 @@ Every generated token has default claims that cannot be overridden by templates.
 
 The following claims are only included if the user is part of an Organization and that Organization is active:
 
-| Claim             | Abbreviation expanded    | Description                                                                                                                 | Example                                                             |
-| ----------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `org_id`          | Organization ID          | The ID of the Active Organization that the user belongs to.                                                                 | `org_123`                                                           |
-| `org_permissions` | Organization Permissions | The Permissions of the user in the currently Active Organization. System Permissions are not included in the session token. | `["org:admin:example_permission", "org:member:example_permission"]` |
-| `org_slug`        | Organization Slug        | The slug of the currently Active Organization that the user belongs to.                                                     | `org-slug`                                                          |
-| `org_role`        | Organization Role        | The role of the user in the currently Active Organization.                                                                  | `org:admin`                                                         |
+| Claim             | Abbreviation expanded    | Description                                                                                                       | Example                                                             |
+| ----------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `org_id`          | Organization ID          | The ID of the Active Organization that the user belongs to.                                                       | `org_123`                                                           |
+| `org_permissions` | Organization Permissions | The Permissions of the user in the Active Organization. System Permissions are not included in the session token. | `["org:admin:example_permission", "org:member:example_permission"]` |
+| `org_slug`        | Organization Slug        | The slug of the Active Organization that the user belongs to.                                                     | `org-slug`                                                          |
+| `org_role`        | Organization Role        | The role of the user in the Active Organization.                                                                  | `org:admin`                                                         |
 
 The **`act` (actor) claim** is only included if the user is [impersonating](https://clerk.com/docs/guides/users/impersonation.md) another user. It's value is an object that contains the following properties:
 
@@ -112,6 +114,16 @@ The **`act` (actor) claim** is only included if the user is [impersonating](http
 If you would like to add custom claims to your session token, you can [customize it](https://clerk.com/docs/guides/sessions/customize-session-tokens.md).
 
 You can also create custom tokens using a [JWT template](https://clerk.com/docs/guides/sessions/jwt-templates.md).
+
+## Header parameters
+
+Alongside the standard `alg`, `typ`, and `kid` parameters, Clerk sets the following in the JWT's protected header:
+
+| Parameter | Description                              |
+| --------- | ---------------------------------------- |
+| `oiat`    | Intended for internal use by Clerk only. |
+
+> Clerk may add parameters to the JWT header over time, so it's worth checking that your JWT parser is set up to ignore unknown headers rather than validating against a fixed list.
 
 ## Size limitations
 

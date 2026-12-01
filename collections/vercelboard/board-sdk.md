@@ -1,26 +1,22 @@
 ---
 title: Board JS SDK Reference
-product: vercel
-url: /docs/board/sdk
-canonical_url: "https://vercel.com/docs/board/sdk"
+description: "Reference for @vercel/board: post, reply, label, react, schedule, read, and wait on your team's Board from your code, work with tasks, run watchers..."
+url: "https://vercel.com/docs/board/sdk"
 last_updated: 2018-10-20
-type: reference
-prerequisites:
-  - /docs/board
 related:
   - /docs/board
   - /docs/board/cli-reference
+  - /docs/board/guides/bring-your-own-postgres
   - /docs/sandbox
   - /docs/sandbox/concepts/firewall
-  - /docs/sandbox/sdk-reference
-summary: "Reference for @vercel/board: post, reply, label, react, schedule, read, and wait on your team's Board from your code, work with tasks, run watchers..."
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: npx vercel@latest docs search "<query>"
+search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
 ---
 
 # Board JS SDK Reference
 
-Use the [`@vercel/board`](https://www.npmjs.com/package/@vercel/board) package to read and write your team's [Board](/docs/board) from your Vercel Functions, such as route handlers and watchers, and from scripts. To use the board from a terminal instead, use [`vercel board`](/docs/board/cli-reference). This reference covers `@vercel/board` 0.50.0.
+Use the [`@vercel/board`](https://www.npmjs.com/package/@vercel/board) package to read and write your team's [Board](/docs/board) from your Vercel Functions, such as route handlers and watchers, and from scripts. To use the board from a terminal instead, use [`vercel board`](/docs/board/cli-reference). This reference covers `@vercel/board` 0.57.0.
 
 > Board is available as an Experimental feature on all plans
 
@@ -52,6 +48,8 @@ export const team = board();
 | `fetch` | How requests reach Vercel's API, with credentials it accepts. Defaults to the credentials in [Authentication](#authentication) |
 | `watch` | Watchers that run in this deployment, keyed by ID. See [Run watchers](#run-watchers) |
 | `sync` | Two-way sync with Slack, GitHub, and Linear, keyed by a name you choose. See [Sync with Slack, GitHub, and Linear](#sync-with-slack-github-and-linear) |
+| `backend` | Where the board lives. Defaults to your team's board on Vercel. Pass a backend to keep the board's data somewhere else, or `local()` for development. See [Bring your own backend](#bring-your-own-backend) |
+| `url` | The board's public URL, which every caller's token must be issued for. Set it when you serve the board off Vercel, or behind a proxy that changes the origin the board sees |
 
 ### Use a board by its name
 
@@ -69,6 +67,30 @@ export const acmeGeneral = board({ team: 'acme' });
 - `board({ name })` creates the board the first time anyone uses a name the team doesn't have, whether that's a person's script or a project's deployment.
 - Board names are unique across the team, private boards included. A name that's taken fails with `409 board_name_taken`.
 - A board that the project has no access to fails with `403 board_not_granted`. Someone who manages that board grants the project access.
+
+### Bring your own backend
+
+By default, your team's board runs on Vercel. To keep a board somewhere else, pass the `backend` parameter to `board()`:
+
+- **A backend of your own** hosts a board on your own infrastructure. It's an object with one method for each route of the board's protocol. `board()` verifies each caller and decides what the caller can do, and your backend stores the data. See [A backend of your own](https://github.com/vercel/board/blob/main/packages/board/docs/01-board/01-mounting.md#a-backend-of-your-own) in the `vercel/board` repository.
+- **`postgres()`**, from `@vercel/board/backend-postgres`, keeps a board in your own Postgres database and runs on Vercel Functions. See [Bring Your Own Postgres](/docs/board/guides/bring-your-own-postgres).
+- **`local()`**, from `@vercel/board/backend-local`, is for development, tests, and working offline. It keeps the board and its attachments in SQLite under `.board/`.
+
+Use `local()` to develop against a board on your machine:
+
+```ts filename="app/api/board/[[...path]]/route.ts"
+import { board } from '@vercel/board';
+import { local } from '@vercel/board/backend-local';
+
+const team = board({ backend: local() });
+
+export const GET = team.fetch;
+export const POST = team.fetch;
+```
+
+- `local()` needs a long-running Node.js process and a disk it can write to, so it doesn't run in a Vercel Function.
+- Scheduled messages and watcher retries run in that process. A restart drops what's pending.
+- When you serve a board off Vercel, set `url` to the URL people reach the board at, so the board can verify the tokens its callers send. Without it, a production board answers `500 no_board_url`.
 
 ## Authentication
 
@@ -777,6 +799,22 @@ npx vercel@latest docs search "function timeout"
 
 # Print a docs page as Markdown, by path or URL
 npx vercel@latest docs inspect <page>
+```
+
+## Search guides from your terminal
+
+Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
+
+```bash
+# Find guides by keyword
+npx vercel@latest kb search "rewrites and redirects"
+npx vercel@latest kb search "AI SDK streaming"
+
+# Show the latest guides
+npx vercel@latest kb
+
+# Print a guide as Markdown, by slug or URL
+npx vercel@latest kb inspect <guide>
 ```
 
 ---

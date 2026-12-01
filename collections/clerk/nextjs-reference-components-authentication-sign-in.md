@@ -2,6 +2,8 @@
 
 The `<SignIn />` component renders a UI to allow users to sign in or sign up by default. The functionality of the `<SignIn />` component is controlled by the instance settings you specify in the [Clerk Dashboard](https://dashboard.clerk.com), such as [sign-in and sign-up options](https://clerk.com/docs/guides/configure/auth-strategies/sign-up-sign-in-options.md?sdk=nextjs) and [social connections](https://clerk.com/docs/nextjs/guides/configure/auth-strategies/social-connections/overview.md). You can further customize your `<SignIn />` component by passing additional [properties](https://clerk.com/docs/nextjs/reference/components/authentication/sign-in.md#properties) at the time of rendering. The `<SignIn />` component also displays any session tasks that are required for the user to complete after signing in.
 
+**For AI agents:** The sign-in options and social connections that control this component are instance settings — instead of configuring them in the Dashboard, run `npx clerk@latest config pull` to inspect them and `npx clerk@latest config patch --json '{...}'` to change them (e.g. the `auth_email`, `auth_password`, or `connection_oauth_<provider>` keys). Install [Clerk's skills](https://clerk.com/docs/guides/ai/skills.md?sdk=nextjs) with `npx skills add clerk/skills` for correct CLI and SDK usage.
+
 > The `<SignUp/>` and `<SignIn/>` components cannot render when a user is already signed in, unless the application allows multiple sessions. If a user is already signed in and the application only allows a single session, Clerk will redirect the user to the Home URL instead.
 
 ## Example
@@ -10,12 +12,19 @@ The following example includes a basic implementation of the `<SignIn />` compon
 
 If you would like to create a dedicated `/sign-in` page in your Next.js application, see the [dedicated guide](https://clerk.com/docs/nextjs/guides/development/custom-sign-in-or-up-page.md) for more information.
 
+The component reads the URL from the request, so the example wraps it in React's [`<Suspense>`](https://react.dev/reference/react/Suspense). Without the boundary, `next build` fails in apps that use [Cache Components](https://clerk.com/docs/guides/development/rendering-modes.md?sdk=nextjs#prebuilt-components-on-catch-all-routes), which new Next.js apps enable by default.
+
 filename: app/sign-in/[[...sign-in]]/page.tsx
 ```tsx
 import { SignIn } from '@clerk/nextjs'
+import { Suspense } from 'react'
 
 export default function SignInPage() {
-  return <SignIn />
+  return (
+    <Suspense>
+      <SignIn />
+    </Suspense>
+  )
 }
 ```
 
@@ -38,7 +47,7 @@ All props are optional.
 | signUpUrl?                                                      | string                        | The full URL or path to the sign-up page. Used for the 'Don't have an account? Sign up' link that's rendered. It's recommended to use the environment variable instead.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | transferable?                                                   | boolean                       | Indicates whether or not sign in attempts are transferable to the sign up flow. Defaults to true. When set to false, prevents opaque sign upsAn opaque sign up refers to a specific OAuth authentication flow where a user attempts to sign in via OAuth (like Google, GitHub, etc.) with an email address that doesn't exist in your application's user database. The term "opaque" here means that the sign-up process is transparent to the user - they think they're signing in, but Clerk is actually creating a new account behind the scenesA transfer flow allows a user to both sign in and sign up in the same process. If a user tries signing up, but already exists, the flow will transfer the user to the sign-in flow. If a user tries signing in, but doesn't exist, the flow will transfer the user to the sign-up flow\.. when a user attempts to sign in via OAuth with an email that doesn't exist. |
 | waitlistUrl?                                                    | string                        | Full URL or path to the waitlist page. Use this property to provide the target of the 'Waitlist' link that's rendered. If undefined, will redirect to the Account Portal waitlist page. If you've passed the waitlistUrl prop to the <ClerkProvider> component, it will infer from that, and you can omit this prop.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| withSignUp?                                                     | boolean                       | Opt into sign-in-or-up flow by setting this prop to true. When true, if a user does not exist, they will be prompted to sign up. If a user exists, they will be prompted to sign in. Defaults to true if the CLERK\_SIGN\_IN\_URL environment variable is set. Otherwise, defaults to false. Sign-in-or-up isn't supported under strict user enumeration protection; use the signUpIfMissing custom flow instead.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| withSignUp?                                                     | boolean                       | Opt into sign-in-or-up flow by setting this prop to true. When true, if a user does not exist, they will be prompted to sign up. If a user exists, they will be prompted to sign in. Defaults to true if the CLERK\_SIGN\_IN\_URL environment variable is set. Otherwise, defaults to false. Sign-in-or-up is also supported under strict user enumeration protection; sign-in proceeds to verification before transferring to sign-up, subject to the requirements and limitations.                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 ## Customization
 

@@ -1,6 +1,6 @@
 #### Use Grok Bot
 
-# Create and share a Team Bot
+# Create and share a team Bot
 
 Make a Bot your whole team can use, then bring it to Slack or Microsoft Teams.
 To learn how roles, memory, and usage work first, see
@@ -10,7 +10,7 @@ Team Bots need a Team or Enterprise plan and at least one other person on your
 team. Team Bots run in the cloud, so a Bot that runs on your own computer stays
 personal.
 
-## Create a Team Bot
+## Create a team Bot
 
 Everyone you share the Bot with can use what you add to it. Add only the apps,
 secrets, skills, and files they may use.
@@ -36,7 +36,7 @@ To share a Bot you already have, check its apps, secrets, skills, and files,
 then choose **Share**. To stop sharing, choose **Only you**. Only the owner can
 stop sharing.
 
-## Find and use a Team Bot
+## Find and use a team Bot
 
 1. Choose **+** in the sidebar, then **Browse Team Bots**. On desktop, you can
    also press `Cmd/Ctrl+K` and choose **Browse Team Bots**.
@@ -113,7 +113,7 @@ Microsoft Teams admin approves it. Teammates mention it in a channel, and it
 answers under the post. For every step, see
 [Use Grok Bot in Microsoft Teams](/grok-bot/microsoft-teams).
 
-## Change or delete a Team Bot
+## Change or delete a team Bot
 
 The owner and Managers change a Team Bot from its details, on the right of its
 chat: **Plugins**, **Secrets**, **Skills**, **Files**, and **About**. The wrench

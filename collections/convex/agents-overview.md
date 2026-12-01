@@ -1,5 +1,11 @@
 # AI Agents
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
+Looking to use an AI coding assistant with Convex?
+
+This section is about **building AI agent applications on Convex** (threads, tools, RAG, workflows) with the `@convex-dev/agent` component. If instead you want to use an **AI coding assistant** — Cursor, GitHub Copilot, Claude Code, or Codex — to write your Convex app, head to [AI coding](/ai/overview.md) and the [Convex agent plugins](/ai/convex-plugins.md).
+
 ## Building AI Agents with Convex[​](#building-ai-agents-with-convex "Direct link to Building AI Agents with Convex")
 
 Convex provides powerful building blocks for building agentic AI applications, leveraging Components and existing Convex features.
@@ -37,12 +43,14 @@ The Agent component is a core building block for building AI agents. It manages 
 
 Learn more about the motivation by reading: [AI Agents with Built-in Memory](https://stack.convex.dev/ai-agents).
 
-Sample code:
+This example uses the [Convex AI Gateway](/ai-gateway/overview.md). Follow [Getting Started](/agents/getting-started.md) to install the packages and component.
 
 ```
-import { Agent } from "@convex-dev/agents";
+import { Agent } from "@convex-dev/agent";
 
-import { openai } from "@ai-sdk/openai";
+import { convexGateway } from "@convex-dev/ai-sdk-provider";
+
+import { v } from "convex/values";
 
 import { components } from "./_generated/api";
 
@@ -50,17 +58,13 @@ import { action } from "./_generated/server";
 
 
 
-// Define an agent
-
 const supportAgent = new Agent(components.agent, {
 
   name: "Support Agent",
 
-  chat: openai.chat("gpt-4o-mini"),
+  languageModel: convexGateway("openai/gpt-5-mini"),
 
   instructions: "You are a helpful assistant.",
-
-  tools: { accountLookup, fileTicket, sendEmail },
 
 });
 
@@ -96,7 +100,7 @@ export const continueThread = action({
 
     // This includes previous message history from the thread automatically.
 
-    const { thread } = await anotherAgent.continueThread(ctx, { threadId });
+    const { thread } = await supportAgent.continueThread(ctx, { threadId });
 
     const result = await thread.generateText({ prompt });
 

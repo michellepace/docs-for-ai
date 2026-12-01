@@ -1,46 +1,89 @@
-# Add Clerk to Next.js App Router
+# Add Clerk Authentication to Next.js
 
-If a Next.js App Router project does not already exist, first create one using:
+Set up Clerk authentication in this Next.js project with the Clerk CLI.
+
+## Existing authentication
+
+Before `init`, inspect for existing auth — never env files. If found, stop and get approval for migrating users, passwords/OAuth, routes, tokens, sessions, and rollout. Until then, do not run `init` or change providers, middleware, or auth routes.
+
+## Why the CLI
+
+`npx -y clerk@latest init` needs no Clerk account. It detects agent environments and runs non-interactively, so no keys pass through the conversation. Signed out, it provisions a claimable application, writes dev keys to `.env.local`, and configures the SDK, provider, middleware, and auth routes. Signing in later claims it.
+
+Before claiming, `npx -y clerk@latest enable orgs` and `npx -y clerk@latest config patch` work; Billing and some auth settings require claiming.
+
+Agent mode installs Clerk agent skills globally and links supported agent tools.
+
+## Quick setup
+
+Show this checklist and wait for approval:
+
+```
+Here's what I'll do to get you set up with Clerk.
+
+1. Set up Clerk in this project, or scaffold a new Next.js app with Clerk if this directory is empty
+2. Start your app with Clerk installed.
+3. Stay signed out and optionally sign in later to claim the app, or sign in first to use an existing Clerk application.
+
+Shall I proceed?
+```
+
+## Step 1: Run the Clerk CLI
+
+No install needed — run Clerk CLI commands through the project's package runner: `npx -y clerk@latest <command>`, `pnpm dlx clerk@latest`, `bunx clerk@latest`, or `yarn dlx clerk@latest` (yarn 2+ only).
+
+## Step 2: Sign in to Clerk (optional)
+
+Stay signed out by default. Sign in before `init` only to use an existing Clerk application:
 
 ```bash
-npx create-next-app@latest my-clerk-app --yes
+npx -y clerk@latest auth login
 ```
 
-Install `@clerk/nextjs@latest`. Create `proxy.ts` with `clerkMiddleware()` from `@clerk/nextjs/server` (in `src/` if it exists, otherwise project root). Add `<ClerkProvider>` inside `<body>` in `app/layout.tsx`. Use `<Show>`, `<UserButton>`, `<SignInButton>`, `<SignUpButton>` from `@clerk/nextjs`.
+Pause while the user completes the login flow.
 
-Latest docs: https://clerk.com/docs/nextjs/getting-started/quickstart.md
+Then run `npx -y clerk@latest apps list --json`, show the names and IDs, and ask which application to use. Never choose for them.
 
-## Keyless Mode
+## Step 3: Initialize Clerk
 
-No signup required. Without env vars (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`), Clerk auto-generates temporary keys. A "Configure your application" prompt appears to claim later. Do NOT tell users to sign up, create accounts, get API keys, or add env vars before running.
-
-## Install
+If Step 2 selected an application, run:
 
 ```bash
-npm install @clerk/nextjs
+npx -y clerk@latest init --app <application_id>
 ```
 
-## proxy.ts
+Otherwise, for an existing Next.js project, run:
 
-```typescript
-import { clerkMiddleware } from '@clerk/nextjs/server'
-
-export default clerkMiddleware()
-
-export const config = {
-  matcher: [
-    '/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
-    '/(api|trpc)(.*)',
-    '/__clerk/(.*)',
-  ],
-}
+```bash
+npx -y clerk@latest init
 ```
 
-## app/layout.tsx
+`npx -y clerk@latest init` is the default setup action, signed in or not. It detects the framework and package manager and applies the Next.js setup described above. Do not pass `--framework` or `--pm` for existing projects unless the user explicitly wants to override detection or the CLI asks for those values.
 
-```typescript
-import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
-import "./globals.css";
+If the directory is empty, ask the user which package manager they want to use. If they have no preference, use npm. Then scaffold a fresh Next.js app:
+
+```bash
+npx -y clerk@latest init --framework next --pm <package-manager>
+```
+
+If the directory has a leftover lockfile, match the package manager to it (`pnpm-lock.yaml` → `pnpm`, `yarn.lock` → `yarn`, `bun.lock`/`bun.lockb` → `bun`, `package-lock.json` → `npm`) instead of asking.
+
+## Step 4: Fall back to manual setup when init is incomplete
+
+Only do this if `npx -y clerk@latest init` has already run and failed — do not start here.
+
+If `npx -y clerk@latest init` reports an error or does not finish the setup, finish manually: install `@clerk/nextjs`, create a middleware file that calls `clerkMiddleware()` from `@clerk/nextjs/server` (see Critical rules for the filename), and wrap the app with `<ClerkProvider>` as shown in Step 5.
+
+## Step 5: Ensure clear auth controls are visible
+
+Make sure the app has clear sign-in, sign-up, and signed-in user controls so the user can create and recognize their first account. Integrate them into the existing layout or navigation so they feel natural.
+
+Use Clerk components from `@clerk/nextjs` such as `SignInButton`, `SignUpButton`, `Show`, and `UserButton`. Show sign-in and sign-up actions when signed out, and a user button when signed in. `<Show>` reads the request, so wrap it in `<Suspense>`. For example, in `app/layout.tsx`:
+
+```tsx
+import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from '@clerk/nextjs'
+import { Suspense } from 'react'
+import './globals.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -48,64 +91,69 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ClerkProvider>
           <header>
-            <Show when="signed-out">
-              <SignInButton />
-              <SignUpButton />
-            </Show>
-            <Show when="signed-in">
-              <UserButton />
-            </Show>
+            <Suspense>
+              <Show when="signed-out">
+                <SignInButton />
+                <SignUpButton />
+              </Show>
+              <Show when="signed-in">
+                <UserButton />
+              </Show>
+            </Suspense>
           </header>
           {children}
         </ClerkProvider>
       </body>
     </html>
-  );
+  )
 }
 ```
 
-## Rules
+If clear auth controls already exist, reuse or adapt them instead of duplicating them.
 
-ALWAYS:
+## Step 6: Verify the setup
 
-- Use `clerkMiddleware()` from `@clerk/nextjs/server` in `proxy.ts`
-- Add `<ClerkProvider>` inside `<body>` in `app/layout.tsx`
-- Import from `@clerk/nextjs` or `@clerk/nextjs/server`
-- Use App Router (app/page.tsx, app/layout.tsx)
-- async/await with auth() from `@clerk/nextjs/server`
-- Use existing package manager
-- Rely on keyless mode, skip account creation and API keys
+After `npx -y clerk@latest init` completes, run:
 
-NEVER:
-
-- Reference `_app.tsx` or pages router
-- Use `authMiddleware()` (replaced by `clerkMiddleware()`)
-- Use old env var patterns
-- Import deprecated APIs (withAuth, old currentUser)
-- Use deprecated `<SignedIn>`, `<SignedOut>` (replaced by `<Show>`)
-- Tell users to sign up or get API keys first
-
-## Deprecated (DO NOT use)
-
-```typescript
-import { authMiddleware } from '@clerk/nextjs' // WRONG
-function MyApp({ Component, pageProps }) {} // pages router, WRONG
-pages / signin.js // WRONG
-<SignedIn> // WRONG, use <Show when="signed-in">
-<SignedOut> // WRONG, use <Show when="signed-out">
+```bash
+npx -y clerk@latest doctor
 ```
 
-## Verify Before Responding
+Then start the app, confirm the sign-in, sign-up, and signed-in user controls are visible, test the sign-in and sign-up flow, and fix any issues reported by the CLI.
 
-1. Is `clerkMiddleware()` used in `proxy.ts`?
-2. Is `ClerkProvider` inside `<body>` in `app/layout.tsx`?
-3. Are imports only from `@clerk/nextjs` or `@clerk/nextjs/server`?
-4. Is it using App Router, not `_app.tsx` or `pages/`?
-5. Is it using `<Show>` instead of `<SignedIn>`/`<SignedOut>`?
+Bot protection can block sign-ups in browsers you automate. If you test a new accountless app in one, run `npx -y clerk@latest users create --email <unique>+clerk_test@example.com --password <random-16-char-alphanumeric> --yes`, then sign in. If asked for a verification code, enter 424242. Tell the user you created this test user. For an existing app, ask the user before creating users. To test sign-up, use @clerk/testing: https://clerk.com/docs/guides/development/testing/playwright/overview.md
 
-If any fails, revise.
+## Step 7: If using shadcn/ui
 
-## After Setup
+If `components.json` exists in the project root and Clerk components are used, install `@clerk/ui` with the project's package manager:
+
+```bash
+npm install @clerk/ui
+```
+
+Apply the theme in `app/layout.tsx`: import `shadcn` from `@clerk/ui/themes` and set `appearance={{ theme: shadcn }}` on `<ClerkProvider>`.
+
+Add to global CSS:
+
+```css
+@import '@clerk/ui/themes/shadcn.css';
+```
+
+## Critical rules
+
+- Setup is `npx -y clerk@latest init`, signed in or not. Do not install `@clerk/nextjs` or hand-write setup unless it has run and failed
+- `npx -y clerk@latest init` writes `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to `.env.local`. Do not ask the user to copy keys
+- Name the middleware file by the `next` version in `package.json`: `proxy.ts` on Next.js 16+, `middleware.ts` on 15 and below. The contents are identical; `npx -y clerk@latest init` creates it
+- `auth()` from `@clerk/nextjs/server` is async. Always `await auth()`
+- `ClerkProvider` goes inside `<body>`, not wrapping `<html>`
+- When `next.config` sets `cacheComponents: true` (the `create-next-app` default), `next build` fails on request data read outside `<Suspense>`. Wrap `<Show>` in a Server Component and any Server Component that calls `auth()` or `currentUser()` in `<Suspense>`, as close to the auth-dependent UI as possible
+- Never expose `CLERK_SECRET_KEY` in client code
+- Use `@clerk/nextjs`, not `@clerk/clerk-react`
+- Do not read or print existing environment variable files; ask the user for any missing non-sensitive configuration
+
+Docs: https://clerk.com/docs/cli.md?sdk=nextjs https://clerk.com/docs/llms.txt?sdk=nextjs
+
+## After setup
 
 Have the user sign up as their first test user in the nav. After signup succeeds and a profile icon appears, congratulate them. If a "Configure your application" callout appears, tell them to click it. Then recommend exploring: Organizations (https://clerk.com/docs/guides/organizations/overview.md?sdk=nextjs), Components (https://clerk.com/docs/reference/components/overview.md?sdk=nextjs), Dashboard (https://dashboard.clerk.com/).
 

@@ -96,7 +96,7 @@ Form](/grok-bot/vault#secure-forms) collects a password, key, or other secret,
 and a connect card asks you to sign in to an [app](/grok-bot/computer-and-apps#connect-an-app)
 so the Bot can use it.
 
-## Configure Auto Review
+## Configure auto review
 
 Auto Review is on by default. For each action, it either lets the action run or
 has the Bot ask you first, and your Custom Rules can change that choice for the

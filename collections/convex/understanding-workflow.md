@@ -1,12 +1,14 @@
 # Dev workflow
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 Let's walk through everything that needs to happen from creating a new project to launching your app in production.
 
-This doc assumes you are building an app with Convex and React and you already have a basic React app already up and running. You can follow one of our [quickstarts](/quickstart/overview.md) to set this up.
+This doc assumes you are building an app with Convex and React and you already have a basic React app up and running. You can follow one of our [quickstarts](/quickstart/overview.md) to set this up.
 
 ## Installing and running Convex[​](#installing-and-running-convex "Direct link to Installing and running Convex")
 
-You install Convex adding the npm dependency to your app:
+You install Convex by adding the npm dependency to your app:
 
 ```
 npm i convex
@@ -94,7 +96,7 @@ When you write and save this code in your editor, several things happen:
 
 tip
 
-Check in everything in your `convex/_generated/` directory. This it ensures that your code immediately type checks and runs without having to first run `npx convex dev`. It's particularly useful when non-backend developers are writing frontend code and want to ensure their code type checks against currently deployed backend code.
+Check in everything in your `convex/_generated/` directory. This ensures that your code immediately type checks and runs without having to first run `npx convex dev`. It's particularly useful when non-backend developers are writing frontend code and want to ensure their code type checks against currently deployed backend code.
 
 Once this is done you can use your new server function in your frontend:
 
@@ -130,7 +132,7 @@ Since Convex functions are TypeScript functions you can always use the standard 
 
 Logs from your functions show up [in your dashboard](/dashboard/deployments/logs.md).
 
-![Logs Dashboard Page](/assets/images/logs-ed208103a42edfb005e9089a8edad58e.png)
+![Logs Dashboard Page](/screenshots/storybook/pages_project_deployment_logs_light.webp)
 
 ### Health, Data, Functions and more[​](#health-data-functions-and-more "Direct link to Health, Data, Functions and more")
 
@@ -138,7 +140,7 @@ Logs from your functions show up [in your dashboard](/dashboard/deployments/logs
 * [Data](/dashboard/deployments/data.md) - gives you a complete data browser to spot check your data.
 * [Functions](/dashboard/deployments/functions.md) - gives you stats and run functions to debug them.
 
-There is a lot more to to the dashboard. Be sure to click around or [check out the docs](/dashboard/overview.md).
+There is a lot more to the dashboard. Be sure to click around or [check out the docs](/dashboard/overview.md).
 
 ## Deploying your app[​](#deploying-your-app "Direct link to Deploying your app")
 
@@ -166,6 +168,6 @@ You can see detailed deployment and frontend configuration instructions in the [
 
 ## Up next[​](#up-next "Direct link to Up next")
 
-You now know the basics of how Convex works and fits in your app. Go head and explore the docs further to learn more about the specific features you want to use.
+You now know the basics of how Convex works and fits in your app. Go ahead and explore the docs further to learn more about the specific features you want to use.
 
-Whenever you're ready be sure the read the [Best Practices](/understanding/best-practices/.md), and then the [Zen of Convex](/understanding/zen.md) once you are ready to "think in Convex."
+Whenever you're ready be sure to read the [Best Practices](/understanding/best-practices/.md), and then the [Zen of Convex](/understanding/zen.md) once you are ready to "think in Convex."

@@ -19,7 +19,7 @@ Team Bots need a Team or Enterprise plan and at least one other person on your
 team. To make one, see
 [Create and share a Team Bot](/grok-bot/create-a-team-bot).
 
-## Where Team Bots work
+## Where team Bots work
 
 Each teammate has a private chat with a Team Bot in Grok Bot, on desktop or
 their phone. It also works where your team already talks. In Slack, mention it
@@ -34,7 +34,7 @@ and [Use it in Microsoft Teams](/grok-bot/create-a-team-bot#use-it-in-microsoft-
 A Team Bot can also join Google Meet, Zoom, and Microsoft Teams calls when your
 team allows meetings. See [Add a Bot to your meetings](/grok-bot/meetings).
 
-## How a Team Bot works
+## How a team Bot works
 
 Everyone works with the same Bot, with one set of apps, secrets, skills, and
 files. Each person's chat with it is private: the owner and Managers can't read

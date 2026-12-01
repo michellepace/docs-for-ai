@@ -3,20 +3,19 @@ title: redirects
 description: Add redirects to your Next.js app.
 url: "https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects"
 docs_index: /docs/llms.txt
-version: 16.3.0
 lastUpdated: 2026-06-30
 prerequisites:
   - "Configuration: /docs/app/api-reference/config"
   - "next.config.js: /docs/app/api-reference/config/next-config-js"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 Redirects allow you to redirect an incoming request path to a different destination path.
 
 To use redirects you can use the `redirects` key in `next.config.js`:
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   redirects() {
     return [
@@ -32,16 +31,16 @@ module.exports = {
 
 `redirects` can be defined as a synchronous or async function. It should return, or resolve to, an array of objects with `source`, `destination`, and `permanent` properties:
 
-* `source` is the incoming request path pattern.
-* `destination` is the path you want to route to.
-* `permanent` `true` or `false` - if `true` will use the 308 status code which instructs clients/search engines to cache the redirect forever, if `false` will use the 307 status code which is temporary and is not cached.
+- `source` is the incoming request path pattern.
+- `destination` is the path you want to route to.
+- `permanent` `true` or `false` - if `true` will use the 308 status code which instructs clients/search engines to cache the redirect forever, if `false` will use the 307 status code which is temporary and is not cached.
 
 > **Why does Next.js use 307 and 308?** Traditionally a 302 was used for a temporary redirect, and a 301 for a permanent redirect, but many browsers changed the request method of the redirect to `GET`, regardless of the original method. For example, if the browser made a request to `POST /v1/users` which returned status code `302` with location `/v2/users`, the subsequent request might be `GET /v2/users` instead of the expected `POST /v2/users`. Next.js uses the 307 temporary redirect, and 308 permanent redirect status codes to explicitly preserve the request method used.
 
-* `basePath`: `false` or `undefined` - if false the `basePath` won't be included when matching, can be used for external redirects only.
-* `locale`: `false` or `undefined` - whether the locale should not be included when matching.
-* `has` is an array of [has objects](#header-cookie-and-query-matching) with the `type`, `key` and `value` properties.
-* `missing` is an array of [missing objects](#header-cookie-and-query-matching) with the `type`, `key` and `value` properties.
+- `basePath`: `false` or `undefined` - if false the `basePath` won't be included when matching, can be used for external redirects only.
+- `locale`: `false` or `undefined` - whether the locale should not be included when matching.
+- `has` is an array of [has objects](#header-cookie-and-query-matching) with the `type`, `key` and `value` properties.
+- `missing` is an array of [missing objects](#header-cookie-and-query-matching) with the `type`, `key` and `value` properties.
 
 Redirects are checked before the filesystem which includes pages and `/public` files.
 
@@ -57,7 +56,9 @@ When a redirect is applied, any query values provided in the request will be pas
 }
 ```
 
-> **Good to know**: Remember to include the forward slash `/` before the colon `:` in path parameters of the `source` and `destination` paths, otherwise the path will be treated as a literal string and you run the risk of causing infinite redirects.
+> **Good to know:**
+>
+> Remember to include the forward slash `/` before the colon `:` in path parameters of the `source` and `destination` paths, otherwise the path will be treated as a literal string and you run the risk of causing infinite redirects.
 
 When `/old-blog/post-1?hello=world` is requested, the client will be redirected to `/blog/post-1?hello=world`.
 
@@ -65,7 +66,7 @@ When `/old-blog/post-1?hello=world` is requested, the client will be redirected 
 
 Path matches are allowed, for example `/old-blog/:slug` will match `/old-blog/first-post` (no nested paths):
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   redirects() {
     return [
@@ -89,7 +90,7 @@ Read more details on [path-to-regexp](https://github.com/pillarjs/path-to-regexp
 
 To match a wildcard path you can use `*` after a parameter, for example `/blog/:slug*` will match `/blog/a/b/c/d/hello-world`:
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   redirects() {
     return [
@@ -107,7 +108,7 @@ module.exports = {
 
 To match a regex path you can wrap the regex in parentheses after a parameter, for example `/post/:slug(\\d{1,})` will match `/post/123` but not `/post/abc`:
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   redirects() {
     return [
@@ -123,7 +124,7 @@ module.exports = {
 
 The following characters `(`, `)`, `{`, `}`, `:`, `*`, `+`, `?` are used for regex path matching, so when used in the `source` as non-special values they must be escaped by adding `\\` before them:
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   redirects() {
     return [
@@ -144,11 +145,11 @@ To only match a redirect when header, cookie, or query values also match the `ha
 
 `has` and `missing` items can have the following fields:
 
-* `type`: `String` - must be either `header`, `cookie`, `host`, or `query`.
-* `key`: `String` - the key from the selected type to match against.
-* `value`: `String` or `undefined` - the value to check for, if undefined any value will match. A regex like string can be used to capture a specific part of the value, e.g. if the value `first-(?<paramName>.*)` is used for `first-second` then `second` will be usable in the destination with `:paramName`.
+- `type`: `String` - must be either `header`, `cookie`, `host`, or `query`.
+- `key`: `String` - the key from the selected type to match against.
+- `value`: `String` or `undefined` - the value to check for, if undefined any value will match. A regex like string can be used to capture a specific part of the value, e.g. if the value `first-(?<paramName>.*)` is used for `first-second` then `second` will be usable in the destination with `:paramName`.
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   redirects() {
     return [
@@ -236,7 +237,7 @@ module.exports = {
 
 When leveraging [`basePath` support](/docs/app/api-reference/config/next-config-js/basePath) with redirects each `source` and `destination` is automatically prefixed with the `basePath` unless you add `basePath: false` to the redirect:
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   basePath: '/docs',
 
@@ -265,7 +266,7 @@ When implementing redirects with internationalization in the App Router, you can
 
 For dynamic or per-request locale handling, use [dynamic route segments and proxy](/docs/app/guides/internationalization), which can redirect based on the user's preferred language.
 
-```js filename="next.config.js"
+```js title="next.config.js"
 module.exports = {
   redirects() {
     return [
@@ -302,8 +303,8 @@ In some rare cases, you might need to assign a custom status code for older HTTP
 
 ## Other Redirects
 
-* Inside [API Routes](/docs/pages/building-your-application/routing/api-routes) and [Route Handlers](/docs/app/api-reference/file-conventions/route), you can redirect based on the incoming request.
-* Inside [`getStaticProps`](/docs/pages/building-your-application/data-fetching/get-static-props) and [`getServerSideProps`](/docs/pages/building-your-application/data-fetching/get-server-side-props), you can redirect specific pages at request-time.
+- Inside [API Routes](/docs/pages/building-your-application/routing/api-routes) and [Route Handlers](/docs/app/api-reference/file-conventions/route), you can redirect based on the incoming request.
+- Inside [`getStaticProps`](/docs/pages/building-your-application/data-fetching/get-static-props) and [`getServerSideProps`](/docs/pages/building-your-application/data-fetching/get-server-side-props), you can redirect specific pages at request-time.
 
 ## Version History
 
@@ -312,8 +313,9 @@ In some rare cases, you might need to assign a custom status code for older HTTP
 | `v13.3.0` | `missing` added.   |
 | `v10.2.0` | `has` added.       |
 | `v9.5.0`  | `redirects` added. |
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

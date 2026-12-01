@@ -328,7 +328,7 @@ If a change doesn't save, choose **Retry**.
 ### See pages you've shared
 
 To see every page you've shared, open the
-[Cursor dashboard](https://cursor.com/dashboard/shared-canvases) and find
+[dashboard](https://grok.com/dashboard/shared-resources) and find
 **Grok Bot Pages**. Each row shows the **Page**, its **Visibility**, and the
 **Date**. Click a row to open the page, or use **Visibility** to change who can
 view it.

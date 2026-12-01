@@ -30,7 +30,7 @@ page.
 ## Network policy
 
 **Network Controls is Enterprise only.** Admins set a Grok Bot network policy
-under **Network** on the [Grok Bot page](https://cursor.com/dashboard/bot) of
+under **Network** on the [Grok Bot page](https://grok.com/dashboard/grok-bot) of
 the Cursor dashboard, in **Grok Bot Network Access**. It controls which
 destinations team computers can reach. Self-serve Teams do not see this panel
 and cannot set a destination allowlist. Teams without a policy default to
@@ -175,7 +175,7 @@ uses it, with the message
 
 Other connectors in the Team Marketplace are checked by the host in their
 server address, which is shown on the dashboard's
-[Plugins & MCPs page](https://cursor.com/dashboard/plugins); allow that host.
+[Plugins & MCPs page](https://grok.com/dashboard/plugins); allow that host.
 
 ## Static egress IPs
 
@@ -197,7 +197,7 @@ only. Those teams can also install their own networking client on every team
 computer. Both paths are separate from the shared egress ranges. See
 [Connect to private networks](/grok-bot/private-networks).
 
-## Approvals and Auto Review
+## Approvals and auto review
 
 Approvals keep consequential actions under the member's control. The strongest
 boundary is the one in the request itself, so have members state what a Bot
@@ -333,7 +333,7 @@ events to your collector when configured, tagged `cursor.surface=grok_bot`.
   scrubbed shell commands, in an internal store with a 90-day retention. Action
   Recording events do not appear on the Audit Log page. To receive the
   sanitized events in your own collector, configure
-  [OpenTelemetry Export](https://cursor.com/docs/enterprise/opentelemetry-export),
+  [OpenTelemetry Export](/build/agents-window/enterprise/opentelemetry-export),
   which is also Enterprise only. Privacy Mode (Legacy) forces recording off.
 
 ## Endpoint tooling
@@ -373,7 +373,7 @@ Grok Bot computers run in the United States. Grok Bot is also covered by
 Cursor's US-only data residency program. When it is enabled, inference, data
 processing, and storage for Grok Bot stay in the US. Contact your account team
 to enroll. See
-[US data residency](https://cursor.com/docs/enterprise/privacy-and-data-governance#us-data-residency)
+[US data residency](/build/agents-window/enterprise/privacy-and-data-governance#us-data-residency)
 for supported models, exclusions, and pricing.
 
 ## Models and data
@@ -388,7 +388,7 @@ model. See
 
 * **The team model allowlist does not govern Grok Bot.** Grok Bot uses
   SpaceXSI first-party models and may use third-party models regardless of your
-  [model access control](https://cursor.com/docs/enterprise/model-and-integration-management#model-access-control)
+  [model access control](/build/agents-window/enterprise/model-and-integration-management#model-access-control)
   settings. Teams with a model allowlist see this acknowledgement when they
   enable Grok Bot. If your contract restricts subprocessors, contact your
   account team.
@@ -457,7 +457,7 @@ Certificates and reports are available at
 * [Configure identity and access](/grok-bot/identity-and-access)
 * [Connect to private networks](/grok-bot/private-networks)
 * [Configure TLS-inspecting proxies](/grok-bot/proxies)
-* [Privacy and Data Governance](https://cursor.com/docs/enterprise/privacy-and-data-governance)
+* [Privacy and Data Governance](/build/agents-window/enterprise/privacy-and-data-governance)
 
 Contact your Cursor account team about egress ranges, residency commitments,
 and security review support.

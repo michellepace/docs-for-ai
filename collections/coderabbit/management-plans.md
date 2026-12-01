@@ -2,6 +2,10 @@
 > Fetch the complete documentation index at: https://docs.coderabbit.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
 
+> ## Agent Instructions
+> Search and read these docs from your coding agent with the [CodeRabbit documentation MCP server](https://docs.coderabbit.ai/mcp).
+> Give your coding agent the [CodeRabbit Agent Skill](https://docs.coderabbit.ai/.well-known/agent-skills/index.json) for configuring reviews, running CLI reviews, coding tasks and API calls.
+
 # Plans and pricing
 
 > Compare CodeRabbit plans and understand per-developer review rate limits and feature limits.
@@ -12,7 +16,7 @@ This page covers what each plan includes, the review rate limits enforced **per 
 
 ## On demand products
 
-On demand products are billed separately from your base plan. They include [CodeRabbit Security Scan](https://docs.coderabbit.ai/security.md#access-and-billing) and [CodeRabbit Agent](https://docs.coderabbit.ai/code/access-and-billing.md#agent-minutes). Each product has its own usage pricing and eligibility requirements.
+On demand products are billed separately from your base plan. They include [CodeRabbit Security Scan](https://docs.coderabbit.ai/security.md#access-and-billing) and [CodeRabbit Agent](https://docs.coderabbit.ai/code/access-and-billing.md#estimate-your-usage). Each product has its own usage pricing and eligibility requirements.
 
 ## Plans
 
@@ -38,7 +42,7 @@ On demand products are billed separately from your base plan. They include [Code
 >
 > **\$24 per developer per month** billed annually, or **\$30** month-to-month.
 >
-> Includes everything in Free, plus PR reviews, higher rate limits, integration, Knowledge base, linter and SAST tool support, analytics, docstrings, review fixes, and [usage-based reviews](https://docs.coderabbit.ai/management/usage-based-addon.md) access.
+> Includes everything in Free, plus PR reviews, higher rate limits, integration, Knowledge base, linter and SAST tool support, analytics, review fixes, and [usage-based reviews](https://docs.coderabbit.ai/management/usage-based-addon.md) access.
 
 > [card]
 >
@@ -70,17 +74,17 @@ Essentials was previously called Pro, and Team was previously called Pro+. Advan
 
 | Capability | Essentials | Team | Advanced | Enterprise |
 | - | - | - | - | - |
-| AI code review, Fix comments, Docstrings, MCP, and built-in Pre-Merge Checks | Included | Included | Included | Included |
+| AI code review, Fix comments, MCP, and built-in Pre-Merge Checks | Included | Included | Included | Included |
 | Triage | Not included | Included | Included | Included |
-| Change Stack core experience | Included | Included | Included | Included |
-| Change Stack AI chat and coding-agent tasks | Not included | Included | Included | Included |
+| CodeRabbit Explain core experience | Included | Included | Included | Included |
+| CodeRabbit Explain AI chat and coding-agent tasks | Not included | Included | Included | Included |
 | CI fixer, issue planning, unit test generation, and merge-conflict resolution | Not included | Included | Included | Included |
 | Continuous pull request security review | Not included | Not included | Included | Included |
 | Deep Scan | Usage-based | Usage-based | Usage-based | Usage-based |
 
 ## Rate limits
 
-The following review and chat limits are enforced **per developer** over rolling time windows. OSS PR review limits are additionally scoped per repository. For how the allowance is counted and refills, see [Review rate limits](https://docs.coderabbit.ai/management/rate-limits.md).
+The following review limits are enforced **per developer** over rolling time windows. OSS PR review limits are additionally scoped per repository. For how the allowance is counted and refills, see [Review rate limits](https://docs.coderabbit.ai/management/rate-limits.md). Chat limits are enforced **per developer** for each organization or account that owns the repository, over a fixed one-hour window that refills all at once. For what counts as a chat message and what happens at the limit, see [Chat rate limits](https://docs.coderabbit.ai/guide/chat.md#chat-rate-limits).
 
 The **Files/review** column is the maximum number of files CodeRabbit reviews in a single review, not an hourly limit. The files per review are counted after path filter exclusions.
 
@@ -210,7 +214,7 @@ Trial review limits match the selected plan: Essentials trials allow 5 PR, IDE, 
 | [Linked repositories](https://docs.coderabbit.ai/knowledge-base/multi-repo-analysis.md) | 10 |
 | [MCP server connections](https://docs.coderabbit.ai/connections/mcp-servers.md) | 15 |
 
-The default Advanced trial also includes access to Finishing Touches (Post-review agentic actions (Fix comments, writing docstrings or unit tests, and more) you trigger from a PR comment or a checkbox in the Walkthrough.), [Pre-Merge Checks](https://docs.coderabbit.ai/pr-reviews/pre-merge-checks.md), [CodeRabbit Plan](https://docs.coderabbit.ai/issues/planner), and continuous pull request security review.
+The default Advanced trial also includes access to Finishing Touches (Post-review agentic actions (Fix comments, writing unit tests, and more) you trigger from a PR comment or a checkbox in the Walkthrough.), [Pre-Merge Checks](https://docs.coderabbit.ai/pr-reviews/pre-merge-checks.md), [CodeRabbit Plan](https://docs.coderabbit.ai/issues/planner), and continuous pull request security review.
 
 ## Feature limits
 
@@ -226,7 +230,7 @@ Some features have per-plan limits that are separate from the rate limits above.
 
 For details on how limits are enforced when your configuration exceeds your plan's allowance, see [Multi-Repo Analysis — Plan limits](https://docs.coderabbit.ai/knowledge-base/multi-repo-analysis.md#plan-limits).
 
-These limits also apply to [linked context in Deep Scan](https://docs.coderabbit.ai/security.md#linked-repositories), with a maximum of 20 context repositories per scan. Essentials supports manual links; Team and higher also support automatic linking. Deep Scan usage is billed separately, and enabling usage billing does not add linked context to the Free plan. Scan source access has a separate saved selection in Security repository settings.
+These limits also apply to [linked context in Deep Scan](https://docs.coderabbit.ai/security/deep-scan.md#linked-repositories), with a maximum of 20 context repositories per scan. Essentials supports manual links; Team and higher also support automatic linking. Deep Scan usage is billed separately, and enabling usage billing does not add linked context to the Free plan. Scan source access has a separate saved selection in Security repository settings.
 
 ### Knowledge repositories
 

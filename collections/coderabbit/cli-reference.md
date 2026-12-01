@@ -2,15 +2,19 @@
 > Fetch the complete documentation index at: https://docs.coderabbit.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
 
+> ## Agent Instructions
+> Search and read these docs from your coding agent with the [CodeRabbit documentation MCP server](https://docs.coderabbit.ai/mcp).
+> Give your coding agent the [CodeRabbit Agent Skill](https://docs.coderabbit.ai/.well-known/agent-skills/index.json) for configuring reviews, running CLI reviews, coding tasks and API calls.
+
 # CLI Command Reference
 
 > Reference for CodeRabbit CLI commands and options, generated from the CLI help output.
 
-Generated from the help output of CodeRabbit CLI 0.9.2. `cr` is the short alias for `coderabbit`. Run `coderabbit <command> --help` to see the same information in your terminal.
+Generated from the help output of CodeRabbit CLI 0.9.7. Use `coderabbit` with every installation method; the install script and Windows installer also provide the `cr` shortcut. Run `coderabbit <command> --help` to see the same information in your terminal.
 
 ## Global usage
 
-CodeRabbit CLI for code review and cloud coding.
+CodeRabbit CLI for code review, runtime testing and cloud coding.
 
 Usage: `coderabbit [options] [command]`
 
@@ -21,16 +25,18 @@ Usage: `coderabbit [options] [command]`
 | Mode | Description |
 | - | - |
 | `--agent` | Emit structured findings for agents |
-| (default) | Plain-text review of tracked changes |
+| review | Plain-text review of tracked changes |
 
 ## Commands
 
 | Command | Description |
 | - | - |
+| [`verify`](#verify) | Run Verify runtime tests on local changes in a hosted sandbox |
 | [`auth`](#auth) | Manage authentication |
 | [`review`](#review) | Review local changes |
 | [`pullrequest`](#pullrequest) | Inspect a CodeRabbit-reviewed GitHub pull request |
 | [`stats`](#stats) | Show statistics from locally stored review history |
+| [`api`](#api) | Call the CodeRabbit Platform API |
 | [`usage`](#usage) | Show included-review availability and billing-period usage |
 | [`update`](#update) | Update CodeRabbit CLI to the latest version |
 | [`config`](#config) | Create or configure CodeRabbit configuration |
@@ -38,6 +44,37 @@ Usage: `coderabbit [options] [command]`
 | [`skills`](#skills) | Manage CodeRabbit agent skills |
 | [`code`](#code) | Work with the CodeRabbit cloud Coding Agent |
 | [`completion`](#completion) | Print a shell completion script |
+
+### verify
+
+Run Verify runtime tests on local changes in a hosted sandbox
+
+Usage: `coderabbit verify [options]`
+
+Run [Verify against local changes](https://docs.coderabbit.ai/cli/index.md#test-local-changes-with-verify) without pushing them. The repository needs Verify setup and access. For structured results, exit codes, and skipped runs, see [Verify agent output](https://docs.coderabbit.ai/cli/agent-mode.md#verify-output).
+
+Eligible organizations receive free Verify test runs while their [temporary beta waiver](https://docs.coderabbit.ai/verify/access-and-billing.md#billing-during-the-beta) is enabled. See [estimated Agent credit usage](https://docs.coderabbit.ai/code/access-and-billing.md#estimate-your-usage) for the underlying usage before any waiver.
+
+| Option | Description |
+| - | - |
+| `--committed` | Test committed changes |
+| `--uncommitted` | Test uncommitted changes |
+| `-t, --type <type>` | Changes to test Choices: `all`, `committed`, `uncommitted` |
+| `--include-untracked` | Include files not yet added to Git |
+| `--base <branch>` | Comparison base branch |
+| `--base-commit <commit>` | Comparison base commit |
+| `--dir <path>` | Select changes inside this directory |
+| `--agent` | Emit structured Verify progress and results |
+| `--api-key <key>` | Authenticate with an agentic Platform API key |
+| `--region <region>` | Region for an inline API key Choices: `us`, `eu` |
+
+```bash Examples theme={null}
+coderabbit verify
+coderabbit verify --uncommitted --include-untracked
+coderabbit verify --committed --base main --agent
+```
+
+Uses your existing login or API key, connected repository, Verify environment and credits. Selected changes are captured once; later edits are excluded. Runs Verify only. Use `coderabbit review` separately for code review.
 
 ### auth
 
@@ -169,18 +206,30 @@ Usage: `coderabbit review [options] [command]`
 
 A review that fails or doesn't cover every file exits with code `1`, even after printing findings; see [Exit codes](https://docs.coderabbit.ai/cli/agent-mode.md#exit-codes). For which changes each scope flag selects, see [Local review](https://docs.coderabbit.ai/cli/index.md#local-review).
 
+Use `--context` to send supporting files or folders with a local review. For example, run this from the parent of both services to review changes in `service-a` alongside a schema from `service-b`:
+
+```bash theme={null}
+coderabbit review --dir service-a --context service-b/schema.ts
+```
+
+Context paths resolve from your current shell directory. CodeRabbit receives their paths and full working-tree text, including unstaged edits. Choose up to 16 KiB of encoded context, including paths. Findings target the selected changes.
+
+For eligible GitHub reviews, the CLI can skip uploading file contents when GitHub has an exact match. If local edits change those contents, the CLI uploads the local version.
+
 | Option | Description |
 | - | - |
 | `--deep [focus]` | Use the full pull request review policy (focus text requires early access) |
 | `--fresh` | Review selected changes without reusing the previous local checkpoint |
 | `--show-prompts` | Print AI prompts without starting a new review |
 | `--agent` | Emit structured findings for agent workflows |
+| `--review-card` | Save this review card locally and include its ID in the final `--agent` result |
 | `--gate <severity>` | Exit 2 for findings at or above this severity; review the selected diff fresh Choices: `critical`, `major`, `minor`, `trivial`, `info` |
 | `--use-credits` | Use usage credits if this review exceeds included limits |
 | `--committed` | Review only committed changes |
 | `--uncommitted` | Review uncommitted Git changes |
 | `--include-untracked` | Also review files that have not been added to Git |
 | `-c, --config <files...>` | Additional instructions for CodeRabbit AI (e.g., claude.md, coderabbit.yaml) |
+| `--context <path...>` | Include local files or folders as read-only review context (repeatable, relative to your current directory) |
 | `--base <branch>` | Git base branch for comparison |
 | `--base-commit <commit>` | Git base commit on current branch for comparison |
 | `--dir <path>` | Review only changes inside this directory |
@@ -252,6 +301,14 @@ coderabbit review --remote acme/app --base main --source-branch my-feature
 Show the most recent local review with stored findings
 
 Usage: `coderabbit review findings [options]`
+
+To view the most recent saved findings for the current branch, base branch, and review directory:
+
+```bash theme={null}
+coderabbit review findings
+```
+
+This reads local review history. A later review with zero findings can still leave the earlier findings available to view. CLI 0.9.7 removes the `--markdown` export option.
 
 | Option | Description |
 | - | - |
@@ -329,6 +386,156 @@ coderabbit stats
 coderabbit stats --rebuild
 ```
 
+### api
+
+Call the CodeRabbit Platform API
+
+Usage: `coderabbit api [options] [command]`
+
+| Option | Description |
+| - | - |
+| `--api-key-file <path>` | Read a key from a file for this API command without changing login |
+
+| Command | Description |
+| - | - |
+| [`request [options] <endpoint>`](#api-request) | Call any CodeRabbit API endpoint and print its JSON response |
+| [`me [options]`](#api-me) | Print the API key owner and selected organization as JSON |
+| [`repositories`](#api-repositories) | Read accessible installed repositories as JSON |
+| [`pull-requests`](#api-pull-requests) | Read repository pull requests and current review observations as JSON |
+
+#### api request
+
+Call any CodeRabbit API endpoint and print its JSON response
+
+Usage: `coderabbit api request [options] <endpoint>`
+
+| Argument | Description |
+| - | - |
+| `<endpoint>` | API-relative path, including any query parameters |
+
+| Option | Description |
+| - | - |
+| `-X, --method <method>` | HTTP method; defaults to GET or POST with `--input` Choices: `GET`, `POST`, `PUT`, `PATCH`, `DELETE` |
+| `--input <path>` | Read the JSON request body from a file |
+| `-o, --output <path>` | Save a successful GET response as raw bytes in a new file |
+| `--timeout <seconds>` | Optional deadline for the complete response, in seconds |
+
+#### api me
+
+Print the API key owner and selected organization as JSON
+
+Usage: `coderabbit api me [options]`
+
+| Option | Description |
+| - | - |
+| `--org-id <id>` | Git provider or CodeRabbit organization ID for a workspace key |
+| `--org-name <name>` | GitHub organization login for a workspace key |
+
+#### api repositories
+
+Read accessible installed repositories as JSON
+
+Usage: `coderabbit api repositories [options] [command]`
+
+| Command | Description |
+| - | - |
+| [`list [options]`](#api-repositories-list) | |
+| [`get [options] <repository-id>`](#api-repositories-get) | |
+
+#### api repositories list
+
+Usage: `coderabbit api repositories list [options]`
+
+| Option | Description |
+| - | - |
+| `--org-id <id>` | Git provider or CodeRabbit organization ID for a workspace key |
+| `--org-name <name>` | GitHub organization login for a workspace key |
+| `--full-name <owner/name>` | Find one repository by owner/name instead of listing the catalog |
+| `--limit <number>` | Repositories per catalog page (1–100) |
+| `--cursor <cursor>` | Continue using the previous next\_cursor |
+
+#### api repositories get
+
+Usage: `coderabbit api repositories get [options] <repository-id>`
+
+| Argument | Description |
+| - | - |
+| `<repository-id>` | Git provider repository ID |
+
+| Option | Description |
+| - | - |
+| `--org-id <id>` | Git provider or CodeRabbit organization ID for a workspace key |
+| `--org-name <name>` | GitHub organization login for a workspace key |
+
+#### api pull-requests
+
+Read repository pull requests and current review observations as JSON
+
+Usage: `coderabbit api pull-requests [options] [command]`
+
+| Command | Description |
+| - | - |
+| [`list [options] <repository-id>`](#api-pull-requests-list) | |
+| [`get [options] <repository-id> <number>`](#api-pull-requests-get) | |
+| [`review-status [options] <repository-id> <number>`](#api-pull-requests-review-status) | Read the existing CodeRabbit review observation as JSON |
+
+#### api pull-requests list
+
+Usage: `coderabbit api pull-requests list [options] <repository-id>`
+
+| Argument | Description |
+| - | - |
+| `<repository-id>` | Git provider repository ID |
+
+| Option | Description |
+| - | - |
+| `--org-id <id>` | Git provider or CodeRabbit organization ID for a workspace key |
+| `--org-name <name>` | GitHub organization login for a workspace key |
+| `--limit <number>` | Pull requests per page (1–100) |
+| `--cursor <cursor>` | Continue using the previous next\_cursor |
+| `--author <login>` | GitHub login, me (default), or all |
+| `--state <state>` | Pull-request state Choices: `open`, `closed`, `merged`, `all` |
+| `--head-branch <branch>` | Exact source branch |
+| `--head-owner <login>` | Source repository owner |
+
+#### api pull-requests get
+
+Usage: `coderabbit api pull-requests get [options] <repository-id> <number>`
+
+| Argument | Description |
+| - | - |
+| `<repository-id>` | Git provider repository ID |
+| `<number>` | Pull-request number within the repository |
+
+| Option | Description |
+| - | - |
+| `--org-id <id>` | Git provider or CodeRabbit organization ID for a workspace key |
+| `--org-name <name>` | GitHub organization login for a workspace key |
+| `--expected-head-sha <sha>` | Compare against a previously observed head |
+| `--include <sections>` | checks (default), threads, checks,threads, or none |
+| `--thread-author <login>` | Root author: `coderabbit` (default), all, or a GitHub login |
+| `--thread-state <state>` | Thread resolution state Choices: `unresolved`, `resolved`, `all` |
+| `--thread-limit <number>` | Threads per page (1–100) |
+| `--thread-cursor <cursor>` | Continue the previous threads.next\_cursor |
+| `--thread-include-outdated` | Include outdated threads |
+| `--omit-thread-replies` | Return thread roots without reply context |
+
+#### api pull-requests review-status
+
+Read the existing CodeRabbit review observation as JSON
+
+Usage: `coderabbit api pull-requests review-status [options] <repository-id> <number>`
+
+| Argument | Description |
+| - | - |
+| `<repository-id>` | Git provider repository ID |
+| `<number>` | Pull-request number |
+
+| Option | Description |
+| - | - |
+| `--org-id <id>` | Git provider or CodeRabbit organization ID for a workspace key |
+| `--org-name <name>` | GitHub organization login for a workspace key |
+
 ### usage
 
 Show included-review availability and billing-period usage
@@ -378,7 +585,7 @@ Usage: `coderabbit config [options] [command]`
 | `--agent` | Emit structured state for agent-guided setup without prompts |
 | `--profile <profile>` | Review style for an agent-generated Standard proposal Choices: `chill`, `quiet`, `assertive`, `default` |
 | `--generate` | Create or configure the repository settings (default) |
-| `--detailed` | Manual setup: review style and path guidance (full setup via /config) |
+| `--detailed` | Choose a review style interactively (also edits path guidance in V2) |
 
 ```bash Examples theme={null}
 coderabbit config
@@ -388,7 +595,9 @@ coderabbit config --agent
 coderabbit config --agent --generate
 ```
 
-Schema: [https://www.coderabbit.ai/integrations/schema.v2.json](https://www.coderabbit.ai/integrations/schema.v2.json)
+In your coding agent, ask to use the coderabbit-config skill. Where slash commands are supported, use /coderabbit-config (Claude plugin: /`coderabbit`:coderabbit-config).
+
+Schema: V3 repository opt-in on GitHub Cloud (version: 3): [https://www.coderabbit.ai/integrations/schema.v3.json](https://www.coderabbit.ai/integrations/schema.v3.json) V2 and unversioned configurations: [https://www.coderabbit.ai/integrations/schema.v2.json](https://www.coderabbit.ai/integrations/schema.v2.json)
 
 ### doctor
 
@@ -473,13 +682,26 @@ Every `coderabbit code` command needs a CodeRabbit SaaS user login and acts in y
 | [`handoff [options]`](#code-handoff) | Continue a local coding session in a new cloud task |
 | [`ls [options]`](#code-ls) | List your cloud Coding Agent tasks |
 | [`show [options] <task>`](#code-show) | Show a cloud Coding Agent task |
+| [`permissions [options] <task>`](#code-permissions) | Read or set a cloud task's repository access |
+| [`settings [options] <task>`](#code-settings) | Read or change a cloud task's settings |
+| [`pin [options] <task>`](#code-pin) | Pin a cloud task in your personal list |
+| [`unpin [options] <task>`](#code-unpin) | Unpin a cloud task from your personal list |
+| [`notifications [options] <task>`](#code-notifications) | Show or change your Coding Agent Slack notifications |
 | [`new [options] [prompt]`](#code-new) | Start a cloud Coding Agent task |
 | [`goal [options] <task>`](#code-goal) | Read, set, or clear a cloud task's goal |
 | [`resume [options] [task]`](#code-resume) | Follow and continue a cloud Coding Agent task |
+| [`queue [options] <task>`](#code-queue) | Inspect or resume a task's paused queue |
 | [`cancel [options] <task>`](#code-cancel) | Stop the running turn of a cloud Coding Agent task |
 | [`archive [options] <task>`](#code-archive) | Archive a cloud Coding Agent task |
+| [`unarchive [options] <task>`](#code-unarchive) | Restore an archived cloud Coding Agent task |
 | [`ask [options] <task> <question>`](#code-ask) | Ask a side question about a cloud Coding Agent task |
-| [`plan [options] <task>`](#code-plan) | Show or approve the plan of a cloud Coding Agent task |
+| [`outputs [options] <task>`](#code-outputs) | List or save a task's output files |
+| [`diff [options] <task>`](#code-diff) | Print a task's changes as a patch |
+| [`files [options] <task> [directory]`](#code-files) | List or read files in a task's workspace |
+| [`side-chats [options] <task>`](#code-side-chats) | List or close a task's side chats |
+| [`schedules [options] <task>`](#code-schedules) | List schedules or delete a selected revision |
+| [`plan [options] <task>`](#code-plan) | Show, approve, or implement a cloud Coding Agent plan |
+| [`fix [options] <task> <kind>`](#code-fix) | Ask the agent to repair an existing task's pull request |
 | [`push [options] <task>`](#code-push) | Push the changes of a cloud Coding Agent task |
 | [`autofix\|autopilot [options] <action> [task]`](#code-autofix) | Control Autofix for a cloud task or pull request |
 | [`skills`](#code-skills) | Manage cloud Coding Agent skills |
@@ -501,15 +723,21 @@ Usage: `coderabbit code handoff [options]`
 
 #### code ls
 
-List the 20 most recently updated cloud tasks in the selected organization. Only your tasks are listed unless you pass `--all`. Archived tasks are not listed.
+List one page of cloud tasks, most recently updated first, in the selected organization. Use `--cursor` with the returned next cursor and the same filters to continue. Only your tasks are listed unless you pass `--all`; `--all` does not fetch all pages. Archived tasks are excluded unless you pass `--include-archived`. This is a live listing, not a snapshot.
 
 Usage: `coderabbit code ls [options]`
 
 | Option | Description |
 | - | - |
+| `--limit <count>` | Maximum tasks per page (1-100) Default: `20` |
+| `--cursor <cursor>` | Continue from the previous page's next cursor |
 | `--status <state>` | Only list tasks in this web task list state Choices: `needs_attention`, `ready_for_review`, `running`, `completed`, `canceled` |
 | `--repo <path>` | Only list tasks for the Git repository at this path, for example . |
 | `--all` | Include tasks from other people in the organization |
+| `--pinned` | Only list tasks you pinned in this organization |
+| `--search <title>` | Only list task titles containing this text (up to 200 characters) |
+| `--pr-number <number>` | Only list tasks for this source or delivered PR number |
+| `--include-archived` | Include archived tasks in this page |
 | `--agent` | Emit newline-delimited JSON for agent workflows |
 
 #### code show
@@ -524,6 +752,81 @@ Usage: `coderabbit code show [options] <task>`
 
 | Option | Description |
 | - | - |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code permissions
+
+Read saved and active-turn access. Changes apply to subsequent turns through the existing revocation policy; this command never restarts or resends work. Full access requires your verified GitHub grant and does not bypass branch protection.
+
+Usage: `coderabbit code permissions [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--set <mode>` | Explicitly select repository access Choices: `manual`, `full-access`, `full` |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code settings
+
+Read saved settings by default. Pass exactly one setting to change it without starting or restarting work. Settings can change while a task runs.
+
+Usage: `coderabbit code settings [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--title <text>` | Rename the task (1–200 characters) |
+| `--mode <mode>` | Select code or Plan mode |
+| `--review <setting>` | Turn CodeRabbit review on or off |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code pin
+
+Save a task in your personal pinned list. Find your pinned tasks with code ls `--pinned`; add `--all` to include tasks owned by other people.
+
+Usage: `coderabbit code pin [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code unpin
+
+Remove a task from your personal pinned list.
+
+Usage: `coderabbit code unpin [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code notifications
+
+Select your organization first with `coderabbit auth org`. Use a task from that active organization; a task from another organization fails. These preferences apply to your Coding Agent tasks across the active organization, not just this task. Without `--all-events`, show whether any event type is enabled; this cannot identify individual enabled types. `--all-events` on or off sets all five event types: turn end, input needed, pull request created, commit pushed and plan ready. Enabling requires your existing Slack access and linked account. No task turn is started.
+
+Usage: `coderabbit code notifications [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or URL in the active organization |
+
+| Option | Description |
+| - | - |
+| `--all-events <on\|off>` | Enable or disable all five event types for your tasks in the active organization Choices: `on`, `off` |
 | `--agent` | Emit newline-delimited JSON for agent workflows |
 
 #### code new
@@ -543,7 +846,7 @@ Usage: `coderabbit code new [options] [prompt]`
 | `--goal` | Start in Goal mode, using the prompt as the goal (1–4,000 characters) |
 | `--goal-objective <text>` | Use a separate goal objective with `--goal` |
 | `--agent` | Emit newline-delimited JSON for agent workflows |
-| `--access <mode>` | Request repository access after creation; full requires browser authorization Choices: `manual`, `full` |
+| `--access <mode>` | Repository access from the first turn; full-access requires a verified personal GitHub grant (full is an alias) Choices: `manual`, `full-access`, `full` |
 | `--private` | Create a task visible only to you from the start Default: `false` |
 
 #### code goal
@@ -576,10 +879,27 @@ Usage: `coderabbit code resume [options] [task]`
 | - | - |
 | `--last` | Use your most recently updated task for the Git repository in the current directory |
 | `-m, --message <message>` | With `--agent`: send a message. Use - to read it from stdin |
+| `--attach <path>` | With `--agent` `--message`: attach a local file (repeatable) |
 | `--steer <message>` | With `--agent`: steer the running turn. Use - to read it from stdin |
 | `--answer <json>` | With `--agent`: answer the pending question with the JSON from its answerTemplate. Use - to read it from stdin |
 | `--agent` | Emit newline-delimited JSON for agent workflows |
 | `--interactive` | With `--agent`: keep a bidirectional NDJSON session open on piped stdin |
+
+#### code queue
+
+List queued messages and the current pause ID. To resume work that a Stop paused, pass `--resume` with `--expected-pause-id` from this list. The pause is checked again before resuming. Resuming uses the existing queued messages and billing; this command does not wait for their turns to finish.
+
+Usage: `coderabbit code queue [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--resume` | Resume the selected paused queue |
+| `--expected-pause-id <pause-id>` | Pause ID shown by code queue |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
 
 #### code cancel
 
@@ -609,9 +929,23 @@ Usage: `coderabbit code archive [options] <task>`
 | - | - |
 | `--agent` | Emit newline-delimited JSON for agent workflows |
 
+#### code unarchive
+
+Unarchive one task without prompting. This does not start a turn or resume paused schedules. Workspace and Automation tasks are not supported.
+
+Usage: `coderabbit code unarchive [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
 #### code ask
 
-Ask the task's side chat a question and print the answer. A side chat reads the task's conversation and repository. It does not change the task, and the turn of the task keeps running. Each question is billed. The side chat stays open for follow-up questions: pass `--follow-up` with the turn ID of an earlier answer to keep its context. A task can have 3 open side chats. An idle side chat expires after 24 hours. The CLI cannot close a side chat, so ask later questions about the task with `--follow-up`. The command waits up to 3 minutes for the task's environment and up to 15 minutes for the answer.
+Ask the task's side chat a question and print the answer. A side chat reads the task's conversation and repository. It does not change the task, and the turn of the task keeps running. Each question is billed. The side chat stays open for follow-up questions: pass `--follow-up` with the turn ID of an earlier answer to keep its context. A task can have 3 open side chats. An idle side chat expires after 24 hours. Use code side-chats to list or close existing side chats. The command waits up to 3 minutes for the task's environment and up to 15 minutes for the answer.
 
 Usage: `coderabbit code ask [options] <task> <question>`
 
@@ -625,9 +959,88 @@ Usage: `coderabbit code ask [options] <task> <question>`
 | `--follow-up <turn-id>` | Ask in the side chat of an earlier answer. Pass the turn ID that the answer printed |
 | `--agent` | Emit newline-delimited JSON for agent workflows |
 
+#### code outputs
+
+List generated output files. Pass `--save` with a server path to save that file's basename in the current directory. Existing files are never overwritten. Agent output contains metadata, not file contents.
+
+Usage: `coderabbit code outputs [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--save <server-path>` | Save the specified output file |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code diff
+
+Print the task's latest stored patch as a unified diff. Piped output is exact, so `coderabbit code diff <task> | git apply` applies the agent's changes to a local checkout. `--files` lists the changed files instead.
+
+Usage: `coderabbit code diff [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--files` | List the changed files instead of the patch |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code files
+
+List a directory of the task's workspace, the repository root by default. A Git-style column marks added (A), modified (M), renamed (R) and conflicted (U) files, and directories with changes below them (\*). `--read` prints one text file; piped output is exact.
+
+Usage: `coderabbit code files [options] <task> [directory]`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+| `[directory]` | Workspace-relative directory to list |
+
+| Option | Description |
+| - | - |
+| `--read <path>` | Print a file instead of listing a directory |
+| `--cursor <cursor>` | Continue a listing from the cursor that its previous page printed |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code side-chats
+
+List existing side chats without asking a question. Pass `--close` with a listed side-chat ID to close it. Closing can continue after this command returns; the output reports the server's current status. The task's turn keeps running.
+
+Usage: `coderabbit code side-chats [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--close <side-chat-id>` | Close the specified side chat |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code schedules
+
+List a task's schedules. To delete one, pass its ID, observed revision and `--yes`. Deleting stops later runs; already dispatched work can still run. This command cannot create or edit schedules.
+
+Usage: `coderabbit code schedules [options] <task>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+
+| Option | Description |
+| - | - |
+| `--delete <schedule-id>` | Delete the specified schedule |
+| `--expected-revision <revision>` | Revision observed in code schedules |
+| `--yes` | Confirm deletion of the selected schedule revision |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
 #### code plan
 
-Show the latest finalized plan of a cloud task. With `--approve`, record your approval of that plan version. You cannot approve the plan of a task that you started, and approval does not start implementation.
+Show the latest finalized plan of a cloud task. With `--approve`, record your approval of that plan version. You cannot approve the plan of a task that you started. With `--implement`, request implementation of the selected version. Approval alone does not start implementation.
 
 Usage: `coderabbit code plan [options] <task>`
 
@@ -638,6 +1051,22 @@ Usage: `coderabbit code plan [options] <task>`
 | Option | Description |
 | - | - |
 | `--approve` | Approve the latest plan version as a reviewer |
+| `--implement` | Request implementation of the latest plan version |
+| `--agent` | Emit newline-delimited JSON for agent workflows |
+
+#### code fix
+
+Request a new billed turn to fix CI, address review `comments`, or resolve merge `conflicts` on the task's existing PR. This command does not wait for the repair to finish. Existing task permissions and billing apply.
+
+Usage: `coderabbit code fix [options] <task> <kind>`
+
+| Argument | Description |
+| - | - |
+| `<task>` | Task ID or task URL |
+| `<kind>` | `ci`, `comments`, or `conflicts` |
+
+| Option | Description |
+| - | - |
 | `--agent` | Emit newline-delimited JSON for agent workflows |
 
 #### code push

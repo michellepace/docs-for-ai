@@ -2,6 +2,10 @@
 > Fetch the complete documentation index at: https://docs.coderabbit.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
 
+> ## Agent Instructions
+> Search and read these docs from your coding agent with the [CodeRabbit documentation MCP server](https://docs.coderabbit.ai/mcp).
+> Give your coding agent the [CodeRabbit Agent Skill](https://docs.coderabbit.ai/.well-known/agent-skills/index.json) for configuring reviews, running CLI reviews, coding tasks and API calls.
+
 # CodeRabbit glossary: review, Git, and code analysis terms
 
 > Definitions of CodeRabbit product terms, Git platform terminology across GitHub, GitLab, Bitbucket, and Azure DevOps, and common code review concepts.
@@ -24,9 +28,9 @@ See [Knowledge Base](https://docs.coderabbit.ai/knowledge-base.md).
 
 ### Finishing Touches
 
-Automated actions in the PR for common cleanup tasks like generating docstrings and writing unit tests. Triggered through a checkbox in the [Walkthrough](#walkthrough) or by commenting `@coderabbitai`.
+Automated actions in the PR for common cleanup tasks like fixing review findings and writing unit tests. On GitHub, use the checkboxes in the [Walkthrough](#walkthrough) for unit tests, code simplification, and custom recipes, or the one in the review comment for Fix comments. You can also trigger actions by commenting `@coderabbitai`.
 
-See [Docstrings](https://docs.coderabbit.ai/finishing-touches/docstrings.md) and [Unit tests](https://docs.coderabbit.ai/finishing-touches/unit-test-generation.md).
+See [Finishing Touches](https://docs.coderabbit.ai/finishing-touches/index) and [Unit tests](https://docs.coderabbit.ai/finishing-touches/unit-test-generation.md).
 
 ### Fortune
 
@@ -39,6 +43,8 @@ An AI-generated summary of a PR's purpose and key changes, written for human rev
 ### Incremental Review
 
 When new commits are pushed to a PR that has already been reviewed, CodeRabbit can re-review focusing on just the new changes rather than starting from scratch. This avoids repeating comments already made on previous commits.
+
+See [What happens to review comments after a push](https://docs.coderabbit.ai/guides/code-review-overview.md#what-happens-to-review-comments-after-a-push) for how CodeRabbit checks earlier findings.
 
 ### Knowledge Base
 
@@ -68,23 +74,23 @@ See [CodeRabbit Security](https://docs.coderabbit.ai/security.md).
 
 Glob patterns that select files for review. Exclusions (`!`) always win; includes restrict review to matching files. Exception: an exact default ignored pattern without its leading `!` disables that default without restricting review scope. Broad patterns such as `src/**` do not override defaults.
 
-See [Path filters](https://docs.coderabbit.ai/configuration/path-instructions.md#path-filters).
+See [Path filters](https://docs.coderabbit.ai/pr-reviews/which-files.md).
 
 ### Path-based Instructions
 
 Custom review rules that only apply to files matching a [glob pattern](#glob-pattern). For example, you can tell CodeRabbit to "ensure all tests have meaningful descriptions" only for files matching `**/*.test.ts`. Different from [Code Guidelines](#code-guidelines), which are reference documents CodeRabbit reads.
 
-See [Review instructions](https://docs.coderabbit.ai/configuration/path-instructions.md).
+See [Review instructions](https://docs.coderabbit.ai/pr-reviews/review-instructions.md).
 
 ### Pre-Merge Checks
 
-Validation rules CodeRabbit evaluates before a PR is merged. Built-in checks include [docstring](#docstring) coverage, PR title quality, PR description completeness, and linked issue assessment. You can also define custom checks with your own pass/fail criteria.
+Validation rules CodeRabbit evaluates before a PR is merged. Built-in checks include PR title quality, PR description completeness, and linked issue assessment. You can also define custom checks with your own pass/fail criteria.
 
 See [Pre-merge checks](https://docs.coderabbit.ai/pr-reviews/pre-merge-checks.md).
 
 ### Profile
 
-Controls how much feedback CodeRabbit gives you and how strict its standards are. Think of it as a volume knob for review comments.
+Controls how much feedback CodeRabbit gives you and which findings appear inline. See [Choose a review profile](https://docs.coderabbit.ai/pr-reviews/review-style.md#choose-a-review-profile) to compare and configure the three profiles.
 
 * **Quiet** posts only the most important comments inline — critical and major issues that are also high-impact — and groups everything else into collapsed sections in the review summary, so your pull request conversation stays focused without losing any feedback.
 * **Chill** focuses on important issues — you get fewer, higher-signal comments focused on bugs, security issues, and essential fixes.
@@ -157,10 +163,6 @@ A block of content in a PR comment that is hidden by default and expanded by cli
 ## General terms
 
 Standard software engineering concepts referenced throughout CodeRabbit documentation.
-
-### Docstring
-
-A documentation comment embedded directly in source code that describes what a function, class, or module does. Format varies by language: Python uses triple-quoted strings (`"""..."""`), JavaScript uses JSDoc (`/** ... */`), etc. [Docstring coverage](https://docs.coderabbit.ai/finishing-touches/docstrings.md) measures what percentage of functions have these.
 
 ### Glob Pattern
 

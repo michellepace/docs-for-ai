@@ -3,27 +3,28 @@ title: generateMetadata
 description: Learn how to add Metadata to your Next.js application for improved search engine optimization (SEO) and web shareability.
 url: "https://nextjs.org/docs/app/api-reference/functions/generate-metadata"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-06-09
+lastUpdated: 2026-11-18
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Functions: /docs/app/api-reference/functions"
 related:
-  - app/api-reference/file-conventions/metadata
-  - app/api-reference/functions/generate-viewport
-  - app/getting-started/caching
-  - app/api-reference/config/next-config-js/cacheComponents
+  - /docs/app/api-reference/file-conventions/metadata
+  - /docs/app/api-reference/functions/generate-viewport
+  - /docs/app/getting-started/caching
+  - /docs/app/api-reference/config/next-config-js/cacheComponents
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 You can use the `metadata` object or the `generateMetadata` function to define metadata.
 
 ## The `metadata` object
 
 To define static metadata, export a [`Metadata` object](#metadata-fields) from a `layout.js` or `page.js` file.
 
-```tsx filename="layout.tsx | page.tsx" switcher
+**TypeScript**
+
+```tsx title="layout.tsx | page.tsx" 
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -34,7 +35,9 @@ export const metadata: Metadata = {
 export default function Page() {}
 ```
 
-```jsx filename="layout.js | page.js" switcher
+**JavaScript**
+
+```jsx title="layout.js | page.js" 
 export const metadata = {
   title: '...',
   description: '...',
@@ -53,7 +56,9 @@ Resolving `generateMetadata` is part of rendering the page. If the page can be p
 
 Otherwise the metadata resolved from `generateMetadata` [can be streamed](/docs/app/api-reference/functions/generate-metadata#streaming-metadata) after sending the initial UI.
 
-```tsx filename="app/products/[id]/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/products/[id]/page.tsx" 
 import type { Metadata, ResolvingMetadata } from 'next'
 
 type Props = {
@@ -85,7 +90,9 @@ export async function generateMetadata(
 export default function Page({ params, searchParams }: Props) {}
 ```
 
-```jsx filename="app/products/[id]/page.js" switcher
+**JavaScript**
+
+```jsx title="app/products/[id]/page.js" 
 export async function generateMetadata({ params, searchParams }, parent) {
   // read route params
   const { id } = await params
@@ -109,15 +116,15 @@ export default function Page({ params, searchParams }) {}
 
 For type completion of `params` and `searchParams`, you can type the first argument with [`PageProps<'/route'>`](/docs/app/api-reference/file-conventions/page#page-props-helper) or [`LayoutProps<'/route'>`](/docs/app/api-reference/file-conventions/layout#layout-props-helper) for pages and layouts respectively.
 
-> **Good to know**:
+> **Good to know:**
 >
-> * Metadata can be added to `layout.js` and `page.js` files.
-> * Next.js will automatically resolve the metadata, and create the relevant `<head>` tags for the page.
-> * The `metadata` object and `generateMetadata` function exports are **only supported in Server Components**.
-> * You cannot export both the `metadata` object and `generateMetadata` function from the same route segment.
-> * `fetch` requests inside `generateMetadata` are automatically [memoized](/docs/app/glossary#memoization) for the same data across `generateMetadata`, `generateStaticParams`, Layouts, Pages, and Server Components.
-> * React [`cache` can be used](https://react.dev/reference/react/cache) if `fetch` is unavailable.
-> * [File-based metadata](/docs/app/api-reference/file-conventions/metadata) has the higher priority and will override the `metadata` object and `generateMetadata` function.
+> - Metadata can be added to `layout.js` and `page.js` files.
+> - Next.js will automatically resolve the metadata, and create the relevant `<head>` tags for the page.
+> - The `metadata` object and `generateMetadata` function exports are **only supported in Server Components**.
+> - You cannot export both the `metadata` object and `generateMetadata` function from the same route segment.
+> - `fetch` requests inside `generateMetadata` are automatically [memoized](/docs/app/glossary#memoization) for the same data across `generateMetadata`, `generateStaticParams`, Layouts, Pages, and Server Components.
+> - React [`cache` can be used](https://react.dev/reference/react/cache) if `fetch` is unavailable.
+> - A page's explicit `openGraph.images` or `twitter.images` property from `metadata` or `generateMetadata` overrides the corresponding [file-based images](/docs/app/api-reference/file-conventions/metadata/opengraph-image#precedence-with-metadata-exports) in the same segment or inherited from parent segments.
 
 ## Why `generateMetadata` is Server Component only
 
@@ -125,7 +132,9 @@ For type completion of `params` and `searchParams`, you can type the first argum
 
 If you need to use Client Component features, keep your `page.tsx` as a Server Component and move the Client Component logic to a separate file:
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import type { Metadata } from 'next'
 import { InteractiveComponent } from './interactive-component'
 
@@ -138,7 +147,17 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" switcher
+```tsx title="app/interactive-component.tsx" 
+'use client'
+
+export function InteractiveComponent() {
+  // Client-side interactivity (hooks, event handlers, etc.)
+}
+```
+
+**JavaScript**
+
+```jsx title="app/page.js" 
 import { InteractiveComponent } from './interactive-component'
 
 export const metadata = {
@@ -150,15 +169,7 @@ export default function Page() {
 }
 ```
 
-```tsx filename="app/interactive-component.tsx" switcher
-'use client'
-
-export function InteractiveComponent() {
-  // Client-side interactivity (hooks, event handlers, etc.)
-}
-```
-
-```jsx filename="app/interactive-component.js" switcher
+```jsx title="app/interactive-component.js" 
 'use client'
 
 export function InteractiveComponent() {
@@ -172,8 +183,8 @@ export function InteractiveComponent() {
 
 `generateMetadata` function accepts the following parameters:
 
-* `props` - An object containing the parameters of the current route:
-  * `params` - An object containing the [dynamic route parameters](/docs/app/api-reference/file-conventions/dynamic-routes) object from the root segment down to the segment `generateMetadata` is called from. Examples:
+- `props` - An object containing the parameters of the current route:
+  - `params` - An object containing the [dynamic route parameters](/docs/app/api-reference/file-conventions/dynamic-routes) object from the root segment down to the segment `generateMetadata` is called from. Examples:
 
     | Route                           | URL         | `params`                  |
     | ------------------------------- | ----------- | ------------------------- |
@@ -181,7 +192,7 @@ export function InteractiveComponent() {
     | `app/shop/[tag]/[item]/page.js` | `/shop/1/2` | `{ tag: '1', item: '2' }` |
     | `app/shop/[...slug]/page.js`    | `/shop/1/2` | `{ slug: ['1', '2'] }`    |
 
-  * `searchParams` - An object containing the current URL's [search params](https://developer.mozilla.org/docs/Learn/Common_questions/What_is_a_URL#parameters). Examples:
+  - `searchParams` - An object containing the current URL's [search params](https://developer.mozilla.org/docs/Learn/Common_questions/What_is_a_URL#parameters). Examples:
 
     | URL             | `searchParams`       |
     | --------------- | -------------------- |
@@ -189,18 +200,18 @@ export function InteractiveComponent() {
     | `/shop?a=1&b=2` | `{ a: '1', b: '2' }` |
     | `/shop?a=1&a=2` | `{ a: ['1', '2'] }`  |
 
-* `parent` - A promise of the resolved metadata from parent route segments.
+- `parent` - A promise of the resolved metadata from parent route segments.
 
 ### Returns
 
 `generateMetadata` should return a [`Metadata` object](#metadata-fields) containing one or more metadata fields.
 
-> **Good to know**:
+> **Good to know:**
 >
-> * If metadata doesn't depend on request information, it should be defined using the static [`metadata` object](#the-metadata-object) rather than `generateMetadata`.
-> * `fetch` requests are automatically memoized for the same data across `generateMetadata`, `generateStaticParams`, Layouts, Pages, and Server Components. React [`cache` can be used](https://react.dev/reference/react/cache) if `fetch` is unavailable.
-> * `searchParams` are only available in `page.js` segments.
-> * The [`redirect()`](/docs/app/api-reference/functions/redirect) and [`notFound()`](/docs/app/api-reference/functions/not-found) Next.js methods can also be used inside `generateMetadata`.
+> - If metadata doesn't depend on request information, it should be defined using the static [`metadata` object](#the-metadata-object) rather than `generateMetadata`.
+> - `fetch` requests are automatically memoized for the same data across `generateMetadata`, `generateStaticParams`, Layouts, Pages, and Server Components. React [`cache` can be used](https://react.dev/reference/react/cache) if `fetch` is unavailable.
+> - `searchParams` are only available in `page.js` segments.
+> - The [`redirect()`](/docs/app/api-reference/functions/redirect) and [`notFound()`](/docs/app/api-reference/functions/not-found) Next.js methods can also be used inside `generateMetadata`.
 
 ### Metadata Fields
 
@@ -212,13 +223,13 @@ The `title` attribute is used to set the title of the document. It can be define
 
 ##### String
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   title: 'Next.js',
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <title>Next.js</title>
 ```
 
@@ -226,7 +237,7 @@ export const metadata = {
 
 `title.default` can be used to provide a **fallback title** to child route segments that don't define a `title`.
 
-```tsx filename="app/layout.tsx"
+```tsx title="app/layout.tsx"
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -236,7 +247,7 @@ export const metadata: Metadata = {
 }
 ```
 
-```tsx filename="app/about/page.tsx"
+```tsx title="app/about/page.tsx"
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {}
@@ -248,7 +259,9 @@ export const metadata: Metadata = {}
 
 `title.template` can be used to add a prefix or a suffix to `titles` defined in **child** route segments.
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -259,16 +272,7 @@ export const metadata: Metadata = {
 }
 ```
 
-```jsx filename="app/layout.js" switcher
-export const metadata = {
-  title: {
-    template: '%s | Acme',
-    default: 'Acme', // a default is required when creating a template
-  },
-}
-```
-
-```tsx filename="app/about/page.tsx" switcher
+```tsx title="app/about/page.tsx" 
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -278,7 +282,18 @@ export const metadata: Metadata = {
 // Output: <title>About | Acme</title>
 ```
 
-```jsx filename="app/about/page.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
+export const metadata = {
+  title: {
+    template: '%s | Acme',
+    default: 'Acme', // a default is required when creating a template
+  },
+}
+```
+
+```jsx title="app/about/page.js" 
 export const metadata = {
   title: 'About',
 }
@@ -286,19 +301,21 @@ export const metadata = {
 // Output: <title>About | Acme</title>
 ```
 
-> **Good to know**:
+> **Good to know:**
 >
-> * `title.template` applies to **child** route segments and **not** the segment it's defined in. This means:
->   * `title.default` is **required** when you add a `title.template`.
->   * `title.template` defined in `layout.js` will not apply to a `title` defined in a `page.js` of the same route segment.
->   * `title.template` defined in `page.js` has no effect because a page is always the terminating segment (it doesn't have any children route segments).
-> * `title.template` has **no effect** if a route has not defined a `title` or `title.default`.
+> - `title.template` applies to **child** route segments and **not** the segment it's defined in. This means:
+>   - `title.default` is **required** when you add a `title.template`.
+>   - `title.template` defined in `layout.js` will not apply to a `title` defined in a `page.js` of the same route segment.
+>   - `title.template` defined in `page.js` has no effect because a page is always the terminating segment (it doesn't have any children route segments).
+> - `title.template` has **no effect** if a route has not defined a `title` or `title.default`.
 
 ##### `absolute`
 
 `title.absolute` can be used to provide a title that **ignores** `title.template` set in parent segments.
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -308,15 +325,7 @@ export const metadata: Metadata = {
 }
 ```
 
-```jsx filename="app/layout.js" switcher
-export const metadata = {
-  title: {
-    template: '%s | Acme',
-  },
-}
-```
-
-```tsx filename="app/about/page.tsx" switcher
+```tsx title="app/about/page.tsx" 
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -328,7 +337,17 @@ export const metadata: Metadata = {
 // Output: <title>About</title>
 ```
 
-```jsx filename="app/about/page.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
+export const metadata = {
+  title: {
+    template: '%s | Acme',
+  },
+}
+```
+
+```jsx title="app/about/page.js" 
 export const metadata = {
   title: {
     absolute: 'About',
@@ -338,33 +357,33 @@ export const metadata = {
 // Output: <title>About</title>
 ```
 
-> **Good to know**:
+> **Good to know:**
 >
-> * `layout.js`
->   * `title` (string) and `title.default` define the default title for child segments (that do not define their own `title`). It will augment `title.template` from the closest parent segment if it exists.
->   * `title.absolute` defines the default title for child segments. It ignores `title.template` from parent segments.
->   * `title.template` defines a new title template for child segments.
-> * `page.js`
->   * If a page does not define its own title the closest parents resolved title will be used.
->   * `title` (string) defines the routes title. It will augment `title.template` from the closest parent segment if it exists.
->   * `title.absolute` defines the route title. It ignores `title.template` from parent segments.
->   * `title.template` has no effect in `page.js` because a page is always the terminating segment of a route.
+> - `layout.js`
+>   - `title` (string) and `title.default` define the default title for child segments (that do not define their own `title`). It will augment `title.template` from the closest parent segment if it exists.
+>   - `title.absolute` defines the default title for child segments. It ignores `title.template` from parent segments.
+>   - `title.template` defines a new title template for child segments.
+> - `page.js`
+>   - If a page does not define its own title the closest parents resolved title will be used.
+>   - `title` (string) defines the routes title. It will augment `title.template` from the closest parent segment if it exists.
+>   - `title.absolute` defines the route title. It ignores `title.template` from parent segments.
+>   - `title.template` has no effect in `page.js` because a page is always the terminating segment of a route.
 
 ### `description`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   description: 'The React Framework for the Web',
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="description" content="The React Framework for the Web" />
 ```
 
 ### Other fields
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   generator: 'Next.js',
   applicationName: 'Next.js',
@@ -381,7 +400,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="application-name" content="Next.js" />
 <meta name="author" content="Seb" />
 <link rel="author" href="https://nextjs.org" />
@@ -389,7 +408,6 @@ export const metadata = {
 <meta name="generator" content="Next.js" />
 <meta name="keywords" content="Next.js,React,JavaScript" />
 <meta name="referrer" content="origin-when-cross-origin" />
-<meta name="color-scheme" content="dark" />
 <meta name="creator" content="Jiachi Liu" />
 <meta name="publisher" content="Sebastian Markbåge" />
 <meta name="format-detection" content="telephone=no, address=no, email=no" />
@@ -399,10 +417,10 @@ export const metadata = {
 
 `metadataBase` is a convenience option to set a base URL prefix for `metadata` fields that require a fully qualified URL.
 
-* `metadataBase` allows URL-based `metadata` fields defined in the **current route segment and below** to use a **relative path** instead of an otherwise required absolute URL.
-* The field's relative path will be composed with `metadataBase` to form a fully qualified URL.
+- `metadataBase` allows URL-based `metadata` fields defined in the **current route segment and below** to use a **relative path** instead of an otherwise required absolute URL.
+- The field's relative path will be composed with `metadataBase` to form a fully qualified URL.
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   metadataBase: new URL('https://acme.com'),
   alternates: {
@@ -418,32 +436,35 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="canonical" href="https://acme.com" />
 <link rel="alternate" hreflang="en-US" href="https://acme.com/en-US" />
 <link rel="alternate" hreflang="de-DE" href="https://acme.com/de-DE" />
 <meta property="og:image" content="https://acme.com/og-image.png" />
 ```
 
-> **Good to know**:
+> **Good to know:**
 >
-> * `metadataBase` is typically set in root `app/layout.js` to apply to URL-based `metadata` fields across all routes.
-> * All URL-based `metadata` fields that require absolute URLs can be configured with a `metadataBase` option.
-> * `metadataBase` can contain a subdomain e.g. `https://app.acme.com` or base path e.g. `https://acme.com/start/from/here`
-> * If a `metadata` field provides an absolute URL, `metadataBase` will be ignored.
-> * Using a relative path in a URL-based `metadata` field without configuring a `metadataBase` will cause a build error.
-> * Next.js will normalize duplicate slashes between `metadataBase` (e.g. `https://acme.com/`) and a relative field (e.g. `/path`) to a single slash (e.g. `https://acme.com/path`)
+> - `metadataBase` is typically set in root `app/layout.js` to apply to URL-based `metadata` fields across all routes.
+> - When `generateMetadata` uses `'use cache'`, its return value must be serializable. `URL` instances are not supported by Cache Functions, so values such as `metadataBase` should be returned as strings (for example, `url.toString()`). See [`use cache` serialization requirements](/docs/app/api-reference/directives/use-cache#serialization).
+> - All URL-based `metadata` fields that require absolute URLs can be configured with a `metadataBase` option.
+> - `metadataBase` can contain a subdomain e.g. `https://app.acme.com` or base path e.g. `https://acme.com/start/from/here`
+> - If a `metadata` field provides an absolute URL, `metadataBase` will be ignored.
+> - Using a relative path in a URL-based `metadata` field without configuring a `metadataBase` will cause a build error.
+> - Next.js will normalize duplicate slashes between `metadataBase` (e.g. `https://acme.com/`) and a relative field (e.g. `/path`) to a single slash (e.g. `https://acme.com/path`)
 
 #### URL Composition
 
 URL composition favors developer intent over default directory traversal semantics.
 
-* Trailing slashes between `metadataBase` and `metadata` fields are normalized.
-* An "absolute" path in a `metadata` field (that typically would replace the whole URL path) is treated as a "relative" path (starting from the end of `metadataBase`).
+- Trailing slashes between `metadataBase` and `metadata` fields are normalized.
+- An "absolute" path in a `metadata` field (that typically would replace the whole URL path) is treated as a "relative" path (starting from the end of `metadataBase`).
 
 For example, given the following `metadataBase`:
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -451,7 +472,9 @@ export const metadata: Metadata = {
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 export const metadata = {
   metadataBase: new URL('https://acme.com'),
 }
@@ -471,7 +494,7 @@ Any `metadata` fields that inherit the above `metadataBase` and set their own va
 
 ### `openGraph`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   openGraph: {
     title: 'Next.js',
@@ -509,7 +532,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta property="og:title" content="Next.js" />
 <meta property="og:description" content="The React Framework for the Web" />
 <meta property="og:url" content="https://nextjs.org/" />
@@ -529,7 +552,7 @@ export const metadata = {
 <meta property="og:type" content="website" />
 ```
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   openGraph: {
     title: 'Next.js',
@@ -541,7 +564,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta property="og:title" content="Next.js" />
 <meta property="og:description" content="The React Framework for the Web" />
 <meta property="og:type" content="article" />
@@ -550,13 +573,13 @@ export const metadata = {
 <meta property="article:author" content="Josh" />
 ```
 
-> **Good to know**:
+> **Good to know:**
 >
-> * It may be more convenient to use the [file-based Metadata API](/docs/app/api-reference/file-conventions/metadata/opengraph-image#image-files-jpg-png-gif) for Open Graph images. Rather than having to sync the config export with actual files, the file-based API will automatically generate the correct metadata for you.
+> - It may be more convenient to use the [file-based Metadata API](/docs/app/api-reference/file-conventions/metadata/opengraph-image#image-files-jpg-png-gif) for Open Graph images. Rather than having to sync the config export with actual files, the file-based API will automatically generate the correct metadata for you.
 
 ### `robots`
 
-```tsx filename="layout.tsx | page.tsx"
+```tsx title="layout.tsx | page.tsx"
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -576,7 +599,7 @@ export const metadata: Metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="robots" content="index, follow" />
 <meta
   name="googlebot"
@@ -586,9 +609,11 @@ export const metadata: Metadata = {
 
 ### `icons`
 
-> **Good to know**: We recommend using the [file-based Metadata API](/docs/app/api-reference/file-conventions/metadata/app-icons#image-files-ico-jpg-png) for icons where possible. Rather than having to sync the config export with actual files, the file-based API will automatically generate the correct metadata for you.
+> **Good to know:**
+>
+> We recommend using the [file-based Metadata API](/docs/app/api-reference/file-conventions/metadata/app-icons#image-files-ico-jpg-png) for icons where possible. Rather than having to sync the config export with actual files, the file-based API will automatically generate the correct metadata for you.
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   icons: {
     icon: '/icon.png',
@@ -602,7 +627,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="shortcut icon" href="/shortcut-icon.png" />
 <link rel="icon" href="/icon.png" />
 <link rel="apple-touch-icon" href="/apple-icon.png" />
@@ -612,7 +637,7 @@ export const metadata = {
 />
 ```
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   icons: {
     icon: [
@@ -635,7 +660,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="shortcut icon" href="/shortcut-icon.png" />
 <link rel="icon" href="/icon.png" />
 <link rel="icon" href="https://example.com/icon.png" />
@@ -653,27 +678,33 @@ export const metadata = {
 />
 ```
 
-> **Good to know**: The `msapplication-*` meta tags are no longer supported in Chromium builds of Microsoft Edge, and thus no longer needed.
+> **Good to know:**
+>
+> The `msapplication-*` meta tags are no longer supported in Chromium builds of Microsoft Edge, and thus no longer needed.
 
 ### `themeColor`
 
-> **Deprecated**: The `themeColor` option in `metadata` is deprecated as of Next.js 14. Please use the [`viewport` configuration](/docs/app/api-reference/functions/generate-viewport) instead.
+> **Deprecated:**
+>
+> The `themeColor` option in `metadata` is deprecated as of Next.js 14. Please use the [`viewport` configuration](/docs/app/api-reference/functions/generate-viewport) instead.
 
 ### `colorScheme`
 
-> **Deprecated**: The `colorScheme` option in `metadata` is deprecated as of Next.js 14. Please use the [`viewport` configuration](/docs/app/api-reference/functions/generate-viewport) instead.
+> **Deprecated:**
+>
+> The `colorScheme` option in `metadata` is deprecated as of Next.js 14. Please use the [`viewport` configuration](/docs/app/api-reference/functions/generate-viewport) instead.
 
 ### `manifest`
 
 A web application manifest, as defined in the [Web Application Manifest specification](https://developer.mozilla.org/docs/Web/Manifest).
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   manifest: 'https://nextjs.org/manifest.json',
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="manifest" href="https://nextjs.org/manifest.json" />
 ```
 
@@ -683,7 +714,7 @@ The Twitter specification is (surprisingly) used for more than just X (formerly 
 
 Learn more about the [Twitter Card markup reference](https://developer.x.com/en/docs/twitter-for-websites/cards/overview/markup).
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   twitter: {
     card: 'summary_large_image',
@@ -697,7 +728,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site:id" content="1467726470533754880" />
 <meta name="twitter:creator" content="@nextjs" />
@@ -707,7 +738,7 @@ export const metadata = {
 <meta name="twitter:image" content="https://nextjs.org/og.png" />
 ```
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   twitter: {
     card: 'app',
@@ -736,7 +767,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="twitter:site:id" content="1467726470533754880" />
 <meta name="twitter:creator" content="@nextjs" />
 <meta name="twitter:creator:id" content="1467726470533754880" />
@@ -757,11 +788,13 @@ export const metadata = {
 
 ### `viewport`
 
-> **Deprecated**: The `viewport` option in `metadata` is deprecated as of Next.js 14. Please use the [`viewport` configuration](/docs/app/api-reference/functions/generate-viewport) instead.
+> **Deprecated:**
+>
+> The `viewport` option in `metadata` is deprecated as of Next.js 14. Please use the [`viewport` configuration](/docs/app/api-reference/functions/generate-viewport) instead.
 
 ### `verification`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   verification: {
     google: 'google',
@@ -774,7 +807,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="google-site-verification" content="google" />
 <meta name="y_key" content="yahoo" />
 <meta name="yandex-verification" content="yandex" />
@@ -784,7 +817,7 @@ export const metadata = {
 
 ### `appleWebApp`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   itunes: {
     appId: 'myAppStoreID',
@@ -804,7 +837,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta
   name="apple-itunes-app"
   content="app-id=myAppStoreID, app-argument=myAppArgument"
@@ -828,7 +861,7 @@ export const metadata = {
 
 ### `alternates`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   alternates: {
     canonical: 'https://nextjs.org',
@@ -846,7 +879,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="canonical" href="https://nextjs.org" />
 <link rel="alternate" hreflang="en-US" href="https://nextjs.org/en-US" />
 <link rel="alternate" hreflang="de-DE" href="https://nextjs.org/de-DE" />
@@ -864,7 +897,7 @@ export const metadata = {
 
 ### `appLinks`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   appLinks: {
     ios: {
@@ -883,7 +916,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta property="al:ios:url" content="https://nextjs.org/ios" />
 <meta property="al:ios:app_store_id" content="app_store_id" />
 <meta property="al:android:package" content="com.example.android/package" />
@@ -896,49 +929,67 @@ export const metadata = {
 
 Describes a collection of records, documents, or other materials of historical interest ([source](https://www.w3.org/TR/2011/WD-html5-20110113/links.html#rel-archives)).
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   archives: ['https://nextjs.org/13'],
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="archives" href="https://nextjs.org/13" />
 ```
 
 ### `assets`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   assets: ['https://nextjs.org/assets'],
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="assets" href="https://nextjs.org/assets" />
 ```
 
 ### `bookmarks`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   bookmarks: ['https://nextjs.org/13'],
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="bookmarks" href="https://nextjs.org/13" />
+```
+
+### `pagination`
+
+Describes the previous and next pages in a paginated sequence.
+
+```jsx title="layout.js | page.js"
+export const metadata = {
+  pagination: {
+    previous: 'https://nextjs.org/blog?page=1',
+    next: 'https://nextjs.org/blog?page=3',
+  },
+}
+```
+
+```html title="<head> output"
+<link rel="prev" href="https://nextjs.org/blog?page=1" />
+<link rel="next" href="https://nextjs.org/blog?page=3" />
 ```
 
 ### `category`
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   category: 'technology',
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="category" content="technology" />
 ```
 
@@ -946,9 +997,11 @@ export const metadata = {
 
 You can connect a Facebook app or Facebook account to your webpage for certain Facebook Social Plugins [Facebook Documentation](https://developers.facebook.com/docs/plugins/comments/#moderation-setup-instructions)
 
-> **Good to know**: You can specify either appId or admins, but not both.
+> **Good to know:**
+>
+> You can specify either appId or admins, but not both.
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   facebook: {
     appId: '12345678',
@@ -956,11 +1009,11 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta property="fb:app_id" content="12345678" />
 ```
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   facebook: {
     admins: '12345678',
@@ -968,13 +1021,13 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta property="fb:admins" content="12345678" />
 ```
 
 If you want to generate multiple fb:admins meta tags you can use array value.
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   facebook: {
     admins: ['12345678', '87654321'],
@@ -982,7 +1035,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta property="fb:admins" content="12345678" />
 <meta property="fb:admins" content="87654321" />
 ```
@@ -991,7 +1044,7 @@ export const metadata = {
 
 You can enable or disable [Pinterest Rich Pins](https://developers.pinterest.com/docs/web-features/rich-pins-overview/) on your webpage.
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   pinterest: {
     richPin: true,
@@ -999,7 +1052,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="pinterest-rich-pin" content="true" />
 ```
 
@@ -1007,7 +1060,7 @@ export const metadata = {
 
 All metadata options should be covered using the built-in support. However, there may be custom metadata tags specific to your site, or brand new metadata tags just released. You can use the `other` option to render any custom metadata tag.
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   other: {
     custom: 'meta',
@@ -1015,13 +1068,13 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="custom" content="meta" />
 ```
 
 If you want to generate multiple same key meta tags you can use array value.
 
-```jsx filename="layout.js | page.js"
+```jsx title="layout.js | page.js"
 export const metadata = {
   other: {
     custom: ['meta1', 'meta2'],
@@ -1029,7 +1082,7 @@ export const metadata = {
 }
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <meta name="custom" content="meta1" /> <meta name="custom" content="meta2" />
 ```
 
@@ -1039,7 +1092,7 @@ You can add type safety to your metadata by using the `Metadata` type. If you ar
 
 #### `metadata` object
 
-```tsx filename="layout.tsx | page.tsx"
+```tsx title="layout.tsx | page.tsx"
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -1051,7 +1104,7 @@ export const metadata: Metadata = {
 
 ##### Regular function
 
-```tsx filename="layout.tsx | page.tsx"
+```tsx title="layout.tsx | page.tsx"
 import type { Metadata } from 'next'
 
 export function generateMetadata(): Metadata {
@@ -1063,7 +1116,7 @@ export function generateMetadata(): Metadata {
 
 ##### Async function
 
-```tsx filename="layout.tsx | page.tsx"
+```tsx title="layout.tsx | page.tsx"
 import type { Metadata } from 'next'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -1075,7 +1128,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 ##### With segment props
 
-```tsx filename="layout.tsx | page.tsx"
+```tsx title="layout.tsx | page.tsx"
 import type { Metadata } from 'next'
 
 type Props = {
@@ -1094,7 +1147,7 @@ export default function Page({ params, searchParams }: Props) {}
 
 ##### With parent metadata
 
-```tsx filename="layout.tsx | page.tsx"
+```tsx title="layout.tsx | page.tsx"
 import type { Metadata, ResolvingMetadata } from 'next'
 
 export async function generateMetadata(
@@ -1111,7 +1164,7 @@ export async function generateMetadata(
 
 For JavaScript projects, you can use JSDoc to add type safety.
 
-```js filename="layout.js | page.js"
+```js title="layout.js | page.js"
 /** @type {import("next").Metadata} */
 export const metadata = {
   title: 'Next.js',
@@ -1130,7 +1183,7 @@ The following metadata types do not currently have built-in support. However, th
 | `<style>`                     | Learn more about [styling in Next.js](/docs/app/getting-started/css).                                                                                                                                                                        |
 | `<script>`                    | Learn more about [using scripts](/docs/app/guides/scripts).                                                                                                                                                                                  |
 | `<link rel="stylesheet" />`   | `import` stylesheets directly in the layout or page itself.                                                                                                                                                                                  |
-| `<link rel="preload />`       | Use [ReactDOM preload method](#link-relpreload)                                                                                                                                                                                              |
+| `<link rel="preload" />`      | Use [ReactDOM preload method](#link-relpreload)                                                                                                                                                                                              |
 | `<link rel="preconnect" />`   | Use [ReactDOM preconnect method](#link-relpreconnect)                                                                                                                                                                                        |
 | `<link rel="dns-prefetch" />` | Use [ReactDOM prefetchDNS method](#link-reldns-prefetch)                                                                                                                                                                                     |
 
@@ -1140,7 +1193,9 @@ The `<link>` element has a number of `rel` keywords that can be used to hint to 
 
 While the Metadata API doesn't directly support these hints, you can use new [`ReactDOM` methods](https://github.com/facebook/react/pull/26237) to safely insert them into the `<head>` of the document.
 
-```tsx filename="app/preload-resources.tsx" switcher
+**TypeScript**
+
+```tsx title="app/preload-resources.tsx" 
 'use client'
 
 import ReactDOM from 'react-dom'
@@ -1154,7 +1209,9 @@ export function PreloadResources() {
 }
 ```
 
-```jsx filename="app/preload-resources.js" switcher
+**JavaScript**
+
+```jsx title="app/preload-resources.js" 
 'use client'
 
 import ReactDOM from 'react-dom'
@@ -1176,7 +1233,7 @@ Start loading a resource early in the page rendering (browser) lifecycle. [MDN D
 ReactDOM.preload(href: string, options: { as: string })
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="preload" href="..." as="..." />
 ```
 
@@ -1188,7 +1245,7 @@ Preemptively initiate a connection to an origin. [MDN Docs](https://developer.mo
 ReactDOM.preconnect(href: string, options?: { crossOrigin?: string })
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="preconnect" href="..." crossorigin />
 ```
 
@@ -1200,14 +1257,14 @@ Attempt to resolve a domain name before resources get requested. [MDN Docs](http
 ReactDOM.prefetchDNS(href: string)
 ```
 
-```html filename="<head> output" hideLineNumbers
+```html title="<head> output"
 <link rel="dns-prefetch" href="..." />
 ```
 
-> **Good to know**:
+> **Good to know:**
 >
-> * These methods are currently only supported in Client Components, which are still Server Side Rendered on initial page load.
-> * Next.js in-built features such as `next/font`, `next/image` and `next/script` automatically handle relevant resource hints.
+> - These methods are currently only supported in Client Components, which are still Server Side Rendered on initial page load.
+> - Next.js in-built features such as `next/font`, `next/image` and `next/script` automatically handle relevant resource hints.
 
 ## Behavior
 
@@ -1215,15 +1272,17 @@ ReactDOM.prefetchDNS(href: string)
 
 There are two default `meta` tags that are always added even if a route doesn't define metadata:
 
-* The [meta charset tag](https://developer.mozilla.org/docs/Web/HTML/Element/meta#attr-charset) sets the character encoding for the website.
-* The [meta viewport tag](https://developer.mozilla.org/docs/Web/HTML/Viewport_meta_tag) sets the viewport width and scale for the website to adjust for different devices.
+- The [meta charset tag](https://developer.mozilla.org/docs/Web/HTML/Element/meta#attr-charset) sets the character encoding for the website.
+- The [meta viewport tag](https://developer.mozilla.org/docs/Web/HTML/Viewport_meta_tag) sets the viewport width and scale for the website to adjust for different devices.
 
 ```html
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 ```
 
-> **Good to know**: You can overwrite the default [`viewport`](/docs/app/api-reference/functions/generate-metadata#viewport) meta tag.
+> **Good to know:**
+>
+> You can overwrite the default [`viewport`](/docs/app/api-reference/functions/generate-metadata#viewport) meta tag.
 
 ### Streaming metadata
 
@@ -1231,13 +1290,15 @@ Streaming metadata allows Next.js to render and send the initial UI to the brows
 
 When `generateMetadata` resolves, the resulting metadata tags are appended to the `<body>` tag. We have verified that metadata is interpreted correctly by bots that execute JavaScript and inspect the full DOM (e.g. `Googlebot`).
 
-For **HTML-limited bots** that can’t execute JavaScript (e.g. `facebookexternalhit`), metadata continues to block page rendering. The resulting metadata will be available in the `<head>` tag.
+For **HTML-limited bots** that can’t execute JavaScript (e.g. `facebookexternalhit`), Next.js waits for `generateMetadata` before starting the response. The resulting metadata is available in the `<head>` tag. After `generateMetadata` resolves, Next.js can start the response and stream the remaining page content.
 
 Next.js automatically detects **HTML-limited bots** by looking at the User Agent header. You can use the [`htmlLimitedBots`](/docs/app/api-reference/config/next-config-js/htmlLimitedBots) option in your Next.js config file to override the default [User Agent list](https://github.com/vercel/next.js/blob/canary/packages/next/src/shared/lib/router/utils/html-bots.ts).
 
 To fully disable streaming metadata:
 
-```ts filename="next.config.ts" switcher
+**TypeScript**
+
+```ts title="next.config.ts" 
 import type { NextConfig } from 'next'
 
 const config: NextConfig = {
@@ -1247,7 +1308,9 @@ const config: NextConfig = {
 export default config
 ```
 
-```js filename="next.config.js" switcher
+**JavaScript**
+
+```js title="next.config.js" 
 module.exports = {
   htmlLimitedBots: /.*/,
 }
@@ -1263,14 +1326,14 @@ When [Cache Components](/docs/app/getting-started/caching) is enabled, `generate
 
 How Next.js handles this depends on the rest of your page:
 
-* **If other parts also defer to request time**: Prerendering generates a static shell, and metadata streams in with other deferred content.
-* **If the page or layout is otherwise fully prerenderable**: Next.js requires an explicit choice: cache the data if possible, or signal that deferred rendering is intentional.
+- **If other parts also defer to request time**: Prerendering generates a static shell, and metadata streams in with other deferred content.
+- **If the page or layout is otherwise fully prerenderable**: Next.js requires an explicit choice: cache the data if possible, or signal that deferred rendering is intentional.
 
 Streaming metadata at runtime while the rest of the page is fully prerenderable is not common. To ensure this behavior is intentional, an error is raised indicating which page or layout needs to be handled.
 
 To resolve this, you have two options. If metadata depends on external data but not runtime data, use `use cache`:
 
-```tsx filename="app/page.tsx" highlight={2}
+```tsx highlight={2} title="app/page.tsx"
 export async function generateMetadata() {
   'use cache'
   const { title, description } = await db.query('site-metadata')
@@ -1280,7 +1343,7 @@ export async function generateMetadata() {
 
 If metadata genuinely requires runtime data, add a dynamic marker component to your page:
 
-```tsx filename="app/page.tsx" highlight={11-14,19,31}
+```tsx highlight={11-14,19,31} title="app/page.tsx"
 import { Suspense } from 'react'
 import { cookies } from 'next/headers'
 import { connection } from 'next/server'
@@ -1337,7 +1400,7 @@ This means metadata with nested fields such as [`openGraph`](/docs/app/api-refer
 
 #### Overwriting fields
 
-```jsx filename="app/layout.js"
+```jsx title="app/layout.js"
 export const metadata = {
   title: 'Acme',
   openGraph: {
@@ -1347,7 +1410,7 @@ export const metadata = {
 }
 ```
 
-```jsx filename="app/blog/page.js"
+```jsx title="app/blog/page.js"
 export const metadata = {
   title: 'Blog',
   openGraph: {
@@ -1362,16 +1425,16 @@ export const metadata = {
 
 In the example above:
 
-* `title` from `app/layout.js` is **replaced** by `title` in `app/blog/page.js`.
-* All `openGraph` fields from `app/layout.js` are **replaced** in `app/blog/page.js` because `app/blog/page.js` sets `openGraph` metadata. Note the absence of `openGraph.description`.
+- `title` from `app/layout.js` is **replaced** by `title` in `app/blog/page.js`.
+- All `openGraph` fields from `app/layout.js` are **replaced** in `app/blog/page.js` because `app/blog/page.js` sets `openGraph` metadata. Note the absence of `openGraph.description`.
 
 If you'd like to share some nested fields between segments while overwriting others, you can pull them out into a separate variable:
 
-```jsx filename="app/shared-metadata.js"
+```jsx title="app/shared-metadata.js"
 export const openGraphImage = { images: ['http://...'] }
 ```
 
-```jsx filename="app/page.js"
+```jsx title="app/page.js"
 import { openGraphImage } from './shared-metadata'
 
 export const metadata = {
@@ -1382,7 +1445,7 @@ export const metadata = {
 }
 ```
 
-```jsx filename="app/about/page.js"
+```jsx title="app/about/page.js"
 import { openGraphImage } from '../shared-metadata'
 
 export const metadata = {
@@ -1397,7 +1460,7 @@ In the example above, the OG image is shared between `app/layout.js` and `app/ab
 
 #### Inheriting fields
 
-```jsx filename="app/layout.js"
+```jsx title="app/layout.js"
 export const metadata = {
   title: 'Acme',
   openGraph: {
@@ -1407,7 +1470,7 @@ export const metadata = {
 }
 ```
 
-```jsx filename="app/about/page.js"
+```jsx title="app/about/page.js"
 export const metadata = {
   title: 'About',
 }
@@ -1420,31 +1483,28 @@ export const metadata = {
 
 **Notes**
 
-* `title` from `app/layout.js` is **replaced** by `title` in `app/about/page.js`.
-* All `openGraph` fields from `app/layout.js` are **inherited** in `app/about/page.js` because `app/about/page.js` doesn't set `openGraph` metadata.
+- `title` from `app/layout.js` is **replaced** by `title` in `app/about/page.js`.
+- All `openGraph` fields from `app/layout.js` are **inherited** in `app/about/page.js` because `app/about/page.js` doesn't set `openGraph` metadata.
 
 ## Version History
 
 | Version   | Changes                                                                                                                                                 |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `v15.2.0` | Introduced streaming support to `generateMetadata`.                                                                                                     |
-| `v13.2.0` | `viewport`, `themeColor`, and `colorScheme` deprecated in favor of the [`viewport` configuration](/docs/app/api-reference/functions/generate-viewport). |
+| `v14.0.0` | `viewport`, `themeColor`, and `colorScheme` deprecated in favor of the [`viewport` configuration](/docs/app/api-reference/functions/generate-viewport). |
 | `v13.2.0` | `metadata` and `generateMetadata` introduced.                                                                                                           |
+
 ## Next Steps
 
 View all the Metadata API options.
 
-- [Metadata Files](/docs/app/api-reference/file-conventions/metadata)
-  - API documentation for the metadata file conventions.
-- [generateViewport](/docs/app/api-reference/functions/generate-viewport)
-  - API Reference for the generateViewport function.
-- [Caching](/docs/app/getting-started/caching)
-  - Learn how to cache data and UI in Next.js
-- [cacheComponents](/docs/app/api-reference/config/next-config-js/cacheComponents)
-  - Learn how to enable the cacheComponents flag in Next.js.
+- [Metadata Files](/docs/app/api-reference/file-conventions/metadata): API documentation for the metadata file conventions.
+- [generateViewport](/docs/app/api-reference/functions/generate-viewport): API Reference for the generateViewport function.
+- [Caching](/docs/app/getting-started/caching): Learn how to cache data and UI in Next.js
+- [cacheComponents](/docs/app/api-reference/config/next-config-js/cacheComponents): Learn how to enable the cacheComponents flag in Next.js.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

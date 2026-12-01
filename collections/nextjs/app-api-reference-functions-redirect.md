@@ -3,18 +3,17 @@ title: redirect
 description: API Reference for the redirect function.
 url: "https://nextjs.org/docs/app/api-reference/functions/redirect"
 docs_index: /docs/llms.txt
-version: 16.3.0
 lastUpdated: 2026-07-28
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Functions: /docs/app/api-reference/functions"
 related:
-  - app/api-reference/functions/permanentRedirect
-  - app/guides/server-actions
+  - /docs/app/api-reference/functions/permanentRedirect
+  - /docs/app/guides/server-actions
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 The `redirect` function allows you to redirect the user to another URL. `redirect` can be used while rendering in [Server and Client Components](/docs/app/getting-started/server-and-client-components), [Route Handlers](/docs/app/api-reference/file-conventions/route), and [Server Functions](/docs/app/getting-started/mutating-data).
 
 When used in a [streaming context](/docs/app/getting-started/linking-and-navigating#streaming), this will insert a meta tag to emit the redirect on the client side. In a Server Action, `redirect` performs a client-side navigation when JavaScript is available. For progressive enhancement form submissions, it serves a 303 HTTP redirect response. Otherwise, it serves a 307 HTTP redirect response.
@@ -56,12 +55,12 @@ The `type` parameter has no effect when used in Server Components.
 
 ## Behavior
 
-* In Server Actions and Route Handlers, redirect should be called **outside** the `try` block when using `try/catch` statements.
-* If you prefer to return a 308 (Permanent) HTTP redirect instead of 307 (Temporary), you can use the [`permanentRedirect` function](/docs/app/api-reference/functions/permanentRedirect) instead.
-* `redirect` throws an error so it should be called **outside** the `try` block when using `try/catch` statements.
-* `redirect` can be called in Client Components during the rendering process but not in event handlers. You can use the [`useRouter` hook](/docs/app/api-reference/functions/use-router) instead.
-* `redirect` also accepts absolute URLs and can be used to redirect to external links.
-* If you'd like to redirect before the render process, use [`next.config.js`](/docs/app/guides/redirecting#redirects-in-nextconfigjs) or [Proxy](/docs/app/guides/redirecting#nextresponseredirect-in-proxy).
+- In Server Actions and Route Handlers, redirect should be called **outside** the `try` block when using `try/catch` statements.
+- If you prefer to return a 308 (Permanent) HTTP redirect instead of 307 (Temporary), you can use the [`permanentRedirect` function](/docs/app/api-reference/functions/permanentRedirect) instead.
+- `redirect` throws an error so it should be called **outside** the `try` block when using `try/catch` statements.
+- `redirect` can be called in Client Components during the rendering process but not in event handlers. You can use the [`useRouter` hook](/docs/app/api-reference/functions/use-router) instead.
+- `redirect` also accepts absolute URLs and can be used to redirect to external links.
+- If you'd like to redirect before the render process, use [`next.config.js`](/docs/app/guides/redirecting#redirects-in-nextconfigjs) or [Proxy](/docs/app/guides/redirecting#nextresponseredirect-in-proxy).
 
 ## Example
 
@@ -69,7 +68,9 @@ The `type` parameter has no effect when used in Server Components.
 
 Invoking the `redirect()` function throws a `NEXT_REDIRECT` error and terminates rendering of the route segment in which it was thrown.
 
-```tsx filename="app/team/[id]/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/team/[id]/page.tsx" 
 import { redirect } from 'next/navigation'
 
 async function fetchTeam(id: string) {
@@ -94,7 +95,9 @@ export default async function Profile({
 }
 ```
 
-```jsx filename="app/team/[id]/page.js" switcher
+**JavaScript**
+
+```jsx title="app/team/[id]/page.js" 
 import { redirect } from 'next/navigation'
 
 async function fetchTeam(id) {
@@ -115,13 +118,17 @@ export default async function Profile({ params }) {
 }
 ```
 
-> **Good to know**: `redirect` does not require you to use `return redirect()` as it uses the TypeScript [`never`](https://www.typescriptlang.org/docs/handbook/2/functions.html#never) type.
+> **Good to know:**
+>
+> `redirect` does not require you to use `return redirect()` as it uses the TypeScript [`never`](https://www.typescriptlang.org/docs/handbook/2/functions.html#never) type.
 
 ### Client Component
 
 `redirect` can be directly used in a Client Component.
 
-```tsx filename="components/client-redirect.tsx" switcher
+**TypeScript**
+
+```tsx title="components/client-redirect.tsx" 
 'use client'
 
 import { redirect, usePathname } from 'next/navigation'
@@ -137,7 +144,9 @@ export function ClientRedirect() {
 }
 ```
 
-```jsx filename="components/client-redirect.jsx" switcher
+**JavaScript**
+
+```jsx title="components/client-redirect.jsx" 
 'use client'
 
 import { redirect, usePathname } from 'next/navigation'
@@ -153,11 +162,15 @@ export function ClientRedirect() {
 }
 ```
 
-> **Good to know**: When using `redirect` in a Client Component on initial page load during Server-Side Rendering (SSR), it will perform a server-side redirect.
+> **Good to know:**
+>
+> When using `redirect` in a Client Component on initial page load during Server-Side Rendering (SSR), it will perform a server-side redirect.
 
 `redirect` can be used in a Client Component through a Server Action. If you need to use an event handler to redirect the user, you can use the [`useRouter`](/docs/app/api-reference/functions/use-router) hook.
 
-```tsx filename="app/client-redirect.tsx" switcher
+**TypeScript**
+
+```tsx title="app/client-redirect.tsx" 
 'use client'
 
 import { navigate } from './actions'
@@ -172,22 +185,7 @@ export function ClientRedirect() {
 }
 ```
 
-```jsx filename="app/client-redirect.jsx" switcher
-'use client'
-
-import { navigate } from './actions'
-
-export function ClientRedirect() {
-  return (
-    <form action={navigate}>
-      <input type="text" name="id" />
-      <button>Submit</button>
-    </form>
-  )
-}
-```
-
-```ts filename="app/actions.ts" switcher
+```ts title="app/actions.ts" 
 'use server'
 
 import { redirect } from 'next/navigation'
@@ -197,7 +195,24 @@ export async function navigate(data: FormData) {
 }
 ```
 
-```js filename="app/actions.js" switcher
+**JavaScript**
+
+```jsx title="app/client-redirect.jsx" 
+'use client'
+
+import { navigate } from './actions'
+
+export function ClientRedirect() {
+  return (
+    <form action={navigate}>
+      <input type="text" name="id" />
+      <button>Submit</button>
+    </form>
+  )
+}
+```
+
+```js title="app/actions.js" 
 'use server'
 
 import { redirect } from 'next/navigation'
@@ -217,8 +232,8 @@ Taking the following example of a redirect from `/users` to `/people`, if you ma
 
 The introduction of the `307` status code means that the request method is preserved as `POST`.
 
-* `302` - Temporary redirect, will change the request method from `POST` to `GET`
-* `307` - Temporary redirect, will preserve the request method as `POST`
+- `302` - Temporary redirect, will change the request method from `POST` to `GET`
+- `307` - Temporary redirect, will preserve the request method as `POST`
 
 The `redirect()` method uses a `307` by default, instead of a `302` temporary redirect, meaning the request method is preserved. Server Action form submissions are an exception: they use a `303` response so the browser follows the redirect with a `GET` request. When JavaScript is available, Server Actions perform a client-side navigation instead of an HTTP redirect.
 
@@ -229,13 +244,12 @@ The `redirect()` method uses a `307` by default, instead of a `302` temporary re
 | Version   | Changes                |
 | --------- | ---------------------- |
 | `v13.0.0` | `redirect` introduced. |
-- [permanentRedirect](/docs/app/api-reference/functions/permanentRedirect)
-  - API Reference for the permanentRedirect function.
-- [Server Actions](/docs/app/guides/server-actions)
-  - How Server Actions work in Next.js, including the single-roundtrip response model, sequential dispatch, security, and caching integration.
+
+- [permanentRedirect](/docs/app/api-reference/functions/permanentRedirect): API Reference for the permanentRedirect function.
+- [Server Actions](/docs/app/guides/server-actions): How Server Actions work in Next.js, including the single-roundtrip response model, sequential dispatch, security, and caching integration.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

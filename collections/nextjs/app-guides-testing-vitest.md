@@ -3,36 +3,46 @@ title: How to set up Vitest with Next.js
 description: Learn how to set up Vitest with Next.js for Unit Testing.
 url: "https://nextjs.org/docs/app/guides/testing/vitest"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-02-11
+lastUpdated: 2026-08-25
+navTitle: "Vitest"
 prerequisites:
   - "Guides: /docs/app/guides"
   - "Testing: /docs/app/guides/testing"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
-Vitest and React Testing Library are frequently used together for **Unit Testing**. This guide will show you how to setup Vitest with Next.js and write your first tests.
+Vitest and React Testing Library are frequently used together for **Unit Testing**. This guide will show you how to set up Vitest with Next.js and write your first tests.
 
-> **Good to know:** Since `async` Server Components are new to the React ecosystem, Vitest currently does not support them. While you can still run **unit tests** for synchronous Server and Client Components, we recommend using **E2E tests** for `async` components.
+> **Good to know:**
+>
+> Since `async` Server Components are new to the React ecosystem, Vitest currently does not support them. While you can still run **unit tests** for synchronous Server and Client Components, we recommend using **E2E tests** for `async` components.
 
 ## Quickstart
 
 You can use `create-next-app` with the Next.js [with-vitest](https://github.com/vercel/next.js/tree/canary/examples/with-vitest) example to quickly get started:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm create next-app --example with-vitest with-vitest-app
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npx create-next-app@latest --example with-vitest with-vitest-app
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn create next-app --example with-vitest with-vitest-app
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun create next-app --example with-vitest with-vitest-app
 ```
 
@@ -40,28 +50,36 @@ bun create next-app --example with-vitest with-vitest-app
 
 To manually set up Vitest, install `vitest` and the following packages as dev dependencies:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 # Using TypeScript
 pnpm add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom vite-tsconfig-paths
 # Using JavaScript
 pnpm add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 # Using TypeScript
 npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom vite-tsconfig-paths
 # Using JavaScript
 npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 # Using TypeScript
 yarn add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom vite-tsconfig-paths
 # Using JavaScript
 yarn add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 # Using TypeScript
 bun add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom vite-tsconfig-paths
 # Using JavaScript
@@ -70,7 +88,9 @@ bun add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-lib
 
 Create a `vitest.config.mts|js` file in the root of your project, and add the following options:
 
-```ts filename="vitest.config.mts" switcher
+**TypeScript**
+
+```ts title="vitest.config.mts" 
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tsconfigPaths from 'vite-tsconfig-paths'
@@ -83,7 +103,9 @@ export default defineConfig({
 })
 ```
 
-```js filename="vitest.config.js" switcher
+**JavaScript**
+
+```js title="vitest.config.js" 
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
@@ -99,7 +121,7 @@ For more information on configuring Vitest, please refer to the [Vitest Configur
 
 Then, add a `test` script to your `package.json`:
 
-```json filename="package.json"
+```json title="package.json"
 {
   "scripts": {
     "dev": "next dev",
@@ -116,7 +138,9 @@ When you run `npm run test`, Vitest will **watch** for changes in your project b
 
 Check that everything is working by creating a test to check if the `<Page />` component successfully renders a heading:
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import Link from 'next/link'
 
 export default function Page() {
@@ -129,7 +153,20 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.jsx" switcher
+```tsx title="__tests__/page.test.tsx" 
+import { expect, test } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import Page from '../app/page'
+
+test('Page', () => {
+  render(<Page />)
+  expect(screen.getByRole('heading', { level: 1, name: 'Home' })).toBeDefined()
+})
+```
+
+**JavaScript**
+
+```jsx title="app/page.jsx" 
 import Link from 'next/link'
 
 export default function Page() {
@@ -142,7 +179,7 @@ export default function Page() {
 }
 ```
 
-```tsx filename="__tests__/page.test.tsx" switcher
+```jsx title="__tests__/page.test.jsx" 
 import { expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import Page from '../app/page'
@@ -153,36 +190,35 @@ test('Page', () => {
 })
 ```
 
-```jsx filename="__tests__/page.test.jsx" switcher
-import { expect, test } from 'vitest'
-import { render, screen } from '@testing-library/react'
-import Page from '../app/page'
-
-test('Page', () => {
-  render(<Page />)
-  expect(screen.getByRole('heading', { level: 1, name: 'Home' })).toBeDefined()
-})
-```
-
-> **Good to know**: The example above uses the common `__tests__` convention, but test files can also be colocated inside the `app` router.
+> **Good to know:**
+>
+> The example above uses the common `__tests__` convention, but test files can also be colocated inside the `app` router.
 
 ## Running your tests
 
 Then, run the following command to run your tests:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm test
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npm run test
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn test
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun run test
 ```
 
@@ -190,11 +226,12 @@ bun run test
 
 You may find these resources helpful:
 
-* [Next.js with Vitest example](https://github.com/vercel/next.js/tree/canary/examples/with-vitest)
-* [Vitest Docs](https://vitest.dev/guide/)
-* [React Testing Library Docs](https://testing-library.com/docs/react-testing-library/intro/)
+- [Next.js with Vitest example](https://github.com/vercel/next.js/tree/canary/examples/with-vitest)
+- [Vitest Docs](https://vitest.dev/guide/)
+- [React Testing Library Docs](https://testing-library.com/docs/react-testing-library/intro/)
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

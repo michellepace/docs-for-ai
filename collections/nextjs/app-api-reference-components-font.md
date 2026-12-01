@@ -3,22 +3,24 @@ title: Font Module
 description: "Optimizing loading web fonts with the built-in `next/font` loaders."
 url: "https://nextjs.org/docs/app/api-reference/components/font"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2025-08-06
+lastUpdated: 2026-11-18
+navTitle: "Font"
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Components: /docs/app/api-reference/components"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 [`next/font`](/docs/app/api-reference/components/font) automatically optimizes your fonts (including custom fonts) and removes external network requests for improved privacy and performance.
 
 It includes **built-in automatic self-hosting** for any font file. This means you can optimally load web fonts with no [layout shift](https://web.dev/articles/cls).
 
 You can also conveniently use all [Google Fonts](https://fonts.google.com/). CSS and font files are downloaded at build time and self-hosted with the rest of your static assets. **No requests are sent to Google by the browser.**
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import { Inter } from 'next/font/google'
 
 // If loading a variable font, you don't need to specify the font weight
@@ -40,7 +42,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import { Inter } from 'next/font/google'
 
 // If loading a variable font, you don't need to specify the font weight
@@ -58,23 +62,25 @@ export default function RootLayout({ children }) {
 }
 ```
 
-> **🎥 Watch:** Learn more about using `next/font` → [YouTube (6 minutes)](https://www.youtube.com/watch?v=L8_98i_bMMA).
+> **🎥 Watch:**
+>
+> Learn more about using `next/font` → [YouTube (6 minutes)](https://www.youtube.com/watch?v=L8_98i_bMMA).
 
 ## Reference
 
-| Key                                         | `font/google`       | `font/local`        | Type                       | Required          |
-| ------------------------------------------- | ------------------- | ------------------- | -------------------------- | ----------------- |
-| [`src`](#src)                               | ✗ | ✓ | String or Array of Objects | Yes               |
-| [`weight`](#weight)                         | ✓ | ✓ | String or Array            | Required/Optional |
-| [`style`](#style)                           | ✓ | ✓ | String or Array            | -                 |
-| [`subsets`](#subsets)                       | ✓ | ✗ | Array of Strings           | -                 |
-| [`axes`](#axes)                             | ✓ | ✗ | Array of Strings           | -                 |
-| [`display`](#display)                       | ✓ | ✓ | String                     | -                 |
-| [`preload`](#preload)                       | ✓ | ✓ | Boolean                    | -                 |
-| [`fallback`](#fallback)                     | ✓ | ✓ | Array of Strings           | -                 |
-| [`adjustFontFallback`](#adjustfontfallback) | ✓ | ✓ | Boolean or String          | -                 |
-| [`variable`](#variable)                     | ✓ | ✓ | String                     | -                 |
-| [`declarations`](#declarations)             | ✗ | ✓ | Array of Objects           | -                 |
+| Key                                         | `font/google` | `font/local` | Type                       | Required          |
+| ------------------------------------------- | ------------- | ------------ | -------------------------- | ----------------- |
+| [`src`](#src)                               | ✗             | ✓            | String or Array of Objects | Yes               |
+| [`weight`](#weight)                         | ✓             | ✓            | String or Array            | Required/Optional |
+| [`style`](#style)                           | ✓             | ✓            | String or Array            | -                 |
+| [`subsets`](#subsets)                       | ✓             | ✗            | Array of Strings           | -                 |
+| [`axes`](#axes)                             | ✓             | ✗            | Array of Strings           | -                 |
+| [`display`](#display)                       | ✓             | ✓            | String                     | -                 |
+| [`preload`](#preload)                       | ✓             | ✓            | Boolean                    | -                 |
+| [`fallback`](#fallback)                     | ✓             | ✓            | Array of Strings           | -                 |
+| [`adjustFontFallback`](#adjustfontfallback) | ✓             | ✓            | Boolean or String          | -                 |
+| [`variable`](#variable)                     | ✓             | ✓            | String                     | -                 |
+| [`declarations`](#declarations)             | ✗             | ✓            | Array of Objects           | -                 |
 
 ### `src`
 
@@ -82,47 +88,47 @@ The path of the font file as a string or an array of objects (with type `Array<{
 
 Used in `next/font/local`
 
-* Required
+- Required
 
 Examples:
 
-* `src:'./fonts/my-font.woff2'` where `my-font.woff2` is placed in a directory named `fonts` inside the `app` directory
-* `src:[{path: './inter/Inter-Thin.ttf', weight: '100',},{path: './inter/Inter-Regular.ttf',weight: '400',},{path: './inter/Inter-Bold-Italic.ttf', weight: '700',style: 'italic',},]`
-* if the font loader function is called in `app/page.tsx` using `src:'../styles/fonts/my-font.ttf'`, then `my-font.ttf` is placed in `styles/fonts` at the root of the project
+- `src:'./fonts/my-font.woff2'` where `my-font.woff2` is placed in a directory named `fonts` inside the `app` directory
+- `src:[{path: './inter/Inter-Thin.ttf', weight: '100',},{path: './inter/Inter-Regular.ttf',weight: '400',},{path: './inter/Inter-Bold-Italic.ttf', weight: '700',style: 'italic',},]`
+- if the font loader function is called in `app/page.tsx` using `src:'../styles/fonts/my-font.ttf'`, then `my-font.ttf` is placed in `styles/fonts` at the root of the project
 
 ### `weight`
 
 The font [`weight`](https://fonts.google.com/knowledge/glossary/weight) with the following possibilities:
 
-* A string with possible values of the weights available for the specific font or a range of values if it's a [variable](https://fonts.google.com/variablefonts) font
-* An array of weight values if the font is not a [variable google font](https://fonts.google.com/variablefonts). It applies to `next/font/google` only.
+- A string with possible values of the weights available for the specific font or a range of values if it's a [variable](https://fonts.google.com/variablefonts) font
+- An array of weight values if the font is not a [variable google font](https://fonts.google.com/variablefonts). It applies to `next/font/google` only.
 
 Used in `next/font/google` and `next/font/local`
 
-* Required if the font being used is **not** [variable](https://fonts.google.com/variablefonts)
+- Required if the font being used is **not** [variable](https://fonts.google.com/variablefonts)
 
 Examples:
 
-* `weight: '400'`: A string for a single weight value - for the font [`Inter`](https://fonts.google.com/specimen/Inter?query=inter), the possible values are `'100'`, `'200'`, `'300'`, `'400'`, `'500'`, `'600'`, `'700'`, `'800'`, `'900'` or `'variable'` where `'variable'` is the default)
-* `weight: '100 900'`: A string for the range between `100` and `900` for a variable font
-* `weight: ['100','400','900']`: An array of 3 possible values for a non variable font
+- `weight: '400'`: A string for a single weight value - for the font [`Inter`](https://fonts.google.com/specimen/Inter?query=inter), the possible values are `'100'`, `'200'`, `'300'`, `'400'`, `'500'`, `'600'`, `'700'`, `'800'`, `'900'` or `'variable'` where `'variable'` is the default)
+- `weight: '100 900'`: A string for the range between `100` and `900` for a variable font
+- `weight: ['100','400','900']`: An array of 3 possible values for a non variable font
 
 ### `style`
 
 The font [`style`](https://developer.mozilla.org/docs/Web/CSS/font-style) with the following possibilities:
 
-* A string [value](https://developer.mozilla.org/docs/Web/CSS/font-style#values) with default value of `'normal'`
-* An array of style values if the font is not a [variable google font](https://fonts.google.com/variablefonts). It applies to `next/font/google` only.
+- A string [value](https://developer.mozilla.org/docs/Web/CSS/font-style#values) with default value of `'normal'`
+- An array of style values if the font is not a [variable google font](https://fonts.google.com/variablefonts). It applies to `next/font/google` only.
 
 Used in `next/font/google` and `next/font/local`
 
-* Optional
+- Optional
 
 Examples:
 
-* `style: 'italic'`: A string - it can be `normal` or `italic` for `next/font/google`
-* `style: 'oblique'`: A string - it can take any value for `next/font/local` but is expected to come from [standard font styles](https://developer.mozilla.org/docs/Web/CSS/font-style)
-* `style: ['italic','normal']`: An array of 2 values for `next/font/google` - the values are from `normal` and `italic`
+- `style: 'italic'`: A string - it can be `normal` or `italic` for `next/font/google`
+- `style: 'oblique'`: A string - it can take any value for `next/font/local` but is expected to come from [standard font styles](https://developer.mozilla.org/docs/Web/CSS/font-style)
+- `style: ['italic','normal']`: An array of 2 values for `next/font/google` - the values are from `normal` and `italic`
 
 ### `subsets`
 
@@ -130,11 +136,11 @@ The font [`subsets`](https://fonts.google.com/knowledge/glossary/subsetting) def
 
 Used in `next/font/google`
 
-* Optional
+- Optional
 
 Examples:
 
-* `subsets: ['latin']`: An array with the subset `latin`
+- `subsets: ['latin']`: An array with the subset `latin`
 
 You can find a list of all subsets on the Google Fonts page for your font.
 
@@ -144,11 +150,11 @@ Some variable fonts have extra `axes` that can be included. By default, only the
 
 Used in `next/font/google`
 
-* Optional
+- Optional
 
 Examples:
 
-* `axes: ['slnt']`: An array with value `slnt` for the `Inter` variable font which has `slnt` as additional `axes` as shown [here](https://fonts.google.com/variablefonts?vfquery=inter#font-families). You can find the possible `axes` values for your font by using the filter on the [Google variable fonts page](https://fonts.google.com/variablefonts#font-families) and looking for axes other than `wght`
+- `axes: ['slnt']`: An array with value `slnt` for the `Inter` variable font which has `slnt` as additional `axes` as shown [here](https://fonts.google.com/variablefonts?vfquery=inter#font-families). You can find the possible `axes` values for your font by using the filter on the [Google variable fonts page](https://fonts.google.com/variablefonts#font-families) and looking for axes other than `wght`
 
 ### `display`
 
@@ -156,49 +162,51 @@ The font [`display`](https://developer.mozilla.org/docs/Web/CSS/@font-face/font-
 
 Used in `next/font/google` and `next/font/local`
 
-* Optional
+- Optional
 
 Examples:
 
-* `display: 'optional'`: A string assigned to the `optional` value
+- `display: 'optional'`: A string assigned to the `optional` value
 
 ### `preload`
 
 A boolean value that specifies whether the font should be [preloaded](/docs/app/api-reference/components/font#preloading) or not. The default is `true`.
 
+Every font file a call loads shares this setting, because they become a single group of `@font-face` rules with one `font-family`.
+
 Used in `next/font/google` and `next/font/local`
 
-* Optional
+- Optional
 
 Examples:
 
-* `preload: false`
+- `preload: false`
 
 ### `fallback`
 
 The fallback font to use if the font cannot be loaded. An array of strings of fallback fonts with no default.
 
-* Optional
+- Optional
 
 Used in `next/font/google` and `next/font/local`
 
 Examples:
 
-* `fallback: ['system-ui', 'arial']`: An array setting the fallback fonts to `system-ui` or `arial`
+- `fallback: ['system-ui', 'arial']`: An array setting the fallback fonts to `system-ui` or `arial`
 
 ### `adjustFontFallback`
 
-* For `next/font/google`: A boolean value that sets whether an automatic fallback font should be used to reduce [Cumulative Layout Shift](https://web.dev/cls/). The default is `true`.
-* For `next/font/local`: A string or boolean `false` value that sets whether an automatic fallback font should be used to reduce [Cumulative Layout Shift](https://web.dev/cls/). The possible values are `'Arial'`, `'Times New Roman'` or `false`. The default is `'Arial'`.
+- For `next/font/google`: A boolean value that sets whether an automatic fallback font should be used to reduce [Cumulative Layout Shift](https://web.dev/cls/). The default is `true`.
+- For `next/font/local`: A string or boolean `false` value that sets whether an automatic fallback font should be used to reduce [Cumulative Layout Shift](https://web.dev/cls/). The possible values are `'Arial'`, `'Times New Roman'` or `false`. The default is `'Arial'`.
 
 Used in `next/font/google` and `next/font/local`
 
-* Optional
+- Optional
 
 Examples:
 
-* `adjustFontFallback: false`: for `next/font/google`
-* `adjustFontFallback: 'Times New Roman'`: for `next/font/local`
+- `adjustFontFallback: false`: for `next/font/google`
+- `adjustFontFallback: 'Times New Roman'`: for `next/font/local`
 
 ### `variable`
 
@@ -206,23 +214,34 @@ A string value to define the CSS variable name to be used if the style is applie
 
 Used in `next/font/google` and `next/font/local`
 
-* Optional
+- Optional
 
 Examples:
 
-* `variable: '--my-font'`: The CSS variable `--my-font` is declared
+- `variable: '--my-font'`: The CSS variable `--my-font` is declared
 
 ### `declarations`
 
 An array of font face [descriptor](https://developer.mozilla.org/docs/Web/CSS/@font-face#descriptors) key-value pairs that define the generated `@font-face` further.
 
+Setting `font-family` replaces the name Next.js generates. Keep the value the same as the exported constant, so `className` and the CSS variable reference the same family.
+
+```ts title="app/fonts.ts"
+import localFont from 'next/font/local'
+
+export const myFont = localFont({
+  src: './my-font.woff2',
+  declarations: [{ prop: 'font-family', value: 'myFont' }],
+})
+```
+
 Used in `next/font/local`
 
-* Optional
+- Optional
 
 Examples:
 
-* `declarations: [{ prop: 'ascent-override', value: '90%' }]`
+- `declarations: [{ prop: 'ascent-override', value: '90%' }]`
 
 ## Examples
 
@@ -230,7 +249,9 @@ Examples:
 
 To use a Google font, import it from `next/font/google` as a function. We recommend using [variable fonts](https://fonts.google.com/variablefonts) for the best performance and flexibility.
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import { Inter } from 'next/font/google'
 
 // If loading a variable font, you don't need to specify the font weight
@@ -252,7 +273,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import { Inter } from 'next/font/google'
 
 // If loading a variable font, you don't need to specify the font weight
@@ -272,7 +295,9 @@ export default function RootLayout({ children }) {
 
 If you can't use a variable font, you will **need to specify a weight**:
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import { Roboto } from 'next/font/google'
 
 const roboto = Roboto({
@@ -294,7 +319,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import { Roboto } from 'next/font/google'
 
 const roboto = Roboto({
@@ -314,7 +341,7 @@ export default function RootLayout({ children }) {
 
 You can specify multiple weights and/or styles by using an array:
 
-```jsx filename="app/layout.js"
+```jsx title="app/layout.js"
 const roboto = Roboto({
   weight: ['400', '700'],
   style: ['normal', 'italic'],
@@ -323,7 +350,9 @@ const roboto = Roboto({
 })
 ```
 
-> **Good to know**: Use an underscore (\_) for font names with multiple words. E.g. `Roboto Mono` should be imported as `Roboto_Mono`.
+> **Good to know:**
+>
+> Use an underscore (\_) for font names with multiple words. E.g. `Roboto Mono` should be imported as `Roboto_Mono`.
 
 ### Specifying a subset
 
@@ -331,11 +360,15 @@ Google Fonts are automatically [subset](https://fonts.google.com/knowledge/gloss
 
 This can be done by adding it to the function call:
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 const inter = Inter({ subsets: ['latin'] })
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 const inter = Inter({ subsets: ['latin'] })
 ```
 
@@ -347,7 +380,9 @@ You can import and use multiple fonts in your application. There are two approac
 
 The first approach is to create a utility function that exports a font, imports it, and applies its `className` where needed. This ensures the font is preloaded only when it's rendered:
 
-```ts filename="app/fonts.ts" switcher
+**TypeScript**
+
+```ts title="app/fonts.ts" 
 import { Inter, Roboto_Mono } from 'next/font/google'
 
 export const inter = Inter({
@@ -361,21 +396,7 @@ export const roboto_mono = Roboto_Mono({
 })
 ```
 
-```js filename="app/fonts.js" switcher
-import { Inter, Roboto_Mono } from 'next/font/google'
-
-export const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-})
-
-export const roboto_mono = Roboto_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-})
-```
-
-```tsx filename="app/layout.tsx" switcher
+```tsx title="app/layout.tsx" 
 import { inter } from './fonts'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -389,7 +410,35 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+```tsx title="app/page.tsx" 
+import { roboto_mono } from './fonts'
+
+export default function Page() {
+  return (
+    <>
+      <h1 className={roboto_mono.className}>My page</h1>
+    </>
+  )
+}
+```
+
+**JavaScript**
+
+```js title="app/fonts.js" 
+import { Inter, Roboto_Mono } from 'next/font/google'
+
+export const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+})
+
+export const roboto_mono = Roboto_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+})
+```
+
+```jsx title="app/layout.js" 
 import { inter } from './fonts'
 
 export default function Layout({ children }) {
@@ -403,19 +452,7 @@ export default function Layout({ children }) {
 }
 ```
 
-```tsx filename="app/page.tsx" switcher
-import { roboto_mono } from './fonts'
-
-export default function Page() {
-  return (
-    <>
-      <h1 className={roboto_mono.className}>My page</h1>
-    </>
-  )
-}
-```
-
-```jsx filename="app/page.js" switcher
+```jsx title="app/page.js" 
 import { roboto_mono } from './fonts'
 
 export default function Page() {
@@ -431,7 +468,9 @@ In the example above, `Inter` will be applied globally, and `Roboto Mono` can be
 
 Alternatively, you can create a [CSS variable](/docs/app/api-reference/components/font#variable) and use it with your preferred CSS solution:
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import { Inter, Roboto_Mono } from 'next/font/google'
 import styles from './global.css'
 
@@ -463,7 +502,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import { Inter, Roboto_Mono } from 'next/font/google'
 
 const inter = Inter({
@@ -490,7 +531,7 @@ export default function RootLayout({ children }) {
 }
 ```
 
-```css filename="app/global.css"
+```css title="app/global.css"
 html {
   font-family: var(--font-inter);
 }
@@ -502,13 +543,17 @@ h1 {
 
 In the example above, `Inter` will be applied globally, and any `<h1>` tags will be styled with `Roboto Mono`.
 
-> **Recommendation**: Use multiple fonts conservatively since each new font is an additional resource the client has to download.
+> **Recommendation:**
+>
+> Use multiple fonts conservatively since each new font is an additional resource the client has to download.
 
 ### Local Fonts
 
 Import `next/font/local` and specify the `src` of your local font file. We recommend using [variable fonts](https://fonts.google.com/variablefonts) for the best performance and flexibility.
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import localFont from 'next/font/local'
 
 // Font files can be colocated inside of `app`
@@ -530,7 +575,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import localFont from 'next/font/local'
 
 // Font files can be colocated inside of `app`
@@ -585,9 +632,13 @@ View the [Font API Reference](/docs/app/api-reference/components/font) for more 
 
 In the example below, we use the `Inter` and `Roboto_Mono` fonts from `next/font/google` (you can use any Google Font or Local Font). Use the `variable` option to define a CSS variable name, such as `inter` and `roboto_mono` for these fonts, respectively. Then, apply `inter.variable` and `roboto_mono.variable` to include the CSS variables in your HTML document.
 
-> **Good to know**: You can add these variables to the `<html>` or `<body>` tag, depending on your preference, styling needs or project requirements.
+> **Good to know:**
+>
+> You can add these variables to the `<html>` or `<body>` tag, depending on your preference, styling needs or project requirements.
 
-```tsx filename="app/layout.tsx" switcher
+**TypeScript**
+
+```tsx title="app/layout.tsx" 
 import { Inter, Roboto_Mono } from 'next/font/google'
 
 const inter = Inter({
@@ -618,7 +669,9 @@ export default function RootLayout({
 }
 ```
 
-```jsx filename="app/layout.js" switcher
+**JavaScript**
+
+```jsx title="app/layout.js" 
 import { Inter, Roboto_Mono } from 'next/font/google'
 
 const inter = Inter({
@@ -647,7 +700,7 @@ export default function RootLayout({ children }) {
 
 Finally, add the CSS variable to your [Tailwind CSS config](/docs/app/getting-started/css#tailwind-css):
 
-```css filename="global.css"
+```css title="global.css"
 @import 'tailwindcss';
 
 @theme inline {
@@ -658,7 +711,7 @@ Finally, add the CSS variable to your [Tailwind CSS config](/docs/app/getting-st
 
 ### Tailwind CSS v3
 
-```js filename="tailwind.config.js"
+```js title="tailwind.config.js"
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -689,9 +742,9 @@ You can now use the `font-sans` and `font-mono` utility classes to apply the fon
 
 You can apply the font styles in three ways:
 
-* [`className`](#classname)
-* [`style`](#style-1)
-* [CSS Variables](#css-variables)
+- [`className`](#classname)
+- [`style`](#style-1)
+- [CSS Variables](#css-variables)
 
 #### `className`
 
@@ -715,7 +768,9 @@ If you would like to set your styles in an external style sheet and specify addi
 
 In addition to importing the font, also import the CSS file where the CSS variable is defined and set the variable option of the font loader object as follows:
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import { Inter } from 'next/font/google'
 import styles from '../styles/component.module.css'
 
@@ -724,7 +779,9 @@ const inter = Inter({
 })
 ```
 
-```jsx filename="app/page.js" switcher
+**JavaScript**
+
+```jsx title="app/page.js" 
 import { Inter } from 'next/font/google'
 import styles from '../styles/component.module.css'
 
@@ -735,13 +792,17 @@ const inter = Inter({
 
 To use the font, set the `className` of the parent container of the text you would like to style to the font loader's `variable` value and the `className` of the text to the `styles` property from the external CSS file.
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 <main className={inter.variable}>
   <p className={styles.text}>Hello World</p>
 </main>
 ```
 
-```jsx filename="app/page.js" switcher
+**JavaScript**
+
+```jsx title="app/page.js" 
 <main className={inter.variable}>
   <p className={styles.text}>Hello World</p>
 </main>
@@ -749,7 +810,7 @@ To use the font, set the `className` of the parent container of the text you wou
 
 Define the `text` selector class in the `component.module.css` CSS file as follows:
 
-```css filename="styles/component.module.css"
+```css title="styles/component.module.css"
 .text {
   font-family: var(--font-inter);
   font-weight: 200;
@@ -767,7 +828,9 @@ For example, create a `fonts.ts` file in a `styles` folder at the root of your a
 
 Then, specify your font definitions as follows:
 
-```ts filename="styles/fonts.ts" switcher
+**TypeScript**
+
+```ts title="styles/fonts.ts" 
 import { Inter, Lora, Source_Sans_3 } from 'next/font/google'
 import localFont from 'next/font/local'
 
@@ -783,7 +846,9 @@ const greatVibes = localFont({ src: './GreatVibes-Regular.ttf' })
 export { inter, lora, sourceCodePro400, sourceCodePro700, greatVibes }
 ```
 
-```js filename="styles/fonts.js" switcher
+**JavaScript**
+
+```js title="styles/fonts.js" 
 import { Inter, Lora, Source_Sans_3 } from 'next/font/google'
 import localFont from 'next/font/local'
 
@@ -801,7 +866,9 @@ export { inter, lora, sourceCodePro400, sourceCodePro700, greatVibes }
 
 You can now use these definitions in your code as follows:
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import { inter, lora, sourceCodePro700, greatVibes } from '../styles/fonts'
 
 export default function Page() {
@@ -818,7 +885,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" switcher
+**JavaScript**
+
+```jsx title="app/page.js" 
 import { inter, lora, sourceCodePro700, greatVibes } from '../styles/fonts'
 
 export default function Page() {
@@ -837,7 +906,7 @@ export default function Page() {
 
 To make it easier to access the font definitions in your code, you can define a path alias in your `tsconfig.json` or `jsconfig.json` files as follows:
 
-```json filename="tsconfig.json"
+```json title="tsconfig.json"
 {
   "compilerOptions": {
     "paths": {
@@ -849,11 +918,15 @@ To make it easier to access the font definitions in your code, you can define a 
 
 You can now import any font definition as follows:
 
-```tsx filename="app/about/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/about/page.tsx" 
 import { greatVibes, sourceCodePro400 } from '@/fonts'
 ```
 
-```jsx filename="app/about/page.js" switcher
+**JavaScript**
+
+```jsx title="app/about/page.js" 
 import { greatVibes, sourceCodePro400 } from '@/fonts'
 ```
 
@@ -861,9 +934,9 @@ import { greatVibes, sourceCodePro400 } from '@/fonts'
 
 When a font function is called on a page of your site, it is not globally available and preloaded on all routes. Rather, the font is only preloaded on the related routes based on the type of file where it is used:
 
-* If it's a [unique page](/docs/app/api-reference/file-conventions/page), it is preloaded on the unique route for that page.
-* If it's a [layout](/docs/app/api-reference/file-conventions/layout), it is preloaded on all the routes wrapped by the layout.
-* If it's the [root layout](/docs/app/api-reference/file-conventions/layout#root-layout), it is preloaded on all routes.
+- If it's a [unique page](/docs/app/api-reference/file-conventions/page), it is preloaded on the unique route for that page.
+- If it's a [layout](/docs/app/api-reference/file-conventions/layout), it is preloaded on all the routes wrapped by the layout.
+- If it's the [root layout](/docs/app/api-reference/file-conventions/layout#root-layout), it is preloaded on all routes.
 
 ## Version Changes
 
@@ -871,8 +944,9 @@ When a font function is called on a page of your site, it is not globally availa
 | --------- | --------------------------------------------------------------------- |
 | `v13.2.0` | `@next/font` renamed to `next/font`. Installation no longer required. |
 | `v13.0.0` | `@next/font` was added.                                               |
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

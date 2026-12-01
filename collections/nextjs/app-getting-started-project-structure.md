@@ -3,14 +3,14 @@ title: Project structure and organization
 description: Learn the folder and file conventions in Next.js, and how to organize your project.
 url: "https://nextjs.org/docs/app/getting-started/project-structure"
 docs_index: /docs/llms.txt
-version: 16.3.0
 lastUpdated: 2026-07-21
+navTitle: "Project Structure"
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 This page provides an overview of **all** the folder and file conventions in Next.js, and recommendations for organizing your project.
 
 ## Folder and file conventions
@@ -150,12 +150,12 @@ Next.js is **unopinionated** about how you organize and colocate your project fi
 
 The components defined in special files are rendered in a specific hierarchy:
 
-* `layout.js`
-* `template.js`
-* `error.js` (React error boundary)
-* `loading.js` (React suspense boundary)
-* `not-found.js` (React error boundary for "not found" UI)
-* `page.js` or nested `layout.js`
+- `layout.js`
+- `template.js`
+- `error.js` (React error boundary)
+- `loading.js` (React suspense boundary)
+- `not-found.js` (React error boundary for "not found" UI)
+- `page.js` or nested `layout.js`
 
 ![Component Hierarchy for File Conventions](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/file-conventions-component-hierarchy.png)
 
@@ -179,7 +179,9 @@ This means that **project files** can be **safely colocated** inside route segme
 
 ![A diagram showing colocated project files are not routable even when a segment contains a page.js or route.js file.](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/project-organization-colocation.png)
 
-> **Good to know**: While you **can** colocate your project files in `app` you don't **have** to. If you prefer, you can [keep them outside the `app` directory](#store-project-files-outside-of-app).
+> **Good to know:**
+>
+> While you **can** colocate your project files in `app` you don't **have** to. If you prefer, you can [keep them outside the `app` directory](#store-project-files-outside-of-app).
 
 ### Private folders
 
@@ -191,16 +193,16 @@ This indicates the folder is a private implementation detail and should not be c
 
 Since files in the `app` directory can be [safely colocated by default](#colocation), private folders are not required for colocation. However, they can be useful for:
 
-* Separating UI logic from routing logic.
-* Consistently organizing internal files across a project and the Next.js ecosystem.
-* Sorting and grouping files in code editors.
-* Avoiding potential naming conflicts with future Next.js file conventions.
+- Separating UI logic from routing logic.
+- Consistently organizing internal files across a project and the Next.js ecosystem.
+- Sorting and grouping files in code editors.
+- Avoiding potential naming conflicts with future Next.js file conventions.
 
-> **Good to know**:
+> **Good to know:**
 >
-> * While not a framework convention, you might also consider marking files outside private folders as "private" using the same underscore pattern.
-> * You can create URL segments that start with an underscore by prefixing the folder name with `%5F` (the URL-encoded form of an underscore): `%5FfolderName`.
-> * If you don't use private folders, it would be helpful to know Next.js [special file conventions](/docs/app/getting-started/project-structure#routing-files) to prevent unexpected naming conflicts.
+> - While not a framework convention, you might also consider marking files outside private folders as "private" using the same underscore pattern.
+> - You can create URL segments that start with an underscore by prefixing the folder name with `%5F` (the URL-encoded form of an underscore): `%5FfolderName`.
+> - If you don't use private folders, it would be helpful to know Next.js [special file conventions](/docs/app/getting-started/project-structure#routing-files) to prevent unexpected naming conflicts.
 
 ### Route groups
 
@@ -212,22 +214,24 @@ This indicates the folder is for organizational purposes and should **not be inc
 
 Route groups are useful for:
 
-* Organizing routes by site section, intent, or team. e.g. marketing pages, admin pages, etc.
-* Enabling nested layouts in the same route segment level:
-  * [Creating multiple nested layouts in the same segment, including multiple root layouts](#creating-multiple-root-layouts)
-  * [Adding a layout to a subset of routes in a common segment](#opting-specific-segments-into-a-layout)
+- Organizing routes by site section, intent, or team. e.g. marketing pages, admin pages, etc.
+- Enabling nested layouts in the same route segment level:
+  - [Creating multiple nested layouts in the same segment, including multiple root layouts](#creating-multiple-root-layouts)
+  - [Adding a layout to a subset of routes in a common segment](#opting-specific-segments-into-a-layout)
 
 ### `src` folder
 
 Next.js supports storing application code (including `app`) inside an optional [`src` folder](/docs/app/api-reference/file-conventions/src-folder). This separates application code from project configuration files which mostly live in the root of a project.
 
-![An example folder structure with the src folder](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/project-organization-src-directory.png)
+![An example folder structure with the \`src\` folder](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/project-organization-src-directory.png)
 
 ## Examples
 
 The following section lists a very high-level overview of common strategies. The simplest takeaway is to choose a strategy that works for you and your team and be consistent across the project.
 
-> **Good to know**: In our examples below, we're using `components` and `lib` folders as generalized placeholders, their naming has no special framework significance and your projects might use other folders like `ui`, `utils`, `hooks`, `styles`, etc.
+> **Good to know:**
+>
+> In our examples below, we're using `components` and `lib` folders as generalized placeholders, their naming has no special framework significance and your projects might use other folders like `ui`, `utils`, `hooks`, `styles`, etc.
 
 ### Store project files outside of `app`
 
@@ -278,8 +282,9 @@ To create multiple [root layouts](/docs/app/api-reference/file-conventions/layou
 ![Route Groups with Multiple Root Layouts](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/route-group-multiple-root-layouts.png)
 
 In the example above, both `(marketing)` and `(shop)` have their own root layout.
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

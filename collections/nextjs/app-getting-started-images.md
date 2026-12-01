@@ -3,26 +3,27 @@ title: Image Optimization
 description: Learn how to optimize images in Next.js
 url: "https://nextjs.org/docs/app/getting-started/images"
 docs_index: /docs/llms.txt
-version: 16.3.0
 lastUpdated: 2026-04-01
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
-  - app/api-reference/components/image
+  - /docs/app/api-reference/components/image
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 The Next.js [`<Image>`](/docs/app/api-reference/components/image) component extends the HTML `<img>` element to provide:
 
-* **Size optimization:** Automatically serving correctly sized images for each device, using modern image formats like WebP.
-* **Visual stability:** Preventing [layout shift](https://web.dev/articles/cls) automatically when images are loading.
-* **Faster page loads:** Only loading images when they enter the viewport using native browser lazy loading, with optional blur-up placeholders.
-* **Asset flexibility:** Resizing images on-demand, even images stored on remote servers.
+- **Size optimization:** Automatically serving correctly sized images for each device, using modern image formats like WebP.
+- **Visual stability:** Preventing [layout shift](https://web.dev/articles/cls) automatically when images are loading.
+- **Faster page loads:** Only loading images when they enter the viewport using native browser lazy loading, with optional blur-up placeholders.
+- **Asset flexibility:** Resizing images on-demand, even images stored on remote servers.
 
 To start using `<Image>`, import it from `next/image` and render it within your component.
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import Image from 'next/image'
 
 export default function Page() {
@@ -30,7 +31,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" switcher
+**JavaScript**
+
+```jsx title="app/page.js" 
 import Image from 'next/image'
 
 export default function Page() {
@@ -40,7 +43,9 @@ export default function Page() {
 
 The `src` property can be a [local](#local-images) or [remote](#remote-images) image.
 
-> **🎥 Watch:** Learn more about how to use `next/image` → [YouTube (9 minutes)](https://youtu.be/IU_qq_c_lKA).
+> **🎥 Watch:**
+>
+> Learn more about how to use `next/image` → [YouTube (9 minutes)](https://youtu.be/IU_qq_c_lKA).
 
 ## Local images
 
@@ -48,7 +53,9 @@ You can store static files, like images and fonts, under a folder called [`publi
 
 ![Folder structure showing app and public folders](https://h8DxKfmAPhn8O0p3.public.blob.vercel-storage.com/docs/light/public-folder.png)
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import Image from 'next/image'
 
 export default function Page() {
@@ -63,7 +70,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" switcher
+**JavaScript**
+
+```jsx title="app/page.js" 
 import Image from 'next/image'
 
 export default function Page() {
@@ -80,7 +89,9 @@ export default function Page() {
 
 If the image is statically imported, Next.js will automatically determine the intrinsic [`width`](/docs/app/api-reference/components/image#width-and-height) and [`height`](/docs/app/api-reference/components/image#width-and-height). These values are used to determine the image ratio and prevent [Cumulative Layout Shift](https://web.dev/articles/cls) while your image is loading.
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import Image from 'next/image'
 import ProfileImage from './profile.png'
 
@@ -98,7 +109,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" switcher
+**JavaScript**
+
+```jsx title="app/page.js" 
 import Image from 'next/image'
 import ProfileImage from './profile.png'
 
@@ -120,7 +133,9 @@ export default function Page() {
 
 If you can't use a static `import` for your images, you can use a dynamic `import()` in a Server Component to still get automatic `width`, `height`, and `blurDataURL`:
 
-```tsx filename="app/blog/[slug]/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/blog/[slug]/page.tsx" 
 import Image from 'next/image'
 
 async function PostImage({
@@ -138,7 +153,9 @@ async function PostImage({
 }
 ```
 
-```jsx filename="app/blog/[slug]/page.js" switcher
+**JavaScript**
+
+```jsx title="app/blog/[slug]/page.js" 
 import Image from 'next/image'
 
 async function PostImage({ imageFilename, alt }) {
@@ -164,7 +181,9 @@ The path must include a static prefix (like `../content/blog/images/`). Be as sp
 
 To use a remote image, you can provide a URL string for the `src` property.
 
-```tsx filename="app/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/page.tsx" 
 import Image from 'next/image'
 
 export default function Page() {
@@ -179,7 +198,9 @@ export default function Page() {
 }
 ```
 
-```jsx filename="app/page.js" switcher
+**JavaScript**
+
+```jsx title="app/page.js" 
 import Image from 'next/image'
 
 export default function Page() {
@@ -198,7 +219,9 @@ Since Next.js does not have access to remote files during the build process, you
 
 To safely allow images from remote servers, you need to define a list of supported URL patterns in [`next.config.js`](/docs/app/api-reference/config/next-config-js). Be as specific as possible to prevent malicious usage. For example, the following configuration will only allow images from a specific AWS S3 bucket:
 
-```ts filename="next.config.ts" switcher
+**TypeScript**
+
+```ts title="next.config.ts" 
 import type { NextConfig } from 'next'
 
 const config: NextConfig = {
@@ -218,7 +241,9 @@ const config: NextConfig = {
 export default config
 ```
 
-```js filename="next.config.js" switcher
+**JavaScript**
+
+```js title="next.config.js" 
 module.exports = {
   images: {
     remotePatterns: [
@@ -233,15 +258,15 @@ module.exports = {
   },
 }
 ```
+
 ## API Reference
 
 See the API Reference for the full feature set of Next.js Image.
 
-- [Image Component](/docs/app/api-reference/components/image)
-  - Optimize Images in your Next.js Application using the built-in `next/image` Component.
+- [Image Component](/docs/app/api-reference/components/image): Optimize Images in your Next.js Application using the built-in \`next/image\` Component.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

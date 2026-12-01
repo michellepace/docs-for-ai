@@ -3,28 +3,27 @@ title: "use cache: remote"
 description: "Learn how to use the \"use cache: remote\" directive for persistent, shared caching using remote cache handlers."
 url: "https://nextjs.org/docs/app/api-reference/directives/use-cache-remote"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-06-08
+lastUpdated: 2026-08-18
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Directives: /docs/app/api-reference/directives"
 related:
-  - app/api-reference/directives/use-cache
-  - app/api-reference/directives/use-cache-private
-  - app/api-reference/config/next-config-js/cacheComponents
-  - app/api-reference/config/next-config-js/cacheHandlers
-  - app/api-reference/functions/cacheLife
-  - app/api-reference/functions/cacheTag
-  - app/api-reference/functions/connection
+  - /docs/app/api-reference/directives/use-cache
+  - /docs/app/api-reference/directives/use-cache-private
+  - /docs/app/api-reference/config/next-config-js/cacheComponents
+  - /docs/app/api-reference/config/next-config-js/cacheHandlers
+  - /docs/app/api-reference/functions/cacheLife
+  - /docs/app/api-reference/functions/cacheTag
+  - /docs/app/api-reference/functions/connection
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 While the `use cache` directive is sufficient for most application needs, you might notice that cached operations are re-running more often than expected, or that your upstream services (CMS, databases, external APIs) are getting more hits than you'd expect. This can happen because `use cache` stores entries in-memory, which has inherent limitations:
 
-* Cache entries being evicted to make room for new ones
-* Memory constraints in your deployment environment
-* Cache not persisting across requests or server restarts
+- Cache entries being evicted to make room for new ones
+- Memory constraints in your deployment environment
+- Cache not persisting across requests or server restarts
 
 Note that `use cache` still provides value beyond server-side caching: it informs Next.js what can be prefetched and defines stale times for client-side navigation.
 
@@ -34,7 +33,9 @@ The `'use cache: remote'` directive lets you declaratively specify that a cached
 
 To use `'use cache: remote'`, enable the [`cacheComponents`](/docs/app/api-reference/config/next-config-js/cacheComponents) flag in your `next.config.ts` file:
 
-```ts filename="next.config.ts" switcher
+**TypeScript**
+
+```ts title="next.config.ts" 
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
@@ -44,38 +45,40 @@ const nextConfig: NextConfig = {
 export default nextConfig
 ```
 
-```js filename="next.config.js" switcher
+**JavaScript**
+
+```js title="next.config.js" 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   cacheComponents: true,
 }
 
-export default nextConfig
+module.exports = nextConfig
 ```
 
 Then add `'use cache: remote'` to the functions or components where you've determined remote caching is justified. The handler implementation is configured via [`cacheHandlers`](/docs/app/api-reference/config/next-config-js/cacheHandlers), though hosting providers should typically provide this automatically. If you're self-hosting, see the `cacheHandlers` configuration reference to set up your cache storage.
 
 ### When to avoid remote caching
 
-* If you already have a server-side cache key-value store wrapping your data layer, `use cache` may be sufficient to include data in the static shell without adding another caching layer
-* If operations are already fast (\< 50ms) due to proximity or local access, the remote cache lookup might not improve performance
-* If cache keys have mostly unique values per request (search filters, price ranges, user-specific parameters), cache utilization will be near-zero
-* If data changes frequently (seconds to minutes), cache hits will quickly go stale, leading to frequent misses and waiting for upstream revalidation
+- If you already have a server-side cache key-value store wrapping your data layer, `use cache` may be sufficient to include data in the static shell without adding another caching layer
+- If operations are already fast (\< 50ms) due to proximity or local access, the remote cache lookup might not improve performance
+- If cache keys have mostly unique values per request (search filters, price ranges, user-specific parameters), cache utilization will be near-zero
+- If data changes frequently (seconds to minutes), cache hits will quickly go stale, leading to frequent misses and waiting for upstream revalidation
 
 ### When remote caching makes sense
 
 Remote caching provides the most value when content is deferred to request time (outside the static shell). This typically happens when a component accesses request values like [`cookies()`](/docs/app/api-reference/functions/cookies), [`headers()`](/docs/app/api-reference/functions/headers), or [`searchParams`](/docs/app/api-reference/file-conventions/page#searchparams-optional), placing it inside a Suspense boundary. In this context:
 
-* Each request executes the component and looks up the cache
-* In serverless environments, each instance has its own ephemeral memory with low cache hit rates
-* Remote caching provides a shared cache across all instances, improving hit rates and reducing backend load
+- Each request executes the component and looks up the cache
+- In serverless environments, each instance has its own ephemeral memory with low cache hit rates
+- Remote caching provides a shared cache across all instances, improving hit rates and reducing backend load
 
 Compelling scenarios for `'use cache: remote'`:
 
-* **Rate-limited APIs**: Your upstream service has rate limits or request quotas that you risk hitting
-* **Protecting slow backends**: Your database or API becomes a bottleneck under high traffic
-* **Expensive operations**: Database queries or computations that are costly to run repeatedly
-* **Flaky or unreliable services**: External services that occasionally fail or have availability issues
+- **Rate-limited APIs**: Your upstream service has rate limits or request quotas that you risk hitting
+- **Protecting slow backends**: Your database or API becomes a bottleneck under high traffic
+- **Expensive operations**: Database queries or computations that are costly to run repeatedly
+- **Flaky or unreliable services**: External services that occasionally fail or have availability issues
 
 In these cases, the cost and latency of remote caching is justified by avoiding worse outcomes (rate limit errors, backend overload, high compute bills, or degraded user experience).
 
@@ -107,13 +110,15 @@ If you need entries that persist across deploys, use [`unstable_cache`](/docs/ap
 
 Both `use cache` and `'use cache: remote'` can't access runtime values like cookies or search params directly. You can extract these values and pass them as arguments to cached functions. See [with runtime data](/docs/app/getting-started/caching#working-with-runtime-apis) for this pattern.
 
-> **Good to know**: `use cache` stores entries in-memory. In serverless environments, memory is not shared between instances and is typically destroyed after serving a request, leading to frequent cache misses for runtime caching.
+> **Good to know:**
+>
+> `use cache` stores entries in-memory. In serverless environments, memory is not shared between instances and is typically destroyed after serving a request, leading to frequent cache misses for runtime caching.
 
 ### Cache key considerations
 
 Be thoughtful about which values you include in cache keys. Each unique value creates a separate cache entry, reducing cache utilization. Consider this example with search filters:
 
-```tsx filename="app/products/[category]/page.tsx"
+```tsx title="app/products/[category]/page.tsx"
 import { Suspense } from 'react'
 
 export default async function ProductsPage({
@@ -168,10 +173,10 @@ The same principle applies to user-specific data. Rather than caching per-user d
 
 For example, if users have a language preference in their session, extract that preference and use it to cache shared content:
 
-* Instead of remote caching `getUserProfile(sessionID)`, which creates one entry per user
-* Remote cache `getCMSContent(language)` to create one entry per language
+- Instead of remote caching `getUserProfile(sessionID)`, which creates one entry per user
+- Remote cache `getCMSContent(language)` to create one entry per language
 
-```tsx filename="app/components/welcome-message.tsx"
+```tsx title="app/components/welcome-message.tsx"
 import { cookies } from 'next/headers'
 import { cacheLife } from 'next/cache'
 
@@ -207,10 +212,10 @@ Only use [`'use cache: private'`](/docs/app/api-reference/directives/use-cache-p
 
 Remote caches have specific nesting rules:
 
-* Remote caches **can** be nested inside other remote caches (`'use cache: remote'`)
-* Remote caches **can** be nested inside regular caches (`'use cache'`)
-* Remote caches **cannot** be nested inside private caches (`'use cache: private'`)
-* Private caches **cannot** be nested inside remote caches
+- Remote caches **can** be nested inside other remote caches (`'use cache: remote'`)
+- Remote caches **can** be nested inside regular caches (`'use cache'`)
+- Remote caches **cannot** be nested inside private caches (`'use cache: private'`)
+- Private caches **cannot** be nested inside remote caches
 
 ```tsx
 // VALID: Remote inside remote
@@ -271,7 +276,9 @@ The following examples demonstrate common patterns for using `'use cache: remote
 
 Cache product pricing based on the user's currency preference. Since the currency is stored in a cookie, this component renders at request time. Remote caching is valuable here because all users with the same currency share the cached price, and in serverless environments, all instances share the same remote cache.
 
-```tsx filename="app/product/[id]/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/product/[id]/page.tsx" 
 import { Suspense } from 'react'
 import { cookies } from 'next/headers'
 import { cacheTag, cacheLife } from 'next/cache'
@@ -326,7 +333,9 @@ async function getProductPrice(productId: string, currency: string) {
 }
 ```
 
-```jsx filename="app/product/[id]/page.js" switcher
+**JavaScript**
+
+```jsx title="app/product/[id]/page.js" 
 import { Suspense } from 'react'
 import { cookies } from 'next/headers'
 import { cacheTag, cacheLife } from 'next/cache'
@@ -381,7 +390,7 @@ async function getProductPrice(productId, currency) {
 
 Cache expensive database queries, reducing load on your database. In this example, we don't access `cookies()`, `headers()`, or `searchParams`. If we had a requirement to not include these stats in the static shell, we could use [`connection()`](/docs/app/api-reference/functions/connection) to explicitly defer to request time:
 
-```tsx filename="app/dashboard/page.tsx"
+```tsx title="app/dashboard/page.tsx"
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { cacheLife, cacheTag } from 'next/cache'
@@ -426,7 +435,7 @@ With this setup, your upstream database sees at most one request per minute, reg
 
 Cache API responses that are fetched during streaming or after dynamic operations:
 
-```tsx filename="app/feed/page.tsx"
+```tsx title="app/feed/page.tsx"
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { cacheLife, cacheTag } from 'next/cache'
@@ -465,7 +474,7 @@ async function getFeedItems() {
 
 Cache expensive computations that occur after dynamic security or feature checks:
 
-```tsx filename="app/reports/page.tsx"
+```tsx title="app/reports/page.tsx"
 import { connection } from 'next/server'
 import { cacheLife } from 'next/cache'
 
@@ -498,7 +507,7 @@ async function generateReport() {
 
 Combine static, remote, and private caching for optimal performance:
 
-```tsx filename="app/product/[id]/page.tsx"
+```tsx title="app/product/[id]/page.tsx"
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { cookies } from 'next/headers'
@@ -600,14 +609,14 @@ function RecommendationsList({ items }) {
 }
 ```
 
-> **Good to know**:
+> **Good to know:**
 >
-> * Remote caches are stored in server-side cache handlers and shared across all users
-> * `'use cache: remote'` works outside the static shell where [`use cache`](/docs/app/api-reference/directives/use-cache) may not provide server-side cache hits
-> * Use [`cacheTag()`](/docs/app/api-reference/functions/cacheTag) and [`revalidateTag()`](/docs/app/api-reference/functions/revalidateTag) to invalidate remote caches on-demand
-> * Use [`cacheLife()`](/docs/app/api-reference/functions/cacheLife) to configure cache expiration
-> * For user-specific data, use [`'use cache: private'`](/docs/app/api-reference/directives/use-cache-private) instead of `'use cache: remote'`
-> * Remote caches reduce origin load by storing computed or fetched data server-side
+> - Remote caches are stored in server-side cache handlers and shared across all users
+> - `'use cache: remote'` works outside the static shell where [`use cache`](/docs/app/api-reference/directives/use-cache) may not provide server-side cache hits
+> - Use [`cacheTag()`](/docs/app/api-reference/functions/cacheTag) and [`revalidateTag()`](/docs/app/api-reference/functions/revalidateTag) to invalidate remote caches on-demand
+> - Use [`cacheLife()`](/docs/app/api-reference/functions/cacheLife) to configure cache expiration
+> - For user-specific data, use [`'use cache: private'`](/docs/app/api-reference/directives/use-cache-private) instead of `'use cache: remote'`
+> - Remote caches reduce origin load by storing computed or fetched data server-side
 
 ## Platform Support
 
@@ -623,27 +632,21 @@ function RecommendationsList({ items }) {
 | Version   | Changes                                                             |
 | --------- | ------------------------------------------------------------------- |
 | `v16.0.0` | `"use cache: remote"` is enabled with the Cache Components feature. |
+
 ## Related
 
 View related API references.
 
-- [use cache](/docs/app/api-reference/directives/use-cache)
-  - Learn how to use the "use cache" directive to cache data in your Next.js application.
-- [use cache: private](/docs/app/api-reference/directives/use-cache-private)
-  - Learn how to use the "use cache: private" directive to cache functions that access runtime request APIs.
-- [cacheComponents](/docs/app/api-reference/config/next-config-js/cacheComponents)
-  - Learn how to enable the cacheComponents flag in Next.js.
-- [cacheHandlers](/docs/app/api-reference/config/next-config-js/cacheHandlers)
-  - Configure custom cache handlers for use cache directives in Next.js.
-- [cacheLife](/docs/app/api-reference/functions/cacheLife)
-  - Learn how to use the cacheLife function to set the cache expiration time for a cached function or component.
-- [cacheTag](/docs/app/api-reference/functions/cacheTag)
-  - Learn how to use the cacheTag function to manage cache invalidation in your Next.js application.
-- [connection](/docs/app/api-reference/functions/connection)
-  - API Reference for the connection function.
+- [use cache](/docs/app/api-reference/directives/use-cache): Learn how to use the "use cache" directive to cache data in your Next.js application.
+- [use cache: private](/docs/app/api-reference/directives/use-cache-private): Learn how to use the "use cache: private" directive to cache functions that access runtime request APIs.
+- [cacheComponents](/docs/app/api-reference/config/next-config-js/cacheComponents): Learn how to enable the cacheComponents flag in Next.js.
+- [cacheHandlers](/docs/app/api-reference/config/next-config-js/cacheHandlers): Configure custom cache handlers for use cache directives in Next.js.
+- [cacheLife](/docs/app/api-reference/functions/cacheLife): Learn how to use the cacheLife function to set the cache expiration time for a cached function or component.
+- [cacheTag](/docs/app/api-reference/functions/cacheTag): Learn how to use the cacheTag function to manage cache invalidation in your Next.js application.
+- [connection](/docs/app/api-reference/functions/connection): API Reference for the connection function.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

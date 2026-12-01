@@ -3,28 +3,29 @@ title: "use cache: private"
 description: "Learn how to use the \"use cache: private\" directive to cache functions that access runtime request APIs."
 url: "https://nextjs.org/docs/app/api-reference/directives/use-cache-private"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-08-10
+lastUpdated: 2026-10-15
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Directives: /docs/app/api-reference/directives"
 related:
-  - app/api-reference/directives/use-cache
-  - app/api-reference/config/next-config-js/cacheComponents
-  - app/api-reference/functions/cacheLife
-  - app/api-reference/functions/cacheTag
+  - /docs/app/api-reference/directives/use-cache
+  - /docs/app/api-reference/config/next-config-js/cacheComponents
+  - /docs/app/api-reference/functions/cacheLife
+  - /docs/app/api-reference/functions/cacheTag
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
-The `'use cache: private'` directive allows functions to access runtime request APIs like `cookies()`, `headers()`, and `searchParams` within a cached scope. However, results are **never stored on the server**, they're cached only in the browser's memory and do not persist across page reloads.
+The `'use cache: private'` directive allows functions to access runtime request APIs like `cookies()`, `headers()`, and `searchParams` within a cached scope. In production, matching calls within one request can reuse the same result, but Next.js does not store it in a server cache across requests. In development, Next.js stores it in memory, keyed by the request's cookies and headers, and serves it to the next matching request while a fresh result is generated in the background.
+
+The client router can keep the rendered output in browser memory for the [`stale` time](/docs/app/api-reference/functions/cacheLife#client-cache-behavior) configured with `cacheLife`. This client-side cache does not persist across page reloads.
 
 Reach for `'use cache: private'` when:
 
-* You want to cache a function that already accesses runtime data, and refactoring to [move the runtime access outside and pass values as arguments](/docs/app/getting-started/caching#working-with-runtime-apis) is not practical.
-* Compliance requirements prevent storing certain data on the server, even temporarily
+- You want to cache a function that already accesses runtime data, and refactoring to [move the runtime access outside and pass values as arguments](/docs/app/getting-started/caching#working-with-runtime-apis) is not practical.
+- You need request-specific data to be excluded from server caches that persist across production requests.
 
-Because this directive accesses runtime data, the function executes on every server render and is excluded from running during [static shell](/docs/app/getting-started/caching#prerendering) generation.
+Private Cache Functions run at request time and are excluded from [static shell](/docs/app/getting-started/caching#prerendering) generation. To start a private Cache Function before a component needs its result, see [Preloading data](/docs/app/getting-started/fetching-data#preloading-data).
 
 It is **not** possible to configure custom cache handlers for `'use cache: private'`.
 
@@ -34,7 +35,9 @@ For a comparison of the different cache directives, see [How `use cache: remote`
 
 To use `'use cache: private'`, enable the [`cacheComponents`](/docs/app/api-reference/config/next-config-js/cacheComponents) flag in your `next.config.ts` file:
 
-```tsx filename="next.config.ts" switcher
+**TypeScript**
+
+```tsx title="next.config.ts" 
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
@@ -44,24 +47,26 @@ const nextConfig: NextConfig = {
 export default nextConfig
 ```
 
-```jsx filename="next.config.js" switcher
+**JavaScript**
+
+```jsx title="next.config.js" 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   cacheComponents: true,
 }
 
-export default nextConfig
+module.exports = nextConfig
 ```
 
 Then add `'use cache: private'` to your function along with a `cacheLife` configuration.
-
-> **Good to know**: This directive is not available in Route Handlers.
 
 ### Basic example
 
 In this example, we demonstrate that you can access cookies within a `'use cache: private'` scope:
 
-```tsx filename="app/product/[id]/page.tsx" switcher
+**TypeScript**
+
+```tsx title="app/product/[id]/page.tsx" 
 import { Suspense } from 'react'
 import { cookies } from 'next/headers'
 import { cacheLife, cacheTag } from 'next/cache'
@@ -111,7 +116,9 @@ async function getRecommendations(productId: string) {
 }
 ```
 
-```jsx filename="app/product/[id]/page.js" switcher
+**JavaScript**
+
+```jsx title="app/product/[id]/page.js" 
 import { Suspense } from 'react'
 import { cookies } from 'next/headers'
 import { cacheLife, cacheTag } from 'next/cache'
@@ -157,7 +164,15 @@ async function getRecommendations(productId) {
 }
 ```
 
-> **Good to know**: The `stale` time must be at least 30 seconds for per-link prefetching to work, and at least 5 minutes for the content to be included in the route's [App Shell](/docs/app/glossary#app-shell). See [`cacheLife` prerendering behavior](/docs/app/api-reference/functions/cacheLife#prerendering-behavior) for details.
+> **Good to know:**
+>
+> The `stale` time must be at least 30 seconds for per-link prefetching to work, and at least 5 minutes for the content to be included in the route's [App Shell](/docs/app/glossary#app-shell). See [`cacheLife` prerendering behavior](/docs/app/api-reference/functions/cacheLife#prerendering-behavior) for details.
+
+### Configuring the client stale time
+
+Private Cache Functions contribute their `stale` time to the route's [Client Cache](/docs/app/glossary#client-cache). If a function only needs request-scoped deduplication, use `cacheLife({ stale: Infinity })` to keep it from lowering the route's stale time.
+
+Next.js uses the shortest stale time from the route's cache entries, so another cache or route setting can still set a finite value. Setting `stale` to `Infinity` does not store the private result on the server across production requests. Use a finite value when the client router should revalidate personalized output after a known interval.
 
 ## Request APIs allowed in private caches
 
@@ -170,28 +185,27 @@ The following request-specific APIs can be used inside `'use cache: private'` fu
 | `searchParams` | No                     | Yes                               |
 | `connection()` | No                     | No                                |
 
-> **Note:** The [`connection()`](https://nextjs.org/docs/app/api-reference/functions/connection) API is prohibited in both `use cache` and `'use cache: private'` as it provides connection-specific information that cannot be safely cached.
+> **Note:**
+>
+> The [`connection()`](https://nextjs.org/docs/app/api-reference/functions/connection) API is prohibited in both `use cache` and `'use cache: private'` as it provides connection-specific information that cannot be safely cached.
 
 ## Version History
 
 | Version   | Changes                                                              |
 | --------- | -------------------------------------------------------------------- |
 | `v16.0.0` | `"use cache: private"` is enabled with the Cache Components feature. |
+
 ## Related
 
 View related API references.
 
-- [use cache](/docs/app/api-reference/directives/use-cache)
-  - Learn how to use the "use cache" directive to cache data in your Next.js application.
-- [cacheComponents](/docs/app/api-reference/config/next-config-js/cacheComponents)
-  - Learn how to enable the cacheComponents flag in Next.js.
-- [cacheLife](/docs/app/api-reference/functions/cacheLife)
-  - Learn how to use the cacheLife function to set the cache expiration time for a cached function or component.
-- [cacheTag](/docs/app/api-reference/functions/cacheTag)
-  - Learn how to use the cacheTag function to manage cache invalidation in your Next.js application.
+- [use cache](/docs/app/api-reference/directives/use-cache): Learn how to use the "use cache" directive to cache data in your Next.js application.
+- [cacheComponents](/docs/app/api-reference/config/next-config-js/cacheComponents): Learn how to enable the cacheComponents flag in Next.js.
+- [cacheLife](/docs/app/api-reference/functions/cacheLife): Learn how to use the cacheLife function to set the cache expiration time for a cached function or component.
+- [cacheTag](/docs/app/api-reference/functions/cacheTag): Learn how to use the cacheTag function to manage cache invalidation in your Next.js application.
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

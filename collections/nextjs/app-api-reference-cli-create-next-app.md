@@ -3,32 +3,39 @@ title: create-next-app
 description: Create Next.js apps using one command with the create-next-app CLI.
 url: "https://nextjs.org/docs/app/api-reference/cli/create-next-app"
 docs_index: /docs/llms.txt
-version: 16.3.0
-lastUpdated: 2026-08-10
+lastUpdated: 2026-09-29
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "CLI: /docs/app/api-reference/cli"
 ---
 
+> For an index of all documentation, see [/docs/llms.txt](/docs/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/llms.txt](/docs/llms.txt).
 The `create-next-app` CLI allow you to create a new Next.js application using the default template or an [example](https://github.com/vercel/next.js/tree/canary/examples) from a public GitHub repository. It is the easiest way to get started with Next.js.
 
 Basic usage:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm create next-app [project-name] [options]
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npx create-next-app@latest [project-name] [options]
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn create next-app [project-name] [options]
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun create next-app [project-name] [options]
 ```
 
@@ -45,6 +52,7 @@ The following options are available:
 | `--js` or `--javascript`                | Initialize as a JavaScript project                                    |
 | `--tailwind`                            | Initialize with Tailwind CSS config (default)                         |
 | `--react-compiler`                      | Initialize with React Compiler enabled                                |
+| `--cache-components`                    | Initialize with Cache Components enabled (default for App Router)     |
 | `--eslint`                              | Initialize with ESLint config                                         |
 | `--biome`                               | Initialize with Biome config                                          |
 | `--no-linter`                           | Skip linter configuration                                             |
@@ -64,7 +72,9 @@ The following options are available:
 | `--reset-preferences`                   | Explicitly tell the CLI to reset any stored preferences               |
 | `--skip-install`                        | Explicitly tell the CLI to skip installing packages                   |
 | `--disable-git`                         | Explicitly tell the CLI to disable git initialization                 |
-| `--agents-md`                           | Include `AGENTS.md` and `CLAUDE.md` to guide coding agents (default)  |
+| `--agents-md`                           | Include `AGENTS.md` to guide coding agents (default)                  |
+| `--agent-feedback`                      | Prepare anonymized Next.js feedback for your review                   |
+| `--no-agent-feedback`                   | Do not prepare anonymized Next.js feedback for your review            |
 | `--yes`                                 | Use previous preferences or defaults for all options                  |
 
 ## Examples
@@ -73,44 +83,54 @@ The following options are available:
 
 To create a new app using the default template, run the following command in your terminal:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm create next-app
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npx create-next-app@latest
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn create next-app
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun create next-app
 ```
 
 On installation, you'll see the following prompts:
 
-```txt filename="Terminal"
+```txt title="Terminal"
 What is your project named? my-app
 Would you like to use the recommended Next.js defaults?
-    Yes, use recommended defaults - TypeScript, ESLint, Tailwind CSS, App Router, AGENTS.md
+    Yes, use recommended defaults - TypeScript, ESLint, No React Compiler, Tailwind CSS, No src/ directory, App Router, Cache Components, AGENTS.md, Agent feedback
     No, reuse previous settings
     No, customize settings - Choose your own preferences
 ```
 
 If you choose to `customize settings`, you'll see the following prompts:
 
-```txt filename="Terminal"
+```txt title="Terminal"
 Would you like to use TypeScript? No / Yes
 Which linter would you like to use? ESLint / Biome / None
 Would you like to use React Compiler? No / Yes
 Would you like to use Tailwind CSS? No / Yes
 Would you like your code inside a `src/` directory? No / Yes
 Would you like to use App Router? (recommended) No / Yes
+Would you like to use Cache Components? No / Yes
 Would you like to customize the import alias (`@/*` by default)? No / Yes
 What import alias would you like configured? @/*
 Would you like to include AGENTS.md to guide coding agents to write up-to-date Next.js code? No / Yes
+Would you like to help improve Next.js by letting agents prepare anonymized feedback for your review as you code? (Disable anytime with `experimental.agentFeedback: false`.) No / Yes
 ```
 
 After the prompts, `create-next-app` will create a folder with your project name and install the required dependencies.
@@ -129,19 +149,27 @@ Once you've answered the prompts, a new project will be created with your chosen
 
 To create a new app using an official Next.js example, use the `--example` flag. For example:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm create next-app --example [example-name] [your-project-name]
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npx create-next-app@latest --example [example-name] [your-project-name]
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn create next-app --example [example-name] [your-project-name]
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun create next-app --example [example-name] [your-project-name]
 ```
 
@@ -151,23 +179,32 @@ You can view a list of all available examples along with setup instructions in t
 
 To create a new app using any public GitHub example, use the `--example` option with the GitHub repository's URL. For example:
 
-```bash package="pnpm"
+**pnpm**
+
+```bash
 pnpm create next-app --example "https://github.com/.../" [your-project-name]
 ```
 
-```bash package="npm"
+**npm**
+
+```bash
 npx create-next-app@latest --example "https://github.com/.../" [your-project-name]
 ```
 
-```bash package="yarn"
+**yarn**
+
+```bash
 yarn create next-app --example "https://github.com/.../" [your-project-name]
 ```
 
-```bash package="bun"
+**bun**
+
+```bash
 bun create next-app --example "https://github.com/.../" [your-project-name]
 ```
+
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/llms.txt](/docs/llms.txt)

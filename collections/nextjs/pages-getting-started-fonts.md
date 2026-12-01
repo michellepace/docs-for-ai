@@ -3,24 +3,25 @@ title: How to use fonts
 description: Learn how to use fonts in Next.js
 url: "https://nextjs.org/docs/pages/getting-started/fonts"
 docs_index: /docs/pages/llms.txt
-version: 16.3.0
 lastUpdated: 2025-05-08
-router: Pages Router
+navTitle: "Fonts"
 prerequisites:
   - "Getting Started: /docs/pages/getting-started"
 related:
-  - pages/api-reference/components/font
+  - /docs/pages/api-reference/components/font
 ---
 
+> For an index of all documentation, see [/docs/pages/llms.txt](/docs/pages/llms.txt).
 
-> For an index of all Next.js documentation, see [/docs/pages/llms.txt](/docs/pages/llms.txt).
 The [`next/font`](/docs/app/api-reference/components/font) module automatically optimizes your fonts and removes external network requests for improved privacy and performance.
 
 It includes **built-in self-hosting** for any font file. This means you can optimally load web fonts with no layout shift.
 
 To start using `next/font`, import it from [`next/font/local`](#local-fonts) or [`next/font/google`](#google-fonts), call it as a function with the appropriate options, and set the `className` of the element you want to apply the font to. For example, you can apply fonts globally in your [Custom App](/docs/pages/building-your-application/routing/custom-app) (`pages/_app`):
 
-```tsx filename="pages/_app.tsx" highlight={1,4-6,10} switcher
+**TypeScript**
+
+```tsx highlight={1,4-6,10} title="pages/_app.tsx" 
 import { Geist } from 'next/font/google'
 import type { AppProps } from 'next/app'
 
@@ -37,7 +38,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 }
 ```
 
-```jsx filename="pages/_app.js" highlight={1,3-5,9} switcher
+**JavaScript**
+
+```jsx highlight={1,3-5,9} title="pages/_app.js" 
 import { Geist } from 'next/font/google'
 
 const geist = Geist({
@@ -59,7 +62,9 @@ You can automatically self-host any Google Font. Fonts are included as static as
 
 To start using a Google Font, import your chosen font from `next/font/google`:
 
-```tsx filename="pages/_app.tsx" switcher
+**TypeScript**
+
+```tsx title="pages/_app.tsx" 
 import { Geist } from 'next/font/google'
 import type { AppProps } from 'next/app'
 
@@ -76,7 +81,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 }
 ```
 
-```jsx filename="pages/_app.js" switcher
+**JavaScript**
+
+```jsx title="pages/_app.js" 
 import { Geist } from 'next/font/google'
 
 const geist = Geist({
@@ -94,7 +101,9 @@ export default function MyApp({ Component, pageProps }) {
 
 We recommend using [variable fonts](https://fonts.google.com/variablefonts) for the best performance and flexibility. But if you can't use a variable font, you will need to specify a weight:
 
-```tsx filename="pages/_app.tsx" highlight={5} switcher
+**TypeScript**
+
+```tsx highlight={5} title="pages/_app.tsx" 
 import { Roboto } from 'next/font/google'
 import type { AppProps } from 'next/app'
 
@@ -112,7 +121,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 }
 ```
 
-```jsx filename="pages/_app.js" highlight={4} switcher
+**JavaScript**
+
+```jsx highlight={4} title="pages/_app.js" 
 import { Roboto } from 'next/font/google'
 
 const roboto = Roboto({
@@ -133,7 +144,9 @@ export default function MyApp({ Component, pageProps }) {
 
 To use a local font, import your font from `next/font/local` and specify the [`src`](/docs/pages/api-reference/components/font#src) of your local font file. Fonts can be stored in the [`public`](/docs/pages/api-reference/file-conventions/public-folder) folder or inside the `pages` folder. For example:
 
-```tsx filename="pages/_app.tsx" switcher
+**TypeScript**
+
+```tsx title="pages/_app.tsx" 
 import localFont from 'next/font/local'
 import type { AppProps } from 'next/app'
 
@@ -150,7 +163,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 }
 ```
 
-```jsx filename="pages/_app.js" switcher
+**JavaScript**
+
+```jsx title="pages/_app.js" 
 import localFont from 'next/font/local'
 
 const myFont = localFont({
@@ -194,15 +209,15 @@ const roboto = localFont({
   ],
 })
 ```
+
 ## API Reference
 
 See the API Reference for the full feature set of Next.js Font
 
-- [Font](/docs/pages/api-reference/components/font)
-  - API Reference for the Font Module
+- [Font](/docs/pages/api-reference/components/font): API Reference for the Font Module
 
 ---
 
-For a semantic overview of all documentation, see [/docs/sitemap.md](/docs/sitemap.md)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
 For an index of all available documentation, see [/docs/pages/llms.txt](/docs/pages/llms.txt)

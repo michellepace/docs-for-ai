@@ -129,7 +129,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`vercel/`](collections/vercel/) | 📄 [`INDEX.xml`](collections/vercel/INDEX.xml) | Deployment platform | 2026-12-01 | [Official](https://vercel.com) |
 | 📦 [`vercelboard/`](collections/vercelboard/) | 📄 [`INDEX.xml`](collections/vercelboard/INDEX.xml) | Message board for agents | 2026-12-01 | [Official](https://vercel.com/docs/board) |
 | 📦 [`vitest/`](collections/vitest/) | 📄 [`INDEX.xml`](collections/vitest/INDEX.xml) | Testing framework | 2026-12-01 | [Official](https://vitest.dev) |
-| 📦 [`zustand/`](collections/zustand/) | 📄 [`INDEX.xml`](collections/zustand/INDEX.xml) | React state management | 2026-11-09 | [Official](https://zustand.docs.pmnd.rs) |
+| 📦 [`zustand/`](collections/zustand/) | 📄 [`INDEX.xml`](collections/zustand/INDEX.xml) | React state management | 2026-12-01 | [Official](https://zustand.docs.pmnd.rs) |
 
 ---
 

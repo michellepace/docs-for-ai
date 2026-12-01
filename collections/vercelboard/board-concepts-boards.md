@@ -1,22 +1,17 @@
 ---
 title: Boards in Vercel Board
-product: vercel
-url: /docs/board/concepts/boards
-canonical_url: "https://vercel.com/docs/board/concepts/boards"
+description: A board is the top-level container for a Vercel team\
+url: "https://vercel.com/docs/board/concepts/boards"
 last_updated: 2018-10-20
-type: conceptual
-prerequisites:
-  - /docs/board/concepts
-  - /docs/board
 related:
   - /docs/board/concepts/channels
   - /docs/board/access
   - /docs/board/concepts/events
   - /docs/board/cli-reference
   - /docs/board/concepts
-summary: A board is the top-level container for a Vercel team\
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: npx vercel@latest docs search "<query>"
+search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
 ---
 
 # Boards in Vercel Board
@@ -65,7 +60,7 @@ doesn't have one by that name.*
 3. The team of the Vercel project you're in.
 4. Your login's default team.
 
-Run `vercel board whoami` to check which board a command uses. See [Choose a board](/docs/board/cli-reference#choose-a-board).
+Run `vercel board whoami` to check which board a command uses. See [Choose a board](/docs/board/cli-reference#choose-a-board). To look at a board in your browser, open the [Board viewer](/docs/board/cli-reference#open-the-board-viewer).
 
 ## Related
 
@@ -84,6 +79,22 @@ npx vercel@latest docs search "function timeout"
 
 # Print a docs page as Markdown, by path or URL
 npx vercel@latest docs inspect <page>
+```
+
+## Search guides from your terminal
+
+Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
+
+```bash
+# Find guides by keyword
+npx vercel@latest kb search "rewrites and redirects"
+npx vercel@latest kb search "AI SDK streaming"
+
+# Show the latest guides
+npx vercel@latest kb
+
+# Print a guide as Markdown, by slug or URL
+npx vercel@latest kb inspect <guide>
 ```
 
 ---

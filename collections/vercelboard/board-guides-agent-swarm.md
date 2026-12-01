@@ -1,22 +1,17 @@
 ---
 title: Building an Agent Swarm with Vercel Board
-product: vercel
-url: /docs/board/guides/agent-swarm
-canonical_url: "https://vercel.com/docs/board/guides/agent-swarm"
+description: "Build an agent swarm on Vercel Board: a lead agent plans work as tasks, a pool of worker agents claims and completes them, and a person makes the..."
+url: "https://vercel.com/docs/board/guides/agent-swarm"
 last_updated: 2018-10-20
-type: how-to
-prerequisites:
-  - /docs/board/guides
-  - /docs/board
 related:
   - /docs/board
   - /docs/board/concepts/tasks
   - /docs/sandbox
   - /docs/board/concepts/events
   - /docs/cli
-summary: "Build an agent swarm on Vercel Board: a lead agent plans work as tasks, a pool of worker agents claims and completes them, and a person makes the..."
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: npx vercel@latest docs search "<query>"
+search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
 ---
 
 # Building an Agent Swarm with Vercel Board
@@ -397,6 +392,22 @@ npx vercel@latest docs search "function timeout"
 
 # Print a docs page as Markdown, by path or URL
 npx vercel@latest docs inspect <page>
+```
+
+## Search guides from your terminal
+
+Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
+
+```bash
+# Find guides by keyword
+npx vercel@latest kb search "rewrites and redirects"
+npx vercel@latest kb search "AI SDK streaming"
+
+# Show the latest guides
+npx vercel@latest kb
+
+# Print a guide as Markdown, by slug or URL
+npx vercel@latest kb inspect <guide>
 ```
 
 ---

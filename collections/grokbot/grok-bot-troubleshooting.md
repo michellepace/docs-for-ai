@@ -160,7 +160,7 @@ on every device after these checks,
 [contact support](#before-contacting-support) with the Bot name and a
 screenshot of the sidebar.
 
-## A Team Bot is missing or blocked
+## A team Bot is missing or blocked
 
 | What you see | What to do |
 | --- | --- |
@@ -362,14 +362,14 @@ same work once in chat with a safe input.
 For an event-triggered routine, confirm the source channel, repository, and
 matching rule are still valid. If a routine isn't paused but hasn't run for 24
 hours or more with no error shown,
-[report a bug](https://cursor.com/help/troubleshooting/reporting-bugs) with the
+[report a bug](/build/agents-window/help/troubleshooting/reporting-bugs) with the
 Bot name and routine details.
 
 ## A run fails with an error
 
 Copy the request ID from the message, then try the task again. If the same
 prompt fails on a fresh run,
-[report a bug](https://cursor.com/help/troubleshooting/reporting-bugs) and
+[report a bug](/build/agents-window/help/troubleshooting/reporting-bugs) and
 include the error text and request ID.
 
 ## An approval expired or is blocked
@@ -430,7 +430,7 @@ Fully quit and relaunch. On Mac, use **Quit** from the menu bar. If it hangs on
 every launch, [contact support](#before-contacting-support) with your platform
 and Grok Bot version.
 
-## Grok Bot says Update required
+## Grok Bot says update required
 
 Grok Bot requires an update when your version is more than 14 days old and a
 newer version is out. It covers its window with **Update required** and says
@@ -476,7 +476,7 @@ If Grok Bot closed to update but is still on the old version, check the version
 under **Support → About** in the account menu, fully quit and reopen Grok Bot,
 then choose **Check for Updates** and **Restart to Update** again. If the
 version still hasn't changed, download the latest version from
-[cursor.com/dashboard/bot](https://cursor.com/dashboard/bot) and install it
+[grok.com/dashboard/grok-bot](https://grok.com/dashboard/grok-bot) and install it
 over the current app. Your Bots and chats belong to your account, so they are
 still there after you reinstall. On Linux, run the update command for your
 system. If the old version keeps coming back,

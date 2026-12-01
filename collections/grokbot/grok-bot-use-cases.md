@@ -1,6 +1,6 @@
 #### Get started
 
-# Use Cases
+# Use cases
 
 The use cases on this page build in three steps. Connect the apps you already
 use and ask a Bot to help with your work. When you notice a task you keep asking

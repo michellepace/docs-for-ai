@@ -1,6 +1,6 @@
 #### Get started
 
-# How Grok Bot Works
+# How Grok Bot works
 
 Grok Bot is your AI teammate with a computer. Each Bot works in your apps and on
 a computer in the cloud, so it keeps working while you're away.

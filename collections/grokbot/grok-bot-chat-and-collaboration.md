@@ -124,7 +124,7 @@ priority over background work and can redirect the current turn.
 Send a direct “Stop now” message when work should end immediately. This does not
 undo actions the Bot already completed.
 
-### Chat in X Chat
+### Chat in X chat
 
 You can also chat with your Bots in X Chat, in the X app on iOS and Android and
 on x.com. They're the same Bots you use in the Grok Bot app. X Chat support is
@@ -141,7 +141,7 @@ Your Grok account also needs to be connected to a Cursor account. Connecting
 from X Chat works only for personal accounts. It isn't available when your
 email is on a domain your company manages, your Cursor account is on a team, or
 your Cursor account is on a [legacy request-based
-plan](https://cursor.com/docs/models-and-pricing#legacy-request-based-pricing).
+plan](/build/agents-window/models-and-pricing#legacy-request-based-pricing).
 If a Cursor account already uses your email, you need to agree before it's
 connected.
 
@@ -153,7 +153,7 @@ connected.
 | Your email is on a domain your company manages, or your Cursor account is on a team | Connecting from X Chat isn't available. Use Grok Bot in the Grok Bot app instead. |
 | Your Grok account's email isn't verified | Verify your email on Grok, then try again. |
 | More than one Cursor account uses your email | [Contact support](/grok-bot/troubleshooting) with the email address. |
-| You've used up your Grok Bot usage | See [How does Grok Bot usage work?](https://grok.com/help/grok-bot/plans#how-does-grok-bot-usage-work) |
+| You've used up your Grok Bot usage | See [How much does Grok Bot cost?](/grok-bot/faq#how-much-does-grok-bot-cost) |
 | Your Bots don't show up in X Chat | Update the X app to the latest version, then quit and reopen it. |
 | You see a new Bot instead of your own, or tapping your Bot shows **Something went wrong** | Your X account may be connected to a different Grok account. Follow the steps below. |
 

@@ -12,7 +12,7 @@ connects. Zscaler is the most common example, and this page uses it for
 specifics; the same steps apply to any gateway that re-signs TLS or buffers
 responses. This page is for the IT team that runs your gateway. The shared
 domain list and streaming tests live on
-[Enterprise network configuration](https://cursor.com/docs/enterprise/network-configuration);
+[Enterprise network configuration](/build/agents-window/enterprise/network-configuration);
 this page covers what Grok Bot adds.
 
 This page is about the path from a member's device to Cursor. It does not
@@ -69,7 +69,7 @@ Allowing the traffic is not enough. On every domain above:
 
 If your policy requires inspecting all traffic, the gateway must meet the
 requirements under
-[SSL inspection and DLP](https://cursor.com/docs/enterprise/network-configuration#ssl-inspection-and-dlp):
+[SSL inspection and DLP](/build/agents-window/enterprise/network-configuration#ssl-inspection-and-dlp):
 HTTP/2 or Cursor's HTTP/1.1 fallback, Server-Sent Events passthrough without
 buffering, and long-lived connections without forced timeouts.
 
@@ -115,7 +115,7 @@ and the nested `*.*.cursorvm.com` exception is missing there.
 ### Test streaming
 
 Run the HTTP/1.1 and HTTP/2 streaming tests under
-[Testing proxy connectivity](https://cursor.com/docs/enterprise/network-configuration#testing-proxy-connectivity).
+[Testing proxy connectivity](/build/agents-window/enterprise/network-configuration#testing-proxy-connectivity).
 Output should arrive line by line, not all at once.
 
 ### Retry in the app
@@ -169,24 +169,24 @@ too.
 
 Then the gateway has to pass streaming through untouched. The requirements are
 under
-[SSL inspection and DLP](https://cursor.com/docs/enterprise/network-configuration#ssl-inspection-and-dlp).
+[SSL inspection and DLP](/build/agents-window/enterprise/network-configuration#ssl-inspection-and-dlp).
 Exempting Cursor's domains is the reliable path; Cursor's connections are
 encrypted end to end already.
 
 ### Does this list also cover the Cursor editor?
 
 Yes. It is the same list as
-[Enterprise network configuration](https://cursor.com/docs/enterprise/network-configuration#ip-allowlisting).
+[Enterprise network configuration](/build/agents-window/enterprise/network-configuration#ip-allowlisting).
 The editor's chat and Tab features work without the `cursorvm.com` patterns,
 which is why a gateway that is fine for the editor can still break Grok Bot.
 
 ## Related pages
 
-* [Enterprise network configuration](https://cursor.com/docs/enterprise/network-configuration)
+* [Enterprise network configuration](/build/agents-window/enterprise/network-configuration)
 * [Grok Bot for teams and enterprises](/grok-bot/teams-and-enterprises)
 * [Grok Bot security](/grok-bot/security)
 * [Connect to private networks](/grok-bot/private-networks)
-* [Network, proxy, and remote connections](https://cursor.com/help/troubleshooting/network)
+* [Network, proxy, and remote connections](/build/agents-window/help/troubleshooting/network)
 
 Need help with your gateway configuration? Contact your Cursor account team for
 deployment assistance and priority support.

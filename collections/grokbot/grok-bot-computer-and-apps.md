@@ -111,7 +111,9 @@ the bottom of **Connect apps**. Enter a **Name**, then pick a **Type**:
 **Remote HTTPS** takes a **Server URL**, with optional **HTTP headers** and an
 OAuth **Client ID** (a **Client secret** field appears once you enter one);
 **Command** takes a **Command** and its **Arguments**. Choose **Add plugin** to save it.
-If your team admin's MCP policy blocks the server, it can't be saved.
+If your team admin's MCP policy blocks the server, it can't be saved. For a full
+list of supported MCP transports, authentication methods, and interactive MCP
+Apps (`ui://`), see [MCP support](/grok-bot/mcp).
 
 When a Bot reaches a sign-in page for a site that has an app, it uses that app
 if it's connected, or offers the app's **Connect** card so you can connect it
@@ -184,13 +186,14 @@ sharing.
   apps, so a company Google block uses [the steps
   below](#if-google-says-an-admin-needs-to-review-grok). A team admin can enter
   the team's own Google OAuth client ID and secret in the plugin's team setup
-  on the dashboard's [Plugins & MCPs page](https://cursor.com/dashboard/plugins);
+  on the dashboard's [Plugins & MCPs page](https://grok.com/dashboard/plugins);
   members then sign in under that client instead.
 * **Databricks Genie:** a team admin sets it up before members can connect it.
   The admin registers an OAuth app connection in the Databricks account, then
   enters the workspace URL, client ID, and client secret (left blank for a
-  public client) in the plugin's team setup on the dashboard's [Plugins & MCPs
-  page](https://cursor.com/dashboard/plugins). Each member then signs in with
+  public client) in the plugin's team setup on the dashboard's
+  [Plugins & MCPs page](https://grok.com/dashboard/plugins).
+  Each member then signs in with
   their own Databricks account, and the Bot asks Genie questions in natural
   language against the data that account can query.
 * **Asana:** needs no admin setup. The Bot works in the workspaces and projects
@@ -356,7 +359,7 @@ asks. The old vault stays in 1Password.
   integration”, the admin needs to finish the Delegated sign-in.
 
 For more setup help, see
-[Connect plugins](https://grok.com/help/grok-bot/connect-plugins).
+[A plugin will not install or authenticate](/grok-bot/troubleshooting#a-plugin-will-not-install-or-authenticate).
 
 ## Give your Bots an email address
 

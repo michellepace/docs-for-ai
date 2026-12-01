@@ -8,7 +8,7 @@ and decide when devices move to a new release. Dashboard controls for turning
 Grok Bot on and scoping access are on
 [Grok Bot for teams and enterprises](/grok-bot/teams-and-enterprises), and
 deploying the Cursor editor is covered in
-[Deployment patterns](https://cursor.com/docs/enterprise/deployment-patterns).
+[Deployment patterns](/build/agents-window/enterprise/deployment-patterns).
 
 ## What you deploy
 
@@ -29,7 +29,7 @@ teams use
 ## Get the installers
 
 * The **Download Grok Bot** row on the
-  [Grok Bot page](https://cursor.com/dashboard/bot) of the dashboard installs
+  [Grok Bot page](https://grok.com/dashboard/grok-bot) of the dashboard installs
   the app or copies a link you can share with members.
 * The [download page](https://cursor.com/download/bot) lists the current
   installer for every platform and format.
@@ -283,7 +283,7 @@ plan and, on Enterprise, on **Manage Group Access**.
 * [Configure TLS-inspecting proxies](/grok-bot/proxies)
 * [Manage Grok Bot computers](/grok-bot/computers)
 * [Settings and notifications](/grok-bot/settings-and-notifications#updates)
-* [Deployment patterns](https://cursor.com/docs/enterprise/deployment-patterns)
+* [Deployment patterns](/build/agents-window/enterprise/deployment-patterns)
 
 Contact your account team about Enterprise enablement, deployment planning, and
 security review support.

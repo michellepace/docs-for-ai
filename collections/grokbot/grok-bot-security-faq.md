@@ -103,7 +103,7 @@ the change to off-network profiles too. See
 
 ## Approvals, logging, and data
 
-### What does Auto Review check?
+### What does auto review check?
 
 With enforcement on, Auto Review evaluates shell commands, app calls,
 computer use, automation writes, and delegation such as Cloud Agent and
@@ -149,7 +149,7 @@ team. See
 ### Where do Grok Bot computers run?
 
 In the United States. Grok Bot is also covered by Cursor's
-[US-only data residency](https://cursor.com/docs/enterprise/privacy-and-data-governance#us-data-residency)
+[US-only data residency](/build/agents-window/enterprise/privacy-and-data-governance#us-data-residency)
 program, which keeps inference, data processing, and storage in the US for
 enrolled customers. Contact your account team to enroll. See
 [data residency](/grok-bot/security#data-residency).
@@ -192,4 +192,4 @@ reports are available at [trust.cursor.com](https://trust.cursor.com).
 * [Grok Bot inference hooks](/grok-bot/inference-hooks)
 * [Configure identity and access](/grok-bot/identity-and-access)
 * [Connect to private networks](/grok-bot/private-networks)
-* [Privacy and Data Governance](https://cursor.com/docs/enterprise/privacy-and-data-governance)
+* [Privacy and Data Governance](/build/agents-window/enterprise/privacy-and-data-governance)

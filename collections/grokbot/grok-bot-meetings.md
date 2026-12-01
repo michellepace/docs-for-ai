@@ -1,6 +1,6 @@
 #### Use Grok Bot
 
-# Add a Bot to Your Meetings
+# Add a Bot to your meetings
 
 A Bot can join your Google Meet, Zoom, or Microsoft Teams calls. It listens,
 takes notes, answers questions in the meeting chat, and sends you a summary and
@@ -67,7 +67,7 @@ a past meeting.
 
 Meetings use the settings of the person who started them.
 
-## Can a Team Bot join meetings?
+## Can a team Bot join meetings?
 
 Yes, when its team allows meetings. On Enterprise plans, admins turn
 meetings on or off for everyone's Bots with **Meetings** under **Bot

@@ -198,7 +198,7 @@ warning appears, **Review usage** asks your Bot to review your usage
 for you.
 
 For how plans, weekly usage, and on-demand spend work, see
-[Plans and billing](https://grok.com/help/grok-bot/plans).
+[How much does Grok Bot cost?](/grok-bot/faq#how-much-does-grok-bot-cost).
 
 ### Use a usage limit reset
 
@@ -213,7 +213,7 @@ offers **Use Reset**. If you have no resets and can refer friends, **Resets**
 shows **Refer a friend to get a free reset**, and the usage banners offer
 **Invite a Friend**. Both open the referral dialog.
 
-## Team Setup Scripts
+## Team setup scripts
 
 **Team Setup Scripts** is Enterprise only. Admins manage these scripts on the
 Grok Bot page of the Cursor dashboard, and they run on every member's computer.
@@ -234,7 +234,7 @@ minutes, and Grok Bot isn't busy. Turn it off to install only when you choose
 **Restart to Update**. Linux `.deb` and `.rpm` installs update through the
 system package manager and don't show the switch.
 
-## Per-Bot settings
+## Per-bot settings
 
 Click the Bot's name at the top of the chat (**View conversation details**) to
 open its details. Click the name or the label to edit it, and click the Bot's
@@ -296,6 +296,6 @@ or Bot history.
 * [Approvals, security, and privacy](/grok-bot/approvals-security-and-privacy)
 * [Grok Bot for teams and enterprises](/grok-bot/teams-and-enterprises)
 * [Grok Bot security](/grok-bot/security)
-* [Plans and billing](https://grok.com/help/grok-bot/plans)
-* [Delete your Grok Bot account](https://grok.com/help/grok-bot/delete-account)
+* [How much does Grok Bot cost?](/grok-bot/faq#how-much-does-grok-bot-cost)
+* [Delete your Grok Bot account](/grok-bot/faq#how-do-i-delete-my-grok-bot-account)
 * [Remove access and working data](/grok-bot/approvals-security-and-privacy#remove-access-and-working-data)

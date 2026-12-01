@@ -32,13 +32,13 @@ go through the computer.
 
 Grok Bot access requires the user to be a member of your Cursor team. Members
 sign in with their Cursor account, so your existing
-[Cursor SSO](https://cursor.com/docs/account/teams/sso) applies. With
+[Cursor SSO](/build/agents-window/account/teams/sso) applies. With
 auto-provisioning on, a user joins the team at first sign-in; otherwise,
 provision the user, then have them sign in to Cursor for a seat or invite them
-from the [Cursor dashboard](https://cursor.com/dashboard).
+from the [dashboard](https://grok.com/dashboard).
 
 **SCIM is Enterprise only.** If you use
-[SCIM](https://cursor.com/docs/account/teams/scim), provisioning is SCIM 2.0,
+[SCIM](/build/agents-window/account/teams/scim), provisioning is SCIM 2.0,
 and deprovisioning is automatic: removing the user in your identity provider
 removes them from Cursor.
 
@@ -65,7 +65,7 @@ you already have.
 
 If you use org-level identity in Cursor, map the directory group to the Grok Bot
 team after it syncs; see
-[Organizations](https://cursor.com/docs/enterprise/organizations). Use separate
+[Organizations](/build/agents-window/enterprise/organizations). Use separate
 groups for app assignment and Group Push.
 
 ### Assign the app in Microsoft Entra ID
@@ -224,6 +224,6 @@ dashboard.
 * [Set up Okta Verify and FastPass](/grok-bot/okta-fastpass)
 * [Grok Bot security](/grok-bot/security)
 * [Grok Bot for teams and enterprises](/grok-bot/teams-and-enterprises)
-* [SSO](https://cursor.com/docs/account/teams/sso)
-* [SCIM](https://cursor.com/docs/account/teams/scim)
-* [Organizations](https://cursor.com/docs/enterprise/organizations)
+* [SSO](/build/agents-window/account/teams/sso)
+* [SCIM](/build/agents-window/account/teams/scim)
+* [Organizations](/build/agents-window/enterprise/organizations)

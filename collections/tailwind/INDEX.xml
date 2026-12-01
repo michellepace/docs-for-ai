@@ -1,156 +1,142 @@
 <docs_index>
   <source>
-    <title>Tailwind CSS v4.0 - Tailwind CSS</title>
+    <title>Tailwindcss V4</title>
     <description>Why v4 replaced `tailwind.config.js` with CSS config and auto-detects content, and which utilities and variants it introduced.</description>
-    <source_url>https://tailwindcss.com/blog/tailwindcss-v4</source_url>
-    <local_file>blog-tailwindcss-v4.md</local_file>
-    <curated_at>2026-11-03</curated_at>
-  </source>
-  <source>
-    <title>Tailwind CSS v4.1: Text shadows, masks, and tons more - Tailwind CSS</title>
-    <description>What's new in 4.1: older-Safari rendering fallbacks, colored drop shadows, long-word wrapping, touch-device and form-validation variants, overflow-safe centering.</description>
-    <source_url>https://tailwindcss.com/blog/tailwindcss-v4-1</source_url>
-    <local_file>blog-tailwindcss-v4-1.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/blog/tailwindcss-v4/index.mdx</source_url>
+    <local_file>src-blog-tailwindcss-v4-index.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Install Tailwind CSS with Next.js - Tailwind CSS</title>
     <description>Six-step setup: install `@tailwindcss/postcss`, create `postcss.config.mjs`, add `@import "tailwindcss"` to `app/globals.css`, then use utility classes.</description>
     <source_url>https://tailwindcss.com/docs/installation/framework-guides/nextjs</source_url>
     <local_file>installation-framework-guides-nextjs.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Editor setup - Getting started - Tailwind CSS</title>
+    <title>Editor Setup</title>
     <description>Fix editor warnings on `@theme`/`@source` at-rules, IntelliSense for VS Code, Cursor, Zed and JetBrains, and auto-sorting classes with the Prettier plugin.</description>
-    <source_url>https://tailwindcss.com/docs/editor-setup</source_url>
-    <local_file>editor-setup.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/editor-setup.mdx</source_url>
+    <local_file>src-docs-editor-setup.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Compatibility - Getting started - Tailwind CSS</title>
+    <title>Compatibility</title>
     <description>Minimum browser versions, why not to use Sass/Less/Stylus, and fixing `@apply` in CSS modules or Vue/Svelte/Astro `&lt;style&gt;` blocks with `@reference`.</description>
-    <source_url>https://tailwindcss.com/docs/compatibility</source_url>
-    <local_file>compatibility.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/compatibility.mdx</source_url>
+    <local_file>src-docs-compatibility.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Styling with utility classes - Core concepts - Tailwind CSS</title>
+    <title>Styling With Utility Classes</title>
     <description>Why utilities beat inline styles, managing repeated class lists, and why conflicting classes ignore their order in the attribute.</description>
-    <source_url>https://tailwindcss.com/docs/styling-with-utility-classes</source_url>
-    <local_file>styling-with-utility-classes.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/styling-with-utility-classes.mdx</source_url>
+    <local_file>src-docs-styling-with-utility-classes.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Hover, focus, and other states - Core concepts - Tailwind CSS</title>
     <description>Searchable table of every variant, styling from a parent's, sibling's or descendant's state, and why `peer` must come first.</description>
     <source_url>https://tailwindcss.com/docs/hover-focus-and-other-states</source_url>
     <local_file>hover-focus-and-other-states.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Colors - Core concepts - Tailwind CSS</title>
+    <title>Colors</title>
     <description>Make colors transparent with `bg-black/75`, use `--color-*` variables in custom CSS, add or replace palette colors; plus every default OKLCH value.</description>
-    <source_url>https://tailwindcss.com/docs/colors</source_url>
-    <local_file>colors.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/colors.mdx</source_url>
+    <local_file>src-docs-colors.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Adding custom styles - Core concepts - Tailwind CSS</title>
+    <title>Adding Custom Styles</title>
     <description>When built-in classes fall short: one-off arbitrary values, base and component CSS, and authoring your own `@utility` and `@custom-variant`.</description>
-    <source_url>https://tailwindcss.com/docs/adding-custom-styles</source_url>
-    <local_file>adding-custom-styles.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/adding-custom-styles.mdx</source_url>
+    <local_file>src-docs-adding-custom-styles.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Detecting classes in source files - Core concepts - Tailwind CSS</title>
+    <title>Detecting Classes In Source Files</title>
     <description>Why dynamically built class names generate no CSS, and using `@source` to scan extra paths, ignore others, or safelist classes.</description>
-    <source_url>https://tailwindcss.com/docs/detecting-classes-in-source-files</source_url>
-    <local_file>detecting-classes-in-source-files.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/detecting-classes-in-source-files.mdx</source_url>
+    <local_file>src-docs-detecting-classes-in-source-files.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Functions and directives - Core concepts - Tailwind CSS</title>
+    <title>Functions And Directives</title>
     <description>Syntax lookup for every at-rule and CSS function, including `@reference` in component styles and loading v3 JS configs or plugins.</description>
-    <source_url>https://tailwindcss.com/docs/functions-and-directives</source_url>
-    <local_file>functions-and-directives.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/functions-and-directives.mdx</source_url>
+    <local_file>src-docs-functions-and-directives.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Dark mode - Core concepts - Tailwind CSS</title>
+    <title>Dark Mode</title>
     <description>Toggle dark mode manually via `@custom-variant` and a class or `data-theme`, and build a light/dark/system switch without a flash.</description>
-    <source_url>https://tailwindcss.com/docs/dark-mode</source_url>
-    <local_file>dark-mode.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/dark-mode.mdx</source_url>
+    <local_file>src-docs-dark-mode.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Responsive design - Core concepts - Tailwind CSS</title>
+    <title>Responsive Design</title>
     <description>Default breakpoints, why `sm:` doesn't target mobile, `max-*` ranges, custom `--breakpoint-*` values, and `@container` queries including named containers and sizes.</description>
-    <source_url>https://tailwindcss.com/docs/responsive-design</source_url>
-    <local_file>responsive-design.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/responsive-design.mdx</source_url>
+    <local_file>src-docs-responsive-design.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Theme</title>
     <description>Define, override or remove `@theme` variables, which namespace creates which utility, fixing `var()` references with `inline`; plus a searchable list of every default value.</description>
     <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/theme.mdx</source_url>
     <local_file>src-docs-theme.mdx</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>font-family - Typography - Tailwind CSS</title>
     <description>Add custom fonts via `--font-*` theme variables and `@font-face`, why Google Fonts `@import` must come first, and arbitrary `font-[…]` values.</description>
     <source_url>https://tailwindcss.com/docs/font-family</source_url>
     <local_file>font-family.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Preflight</title>
     <description>Base stylesheet built on modern-normalize that `@import "tailwindcss"` injects: why headings, lists and images lose browser defaults, fixing widgets its border reset breaks, and disabling it.</description>
     <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/preflight.mdx</source_url>
     <local_file>src-docs-preflight.mdx</local_file>
-    <curated_at>2026-11-03</curated_at>
-  </source>
-  <source>
-    <title>Upgrade guide - Getting started - Tailwind CSS</title>
-    <description>Migrate from v3 via `npx @tailwindcss/upgrade` or by hand, plus every breaking change: renamed `shadow`/`rounded` scales, default border and ring colors, `@utility`.</description>
-    <source_url>https://tailwindcss.com/docs/upgrade-guide</source_url>
-    <local_file>upgrade-guide.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>background-image - Backgrounds - Tailwind CSS</title>
     <description>Mostly gradients: linear, radial and conic, with color stops, positions and interpolation; plus image URLs.</description>
     <source_url>https://tailwindcss.com/docs/background-image</source_url>
     <local_file>background-image.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>backdrop-filter: blur() - Filters - Tailwind CSS</title>
     <description>Frosted-glass effect: blur the content behind a translucent element, like a card over an image.</description>
     <source_url>https://tailwindcss.com/docs/backdrop-blur</source_url>
     <local_file>backdrop-blur.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>animation - Transitions &amp; Animation - Tailwind CSS</title>
     <description>Animate loading spinners, notification pings, skeleton loaders and scroll hints; respect reduced motion; define custom `@keyframes`.</description>
     <source_url>https://tailwindcss.com/docs/animation</source_url>
     <local_file>animation.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>font-size - Typography - Tailwind CSS</title>
     <description>Rem/px sizes of `text-xs` through `text-9xl`, their default line-heights, and setting line-height inline with `text-sm/6`.</description>
     <source_url>https://tailwindcss.com/docs/font-size</source_url>
     <local_file>font-size.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>box-shadow - Effects - Tailwind CSS</title>
-    <description>Inset shadows, solid `ring`/`inset-ring` borders, colored shadows, and why default shadows look faint; mostly a class table.</description>
-    <source_url>https://tailwindcss.com/docs/box-shadow</source_url>
-    <local_file>box-shadow.md</local_file>
-    <curated_at>2026-11-03</curated_at>
+    <title>Box Shadow</title>
+    <description>Inset shadows, solid `ring`/`inset-ring` borders, colored shadows, and why default shadows look faint.</description>
+    <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/box-shadow.mdx</source_url>
+    <local_file>src-docs-box-shadow.mdx</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

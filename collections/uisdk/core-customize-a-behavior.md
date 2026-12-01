@@ -261,6 +261,20 @@ rating.addEventListener("valuechange", (event) => {
 })
 ```
 
+**Angular**
+
+```angular-html
+<div
+  appRating
+  aria-label="Rating"
+  (beforeValueChange)="saving() && $event.cancel()"
+>
+  <ng-content />
+</div>
+```
+
+`(beforeValueChange)` is the output your rating directive emits from `onValueChange`, as [Custom Parts](/docs/custom-parts) shows.
+
 It refuses a press, an arrow key and a number key alike, since they all ask through `change`. To refuse only some of them, check `details.reason`: the rating reports `item-press` and `list-navigation`. [What a Change Reports](/docs/core/kernel/handle-changes#what-a-change-reports) lists everything a callback gets.
 
 Focus still follows the keys while a change is refused. Only the value stays.
@@ -350,6 +364,21 @@ rating.addEventListener(
 ```
 
 Listen in the capture phase, on the rating or anything around it. The star's own listener is on its button, so a plain listener added to that button later runs after it.
+
+**Angular**
+
+```angular-html
+<button appRatingStar value="3" (keydown)="onKeydown($event)"></button>
+```
+
+```ts
+onKeydown(event: KeyboardEvent) {
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    event.preventDefault()
+    this.moveRow(event.key)
+  }
+}
+```
 
 Left, Right, Home, End and the number keys still belong to the rating. `preventDefault()` also stops what the browser would do with the key, such as scrolling the page.
 

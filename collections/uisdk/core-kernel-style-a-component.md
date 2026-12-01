@@ -82,6 +82,14 @@ With Tailwind, use the attribute as a variant:
 </copy-button>
 ```
 
+**Angular**
+
+```angular-html
+<button appCopyButton class="data-copied:bg-neutral-900 data-copied:text-white">
+  Copy
+</button>
+```
+
 ARIA attributes work as style hooks too, like the mute button's `aria-pressed` in [Build a Component](/docs/core/build-a-component#style-the-component). For open and checked states, `openAttrs` and `checkedAttrs` return the usual attribute names, as [Naming](/docs/core/kernel/define-a-primitive#naming) shows.
 
 ## Pass Values as CSS Variables

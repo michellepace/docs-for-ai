@@ -250,6 +250,32 @@ const off = [
 ]
 ```
 
+**Angular**
+
+A directive hands `findableText` its element:
+
+```ts
+import { Directive, effect, ElementRef, inject, input } from "@angular/core"
+
+@Directive({ selector: "[appFindableText]" })
+export class FindableText {
+  readonly index = input.required<number>()
+  readonly part = input(0)
+
+  constructor() {
+    const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+    effect((onCleanup) =>
+      onCleanup(virtual.findableText(this.index(), el, this.part()))
+    )
+  }
+}
+```
+
+```angular-html
+<span appFindableText [index]="item.index"></span>
+<span appFindableText [index]="item.index" [part]="1"></span>
+```
+
 A row that leaves `items()` gives its text back on its own, so frameworks that call a ref with `null` instead of running what it returned work the same.
 
 The element holds the very text find in page searches, so the browser highlights the match in the row itself, in the row's own styles, and counts it once. `part`, the last argument, picks the piece when `findable` returns several.
@@ -408,6 +434,27 @@ const listbox = document.querySelector("ui-listbox")!
 const unbind = bindScrollPicker(listbox, {
   onSelect: (index) => (listbox.value = hours[index]),
 })
+```
+
+**Angular**
+
+```ts
+readonly list = viewChild.required("list", { read: ElementRef })
+
+constructor() {
+  const destroyRef = inject(DestroyRef)
+  afterNextRender(() =>
+    destroyRef.onDestroy(
+      bindScrollPicker(this.list().nativeElement, {
+        onSelect: (index) => this.hour.set(hours[index]),
+      })
+    )
+  )
+}
+```
+
+```angular-html
+<div uiListbox #list [(value)]="hour" [keepInView]="false">…</div>
 ```
 
 `index` counts every option in the list, disabled ones included, so it matches your array. The picker selects nothing itself, so `onSelect` is where a read-only form or a check of your own decides.

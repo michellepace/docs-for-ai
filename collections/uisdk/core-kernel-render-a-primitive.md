@@ -38,6 +38,12 @@ npm add @ui-sdk/solid
 npm add @ui-sdk/web
 ```
 
+**Angular**
+
+```bash
+npm add @ui-sdk/angular
+```
+
 ## Create the Parts
 
 `createParts` turns each slot into a **part**. Pass it the primitive and the element each part renders:
@@ -101,6 +107,30 @@ createParts(copyButton, {
 
 `createParts` registers a custom element for each slot you map. `wrappedButton` puts the root's behavior and attributes on a native button inside the element. Import this file from your app's browser entry point.
 
+**Angular**
+
+In Angular, each part is a directive you put on your own element. `usePrimitive` creates the primitive's instance, and `usePart` connects the directive's element to a slot:
+
+```ts title="copy-button-parts.ts"
+import { Directive, input, output } from "@angular/core"
+import { usePart, usePrimitive } from "@ui-sdk/angular/primitive"
+import { copyButton } from "./copy-button"
+
+@Directive({ selector: "[appCopyButton]", exportAs: "appCopyButton" })
+export class CopyButton {
+  readonly text = input<string>()
+  readonly copied = output<string>()
+
+  readonly handle = usePrimitive(copyButton, () => ({
+    text: this.text(),
+    onCopy: (text: string) => this.copied.emit(text),
+  }))
+  readonly state = usePart(this.handle, "root").state
+}
+```
+
+The directive with `usePrimitive` is the root. Other parts reach it with `inject(CopyButton).handle`.
+
 `Root` creates the primitive's instance and shares it with the parts inside. Every other slot you map becomes a part named in Pascal case, so a `star` slot becomes `Star`.
 
 ## Pass Options
@@ -152,6 +182,16 @@ A callback option becomes an event, so `onCopy` is `@copy`.
 
 A `"string"` option reads from its attribute, and a callback option fires as an event on the element.
 
+**Angular**
+
+```angular-html
+<button appCopyButton text="npm add @ui-sdk/core" (copied)="log($event)">
+  Copy
+</button>
+```
+
+Each option is an input on the directive, and each callback an output.
+
 ## Read the State
 
 The root's slot returns `copied` from its `state`, so the button's content can follow it:
@@ -191,6 +231,16 @@ The root's slot returns `copied` from its `state`, so the button's content can f
 **Web Components**
 
 On web components, the content is your own HTML. Show state through the attributes the part sets, as [Style a Component](/docs/core/kernel/style-a-component) shows.
+
+**Angular**
+
+```angular-html
+<button appCopyButton #copyButton="appCopyButton" text="npm add @ui-sdk/core">
+  {{ copyButton.state().copied ? "Copied" : "Copy" }}
+</button>
+```
+
+`usePart` returns the part's state as a signal, which a template reference reads.
 
 ## Write Your Own Part
 

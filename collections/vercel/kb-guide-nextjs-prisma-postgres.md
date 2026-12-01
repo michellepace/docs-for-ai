@@ -6,6 +6,8 @@ published: 2025-11-03
 last_updated: 2026-10-02
 authors: Lee Robinson
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
+search_with_vercel_cli: npx vercel@latest kb search "<query>"
+read_with_vercel_cli: "npx vercel@latest kb inspect nextjs-prisma-postgres"
 ---
 
 Build a fullstack blog with the Next.js 16 App Router, Prisma, Sign in with Vercel, and Prisma Postgres from the Vercel Marketplace. The app starts with hardcoded content, then adds a managed Postgres database, Vercel account authentication, Server Actions, drafts, publishing, and deployment to Vercel.
@@ -1086,13 +1088,40 @@ After the deployment completes, open the production URL and test the Sign in wit
 
 You built and deployed a fullstack blog with Next.js 16, the App Router, Prisma, Sign in with Vercel, Prisma Postgres, and Vercel. The final example app is available in the [\`final\`](https://github.com/prisma/blogr-nextjs-prisma/tree/final) branch of the example repository.
 
-## Related Documentation
-
-- [Next.js](/docs/frameworks/full-stack/nextjs)
-- [Vercel CLI](https://vercel.com/docs/cli)
-
 ## More Next.js guides
 
-- [Build a v0-style app builder with OpenAI Agents API and Vercel Sandbox](/kb/guide/v0-clone-openai-agents-vercel-sandbox): Build a chat-to-app workspace with live Next.js previews, follow-up edits, and saved projects using the OpenAI Agents API preview, Vercel Sandbox, and Queues.
-- [How to move from time-based to on-demand revalidation](/kb/guide/how-to-move-to-on-demand-revalidation): Replace fixed revalidation timers with scoped updates triggered by changes to content, product data, or other application data.
-- [Human-in-the-Loop with Chat SDK and Workflow SDK](/kb/guide/human-in-the-loop-with-chat-sdk-and-workflow-sdk): Combine Chat SDK and Workflow SDK to suspend workflows on approval cards in a chat platform, then resume on click via createWebhook.
+- [Identify users and control access in Next.js with Vercel Passport](/kb/guide/vercel-passport-nextjs): Use \`getIdentity()\` to read a visitor’s verified Vercel Passport identity in Next.js, then personalize pages, restrict routes by group, and log actions.
+- [Using Vercel Passport with Microsoft Entra ID](/kb/guide/vercel-passport-microsoft-entra-id): Configure Microsoft Entra ID and Vercel Passport to protect a Next.js app, limit access to assigned users, and read verified visitor identities.
+- [Vercel vs Webflow Cloud](/kb/guide/vercel-vs-webflow-cloud): Compare Vercel and Webflow Cloud for deploying Next.js and Astro apps, including runtime, framework support, storage, pricing, and where your code runs.
+
+## Reference Architecture
+
+Choose a stack and work through the decisions behind it, with curated documentation, guides, templates, and courses to help you build.
+
+- [Agent stack](/kb/architecture/agents): Build and operate agents with models, tools, and durable workflows.
+- [Web applications](/kb/architecture/web): Choose rendering, data, authentication, and caching approaches.
+- [Backends](/kb/architecture/backends): Choose a runtime, connect services, and run background work.
+
+[Browse all stacks](/kb/architecture)
+
+## Build with prompts
+
+Build an app, extend an agent, or improve your project with ready-to-use prompts for your coding agent.
+
+[Browse the prompt library](/kb/prompts) · [Read the Markdown index](/kb/prompts.md)
+
+## Search guides from your terminal
+
+Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
+
+```bash
+# Find guides by keyword
+npx vercel@latest kb search "rewrites and redirects"
+npx vercel@latest kb search "AI SDK streaming"
+
+# Show the latest guides
+npx vercel@latest kb
+
+# Print a guide as Markdown, by slug or URL
+npx vercel@latest kb inspect <guide>
+```

@@ -1,14 +1,22 @@
 # Using Cursor with Convex
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 [Cursor](https://cursor.com), the AI code editor, makes it easy to write and maintain apps built with Convex. Let's walk through how to set up Cursor for the best possible results with Convex.
+
+## Cursor and Convex[​](#cursor-and-convex "Direct link to Cursor and Convex")
+
+Cursor works great with Convex out of the box. Because Convex is one type-safe TypeScript backend (database, functions, real-time sync, and file storage), Cursor writes code that's caught at compile time, stays transactional, and scales without extra infrastructure, which is plenty to build a chat app, a collaborative editor, or a multiplayer game. Adding the plugin lets you leverage the full power of Convex: Cursor reads your real deployment through the MCP server instead of guessing, catches its own type and deploy errors as it works, and follows the idiomatic Convex patterns the skills encode.
 
 ## Install the Convex plugin in Cursor[​](#install-the-convex-plugin-in-cursor "Direct link to Install the Convex plugin in Cursor")
 
 The official Convex plugin makes Cursor work better with your Convex project. It includes:
 
 * **Tools** that let your agent securely interact with your dev deployment (e.g. read the data/logs/insights or run functions).
-* **Development hooks** that help your agent automatically identify issues in your code.
+* **Development hooks** that keep your generated types in sync and catch type and deploy errors as the agent works.
 * **Rules, skills, and specialized agents** that teach your agent how to use Convex the most effectively.
+
+See the [Agent Plugins overview](/ai/convex-plugins.md) for everything the plugin bundles.
 
 To install the plugin, go to the *Customize* page of the Agents window, search for the *Convex* plugin and click *Add*.
 
@@ -24,15 +32,19 @@ Cursor plugins aren't available in Cloud Agents or the Cursor CLI. In those envi
 
 If you'd rather not install the plugin, you can wire up rules and the MCP server yourself.
 
-### Add Convex `.cursor/rules`[​](#add-convex-cursorrules "Direct link to add-convex-cursorrules")
+### Add Convex Rules[​](#add-convex-rules "Direct link to Add Convex Rules")
 
-To get the best results from Cursor put the model specific `.mdc` files in your project's `.cursor/rules` directory.
+The Convex CLI can install and maintain a managed section in your project's `AGENTS.md` file that teaches Cursor about Convex conventions and best practices.
 
-* [Convex Cursor Rules](https://convex.link/convex_rules.mdc)
+```
+npx convex ai-files install
+```
 
-[](/video/showing_where_to_put_convex_rules.mp4)
+This will create or update `AGENTS.md` and install Convex [Agent Skills](/ai/agent-skills.md) into `.agents/skills/`, which Cursor loads automatically.
 
-We're constantly working on improving the quality of these rules for Convex by using rigorous evals. You can help by [contributing to our evals repo](https://github.com/get-convex/convex-evals).
+See [Convex AI files](/ai/overview.md#convex-ai-files) for more on managing these files.
+
+We're constantly working on improving the quality of these rules for Convex by using rigorous evals. You can help by [contributing to our evals repo](https://github.com/convex/convex-evals).
 
 ### Setup the Convex MCP Server[​](#setup-the-convex-mcp-server "Direct link to Setup the Convex MCP Server")
 
@@ -78,11 +90,11 @@ Now start asking it questions like:
 
 ## Tips and tricks[​](#tips-and-tricks "Direct link to Tips and tricks")
 
-### Install and run Convex yourself[​](#install-and-run-convex-yourself "Direct link to Install and run Convex yourself")
+### Run Convex during development[​](#run-convex-during-development "Direct link to Run Convex during development")
 
-Keeping Convex running is crucial because [it automatically generates](https://docs.convex.dev/cli#run-the-convex-dev-server) the client-side types. Without this, the agent can get stuck in a linting loop since it can't access the types for the queries and mutations it created.
+Run Convex (`npx convex dev`) in a terminal while you build so your functions deploy and your app updates live.
 
-We recommended that you install (`npm install convex`) and run convex (`npx convex dev`) yourself in a terminal window.
+With the plugin installed, its development hooks keep your [generated types](https://docs.convex.dev/cli#run-the-convex-dev-server) in sync as the agent works, so it won't get stuck in the linting loop that stale types can otherwise cause. Without the plugin, keeping `npx convex dev` running is what keeps those types fresh.
 
 ### Keep your requests small[​](#keep-your-requests-small "Direct link to Keep your requests small")
 

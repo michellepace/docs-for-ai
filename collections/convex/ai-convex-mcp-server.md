@@ -1,5 +1,7 @@
 # Convex MCP Server
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 The Convex [Model Context Protocol](https://docs.cursor.com/context/model-context-protocol) (MCP) server provides several tools that allow AI agents to interact with your Convex deployment.
 
 ## Setup[​](#setup "Direct link to Setup")
@@ -109,7 +111,7 @@ Available tools that can be disabled: `data`, `envGet`, `envList`, `envRemove`, 
 
 ### Environment Variable Tools[​](#environment-variable-tools "Direct link to Environment Variable Tools")
 
-* **`envList`**: Lists all environment variables for a deployment
+* **`envList`**: Lists the names of all environment variables for a deployment. Pass `includeValues: true` to also get their values
 * **`envGet`**: Retrieves the value of a specific environment variable
 * **`envSet`**: Sets a new environment variable or updates an existing one
 * **`envRemove`**: Removes an environment variable from the deployment

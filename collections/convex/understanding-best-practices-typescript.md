@@ -1,10 +1,12 @@
 # TypeScript
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 Convex provides end-to-end type support when Convex functions are written in [TypeScript](https://www.typescriptlang.org/).
 
 You can gradually add TypeScript to a Convex project: the following steps provide progressively better type support. For the best support you'll want to complete them all.
 
-**Example:** [TypeScript and Schema](https://github.com/get-convex/convex-demos/tree/main/typescript)
+**Example:** [TypeScript and Schema](https://github.com/convex/convex-demos/tree/main/typescript)
 
 ## Writing Convex functions in TypeScript[​](#writing-convex-functions-in-typescript "Direct link to Writing Convex functions in TypeScript")
 
@@ -315,6 +317,8 @@ See [Serializing IDs](/database/document-ids.md#serializing-ids).
 ## Required TypeScript version[​](#required-typescript-version "Direct link to Required TypeScript version")
 
 Convex requires TypeScript version [5.0.3](https://www.npmjs.com/package/typescript/v/5.0.3) or newer.
+
+Both TypeScript 6 and TypeScript 7 are supported, and Convex typechecks with the `tsc` binary installed in your project without any extra configuration. TypeScript 7.0 does not include a JavaScript API, so if other tools in your project need it, follow TypeScript's [side-by-side installation](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0) instructions. Convex picks up TypeScript 7 in that setup too.
 
 Related posts from
 

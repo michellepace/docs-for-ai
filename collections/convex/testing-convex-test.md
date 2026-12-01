@@ -1,5 +1,7 @@
 # convex-test
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 The [`convex-test`](https://www.npmjs.com/package/convex-test) library provides a mock implementation of the Convex backend in JavaScript. It enables fast automated testing of the logic in your [functions](/functions/overview.md).
 
 ## Example[​](#example "Direct link to Example")
@@ -84,7 +86,7 @@ describe("posts.list", () => {
 const modules = import.meta.glob("./**/*.ts");
 ```
 
-You can see more examples in the [test suite](https://github.com/get-convex/convex-test/tree/main/convex) of the convex-test library.
+You can see more examples in the [test suite](https://github.com/convex/convex-test/tree/main/convex) of the convex-test library.
 
 ## Get started[​](#get-started "Direct link to Get started")
 
@@ -122,7 +124,7 @@ You can see more examples in the [test suite](https://github.com/get-convex/conv
 
    If your Convex functions are in a directory other than `convex`
 
-   If your project has a [different name or location configured](/production/project-configuration.md#changing-the-convex-folder-name-or-location) for the `convex/` folder in `convex.json`, you need to call [`import.meta.glob`](https://vitejs.dev/guide/features#glob-import) and pass the result as the second argument to `convexTest`.
+   If your project has a [different name or location configured](/config/convex.json.md#changing-the-convex-folder-name-or-location) for the `convex/` folder in `convex.json`, you need to call [`import.meta.glob`](https://vitejs.dev/guide/features#glob-import) and pass the result as the second argument to `convexTest`.
 
    The argument to `import.meta.glob` must be a glob pattern matching all the files containing your Convex functions. The paths are relative to the test file in which `import.meta.glob` is called. It's best to do this in one place in your custom functions folder:
 
@@ -648,7 +650,7 @@ test("mutation scheduling action scheduling action", async () => {
 const modules = import.meta.glob("./**/*.ts");
 ```
 
-Check out more examples in [this file](https://github.com/get-convex/convex-test/blob/main/convex/scheduler.test.ts).
+Check out more examples in [this file](https://github.com/convex/convex-test/blob/main/convex/scheduler.test.ts).
 
 ### Authentication[​](#authentication "Direct link to Authentication")
 
@@ -697,6 +699,140 @@ test("authenticated functions", async () => {
 
 const modules = import.meta.glob("./**/*.ts");
 ```
+
+### Request metadata[​](#request-metadata "Direct link to Request metadata")
+
+Mutations, actions, and HTTP actions can read details about the request that triggered them with `ctx.meta.getRequestMetadata()`. To test functions that depend on the client's IP address or user agent, create a version of the `t` accessor with `t.withRequestMetadata` (version `0.0.59` and later):
+
+convex/requestMetadata.test.ts
+
+```
+import { convexTest } from "convex-test";
+
+import { expect, test } from "vitest";
+
+import { api } from "./_generated/api";
+
+import schema from "./schema";
+
+
+
+test("request metadata", async () => {
+
+  const t = convexTest(schema, modules);
+
+
+
+  const fromBrowser = t.withRequestMetadata({
+
+    ip: "203.0.113.7",
+
+    userAgent: "Mozilla/5.0",
+
+  });
+
+  const clientInfo = await fromBrowser.mutation(api.requestMetadata.clientInfo);
+
+  expect(clientInfo).toEqual({ ip: "203.0.113.7", userAgent: "Mozilla/5.0" });
+
+});
+
+
+
+const modules = import.meta.glob("./**/*.ts");
+```
+
+### Define a test application[​](#define-a-test-application "Direct link to Define a test application")
+
+Use `defineTestApp` to define a small application in your tests, such as a host app for a component or library. It provides schema-bound function builders and typed function references without needing to export test functions from files.
+
+convex/defineTestApp.test.ts
+
+```
+import { defineSchema, defineTable } from "convex/server";
+
+import { v } from "convex/values";
+
+import { defineTestApp } from "convex-test";
+
+import { expect, test } from "vitest";
+
+import { Workpool } from "@convex-dev/workpool";
+
+import workpoolTest from "@convex-dev/workpool/test";
+
+
+
+const app = defineTestApp({
+
+  schema: defineSchema({
+
+    events: defineTable({ key: v.string() }),
+
+  }),
+
+  components: {
+
+    myWorkpool: workpoolTest,
+
+  },
+
+});
+
+
+
+const { api, createTest } = app.defineModules({
+
+  events: {
+
+    add: app.mutation({
+
+      args: { key: v.string() },
+
+      returns: v.id("events"),
+
+      handler: async (ctx, args) => await ctx.db.insert("events", args),
+
+    }),
+
+  },
+
+});
+
+
+
+test("adds an event", async () => {
+
+  const t = createTest();
+
+  const id = await t.mutation(api.events.add, { key: "example" });
+
+  const event = await t.query(async (ctx) => await ctx.db.get("events", id));
+
+  expect(event?.key).toBe("example");
+
+});
+
+
+
+export const testWorkpool = new Workpool(app.components.myWorkpool, {});
+```
+
+The app provides builders for `query`, `mutation`, `action`, and their `internal*` variants with the same syntax as `convex/_generated/server`. Register functions with `app.defineModules`, which takes an object mapping module paths (such as `"test/callbacks"`) to objects of function exports. It returns public references in `api` and internal references in `internal`.
+
+We recommend explicitly annotating return types for handlers that reference this API to break TypeScript inference cycles.
+
+Call `createTest()` inside each test for fresh database, scheduler, and component registration state. You can also pass options such as `createTest({ transactionLimits: true })`.
+
+`defineTestApp` also returns a typed `components` object. Pass component testing helpers in its `components` option; each helper's `register` function runs on every `createTest()` call. The object keys specify component instance names, such as `myWorkpool` above.
+
+To infer the type of `app.components.myWorkpool`, the helper's `register` function must return the component's `ComponentApi`. Some existing helpers return `void` instead. For those helpers, supply the API type by configuring the component as `myWorkpool: { register: workpoolTest.register as ComponentRegistration<ComponentApi> }`.
+
+Import `ComponentRegistration` from `convex-test` and `ComponentApi` from the component package's `/_generated/component.js` entrypoint.
+
+Additional components can be registered with `t.registerComponent`.
+
+Note: `defineTestApp` does not load `convex.config.ts`. See the [component client testing example](/components/authoring.md#testing-the-api-and-client-code).
 
 ## Vitest tips[​](#vitest-tips "Direct link to Vitest tips")
 
@@ -787,6 +923,91 @@ test("ai", async () => {
 
 const modules = import.meta.glob("./**/*.ts");
 ```
+
+### Overriding globals inside functions[​](#overriding-globals-inside-functions "Direct link to Overriding globals inside functions")
+
+Some libraries override runtime globals such as `fetch`, `Math`, `Date`, `console`, `process`, or `crypto` while a Convex function runs. `convex-test` scopes those overrides to a single function invocation, so they don't leak into other functions or into your test.
+
+Override a global by assigning a replacement object to it:
+
+convex/globals.test.ts
+
+```
+test("overriding Math within a handler", async () => {
+
+  const t = convexTest(schema, modules);
+
+  const originalMath = globalThis.Math;
+
+
+
+  const result = await t.run(async () => {
+
+    const replacement: Math = Object.create(globalThis.Math);
+
+    replacement.random = () => 0.5;
+
+    globalThis.Math = replacement;
+
+
+
+    return Math.random();
+
+  });
+
+
+
+  expect(result).toBe(0.5);
+
+  expect(globalThis.Math).toBe(originalMath);
+
+});
+```
+
+The override is visible to the handler and everything it calls directly, including after `await`. Nested calls through `ctx.runQuery`, `ctx.runMutation`, or `ctx.runAction` start from the test's globals and do not inherit it.
+
+#### Assign to the global; don't mutate or redefine it[​](#assign-to-the-global-dont-mutate-or-redefine-it "Direct link to Assign to the global; don't mutate or redefine it")
+
+Isolation works by intercepting assignments to the global itself, so only assignment is scoped to the invocation:
+
+* ✅ `globalThis.Math = replacement`
+* ❌ `Math.random = () => 0.5` — mutates the object shared with the rest of the test. Build a replacement object instead, as shown above.
+* ❌ `Object.defineProperty(globalThis, "Math", { value: replacement })` — replaces the property rather than assigning through it. `vi.stubGlobal` does this, so avoid it while running queries/mutations/actions.
+* ❌ `delete globalThis.crypto` — removes the property. Assign `undefined` instead:
+
+convex/globals.test.ts
+
+```
+test("making crypto unavailable within a handler", async () => {
+
+  const t = convexTest(schema, modules);
+
+
+
+  const result = await t.run(async () => {
+
+    (globalThis as Record<string, unknown>).crypto = undefined;
+
+
+
+    return typeof crypto;
+
+  });
+
+
+
+  expect(result).toBe("undefined");
+
+  expect(globalThis.crypto).toBeDefined();
+
+});
+```
+
+The property still exists, so `typeof crypto === "undefined"` checks pass, but this doesn't simulate deleting the property.
+
+The ❌ forms change the global for the whole test process, and they also disable the restrictions `convex-test` applies inside queries and mutations, even when used in test setup.
+
+Isolation covers the supported globals that exist and are configurable in your test environment; it doesn't cover custom globals. Overrides made outside a handler are shared test setup — restore them yourself, for example in a `finally` block.
 
 ### Measuring test coverage[​](#measuring-test-coverage "Direct link to Measuring test coverage")
 

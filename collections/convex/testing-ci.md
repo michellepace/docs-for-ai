@@ -1,5 +1,7 @@
 # Continuous Integration
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 Continuous integration allows your team to move fast by combining changes from all team members and automatically testing them on a remote machine.
 
 ## Testing in GitHub Actions[​](#testing-in-github-actions "Direct link to Testing in GitHub Actions")

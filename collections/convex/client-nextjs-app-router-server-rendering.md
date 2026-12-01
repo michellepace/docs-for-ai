@@ -1,10 +1,12 @@
 # Next.js Server Rendering
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 Next.js automatically renders both Client and Server Components on the server during the initial page load.
 
 By default Client Components will not wait for Convex data to be loaded, and your UI will render in a "loading" state. Read on to learn how to preload data during server rendering and how to interact with the Convex deployment from Next.js server-side.
 
-**Example:** [Next.js App Router](https://github.com/get-convex/convex-demos/tree/main/nextjs-app-router)
+**Example:** [Next.js App Router](https://github.com/convex/convex-demos/tree/main/nextjs-app-router)
 
 This pages covers the App Router variant of Next.js.
 

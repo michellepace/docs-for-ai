@@ -1,5 +1,7 @@
 # Next.js Quickstart
 
+> For AI agents: see [llms.txt](/llms.txt) for the complete documentation index. Markdown versions are available by adding .md to a page URL or requesting Accept: text/markdown.
+
 Convex + Next.js
 
 Convex is an all-in-one backend and database that integrates quickly and easily with Next.js.
@@ -25,7 +27,7 @@ Alternatively see the [Pages Router](/client/nextjs/pages-router/quickstart.md) 
    Choose the default option for every prompt (hit Enter).
 
    ```
-   npx create-next-app@latest my-app --js
+   npx create-next-app@latest my-app --ts
    ```
 
 2. Install the Convex client and server library
@@ -40,9 +42,11 @@ Alternatively see the [Pages Router](/client/nextjs/pages-router/quickstart.md) 
 
 3. Set up a Convex dev deployment
 
-   Next, run `npx convex dev`. This will prompt you to log in with GitHub, create a project, and save your production and deployment URLs.
+   Next, run `npx convex dev` and choose **Start without an account** to run Convex [locally](/cli/local-deployments.md), or log in to create a deployment in the cloud.
 
-   It will also create a `convex/` folder for you to write your backend API functions in. The `dev` command will then continue running to sync your functions with your dev deployment in the cloud.
+   Coding agents get a local deployment automatically ([Agent Mode](/cli/agent-mode.md)). You can link it to an account later with<!-- --> <!-- -->`npx convex login`.
+
+   `npx convex dev` creates a<!-- --> <!-- -->`convex/` folder for your backend functions and keeps running to sync them.
 
    ```
    npx convex dev

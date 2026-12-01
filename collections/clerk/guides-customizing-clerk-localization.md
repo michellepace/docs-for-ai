@@ -1,6 +1,6 @@
-# Localization prop (experimental)
+# Localization prop (Experimental)
 
-> This feature is currently experimental and may not behave as expected. If you encounter any issues, [contact support](https://clerk.com/contact/support){{ target: '_blank' }} with as much detail as possible.
+> **Experimental:** This feature is experimental and may change or be removed without notice. If you run into any issues, please reach out to our [support team](https://clerk.com/contact/support).
 
 Clerk offers the ability to override the strings for all of the elements in each of the Clerk components. This allows you to provide localization for your users or change the wording to suit your brand.
 
@@ -89,6 +89,39 @@ import { frFR } from '@clerk/localizations'
 </ClerkProvider>
 ```
 
+### Bundle size
+
+Each localization lives in its own module and the `@clerk/localizations` package is tree-shakeable, so bundlers with tree-shaking enabled — the default for modern production builds — include only the localizations you import, not every supported language.
+
+> Development builds typically skip tree-shaking, so a bundle analyzer or your browser's network tab may show every language while running your app locally.
+
+To guarantee that only a single language is included, regardless of bundler configuration, import the localization directly from its subpath. The subpath is the language tag, as shown in the [Languages](#languages) table.
+
+```ts
+// Imports only the fr-FR localization
+import { frFR } from '@clerk/localizations/fr-FR'
+```
+
+> In Next.js apps, importing a localization in a Server Component, such as the root layout where `<ClerkProvider>` is typically rendered, keeps the localization strings out of your client-side JavaScript bundles entirely. The strings are sent as part of the server-rendered payload instead.
+
+### Lazy-load localizations
+
+If your app offers multiple languages and selects one at runtime, statically importing every language includes all of them in your bundle, even though each user only needs one. Instead, use a [dynamic import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) with the localization's subpath so that only the selected language is loaded. In client-side code, bundlers split each language into its own chunk and the browser downloads only the selected one. In a Server Component, the import runs on the server instead, and only the selected localization is sent to the browser as part of the server-rendered payload.
+
+The following example lazy-loads the localization for the user's active locale. Call `loadLocalization()` from an async context, such as a Server Component or your app's setup code, and pass the result to the `localization` prop.
+
+```ts
+const localizations = {
+  'en-US': () => import('@clerk/localizations/en-US').then((mod) => mod.enUS),
+  'fr-FR': () => import('@clerk/localizations/fr-FR').then((mod) => mod.frFR),
+  'de-DE': () => import('@clerk/localizations/de-DE').then((mod) => mod.deDE),
+}
+
+async function loadLocalization(locale: keyof typeof localizations) {
+  return localizations[locale]()
+}
+```
+
 ## Adding or updating a localization
 
 Clerk's localizations are customer-sourced and we encourage customers to add or update localizations. To do so, follow these steps:
@@ -122,6 +155,8 @@ const localization = {
   {/* ... */}
 </ClerkProvider>
 ```
+
+### Pass multiple keys
 
 You can also customize multiple entries by passing multiple keys. The following example updates the "to continue to" subtitles on the `<SignUp />` component to say "to access" instead.
 
@@ -160,6 +195,22 @@ const localization = {
   {/* ... */}
 </ClerkProvider>
 ```
+
+### Pipe syntax and modifiers
+
+Clerk localization strings support a small template language. Some values will use `{{ variable | modifier(...args) }}` to pass a runtime value through one or more named formatters. Here's what each part means:
+
+- `variable` — the runtime value (for example, a `Date` passed as `date`).
+- `|` — the pipe operator; it passes the value to the modifier on its right.
+- `modifier(...)` — a named formatter with optional arguments (for example, the `timeString` formatter with the `'en-US'` locale as an argument).
+
+For example: `"Yesterday at {{ date | timeString('en-US') }}"` would take the `date` and apply the `timeString` formatter with the `'en-US'` locale to get the time string in English, like `'12:00 PM'`.
+
+#### Chaining pipes
+
+You can chain pipes so each step receives the result of the previous one.
+
+For example: `{{ date | weekday('en-US','long') | titleize }}` would take the `date` and apply the `weekday` formatter with the `'en-US'` locale and `'long'` style ('Monday' instead of 'Mon') to get a long English weekday name. Then, `titleize` would ensure the long English weekday name is properly capitalized. This is useful because some locales return lowercase weekday names while others capitalize them, so the final output would consistently be something like `'Monday'` rather than `'Mon'` or `'monday'`.
 
 ---
 

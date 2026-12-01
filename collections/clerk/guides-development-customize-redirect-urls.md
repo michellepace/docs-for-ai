@@ -46,7 +46,7 @@ For Vite-based frameworks, you must prefix environment variables that you want t
 
 This section describes the properties available for customizing your redirect URLs on Clerk components. In general, **it's recommended to use [environment variables](#environment-variables) instead.**
 
-> The `afterSignIn`, `afterSignUp`, and `redirectUrl` props are deprecated. If you're still using them, the props described in this section will override them.
+> **Deprecated:** The `afterSignIn`, `afterSignUp`, and `redirectUrl` props are deprecated. If you're still using them, the props described in this section will override them.
 
 ### Fallback redirect URL props
 

@@ -34,10 +34,10 @@ To add a custom page to the `<UserProfile />` component, you will need to use on
 
 | Name      | Type               | Description                                                                                                                                                                                                            |
 | --------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children  | React.ReactElement | The content to be rendered inside the custom page.                                                                                                                                                                     |
 | label     | string             | The name that will be displayed in the navigation sidenav for the custom page.                                                                                                                                         |
 | labelIcon | React.ReactElement | An icon displayed next to the label in the navigation sidenav.                                                                                                                                                         |
 | url       | string             | The path segment that will be used to navigate to the custom page. For example, if the <UserProfile /> component is rendered at /user, then the custom page will be accessed at /user/{url} when using path routing. |
-| children  | React.ReactElement | The content to be rendered inside the custom page.                                                                                                                                                                     |
 
 ### Example
 

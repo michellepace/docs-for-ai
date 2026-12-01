@@ -1,254 +1,254 @@
 <docs_index>
   <source>
     <title>Core concepts</title>
-    <description>PLACEHOLDER</description>
+    <description>Choose between the hosted Account Portal, embedded prebuilt components or custom API flows, and how far each can be customized.</description>
     <source_url>https://clerk.com/docs/getting-started/core-concepts</source_url>
     <local_file>getting-started-core-concepts.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Sign-up and sign-in options</title>
-    <description>PLACEHOLDER</description>
+    <description>Configure how users sign up, sign in and use MFA, with gotchas like US/Canada-only SMS and passkey domain limits.</description>
     <source_url>https://clerk.com/docs/guides/configure/auth-strategies/sign-up-sign-in-options</source_url>
     <local_file>guides-configure-auth-strategies-sign-up-sign-in-options.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>shadcn/ui</title>
-    <description>PLACEHOLDER</description>
-    <source_url>https://clerk.com/docs/guides/customizing-clerk/elements/examples/shadcn-ui</source_url>
-    <local_file>guides-customizing-clerk-elements-examples-shadcn-ui.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <title>Hooks Reference</title>
+    <description>Link-only hub to each client hook's reference page, covering auth state, sign-in and sign-up flows, sessions, organizations, reverification and billing.</description>
+    <source_url>https://clerk.com/docs/nextjs/reference/hooks/overview</source_url>
+    <local_file>nextjs-reference-hooks-overview.md</local_file>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Localization prop (experimental)</title>
-    <description>PLACEHOLDER</description>
+    <title>Localization prop (Experimental)</title>
+    <description>Translate or reword component text and error messages without bloating the bundle; the hosted Account Portal stays English.</description>
     <source_url>https://clerk.com/docs/guides/customizing-clerk/localization</source_url>
     <local_file>guides-customizing-clerk-localization.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Clerk environment variables</title>
-    <description>PLACEHOLDER</description>
+    <description>Lookup tables of every Clerk environment variable and its `VITE_` counterpart; pure React apps need component props instead.</description>
     <source_url>https://clerk.com/docs/guides/development/clerk-environment-variables</source_url>
     <local_file>guides-development-clerk-environment-variables.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Customize your redirect URLs</title>
-    <description>PLACEHOLDER</description>
+    <description>Override the default return to the previous page after sign-in or sign-up, and when force versus fallback redirects apply.</description>
     <source_url>https://clerk.com/docs/guides/development/customize-redirect-urls</source_url>
     <local_file>guides-development-customize-redirect-urls.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Install Clerk with shadcn/ui CLI</title>
-    <description>PLACEHOLDER</description>
+    <description>Bootstrap a Next.js app's whole auth setup in one command, or add prebuilt pages and middleware from Clerk's registry individually.</description>
     <source_url>https://clerk.com/docs/guides/development/shadcn-cli</source_url>
     <local_file>guides-development-shadcn-cli.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Testing</title>
-    <description>PLACEHOLDER</description>
+    <description>Fix "Bot traffic detected" errors in E2E runs with Testing Tokens, and get a 60-second session token for authenticated API tests.</description>
     <source_url>https://clerk.com/docs/guides/development/testing/overview</source_url>
     <local_file>guides-development-testing-overview.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Testing with Playwright</title>
-    <description>PLACEHOLDER</description>
+    <description>Wire `@clerk/testing` into Playwright to bypass bot detection, and fix missing sign-up fields or "Frontend API URL is required" errors.</description>
     <source_url>https://clerk.com/docs/guides/development/testing/playwright/overview</source_url>
     <local_file>guides-development-testing-playwright-overview.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Test emails and phones</title>
-    <description>PLACEHOLDER</description>
+    <description>Verify `+clerk_test` emails and fictional 555 numbers with code `424242`, avoiding development instance send limits and bounce-triggered email pauses.</description>
     <source_url>https://clerk.com/docs/guides/development/testing/test-emails-and-phones</source_url>
     <local_file>guides-development-testing-test-emails-and-phones.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>How Clerk works</title>
-    <description>PLACEHOLDER</description>
+    <description>Why Clerk pairs a long-lived `__client` cookie with 60-second session tokens, how the handshake renews them for server rendering, and why dev instances differ.</description>
     <source_url>https://clerk.com/docs/guides/how-clerk-works/overview</source_url>
     <local_file>guides-how-clerk-works-overview.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Legal compliance</title>
-    <description>PLACEHOLDER</description>
+    <description>Require sign-ups to accept your terms or privacy policy, including OAuth and enterprise SSO sign-ups, where custom flows must collect consent themselves.</description>
     <source_url>https://clerk.com/docs/guides/secure/legal-compliance</source_url>
     <local_file>guides-secure-legal-compliance.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Session tokens</title>
-    <description>PLACEHOLDER</description>
+    <description>What each default JWT claim means, decoding the compact `o.fpm` permission bitmask, and keeping custom claims under the 4KB cookie limit.</description>
     <source_url>https://clerk.com/docs/guides/sessions/session-tokens</source_url>
     <local_file>guides-sessions-session-tokens.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Users</title>
-    <description>PLACEHOLDER</description>
+    <description>The `User` object's identifiers and public versus private metadata, then creating and deleting users from the Dashboard or backend; bulk deletion needs support.</description>
     <source_url>https://clerk.com/docs/guides/users/managing</source_url>
     <local_file>guides-users-managing.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Add Clerk to Next.js App Router</title>
-    <description>PLACEHOLDER</description>
+    <title>Add Clerk Authentication to Next.js</title>
+    <description>Agent playbook for setting up Clerk with `clerk init` without an account or copied keys, plus manual fallback and Next.js 16 `proxy.ts` and Suspense gotchas.</description>
     <source_url>https://clerk.com/docs/nextjs/getting-started/quickstart</source_url>
     <local_file>nextjs-getting-started-quickstart.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Add custom pages and links to the &lt;OrganizationProfile /&gt; component</title>
-    <description>PLACEHOLDER</description>
+    <description>Extend organization settings with your own sidenav pages and links, in the `&lt;OrganizationSwitcher /&gt;` modal or a dedicated page, and reorder the default `Members` and `General` routes.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/organization-profile</source_url>
     <local_file>nextjs-guides-customizing-clerk-adding-items-organization-profile.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Add custom items and links to the &lt;UserButton /&gt; component</title>
-    <description>PLACEHOLDER</description>
+    <description>Add actions and links to the avatar dropdown menu, reorder the default `Manage account` and `Sign out` items, and show items only to permitted users via `has()`.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/user-button</source_url>
     <local_file>nextjs-guides-customizing-clerk-adding-items-user-button.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Add custom pages and links to the &lt;UserProfile /&gt; component</title>
-    <description>PLACEHOLDER</description>
+    <description>Extend account settings with your own sidenav pages and links, in the `&lt;UserButton /&gt;` modal or a dedicated page, and reorder the default `Account` and `Security` routes.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/user-profile</source_url>
     <local_file>nextjs-guides-customizing-clerk-adding-items-user-profile.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>captcha prop</title>
-    <description>PLACEHOLDER</description>
+    <description>Set the Cloudflare Turnstile bot-protection widget's theme, size and language, and why some Clerk-supported locales won't translate it.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/customizing-clerk/appearance-prop/captcha</source_url>
     <local_file>nextjs-guides-customizing-clerk-appearance-prop-captcha.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Options prop</title>
-    <description>PLACEHOLDER</description>
+    <description>Adjust prebuilt components' layout and behaviour, like flattening cards or moving social buttons, and link them to your help, terms and privacy pages.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/customizing-clerk/appearance-prop/options</source_url>
     <local_file>nextjs-guides-customizing-clerk-appearance-prop-options.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Appearance prop</title>
-    <description>PLACEHOLDER</description>
+    <description>Style components globally or individually, and why a component opened by another (e.g. `&lt;UserButton /&gt;`'s profile) needs its own nested `appearance`.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/customizing-clerk/appearance-prop/overview</source_url>
     <local_file>nextjs-guides-customizing-clerk-appearance-prop-overview.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Themes</title>
-    <description>PLACEHOLDER</description>
+    <description>Apply and stack prebuilt `@clerk/ui` themes at any scope, plus the `color-scheme` dark-mode and shadcn Tailwind setup gotchas.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/customizing-clerk/appearance-prop/themes</source_url>
     <local_file>nextjs-guides-customizing-clerk-appearance-prop-themes.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Variables prop</title>
-    <description>PLACEHOLDER</description>
+    <description>Override theme colors, typography and spacing via `appearance` or `--clerk-*` CSS variables; prefer direct color values for older-browser support.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/customizing-clerk/appearance-prop/variables</source_url>
     <local_file>nextjs-guides-customizing-clerk-appearance-prop-variables.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Build your own sign-in-or-up page for your Next.js app with Clerk</title>
-    <description>PLACEHOLDER</description>
+    <description>Host `&lt;SignIn /&gt;` on a catch-all route as one combined sign-in/sign-up flow; without `&lt;Suspense&gt;`, Cache Components break `next build`.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/development/custom-sign-in-or-up-page</source_url>
     <local_file>nextjs-guides-development-custom-sign-in-or-up-page.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Build your own sign-up page for your Next.js app with Clerk</title>
-    <description>PLACEHOLDER</description>
+    <description>Give sign-up its own catch-all route with `&lt;SignUp /&gt;` and redirect env vars; without `&lt;Suspense&gt;`, Cache Components break `next build`.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/development/custom-sign-up-page</source_url>
     <local_file>nextjs-guides-development-custom-sign-up-page.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Protect content and read user data</title>
-    <description>PLACEHOLDER</description>
+    <title>Read user data</title>
+    <description>Get the signed-in user's data on server and client in both routers; `currentUser()` counts toward rate limits and leaks `privateMetadata` if passed whole.</description>
     <source_url>https://clerk.com/docs/nextjs/guides/users/reading</source_url>
     <local_file>nextjs-guides-users-reading.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>&lt;GoogleOneTap /&gt; component</title>
-    <description>PLACEHOLDER</description>
+    <description>One-click Google sign-in or sign-up; needs custom Google credentials, yields no Google API tokens, and its dev dismissal cooldown clears by deleting `g_state`.</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/authentication/google-one-tap</source_url>
     <local_file>nextjs-reference-components-authentication-google-one-tap.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>&lt;SignIn /&gt; component</title>
-    <description>PLACEHOLDER</description>
+    <description>Prebuilt sign-in UI driven by Dashboard settings, with props for redirects and sign-up transfer; must be wrapped in `&lt;Suspense&gt;` or Cache Components builds fail.</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/authentication/sign-in</source_url>
     <local_file>nextjs-reference-components-authentication-sign-in.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>&lt;SignUp /&gt; component</title>
-    <description>PLACEHOLDER</description>
+    <description>Prebuilt sign-up UI driven by Dashboard settings, with props for redirects and collecting `unsafeMetadata`; must be wrapped in `&lt;Suspense&gt;` or Cache Components builds fail.</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/authentication/sign-up</source_url>
     <local_file>nextjs-reference-components-authentication-sign-up.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>&lt;ClerkProvider&gt;</title>
-    <description>PLACEHOLDER</description>
+    <title>&lt;ClerkProvider&gt; component</title>
+    <description>Wrap the app so Clerk's hooks and components get auth context; large props reference to search, including `dynamic`, which forces dynamic rendering.</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/clerk-provider</source_url>
     <local_file>nextjs-reference-components-clerk-provider.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>&lt;Show&gt;</title>
-    <description>PLACEHOLDER</description>
+    <title>&lt;Show&gt; component</title>
+    <description>Gate content on sign-in state, Role, Permission, Feature or Plan; it only hides visually, needs `&lt;Suspense&gt;` under Cache Components, and replaces Core 2's `&lt;Protect&gt;`, `&lt;SignedIn&gt;` and `&lt;SignedOut&gt;`.</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/control/show</source_url>
     <local_file>nextjs-reference-components-control-show.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Component Reference</title>
-    <description>Link-only hub of prebuilt sign-in, user, organization, billing, control and unstyled button components; also removing the "Secured by Clerk" badge.</description>
+    <description>Link-only hub pointing to every prebuilt component's reference page, plus how to remove the "Secured by Clerk" badge (paid plan).</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/overview</source_url>
     <local_file>nextjs-reference-components-overview.md</local_file>
-    <curated_at>2026-09-28</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>&lt;UserButton /&gt; component</title>
-    <description>PLACEHOLDER</description>
+    <description>Avatar dropdown for account settings, sign-out and multi-session switching, mounted in a header; configure the `&lt;UserProfile /&gt;` it opens via `userProfileProps`.</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/user/user-button</source_url>
     <local_file>nextjs-reference-components-user-user-button.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>&lt;UserProfile /&gt; component</title>
-    <description>PLACEHOLDER</description>
+    <description>Mount the account management page on an optional catch-all route inside `&lt;Suspense&gt;` so `next build` passes, or compose your own from experimental `@clerk/ui` blocks.</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/user/user-profile</source_url>
     <local_file>nextjs-reference-components-user-user-profile.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Clerk Next.js SDK</title>
-    <description>PLACEHOLDER</description>
+    <description>Link-only map of the SDK's client hooks, App and Pages Router server helpers and backend client, for finding the right reference page.</description>
     <source_url>https://clerk.com/docs/reference/nextjs/overview</source_url>
     <local_file>reference-nextjs-overview.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>User</title>
-    <description>PLACEHOLDER</description>
+    <description>Stub page with a one-line summary of the `User` object and links to each SDK's reference; holds no properties or methods.</description>
     <source_url>https://clerk.com/docs/reference/objects/user</source_url>
     <local_file>reference-objects-user.md</local_file>
-    <curated_at>2026-05-26</curated_at>
+    <curated_at>2026-12-01</curated_at>
   </source>
 </docs_index>

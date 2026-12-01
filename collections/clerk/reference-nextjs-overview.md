@@ -4,7 +4,7 @@ The Clerk Next.js SDK gives you access to prebuilt components, React hooks, and 
 
 ## `clerkMiddleware()`
 
-The `clerkMiddleware()` helper integrates Clerk authentication into your Next.js application through middleware. It allows you to integrate authorization into both the client and server of your application. You can learn more [here](https://clerk.com/docs/reference/nextjs/clerk-middleware.md).
+The `clerkMiddleware()` helper integrates Clerk authentication into your Next.js application through middleware. It allows you to integrate authorization into both the client and server of your application. You can learn more about [the clerkMiddleware() helper](https://clerk.com/docs/nextjs/reference/clerk-middleware.md).
 
 ## Client-side helpers
 
@@ -13,6 +13,7 @@ Because the Next.js SDK is built on top of the Clerk React SDK, you can use the 
 - [useUser()](https://clerk.com/docs/reference/hooks/use-user.md)
 - [useClerk()](https://clerk.com/docs/reference/hooks/use-clerk.md)
 - [useAuth()](https://clerk.com/docs/reference/hooks/use-auth.md)
+- [useOAuthConsent()](https://clerk.com/docs/reference/hooks/use-oauth-consent.md)
 - [useSignIn()](https://clerk.com/docs/reference/hooks/use-sign-in.md)
 - [useSignUp()](https://clerk.com/docs/reference/hooks/use-sign-up.md)
 - [useWaitlist()](https://clerk.com/docs/reference/hooks/use-waitlist.md)
@@ -37,21 +38,21 @@ Because the Next.js SDK is built on top of the Clerk React SDK, you can use the 
 
 Clerk provides first-class support for the [Next.js App Router](https://nextjs.org/docs/app). The following references show how to integrate Clerk features into apps using the latest App Router and React Server Components features.
 
-- [auth()](https://clerk.com/docs/reference/nextjs/app-router/auth.md)
-- [currentUser()](https://clerk.com/docs/reference/nextjs/app-router/current-user.md)
-- [Route Handlers](https://clerk.com/docs/reference/nextjs/app-router/route-handlers.md)
-- [Server Actions](https://clerk.com/docs/reference/nextjs/app-router/server-actions.md)
+- [auth()](https://clerk.com/docs/nextjs/reference/app-router/auth.md)
+- [currentUser()](https://clerk.com/docs/nextjs/reference/app-router/current-user.md)
+- [Route Handlers](https://clerk.com/docs/nextjs/reference/app-router/route-handlers.md)
+- [Server Actions](https://clerk.com/docs/nextjs/reference/app-router/server-actions.md)
 
 ### Pages router
 
 Clerk continues to provide drop-in support for the Next.js Pages Router. In addition to the main Clerk integration, the following references are available for apps using Pages Router.
 
-- [getAuth()](https://clerk.com/docs/reference/nextjs/pages-router/get-auth.md)
-- [buildClerkProps()](https://clerk.com/docs/reference/nextjs/pages-router/build-clerk-props.md)
+- [getAuth()](https://clerk.com/docs/nextjs/reference/pages-router/get-auth.md)
+- [buildClerkProps()](https://clerk.com/docs/nextjs/reference/pages-router/build-clerk-props.md)
 
 ### `Auth` object
 
-Both `auth()` (App Router) and `getAuth()` (Pages Router) return an `Auth` object. This JavaScript object contains important information like the current user's session ID, user ID, and Organization ID. Learn more about the [`Auth` object](https://clerk.com/docs/reference/backend/types/auth-object.md){{ target: '_blank' }}.
+Both `auth()` (App Router) and `getAuth()` (Pages Router) return an `Auth` object. This JavaScript object contains important information like the current user's session ID, user ID, and Organization ID. Learn more about the [`Auth` object](https://clerk.com/docs/reference/backend/types/auth-object.md).
 
 ## Objects
 
@@ -63,7 +64,7 @@ See the [reference docs on types](https://clerk.com/docs/reference/types/overvie
 
 ### `clerkClient`
 
-[`clerkClient`](https://clerk.com/docs/reference/backend/overview.md) is a wrapper around the [Backend API](https://clerk.com/docs/reference/backend-api){{ target: '_blank' }} that makes it easier to interact with the API. For example, to retrieve a list of all users in your application, you can use the `users.getUserList()` method instead of manually making a fetch request to the `https://api.clerk.com/v1/users` endpoint.
+[`clerkClient`](https://clerk.com/docs/reference/backend/overview.md) is a wrapper around the [Backend API](https://clerk.com/docs/reference/backend-api) that makes it easier to interact with the API. For example, to retrieve a list of all users in your application, you can use the `users.getUserList()` method instead of manually making a fetch request to the `https://api.clerk.com/v1/users` endpoint.
 
 To access a resource, you must first instantiate a `clerkClient` instance. See the [reference documentation](https://clerk.com/docs/reference/backend/overview.md) for more information.
 

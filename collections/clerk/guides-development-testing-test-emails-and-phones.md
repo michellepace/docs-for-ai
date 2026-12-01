@@ -1,10 +1,10 @@
 # Test emails and phones
 
-Most of Clerk's sign-in and sign-up flows involve verifying ownership of an email address or phone number via a one-time password (OTP). To confirm that your integration works correctly, you can simulate verification flows without sending an email or SMS, by using reserved values in test mode.
-
-Verification messages are used during sign-up, sign-in, and when adding an email address or phone number to an existing account.
+Many of Clerk's sign-up, sign-in, and account update flows require verifying ownership of an email address or phone number, typically via a one-time password (OTP) or an email verification link. To confirm that your integration works correctly without sending real emails or SMS messages, you can simulate these verifications by using reserved test values in **test mode**.
 
 ## Limitations
+
+### Monthly limit
 
 If Clerk is used to deliver SMS messages and/or emails for your development instance, a maximum of 20 SMS messages and 100 emails can be delivered per calendar month.
 
@@ -14,26 +14,79 @@ The following cases do not count toward the limit:
 
 - SMS messages sent to US numbers
 - SMS messages or emails sent to test numbers/addresses
-- Self-delivered SMS messages or emails (i.e. not delivered by Clerk)
-- SMS messages or emails for apps with a paid subscription
+- Self-delivered SMS messages or emails (i.e., not delivered by Clerk)
+- SMS messages or emails for applications with a paid subscription
 
-If your development instance requires a higher allowance of monthly SMS messages or emails, contact support to request a limit increase.
+If your development instance requires a higher allowance of monthly SMS messages or emails, [contact support](https://clerk.com/contact/support) to request a limit increase.
+
+### Daily email recipient limit
+
+If Clerk delivers emails for your development instances, each [workspace](https://clerk.com/docs/guides/dashboard/overview.md#workspaces) can email a limited number of recipients per day across all of its development instances:
+
+- 50 recipients per day for a workspace created in the last 7 days
+- 100 recipients per day after that
+
+The limit resets at midnight UTC. Each address counts once per day. Subaddresses of the same inbox, such as `jane+1` and `jane+2`, count as separate recipients.
+
+The following cases do not count toward the limit:
+
+- Emails to test email addresses while test mode is enabled, because Clerk doesn't send them
+- Emails to reserved domains that can't receive email, such as `example.com`
+- Self-delivered emails (i.e., not delivered by Clerk)
+- Emails for apps with a paid subscription
+
+The limit doesn't apply to a workspace on a paid plan, or to a workspace with a production instance that has been live for at least 7 days.
+
+Once a workspace reaches its limit, requests that email a new recipient, such as a verification code or an invitation, fail with a `dev_daily_email_recipient_limit_exceeded` error. Clerk drops notifications it sends on its own, such as new device sign-in alerts, without returning an error. Until the limit resets, you can still email members of your workspace and anyone you've already emailed that day.
+
+For flows that verify with a code, use [test email addresses](#email-addresses). If your tests need to read more delivered emails, such as verification links or invitations, [contact support](https://clerk.com/contact/support).
+
+### Bounce and spam complaint limits
+
+Clerk pauses email from your app's development and staging instances when too many of their emails bounce or draw spam complaints. Development instances all send from the same Clerk email domain, so one app's bounces hurt delivery for everyone else.
+
+Your app is over the limit if either of the following is true for the last 24 hours:
+
+- At least 50 emails bounced or were dropped, and they make up at least half of the emails sent.
+- Recipients marked at least 3 emails as spam, and they make up at least 0.3% of the emails sent.
+
+For bounces, Clerk first emails a warning to your workspace's admins, then pauses email if the app is still over the limit 24 hours later. For spam complaints, Clerk pauses email right away.
+
+While email is paused, the Clerk Dashboard shows an **Email paused** banner. Requests that send email from development or staging instances still succeed but don't deliver anything. Production instances and SMS keep working.
+
+To find the cause, filter [Email logs](https://clerk.com/docs/guides/dashboard/logs/email-logs.md) by `bounced`, `dropped`, and `complained`. Once you've fixed it, reply to Clerk's email about the pause or [contact support](https://clerk.com/contact/support) to turn email back on.
+
+Automated tests that email made-up addresses are a common cause of bounces. Give test users [test email addresses](#email-addresses) instead. When your tests [create invitations with the Backend API](https://clerk.com/docs/reference/backend-api/tag/invitations/POST/invitations), set `notify` to `false`.
 
 ## Set up test mode
 
-Every development instance has **test mode** enabled by default. If you need to use **test mode** on a production instance, you can enable it in the Clerk Dashboard. However, this is highly discouraged.
+Every development instance has **Test mode** enabled by default. If you need to use **Test mode** on a production instance, you can enable it in the Clerk Dashboard. However, this is highly discouraged. To run end-to-end tests against a production instance without **Test mode**, see [Test against a production instance](https://clerk.com/docs/guides/development/testing/test-against-production.md).
 
-To enable or disable **test mode**, in the Clerk Dashboard, navigate to the [**Settings**](https://dashboard.clerk.com/~/settings) page.
+To enable or disable **Test mode**, in the Clerk Dashboard, navigate to the instance's [**Settings**](https://dashboard.clerk.com/~/instance-settings) page.
+
+**For AI agents:** Instead of toggling **Test mode** on the Instance Settings page in the Dashboard, run `npx clerk@latest api instance -X PATCH -d '{"test_mode": true}'` to enable it (`false` to disable), and verify it took effect with `npx clerk@latest api --fapi /environment` (check `auth_config.test_mode`). Install [Clerk's skills](https://clerk.com/docs/guides/ai/skills.md) with `npx skills add clerk/skills` for correct CLI and SDK usage.
 
 ### Email addresses
 
-Any email with the `+clerk_test` subaddress is a test email address. No emails will be sent, and they can be verified with the code `424242`.
+Any email with the `+clerk_test` subaddress is a test email address.
 
 For example:
 
 `jane+clerk_test@example.com`
 
 `doe+clerk_test@example.com`
+
+Clerk never sends email to a test email address while **Test mode** is enabled. This applies to every email Clerk sends, including verification codes, verification links, invitations, and security notifications.
+
+#### Testing email verification codes
+
+When testing email verification codes, use the code `424242` to complete verification.
+
+#### Testing email verification links
+
+Clerk doesn't send verification links to test email addresses, so a test can't follow one from an inbox. Turn on the [**Email verification code**](https://clerk.com/docs/guides/configure/auth-strategies/sign-up-sign-in-options.md#email) setting and use that flow to authenticate your tests.
+
+To test a flow that requires reading an email, such as a verification link or invitation, use an inbox you control and an address without `+clerk_test`. Those emails are delivered normally and count toward the [development instance limits](#limitations).
 
 ### Phone numbers
 
@@ -49,35 +102,26 @@ For example:
 
 `+19735550133`
 
-### Email links
-
-Testing email links in E2E suites is an uphill task. We recommend turning on the [**Email verification code**](https://clerk.com/docs/guides/configure/auth-strategies/sign-up-sign-in-options.md#email) setting, and using that flow to authenticate your tests. The flows are very similar.
-
 ## Code examples
 
 ### Testing sign in via email code
+
+The following example uses an email address to sign in, with an email verification code to verify the user. To find other flow examples, see the [custom flow guides](https://clerk.com/docs/guides/development/custom-flows/overview.md). This example uses the [email/phone OTP custom flow](https://clerk.com/docs/guides/development/custom-flows/authentication/email-sms-otp.md).
 
 ```tsx
 const testSignInWithEmailCode = async () => {
   const { signIn } = useSignIn()
 
-  const emailAddress = 'john+clerk_test@example.com'
-  const signInResp = await signIn.create({ identifier: emailAddress })
-  const { emailAddressId } = signInResp.supportedFirstFactors.find(
-    (ff) => ff.strategy === 'email_code' && ff.safeIdentifier === emailAddress,
-  )! as EmailCodeFactor
+  // Use a test email address to create the sign in attempt
+  await signIn.create({ identifier: 'john+clerk_test@example.com' })
 
-  await signIn.prepareFirstFactor({
-    strategy: 'email_code',
-    emailAddressId: emailAddressId,
-  })
+  // Calling `sendCode()` is still required even though no email will be sent
+  await signIn.emailCode.sendCode()
 
-  const attemptResponse = await signIn.attemptFirstFactor({
-    strategy: 'email_code',
-    code: '424242',
-  })
+  // Use the test code to verify the email address
+  await signIn.emailCode.verifyCode({ code: '424242' })
 
-  if (attemptResponse.status == 'complete') {
+  if (signIn.status === 'complete') {
     console.log('success')
   } else {
     console.log('error')
@@ -87,19 +131,26 @@ const testSignInWithEmailCode = async () => {
 
 ### Testing sign up with phone number
 
+The following example uses a phone number to sign up, with an SMS verification code to verify the user. To find other flow examples, see the [custom flow guides](https://clerk.com/docs/guides/development/custom-flows/overview.md). This example uses the [email/phone OTP custom flow](https://clerk.com/docs/guides/development/custom-flows/authentication/email-sms-otp.md).
+
 ```jsx
 const testSignUpWithPhoneNumber = async () => {
   const { signUp } = useSignUp()
 
+  // Use a test phone number to create the sign up attempt
   await signUp.create({
     phoneNumber: '+12015550100',
   })
-  await signUp.preparePhoneNumberVerification()
 
-  const res = await signUp.attemptPhoneNumberVerification({
+  // Calling `sendPhoneCode()` is still required even though no SMS will be sent
+  await signUp.verifications.sendPhoneCode()
+
+  // Use the test code to verify the phone number
+  await signUp.verifications.verifyPhoneCode({
     code: '424242',
   })
-  if (res.verifications.phoneNumber.status == 'verified') {
+
+  if (signUp.status === 'complete') {
     console.log('success')
   } else {
     console.log('error')

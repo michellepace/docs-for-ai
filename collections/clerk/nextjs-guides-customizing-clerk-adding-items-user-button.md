@@ -4,8 +4,8 @@ The [<UserButton />](https://clerk.com/docs/nextjs/reference/components/user/use
 
 There are two types of custom menu items available:
 
-- [<UserButton.Action>](https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/user-button.md#user-button-action) - A menu item that triggers an action when clicked.
-- [<UserButton.Link>](https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/user-button.md#user-button-link) - A menu item that navigates to a page when clicked.
+- [<UserButton.Action>](https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/user-button.md#userbutton-action) - A menu item that triggers an action when clicked.
+- [<UserButton.Link>](https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/user-button.md#userbutton-link) - A menu item that navigates to a page when clicked.
 
 You can also [reorder default items](https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/user-button.md#reorder-default-items) and [conditionally render menu items](https://clerk.com/docs/nextjs/guides/customizing-clerk/adding-items/user-button.md#conditionally-render-menu-items).
 
@@ -21,8 +21,8 @@ You can also [reorder default items](https://clerk.com/docs/nextjs/guides/custom
 | --------- | ------------------ | ------------------------------------------------------------------------------------- |
 | label     | string             | The name that will be displayed in the menu of the user button.                       |
 | labelIcon | React.ReactElement | An icon displayed next to the label in the menu.                                      |
-| open?     | string             | The path segment that will be used to open the user profile modal to a specific page. |
 | onClick?  | void               | A function to be called when the menu item is clicked.                                |
+| open?     | string             | The path segment that will be used to open the user profile modal to a specific page. |
 
 ### Examples
 
@@ -103,9 +103,9 @@ export default CustomUserButton
 
 | Name      | Type               | Description                                                        |
 | --------- | ------------------ | ------------------------------------------------------------------ |
+| href      | string             | The path segment that will be used to navigate to the custom page. |
 | label     | string             | The name that will be displayed in the menu of the user button.    |
 | labelIcon | React.ReactElement | An icon displayed next to the label in the menu.                   |
-| href      | string             | The path segment that will be used to navigate to the custom page. |
 
 ### Example
 

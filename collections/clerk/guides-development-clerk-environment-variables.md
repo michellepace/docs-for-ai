@@ -46,6 +46,10 @@ For Vite-based frameworks, you must prefix environment variables that you want t
 
 To access your Clerk app in your local project, you must specify your app's Publishable Keys for use in the frontend, and Secret Keys for use in the backend.
 
+> These keys connect your app to Clerk. If you instead want your app's users to create their own API keys to access your app's API, see the [API keys feature](https://clerk.com/docs/guides/development/machine-auth/api-keys.md).
+
+**For AI agents:** Instead of copying these keys from the Dashboard and writing the variables by hand, run `npx -y clerk@latest env pull` — it writes the Publishable and Secret Keys to your project's env file using the correct framework-specific variable names, merging into your existing env file — other variables are preserved and existing Clerk keys are updated. For production keys, follow [API keys and environment variables](https://clerk.com/docs/guides/development/deployment/production.md#api-keys-and-environment-variables) instead of running a plain `npx clerk@latest env pull --instance prod`, which writes them over your development keys. Install [Clerk's skills](https://clerk.com/docs/guides/ai/skills.md) with `npx skills add clerk/skills` for correct CLI and SDK usage.
+
 **General**
 
 | Variable                                | Description                                                                                                                                                                                                  |
@@ -76,7 +80,7 @@ The following environment variables enable you to configure API and SDK behavior
 |  `NEXT_PUBLIC_CLERK_JWT_KEY`          | Sets the JWT verification key that Clerk will use to provide networkless JWT session token verification. Refer to [Manual JWT verification](https://clerk.com/docs/guides/sessions/manual-jwt-verification.md).                                             |
 |  `NEXT_PUBLIC_CLERK_FAPI`             | Sets the URL to your Clerk apps' Frontend API.                                                                                                                                                                                                              |
 |  `NEXT_PUBLIC_CLERK_PROXY_URL`        | Sets the URL for your proxy.                                                                                                                                                                                                                                |
-| `CLERK_ENCRYPTION_KEY` (Next.js only) | Sets the encryption key to securely propagate `clerkMiddleware` dynamic keys during request time. A 128-bit, pseudorandom value should be used. See [Dynamic keys](https://clerk.com/docs/reference/nextjs/clerk-middleware.md#dynamic-keys) to learn more. |
+| `CLERK_ENCRYPTION_KEY` (Next.js only) | Sets the encryption key to securely propagate `clerkMiddleware` dynamic keys during request time. A 128-bit, pseudorandom value should be used. See [Dynamic keys](https://clerk.com/docs/nextjs/reference/clerk-middleware.md#dynamic-keys) to learn more. |
 
 **Vite**
 

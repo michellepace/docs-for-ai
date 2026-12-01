@@ -1,4 +1,4 @@
-# <Show>
+# <Show> component
 
 The [<Show />](https://clerk.com/docs/nextjs/reference/components/control/show.md) component protects content or even entire routes based on:
 
@@ -11,6 +11,8 @@ The [<Show />](https://clerk.com/docs/nextjs/reference/components/control/show.m
 
 `<Show />` can be used both client-side and server-side (in Server Components).
 
+In Server Components, `<Show />` must be rendered inside a [`<Suspense>`](https://react.dev/reference/react/Suspense) boundary when [Cache Components](https://clerk.com/docs/guides/development/rendering-modes.md?sdk=nextjs#read-auth-data-inside-suspense) is enabled, which is the default for new Next.js apps.
+
 > This component only **visually hides** its children. The contents of its children remain accessible via the browser's source code even if the user fails the authentication/authorization check. Do not use this component to hide sensitive information that should be completely inaccessible to unauthorized users. For truly sensitive data, perform authorization checks on the server before sending the data to the client.
 
 ## Usage
@@ -22,12 +24,15 @@ The [<Show />](https://clerk.com/docs/nextjs/reference/components/control/show.m
 filename: app/dashboard/page.tsx
 ```tsx
 import { Show } from '@clerk/nextjs'
+import { Suspense } from 'react'
 
 export default function Page() {
   return (
-    <Show fallback={<p>Users that are signed-out can see this.</p>} when="signed-in">
-      <p>Users that are signed-in can see this.</p>
-    </Show>
+    <Suspense>
+      <Show fallback={<p>Users that are signed-out can see this.</p>} when="signed-in">
+        <p>Users that are signed-in can see this.</p>
+      </Show>
+    </Suspense>
   )
 }
 ```
@@ -47,15 +52,18 @@ The following example demonstrates how to use the `<Show />` component to protec
 filename: app/protected/invoices/page.tsx
 ```jsx
 import { Show } from '@clerk/nextjs'
+import { Suspense } from 'react'
 
 export default function Page() {
   return (
-    <Show
-      when={{ permission: 'org:invoices:create' }}
-      fallback={<p>You do not have the Permissions to create an invoice.</p>}
-    >
-      <p>Users with Permission org:invoices:create can see this.</p>
-    </Show>
+    <Suspense>
+      <Show
+        when={{ permission: 'org:invoices:create' }}
+        fallback={<p>You do not have the Permissions to create an invoice.</p>}
+      >
+        <p>Users with Permission org:invoices:create can see this.</p>
+      </Show>
+    </Suspense>
   )
 }
 ```
@@ -69,15 +77,18 @@ The following example demonstrates how to use the `<Show />` component to protec
 filename: app/protected/billing/page.tsx
 ```jsx
 import { Show } from '@clerk/nextjs'
+import { Suspense } from 'react'
 
 export default function ProtectPage() {
   return (
-    <Show
-      when={{ role: 'org:billing' }}
-      fallback={<p>Only a member of the Billing department can access this content.</p>}
-    >
-      <p>Users with Role org:billing can see this.</p>
-    </Show>
+    <Suspense>
+      <Show
+        when={{ role: 'org:billing' }}
+        fallback={<p>Only a member of the Billing department can access this content.</p>}
+      >
+        <p>Users with Role org:billing can see this.</p>
+      </Show>
+    </Suspense>
   )
 }
 ```
@@ -89,15 +100,18 @@ The following example demonstrates how to use `<Show />` to protect content by c
 filename: app/protected/bronze/page.tsx
 ```tsx
 import { Show } from '@clerk/nextjs'
+import { Suspense } from 'react'
 
 export default function ProtectPage() {
   return (
-    <Show
-      when={{ plan: 'bronze' }}
-      fallback={<p>Sorry, only subscribers to the Bronze plan can access this content.</p>}
-    >
-      <p>Welcome, Bronze subscriber!</p>
-    </Show>
+    <Suspense>
+      <Show
+        when={{ plan: 'bronze' }}
+        fallback={<p>Sorry, only subscribers to the Bronze plan can access this content.</p>}
+      >
+        <p>Welcome, Bronze subscriber!</p>
+      </Show>
+    </Suspense>
   )
 }
 ```
@@ -109,17 +123,20 @@ The following example demonstrates how to use `<Show />` to protect content by c
 filename: app/protected/premium-access/page.tsx
 ```tsx
 import { Show } from '@clerk/nextjs'
+import { Suspense } from 'react'
 
 export default function Page() {
   return (
-    <Show
-      when={{ feature: 'premium_access' }}
-      fallback={
-        <p>Sorry, only subscribers with the Premium Access feature can access this content.</p>
-      }
-    >
-      <p>Congratulations! You have access to the Premium Access feature.</p>
-    </Show>
+    <Suspense>
+      <Show
+        when={{ feature: 'premium_access' }}
+        fallback={
+          <p>Sorry, only subscribers with the Premium Access feature can access this content.</p>
+        }
+      >
+        <p>Congratulations! You have access to the Premium Access feature.</p>
+      </Show>
+    </Suspense>
   )
 }
 ```
@@ -128,19 +145,21 @@ export default function Page() {
 
 The following example uses `<Show>`'s `when` prop with a callback function to conditionally render its children if the user has the correct Role.
 
-filename: app/dashboard/settings/page.tsx
+filename: src/app/dashboard/settings/page.tsx
 ```tsx
-import type { PropsWithChildren } from 'react'
 import { Show } from '@clerk/nextjs'
+import { Suspense } from 'react'
 
 export default function Page() {
   return (
-    <Show
-      when={(has) => has({ role: 'org:admin' }) || has({ role: 'org:billing_manager' })}
-      fallback={<p>Only an Admin or Billing Manager can access this content.</p>}
-    >
-      <p>The settings page.</p>
-    </Show>
+    <Suspense>
+      <Show
+        when={(has) => has({ role: 'org:admin' }) || has({ role: 'org:billing_manager' })}
+        fallback={<p>Only an Admin or Billing Manager can access this content.</p>}
+      >
+        <p>The settings page.</p>
+      </Show>
+    </Suspense>
   )
 }
 ```
@@ -152,6 +171,87 @@ export default function Page() {
 | fallback?                | JSX                                                                                                                                          | An element to be rendered when a user doesn't have the correct type of access control to access the protected content.                                                                                                                   |
 | treatPendingAsSignedOut? | boolean                                                                                                                                      | A boolean that indicates whether to treat pending sessions as signed out. Defaults to true.                                                                                                                                              |
 | when                     | 'signed-in' | 'signed-out' | { feature: string } | { permission: string } | { plan: string } | { role: string } | (has) => boolean | Determines when to render the children. Can be 'signed-in' or 'signed-out' for authentication checks, an object with a Feature, Permission, Plan, or Role for authorization checks, or a callback function for custom conditional logic. |
+
+## Upgrading from Core 2 to Core 3
+
+`<Show>` replaces the removed `<Protect>`, `<SignedIn>`, and `<SignedOut>` components. Here's how to migrate each:
+
+### Update your imports
+
+```tsx
+import { Protect, SignedIn, SignedOut } from '@clerk/nextjs'
+import { Show } from '@clerk/nextjs'
+```
+
+### Signed in / signed out
+
+```tsx
+<SignedIn>
+<Show when="signed-in">
+    <Dashboard />
+</SignedIn>
+</Show>
+
+<SignedOut>
+<Show when="signed-out">
+    <SignInPage />
+</SignedOut>
+</Show>
+```
+
+### Authorization checks (roles/permissions/features/plans)
+
+`<Protect>`'s `role`, `permission`, `feature`, and `plan` props become a single object passed to `<Show>`'s `when` prop. The `fallback` prop — or fallback slot in Astro, Vue, and Nuxt — carries over unchanged.
+
+```tsx
+<Protect role="admin">
+<Show when={{ role: 'admin' }}>
+    <AdminPanel />
+</Protect>
+</Show>
+
+<Protect permission="org:billing:manage">
+<Show when={{ permission: 'org:billing:manage' }}>
+    <BillingSettings />
+</Protect>
+</Show>
+
+<Protect feature="widgets">
+<Show when={{ feature: 'widgets' }}>
+    <WidgetsPanel />
+</Protect>
+</Show>
+
+<Protect plan="pro">
+<Show when={{ plan: 'pro' }}>
+    <ProFeatures />
+</Protect>
+</Show>
+```
+
+### Bare `<Protect>`
+
+A bare `<Protect>` with no props behaves like `<SignedIn>`, so migrate it to `<Show when="signed-in">`:
+
+```tsx
+<Protect>
+<Show when="signed-in">
+    <Dashboard />
+</Protect>
+</Show>
+```
+
+### `condition` callback
+
+If you were using `condition={(has) => ...}` on `<Protect>`, pass that callback to `when`:
+
+```tsx
+<Protect condition={(has) => has({ role: 'admin' }) && isAllowed}>
+<Show when={(has) => has({ role: 'admin' }) && isAllowed}>
+    <AdminPanel />
+</Protect>
+</Show>
+```
 
 ---
 

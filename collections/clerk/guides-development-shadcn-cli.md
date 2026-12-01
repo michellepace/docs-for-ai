@@ -1,6 +1,6 @@
 # Install Clerk with shadcn/ui CLI
 
-The [shadcn/ui CLI](https://ui.shadcn.com/docs/cli) is a tool that allows you to bootstrap your Next.js app with Clerk. Clerk's shadcn/ui registry enables developers to add pre-built components and configurations to their projects with a single command. You can either get started with the [complete quickstart package](#quickstart), or add [pages](#pages) and [components](#components) individually.
+The [shadcn/ui CLI](https://ui.shadcn.com/docs/cli) is a tool that allows you to bootstrap your Next.js app with Clerk. Clerk's shadcn/ui registry enables developers to add prebuilt components and configurations to their projects with a single command. You can either get started with the [complete quickstart package](#quickstart), or add [pages](#pages) and [components](#components) individually.
 
 ## Quickstart
 
@@ -85,7 +85,7 @@ export default function RootLayout({
 
 ### Middleware
 
-The [clerkMiddleware()](https://clerk.com/docs/reference/nextjs/clerk-middleware.md) helper integrates Clerk authentication into your Next.js application through Middleware.
+The [clerkMiddleware()](https://clerk.com/docs/nextjs/reference/clerk-middleware.md) helper integrates Clerk authentication into your Next.js application through Middleware.
 
 filename: terminal
 ```npm

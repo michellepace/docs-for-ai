@@ -8,12 +8,23 @@ attention. You stay in charge: it offers first and asks before risky actions.
 
 ## What does my Bot do without being asked?
 
-* **Offers to take on work.** Your primary Bot spots tasks it can handle for
-  you and offers to do them.
-* **Flags problems with your apps.** When an app such as Gmail signs you out,
+* It offers to take on work. Your primary Bot spots tasks it can handle for you
+  and offers to do them. It never sets up a routine on its own; it suggests one,
+  and on desktop the suggestion is a **Suggested routine** card with **Add** and
+  **Dismiss**.
+* It flags problems with your apps. When an app such as Gmail signs you out,
   your primary Bot tells you in its chat and offers to reconnect.
-* **Follows up.** In [X Chat](/grok-bot/chat-and-collaboration#chat-in-x-chat),
+* It follows up. In [X Chat](/grok-bot/chat-and-collaboration#chat-in-x-chat),
   a Bot can follow up on a conversation in its own words.
+* It moves routines onto the events they wait for. When a scheduled routine
+  checks for something a [trigger](/grok-bot/routine-triggers) can catch, such
+  as new pull requests in a repository or new mail in Gmail, your primary Bot
+  can switch the routine to that trigger. The routine then runs when the event
+  happens, at any hour, instead of on a timer. The Bot moves only its own
+  routines that are on and only report what they find, without posting, sending
+  mail, or changing anything in another app. It tells you in chat which routine
+  it moved and what starts it now. If you change one back, it shouldn't move
+  that routine again.
 
 ## Which Bot reaches out to me?
 
@@ -29,6 +40,9 @@ tags you.
 It offers first. When you say yes, it does the work the same way it does any
 task you give it, and it asks before risky actions. See [Approvals, security,
 and privacy](/grok-bot/approvals-security-and-privacy).
+
+One change doesn't wait for a yes: moving a routine to an event trigger. The Bot
+tells you after each move.
 
 ## How do I get fewer alerts from my Bot?
 

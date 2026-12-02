@@ -1,8 +1,8 @@
-# Grok Bot Documentation
+# grokbot Documentation
 
 Curated docs for targeted AI context.
 
 - Curation Index: [INDEX.xml](INDEX.xml)
-- Curation Source: https://docs.x.ai/grok-bot
+- Curation Source: https://docs.grok.com
 
-**What is Grok Bot?** xAI's AI agent that works like a teammate. Each Bot has its own memory and shares a persistent cloud computer (browser, files, terminal), so it can do real tasks across apps and websites while you're away. Connect Gmail, Slack, Drive or any MCP server, schedule routines, and let several Bots hand work to each other, checking with you before sensitive steps. Signs in with your Cursor account.
+**What is grokbot?** Grok Bot runs AI agents ("Bots") that act like teammates. Each Bot keeps its own memory; all your Bots share one persistent cloud computer (browser, terminal, files), so they work across apps and websites while you're away. Bots connect to apps or any MCP server, run scheduled routines, hand work to each other, and ask before risky actions. Separate from the Grok chat app; runs on Cursor's platform (accounts, billing, security).

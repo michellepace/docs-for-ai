@@ -6,9 +6,8 @@ Turn a successful task into a repeatable process. Grok Bot uses two building
 blocks:
 
 * A **skill** is a reusable set of instructions for how to do a task.
-* A **routine** tells one Bot when to run a workflow: on a schedule, or when
-  something happens, such as a Slack message, a GitHub, Linear, Sentry, or
-  PagerDuty event, an email, or a webhook call.
+* A **routine** tells one Bot when to run a workflow: on a schedule, or as soon
+  as something happens in an app you use.
 
 Start with a one-time task. Make it reliable, save the method as a skill, and
 only then automate it.
@@ -127,54 +126,23 @@ tomorrow at 8:00 AM. To try it right away, use **Test**.
 
 ## Trigger work from an event
 
-A routine can start when something happens instead of on a schedule: a Slack
-message, a GitHub, Linear, Sentry, or PagerDuty event, an email to your
-[Bot's own address](/grok-bot/computer-and-apps#give-your-bots-an-email-address),
-or a webhook call. Cursor account integrations start these routines; they're
-separate from the [Slack](https://x.ai/bot/plugin/674) or GitHub apps and may need their own connection. Ask
-the Bot for the trigger you want; the routine's **When to run** shows it in
-words, such as “When a Linear issue is created.” Only new activity counts:
-events from before the trigger existed don't start a run.
-
-Define a narrow matching rule and a clear response:
+A routine can start when something happens instead of waiting for a schedule.
+Ask the Bot that should own the routine, and name the event and the response:
 
 > When a message in `#customer-escalations` contains a support ticket link and
 > the phrase “needs repro,” open the ticket, reproduce the issue in staging,
 > and post a repro pack in this conversation. Never post back to Slack without
 > approval.
 
-Avoid broad listeners such as “every new message.” They create noise, consume
-usage, and increase the chance of acting on irrelevant input.
+The Bot picks the trigger and saves the routine. If a Slack or GitHub trigger
+needs an account you haven't connected, the Bot shows a card to connect it.
+Open the routine and check **When to run**, which shows the trigger in words.
 
-### Slack triggers
-
-A Slack trigger is part of a routine, not the [Slack](https://x.ai/bot/plugin/674) app. The app lets a Bot post
-and read as the [Slack](https://x.ai/bot/plugin/674) user you connected; a trigger starts the routine when
-something happens in Slack. Connect Slack on the Cursor account that owns the
-Bot before you rely on it.
-
-A routine can start when the Bot is mentioned, when a word or phrase is
-mentioned, when you react to a message, or on any message. It can watch one
-channel or all of Slack, and **When to run** shows the trigger in words, such
-as a phrase and a channel. Keep the channel and phrase narrow: a trigger on any
-message in a busy channel runs often and spends usage on messages that don't
-need the Bot.
-
-### Webhooks
-
-Ask the Bot to add a webhook trigger to the routine, then open the routine on
-desktop. The **Webhook** section shows three fields:
-
-* **POST to** is the URL.
-* **key** is the secret. Senders include it as `Authorization: Bearer <key>`.
-* **header** is that full header, ready to copy.
-
-Click a field to copy it. Send an HTTP POST to that URL with the header and,
-optionally, a JSON body; the Bot receives the body with the routine
-instruction. A `200` response means Grok Bot accepted the call and started a
-run, not that the Bot has finished; check the Bot's chat for the result. Any
-other response means a run didn't start, so confirm that the routine isn't
-paused and that the request uses the current key.
+Name one channel, repository, project, or sender, and say which events matter.
+For every trigger and what it can be narrowed by, see
+[Routine triggers](/grok-bot/routine-triggers). Your primary Bot may also move
+one of its scheduled routines to an event trigger on its own; see
+[When your Bot takes initiative](/grok-bot/initiative#what-does-my-bot-do-without-being-asked).
 
 ## Test before enabling
 
@@ -223,17 +191,14 @@ show **Who can use this routine?**: choose **Only me** to keep the routine to
 yourself, or **Everyone with access** to run it for everyone who can use the
 Bot.
 
-On the phone, open the Bot's profile and find **Routines**. Tap a routine to see
-**Active**, **Schedule**, **Next run**, **Instruction**, and **Run history**.
-Turn off **Active** to pause the routine, and swipe the routine's row to delete
-it. **Run history** shows each recent run as **Running**, **Succeeded**, or
-**Failed**, with the reason for a failed run; **No runs yet** means nothing has
-started the routine yet.
+On the phone, routines are on the Bot's profile; see
+[Grok Bot for Mobile](/grok-bot/mobile#manage-recurring-work). A routine's
+**Run history** there shows each recent run as **Running**, **Succeeded**, or
+**Failed**, with the reason for a failed run.
 
-A Bot can own up to 50 routines, and the app keeps the 20 most recent run
-records for each routine. Routine schedules must be at least five minutes
-apart. Deleting a routine stops its future runs and can't be undone. Deleting a
-Bot also removes routines owned by that Bot.
+Deleting a routine stops its future runs and can't be undone. Deleting a Bot
+also removes routines owned by that Bot. For how many routines a Bot can own
+and how often they run, see [Limits](/grok-bot/routine-triggers#limits).
 
 ### If a routine hasn't run
 
@@ -241,22 +206,10 @@ Bot also removes routines owned by that Bot.
 * **When to run** shows the schedule or trigger you expect, in the right time
   zone.
 * A new schedule waits for its next time. Use **Test** to run it now.
-* For Slack, the message is new, in the channel the trigger watches, and
-  matches its phrase.
-* For a webhook, the call returned `200` and used the current key.
-
-### Rate limits
-
-Routines have hourly limits: all of your routines together can run up to 300
-times an hour, and each routine up to 200 times an hour. A run past either limit
-fails with `Automation run rate limit exceeded`. If one routine keeps hitting
-its limit, ask the Bot to narrow its trigger or widen its schedule.
-
-Some runs can also fail with this error because of a limit all Grok Bot routines
-share, even when your own routines run less than that. This is a known issue
-that is being fixed. A run that fails with this error isn't retried
-automatically, so rerun the routine yourself: use **Test** to run it now, or for
-a webhook, send the call again.
+* For a trigger, the event is new and matches the trigger's filter, and the
+  setup in
+  [Before you add a trigger](/grok-bot/routine-triggers#before-you-add-a-trigger)
+  is done. Ask the Bot which events the filter lets through.
 
 ### Routines and usage
 
@@ -274,7 +227,7 @@ To control unattended usage, Grok Bot may ask whether to keep routines running
 after a long period away and pause them if there is no response. Review paused
 routines when you return.
 
-## Design routines for trust
+## Best practices
 
 * Automate preparation before execution.
 * Have the Bot draft, reconcile, or recommend first.
@@ -285,7 +238,12 @@ routines when you return.
 * Tell the Bot where to report partial completion.
 * Re-test after a website, app, or source format changes.
 
-For more on schedules, Slack triggers, and webhooks, see
-[Schedules and time zones](#schedules-and-time-zones) and [Trigger work from an event](#trigger-work-from-an-event). See [Settings and notifications](/grok-bot/settings-and-notifications) for time zone
-and usage controls, and [Approvals, security, and
-privacy](/grok-bot/approvals-security-and-privacy) for automation boundaries.
+## Related pages
+
+* [Routine triggers](/grok-bot/routine-triggers) — Every event that can start a routine, with filters and limits.
+
+* [When Your Bot Takes Initiative](/grok-bot/initiative) — What your primary Bot does without being asked, like moving routines onto triggers.
+
+* [Settings and notifications](/grok-bot/settings-and-notifications) — Time zone and usage controls for routines.
+
+* [Approvals, security, and privacy](/grok-bot/approvals-security-and-privacy) — Where a routine stops for your approval.

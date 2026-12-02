@@ -415,8 +415,9 @@ that should act only for certain senders.
   [routine](/grok-bot/skills-routines-and-automations#trigger-work-from-an-event)
   that watches for mail from anyone, from specific addresses, or from a whole
   domain such as `*@example.com`. By default, the routine only runs for mail
-  from senders that pass standard email authentication checks, and routines
-  can't filter by subject.
+  from senders that pass standard email authentication checks. To act only on
+  some mail, ask for a filter on the subject or other details; see
+  [Routine triggers](/grok-bot/routine-triggers#your-bots-email-address).
 * **Sending mail.** When you ask a Bot in chat to send an email, it goes out
   once [Auto Review](/grok-bot/approvals-security-and-privacy#configure-auto-review)
   allows it; if Auto Review needs you, you see an approval card first. Email

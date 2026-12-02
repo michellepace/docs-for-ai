@@ -96,13 +96,9 @@ The pieces fit together like this:
    approval by default and can be turned off.
 2. Environment. One persistent Firecracker microVM per user. Every Bot that
    user runs shares that computer. Admins manage Grok Bot from the Grok Bot
-   page of the [dashboard](https://grok.com/dashboard/grok-bot). Team
-   Rules, Cloud Agent delegation, public template sharing, and Execution on
-   Local Computer are available to team admins. Enterprise only on that page:
-   the organization-wide enable switch, Network Controls, Team Setup Scripts,
-   Team Secrets, Local Egress Routing, Allow Sudo on Bot Computers,
-   Action Recording, Enforce Auto-review, Auto-review rules, and computer
-   management. Members never see this page.
+   page of the [dashboard](https://grok.com/dashboard/grok-bot),
+   which members never see. See [Admin controls](#admin-controls) for each
+   setting and plan requirement.
 3. The Bot. Shell, browser, and computer use inside the hosted computer. A Bot
    has no access by default and acts only with accounts the member signs it
    into. It fills logins and cards from the member's Vault, a connected
@@ -516,12 +512,14 @@ What gets recorded, and where it goes.
 
 Records what a Bot did: every tool call and how it ended, the decision that
 allowed or refused it (Auto-review, a hook, or the member), connector (MCP)
-tool calls, shell commands, browser navigations, computer use sessions, file
-transfers, messages the Bot sent, routine runs, guardrail interventions, skills
-it read, and work it handed to subagents or cloud agents. Events are metadata,
-sanitized before they are stored or exported. Shell commands are
-secret-scrubbed; browser navigations keep each page as `scheme://host/path`
-with the title but strip query strings and credentials; computer use sessions
+tool calls, shell commands, browser navigations and downloads, computer use
+sessions, file transfers, messages the Bot sent, routine runs, guardrail
+interventions, skills it read, and work it handed to subagents or cloud agents.
+Events are metadata, sanitized before they are stored or exported. Shell
+commands are secret-scrubbed; browser navigations keep each page as
+`scheme://host/path` with the title but strip query strings and credentials;
+browser downloads keep the URL the same way, with the download's state and byte
+counts, but not the name or path the file was saved under; computer use sessions
 record action and screenshot counts and the session duration, without the
 screenshots, clicks, or typed text; every other event carries ids, outcomes,
 and durations, never tool arguments, file paths, or message content. The

@@ -1,0 +1,191 @@
+<docs_index>
+  <source>
+    <title>Terminal UI</title>
+    <description>Install `grok`, sign in (browserless over SSH or in CI) and run a first prompt; Alpine and other musl systems aren't supported.</description>
+    <source_url>https://docs.grok.com/build/overview</source_url>
+    <local_file>build-overview.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>The new Grok Build CLI</title>
+    <description>Migrate from the legacy Grok or Cursor CLIs, confirm a `2.` version or roll back, plus a brief tour of what's new, the only page on third-party models in `/model`.</description>
+    <source_url>https://docs.grok.com/build/whats-new</source_url>
+    <local_file>build-whats-new.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Modes and commands</title>
+    <description>Table of TUI slash commands, including memory and resuming Claude Code or Codex sessions; plus Ask mode (MCP tools can still write) and `/goal`.</description>
+    <source_url>https://docs.grok.com/build/modes-and-commands</source_url>
+    <local_file>build-modes-and-commands.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Terminal UI keyboard shortcuts</title>
+    <description>Key reference to search; also how `Enter` and send-now behave mid-turn, and chords that differ in VS Code, Apple Terminal and WezTerm.</description>
+    <source_url>https://docs.grok.com/build/keyboard-shortcuts</source_url>
+    <local_file>build-keyboard-shortcuts.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Terminal UI plan mode</title>
+    <description>Review and annotate the agent's plan before it edits; only Markdown edits pass meanwhile, though bash redirection can still write files.</description>
+    <source_url>https://docs.grok.com/build/features/plan-mode</source_url>
+    <local_file>build-features-plan-mode.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Sessions</title>
+    <description>Pick up, branch, or roll back saved conversations and chain headless runs by session ID; rewinding leaves the agent's file edits on disk.</description>
+    <source_url>https://docs.grok.com/build/features/sessions</source_url>
+    <local_file>build-features-sessions.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Background tasks</title>
+    <description>Keep dev servers, recurring `/loop` prompts and log-watching monitors running while you chat, and manage prompts queued mid-turn.</description>
+    <source_url>https://docs.grok.com/build/features/background-tasks</source_url>
+    <local_file>build-features-background-tasks.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agent dashboard</title>
+    <description>Watch which sessions need input, reply or approve permissions without attaching, and launch new agents, optionally into worktrees.</description>
+    <source_url>https://docs.grok.com/build/features/dashboard</source_url>
+    <local_file>build-features-dashboard.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Remote control</title>
+    <description>Drive a computer's sessions from iOS or another computer, what a paired device is refused, and why closing Grok doesn't disable it.</description>
+    <source_url>https://docs.grok.com/build/features/remote-control</source_url>
+    <local_file>build-features-remote-control.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Terminal UI subagents</title>
+    <description>Delegate to child sessions that return a summary; which built-in types are read-only, and where to define custom agents and personas.</description>
+    <source_url>https://docs.grok.com/build/features/subagents</source_url>
+    <local_file>build-features-subagents.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agent messaging</title>
+    <description>How agents steer each other mid-task, writing to a subagent yourself, and why a message is refused or `not delivered`.</description>
+    <source_url>https://docs.grok.com/build/features/agent-messaging</source_url>
+    <local_file>build-features-agent-messaging.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Workflows</title>
+    <description>Fan out background subagents into one result via a JS file or `/create-workflow`; also `/learn`, which mines past sessions to tune skills.</description>
+    <source_url>https://docs.grok.com/build/features/workflows</source_url>
+    <local_file>build-features-workflows.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Terminal UI worktrees</title>
+    <description>Isolate parallel agents in separate git checkouts and control the automatic cleanup that removes session worktrees after seven days.</description>
+    <source_url>https://docs.grok.com/build/features/worktrees</source_url>
+    <local_file>build-features-worktrees.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Cloud send</title>
+    <description>Let a cloud agent continue your session; uncommitted work ships via a temporary `origin` branch that can include un-gitignored secrets.</description>
+    <source_url>https://docs.grok.com/build/features/cloud-send</source_url>
+    <local_file>build-features-cloud-send.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Headless &amp; scripting</title>
+    <description>Script one-shot runs with JSON output and no update checks, or embed Grok as an ACP agent; a full Node client shows replies arriving as `session/update` chunks.</description>
+    <source_url>https://docs.grok.com/build/cli/headless-scripting</source_url>
+    <local_file>build-cli-headless-scripting.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>AGENTS.md</title>
+    <description>Where Grok finds rule files and which wins, why Cursor `.mdc` rules and `globs` frontmatter don't apply, and checking what loaded.</description>
+    <source_url>https://docs.grok.com/build/features/project-rules</source_url>
+    <local_file>build-features-project-rules.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Skills, plugins &amp; marketplaces</title>
+    <description>Where Grok finds skills, plugins, hooks and marketplaces, `SKILL.md` frontmatter (`allowed-tools` and `model` go unenforced), and reusing Claude Code setups as-is.</description>
+    <source_url>https://docs.grok.com/build/features/skills-plugins-marketplaces</source_url>
+    <local_file>build-features-skills-plugins-marketplaces.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>MCP servers</title>
+    <description>Connect external tools by CLI or `config.toml`, share them per repo, reuse Claude/Cursor configs, and debug servers that won't connect.</description>
+    <source_url>https://docs.grok.com/build/features/mcp-servers</source_url>
+    <local_file>build-features-mcp-servers.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Terminal UI hooks</title>
+    <description>Block or react to lifecycle events with shell or HTTP hooks, reusing Claude Code and Cursor hook files; project hooks need trust first, and failures allow the action unless `failClosed`.</description>
+    <source_url>https://docs.grok.com/build/features/hooks</source_url>
+    <local_file>build-features-hooks.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Status line</title>
+    <description>Show live session values or your own script's output in an optional row; repos can't set it, and edits need a restart.</description>
+    <source_url>https://docs.grok.com/build/features/status-line</source_url>
+    <local_file>build-features-status-line.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Theming</title>
+    <description>Switch or persist themes, track OS light/dark mode, and why truecolor-only themes vanish from the picker on basic terminals.</description>
+    <source_url>https://docs.grok.com/build/features/theming</source_url>
+    <local_file>build-features-theming.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Permissions</title>
+    <description>Pick ask, auto or always-approve mode and allow/deny rules (`deny` wins); remembered grants still prompt for `rm` and `git push`, and repos can't set the mode.</description>
+    <source_url>https://docs.grok.com/build/features/permissions</source_url>
+    <local_file>build-features-permissions.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Sandbox</title>
+    <description>Limit what approved agent commands can read, write, and reach via built-in or custom profiles; built-ins don't protect `~/.ssh`, and macOS skips network blocking.</description>
+    <source_url>https://docs.grok.com/build/features/sandbox</source_url>
+    <local_file>build-features-sandbox.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Settings</title>
+    <description>Where `config.toml` lives per scope, why project configs only accept MCP, plugins and permission rules, `grok inspect` to check what loaded, and a custom model provider example.</description>
+    <source_url>https://docs.grok.com/build/settings</source_url>
+    <local_file>build-settings.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Reference</title>
+    <description>Lookup of `GROK_*` environment variables and `config.toml` keys with defaults; also the sandbox profile fields and compact permission rules like `Bash(git *)` that feature pages omit.</description>
+    <source_url>https://docs.grok.com/build/settings/reference</source_url>
+    <local_file>build-settings-reference.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>CLI reference</title>
+    <description>Look up what each `grok` subcommand and common launch flag does; partial list, headless flags live elsewhere, Claude Code flag names work as aliases.</description>
+    <source_url>https://docs.grok.com/build/cli/reference</source_url>
+    <local_file>build-cli-reference.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Terminal support</title>
+    <description>Fix wrong colors, clipboard copies lost over SSH, dead key chords, and missing fullscreen or mouse scroll in tmux, Zellij, IDE terminals and Apple Terminal.</description>
+    <source_url>https://docs.grok.com/build/cli/terminal-support</source_url>
+    <local_file>build-cli-terminal-support.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+</docs_index>

@@ -35,6 +35,62 @@
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>
+    <title>Platforms and integrations</title>
+    <description>Choose where to run Claude Code and what to connect it to. Compare the CLI, Desktop, VS Code, JetBrains, web, mobile, and integrations like Chrome, Slack, and CI/CD.</description>
+    <source_url>https://code.claude.com/docs/en/platforms</source_url>
+    <local_file>en-platforms.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Continue local sessions from any device with Remote Control</title>
+    <description>Continue a local Claude Code session from your phone, tablet, or any browser using Remote Control. Works with claude.ai/code and the Claude mobile app.</description>
+    <source_url>https://code.claude.com/docs/en/remote-control</source_url>
+    <local_file>en-remote-control.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Get started with Claude Code in the cloud</title>
+    <description>Run Claude Code in the cloud from your browser or phone. Connect a GitHub repository, submit a task, and review the PR without local setup.</description>
+    <source_url>https://code.claude.com/docs/en/web-quickstart</source_url>
+    <local_file>en-web-quickstart.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Use Claude Code in the cloud</title>
+    <description>Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or terminal, move them with `--cloud` and `--teleport`, and auto-fix pull requests.</description>
+    <source_url>https://code.claude.com/docs/en/claude-code-on-the-web</source_url>
+    <local_file>en-claude-code-on-the-web.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Automate work with scheduled tasks</title>
+    <description>Put Claude Code on autopilot. Create scheduled tasks, formerly routines, that run in the cloud on a schedule, on API calls, or on GitHub events.</description>
+    <source_url>https://code.claude.com/docs/en/routines</source_url>
+    <local_file>en-routines.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Let Claude coordinate ongoing work with Projects</title>
+    <description>Hand Claude a stream of related tasks in one conversation and let it run them as parallel cloud sessions that share repositories, instructions, and memory.</description>
+    <source_url>https://code.claude.com/docs/en/claude-projects</source_url>
+    <local_file>en-claude-projects.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Use Claude Code with Chrome</title>
+    <description>Connect Claude Code to your Chrome browser to test web apps, debug with console logs, automate form filling, and extract data from web pages.</description>
+    <source_url>https://code.claude.com/docs/en/chrome</source_url>
+    <local_file>en-chrome.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Use Claude Code in VS Code</title>
+    <description>Install and configure the Claude Code extension for VS Code. Get AI coding assistance with inline diffs, @-mentions, plan review, and keyboard shortcuts.</description>
+    <source_url>https://code.claude.com/docs/en/vs-code</source_url>
+    <local_file>en-vs-code.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
     <title>Run agents in parallel</title>
     <description>Compare the ways Claude Code can take on multiple tasks at once: subagents, agent view, agent teams, dynamic workflows, and projects.</description>
     <source_url>https://code.claude.com/docs/en/agents</source_url>

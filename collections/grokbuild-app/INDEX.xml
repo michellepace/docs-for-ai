@@ -1,0 +1,345 @@
+<docs_index>
+  <source>
+    <title>Agents Window</title>
+    <description>Landing page linking out to the desktop app's setup, pricing and task guides; terminal users are pointed to `grok` instead.</description>
+    <source_url>https://docs.grok.com/build</source_url>
+    <local_file>build.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Quickstart</title>
+    <description>Install on macOS, Windows or Linux (packages still named `cursor`), then a first session: get the repo explained and review one small agent edit.</description>
+    <source_url>https://docs.grok.com/build/agents-window/get-started/quickstart</source_url>
+    <local_file>build-agents-window-get-started-quickstart.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>VS Code migration</title>
+    <description>Import your VS Code setup or profile; it runs a slightly older VS Code. Make the activity bar vertical.</description>
+    <source_url>https://docs.grok.com/build/agents-window/configuration/migrations/vscode</source_url>
+    <local_file>build-agents-window-configuration-migrations-vscode.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Grok Build agent</title>
+    <description>The agent's built-in tools, undoing its edits with local checkpoints (not Git), and steering a running task or giving it a lasting `/goal`.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/overview</source_url>
+    <local_file>build-agents-window-agent-overview.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agents Window</title>
+    <description>Grok Build's agent-first workspace for running parallel agents across repos, cloud and SSH hosts. Switching to and from the editor, and when to use each.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/agents-window</source_url>
+    <local_file>build-agents-window-agent-agents-window.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Projects</title>
+    <description>Hand months-long work to a cloud coordinator that delegates to agents, acts on events unprompted, and shares context with teammates; needs a Cloud Agents plan.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/projects</source_url>
+    <local_file>build-agents-window-agent-projects.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agent review</title>
+    <description>Code review of your local changes, run automatically or on demand with `/agent-review`. Follows `BUGBOT.md` rules; choose Quick or Deep.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/agent-review</source_url>
+    <local_file>build-agents-window-agent-agent-review.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agents Window plan mode</title>
+    <description>Get an editable plan before any code, and revert to refine it rather than patch a wrong build; plans save outside the repo unless moved. Covers the Terminal UI.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/plan-mode</source_url>
+    <local_file>build-agents-window-agent-plan-mode.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Prompting agents</title>
+    <description>Add context with `@` mentions, images or dictation, and switch models mid-chat. Keep a skill active every turn as a Custom Mode, and see what fills the context window.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/prompting</source_url>
+    <local_file>build-agents-window-agent-prompting.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Voice chat</title>
+    <description>Talk aloud with an agent that hands off coding work and speaks progress back, unlike dictation; why the button is hidden.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/voice-chat</source_url>
+    <local_file>build-agents-window-agent-voice-chat.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Debug mode</title>
+    <description>Fix hard-to-explain bugs like race conditions and leaks from runtime logs captured while you reproduce them, instead of guessed fixes.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/debug-mode</source_url>
+    <local_file>build-agents-window-agent-debug-mode.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Design mode</title>
+    <description>Point at parts of your running app to leave notes an agent turns into code edits, sent singly or batched, and what context each note carries.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/design-mode</source_url>
+    <local_file>build-agents-window-agent-design-mode.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Terminal</title>
+    <description>Mostly troubleshooting: skip heavy shell themes like Powerlevel10k when `CURSOR_AGENT` is set, so agent command output isn't truncated or garbled.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/tools/terminal</source_url>
+    <local_file>build-agents-window-agent-tools-terminal.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Browser</title>
+    <description>Agent drives a built-in browser to test and debug your web app. Logins persist per workspace, and admins can limit sites, though links and redirects slip past.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/tools/browser</source_url>
+    <local_file>build-agents-window-agent-tools-browser.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Search</title>
+    <description>Local regex search with Instant Grep, no uploaded index, and an Explore subagent for broad searches.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/tools/search</source_url>
+    <local_file>build-agents-window-agent-tools-search.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Canvases</title>
+    <description>Agents render dashboards and reports as interactive views beside the chat; sharing read-only links needs a paid plan, a team, and data-storing privacy mode.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/tools/canvas</source_url>
+    <local_file>build-agents-window-agent-tools-canvas.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agents Window worktrees</title>
+    <description>Isolate parallel agents in their own Git checkouts, prepare each with `.cursor/worktrees.json` setup commands, compare models via `/best-of-n`, and keep auto-cleanup from deleting uncommitted work.</description>
+    <source_url>https://docs.grok.com/build/agents-window/configuration/worktrees</source_url>
+    <local_file>build-agents-window-configuration-worktrees.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agent security</title>
+    <description>Which agent actions need approval by default, why edits hit disk unreviewed, and why restricted workspace trust breaks AI.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/security</source_url>
+    <local_file>build-agents-window-agent-security.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Run modes</title>
+    <description>Choose Auto-review, Allowlist or Run Everything for agent tool calls, and how the sandbox limits terminal commands' file and network access.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/security/run-modes</source_url>
+    <local_file>build-agents-window-agent-security-run-modes.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Customize Grok Build</title>
+    <description>Manage extensions per user, team or workspace scope, and which home-folder config each surface reads; hosted Cloud Agents ignore `~/.cursor/`.</description>
+    <source_url>https://docs.grok.com/build/agents-window/customize-cursor</source_url>
+    <local_file>build-agents-window-customize-cursor.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Plugins</title>
+    <description>Install plugins, pick the portable Agent Plugins or Grok Build format, test locally, and run team marketplaces. Standard `${PLUGIN_ROOT}` isn't expanded; use `${CURSOR_PLUGIN_ROOT}`.</description>
+    <source_url>https://docs.grok.com/build/agents-window/plugins</source_url>
+    <local_file>build-agents-window-plugins.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Rules</title>
+    <description>Control when persistent instructions reach Agent: `.mdc` frontmatter, enforced team rules or nested `AGENTS.md`. Plain `.md` files in `.cursor/rules` are ignored here but load in the Terminal UI.</description>
+    <source_url>https://docs.grok.com/build/agents-window/rules</source_url>
+    <local_file>build-agents-window-rules.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agent skills</title>
+    <description>Write `SKILL.md` skills the agent applies itself or on `/`, and look up what built-in skills do. Only `~/.agents/skills/` reaches both surfaces; only `~/.cursor/skills/` syncs to Cloud Agents.</description>
+    <source_url>https://docs.grok.com/build/agents-window/skills</source_url>
+    <local_file>build-agents-window-skills.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agents Window subagents</title>
+    <description>Define custom subagents in `.cursor/agents/`, isolate parallel edits, or hand work to the cloud with `/in-cloud`. Home-folder subagents skip Cloud Agents.</description>
+    <source_url>https://docs.grok.com/build/agents-window/subagents</source_url>
+    <local_file>build-agents-window-subagents.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agents Window hooks</title>
+    <description>Scripts that observe, block or rewrite agent actions; a large reference to search. A crashing hook lets the action through, and cloud agents skip some hooks.</description>
+    <source_url>https://docs.grok.com/build/agents-window/hooks</source_url>
+    <local_file>build-agents-window-hooks.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Model context protocol (MCP)</title>
+    <description>Connect agents to external tools via `mcp.json`, including OAuth for remote servers, admin allowlists, and why Cloud Agents ignore your `~/.cursor/mcp.json`.</description>
+    <source_url>https://docs.grok.com/build/agents-window/mcp</source_url>
+    <local_file>build-agents-window-mcp.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>MCP install links</title>
+    <description>Build a one-click `cursor://` link that installs an MCP server, base64-encoding then URL-encoding its `mcp.json`-style config for READMEs.</description>
+    <source_url>https://docs.grok.com/build/agents-window/mcp/install-links</source_url>
+    <local_file>build-agents-window-mcp-install-links.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Extension API reference</title>
+    <description>Let a VS Code extension add MCP servers and plugin folders at runtime via `vscode.cursor`, with no `mcp.json` edits or plugin manifest needed.</description>
+    <source_url>https://docs.grok.com/build/agents-window/extension-api</source_url>
+    <local_file>build-agents-window-extension-api.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>permissions.json reference</title>
+    <description>Pre-approve MCP tools and terminal commands per user or repo and steer Auto-review; a file's allowlist replaces the in-app one, even if empty.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/permissions</source_url>
+    <local_file>build-agents-window-reference-permissions.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>sandbox.json reference</title>
+    <description>Network, file and `/tmp` access rules, and how user, repo and admin files merge. Localhost and private IPs are blocked by default; config paths are always write-protected.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/sandbox</source_url>
+    <local_file>build-agents-window-reference-sandbox.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Ignore file</title>
+    <description>Hide secrets or monorepo noise from Agent, Tab and @ mentions with `.cursorignore`. Terminal and MCP tools bypass it; `.gitignore`d files, `.env*` and lockfiles are excluded by default.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/ignore-file</source_url>
+    <local_file>build-agents-window-reference-ignore-file.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Plugins reference</title>
+    <description>Complete reference for building, packaging and submitting a plugin, from the `.cursor-plugin/plugin.json` manifest to component formats and marketplace repos. `${PLUGIN_ROOT}` isn't expanded; use `${CURSOR_PLUGIN_ROOT}`.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/plugins</source_url>
+    <local_file>build-agents-window-reference-plugins.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Third party hooks</title>
+    <description>Run existing Claude Code hooks as-is: how events, tools and responses translate, what doesn't carry over, and why a hook isn't blocking.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/third-party-hooks</source_url>
+    <local_file>build-agents-window-reference-third-party-hooks.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Agents Window keyboard shortcuts</title>
+    <description>VS Code-based bindings, all remappable; many keys change action with context, and `Return` queues a message while `Cmd Return` force-sends.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts</source_url>
+    <local_file>build-agents-window-reference-keyboard-shortcuts.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Understanding unfamiliar code with Grok Build</title>
+    <description>Example prompts for exploring a codebase without editing it, from tracing flows and Mermaid diagrams to git history. Then save what you learn as rules.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/code-understanding</source_url>
+    <local_file>build-agents-window-guides-code-understanding.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Rapid prototyping with Grok Build</title>
+    <description>Example prompts for clickable, backend-free demos, even by non-developers, with the agent checking and fixing its own UI in the browser.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/prototyping</source_url>
+    <local_file>build-agents-window-guides-prototyping.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Setting up Cloud Agents</title>
+    <description>Startup-oriented 15-minute onboarding: give agents the secrets and env vars to test their own work, then hand off from Slack or your phone overnight.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/cloud-agents</source_url>
+    <local_file>build-agents-window-guides-cloud-agents.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Modernizing legacy code with Grok Build</title>
+    <description>Migrate frameworks, APIs or whole stacks (even COBOL) in phases, keeping hundreds of files consistent with a migration rules file and committed reference conversions.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/code-modernization</source_url>
+    <local_file>build-agents-window-guides-code-modernization.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Debugging with Grok Build</title>
+    <description>Prompt agents to trace bugs to their root cause and prove the fix, and when Debug Mode's runtime logging beats plain Agent mode.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/debugging</source_url>
+    <local_file>build-agents-window-guides-debugging.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Generating tests with Grok Build</title>
+    <description>Get tests in your existing style from a rules file that points at example tests, and let the agent run and fix them. Covers locking in behaviour before a refactor.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/test-generation</source_url>
+    <local_file>build-agents-window-guides-test-generation.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Reviewing code with Grok Build</title>
+    <description>Self-review before pushing, probe others' PRs in Ask mode, and encode team standards as rules; Bugbot reads `.cursor/BUGBOT.md`, not the repo root.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/code-review</source_url>
+    <local_file>build-agents-window-guides-code-review.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Generating documentation with Grok Build</title>
+    <description>Example prompts for documenting what the code actually does, finding docs that have drifted from it, and flagging missing doc updates in review.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/documentation</source_url>
+    <local_file>build-agents-window-guides-documentation.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Web development</title>
+    <description>Tighten the web dev feedback loop: Linear and Figma over MCP, a rule to reuse your UI components, and browser testing.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/web-development</source_url>
+    <local_file>build-agents-window-guides-web-development.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Data science</title>
+    <description>Run notebooks (requires the Jupyter extension), let agents query databases over MCP, and reproduce environments with dev containers, or Remote-SSH for more compute.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/data-science</source_url>
+    <local_file>build-agents-window-guides-data-science.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Python</title>
+    <description>Configure the classic editor for Python: which extensions to install, choosing an interpreter, and formatter, linter and type-checker settings in `settings.json`.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/python</source_url>
+    <local_file>build-agents-window-guides-python.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>JavaScript &amp; TypeScript</title>
+    <description>Recommended extensions per framework, a linter like ESLint so the agent fixes lint errors after its edits, and debugging your dev server in the browser.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/javascript-typescript</source_url>
+    <local_file>build-agents-window-guides-javascript-typescript.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Grok Build for product managers</title>
+    <description>Prototype backlog ideas and hand engineers a plan, ground specs in the real code, query usage data, and schedule automations; start from Slack with no local setup.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/product-managers</source_url>
+    <local_file>build-agents-window-guides-product-managers.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Grok Build for sales engineers</title>
+    <description>Example prompts for pre-sales: build prospect-tailored demos and answer call or RFP questions from your product's code, using read-only Ask mode on live calls.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/sales-engineers</source_url>
+    <local_file>build-agents-window-guides-sales-engineers.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Grok Build for support</title>
+    <description>Trace customer tickets to their cause in code, even across several repos or without a dev setup. Then brief engineers or fix the docs yourself.</description>
+    <source_url>https://docs.grok.com/build/agents-window/guides/support</source_url>
+    <local_file>build-agents-window-guides-support.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+</docs_index>

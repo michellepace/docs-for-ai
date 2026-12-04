@@ -113,7 +113,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`claudeplat/`](collections/claudeplat/) | 📄 [`INDEX.xml`](collections/claudeplat/INDEX.xml) | Developer platform | 2026-12-04 | [Official](https://platform.claude.com/docs/) |
 | 📦 [`clerk/`](collections/clerk/) | 📄 [`INDEX.xml`](collections/clerk/INDEX.xml) | Authentication | 2026-12-01 | [Official](https://clerk.com) |
 | 📦 [`coderabbit/`](collections/coderabbit/) | 📄 [`INDEX.xml`](collections/coderabbit/INDEX.xml) | AI code review | 2026-12-01 | [Official](https://docs.coderabbit.ai) |
-| 📦 [`convex/`](collections/convex/) | 📄 [`INDEX.xml`](collections/convex/INDEX.xml) | Reactive backend | 2026-12-01 | [Official](https://docs.convex.dev) |
+| 📦 [`convex/`](collections/convex/) | 📄 [`INDEX.xml`](collections/convex/INDEX.xml) | Reactive backend | 2026-12-04 | [Official](https://docs.convex.dev) |
 | 📦 [`firecrawl/`](collections/firecrawl/) | 📄 [`INDEX.xml`](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-01 | [Official](https://docs.firecrawl.dev) |
 | 📦 [`grokbot/`](collections/grokbot/) | 📄 [`INDEX.xml`](collections/grokbot/INDEX.xml) | AI agent teammate | 2026-12-02 | [Official](https://docs.grok.com/grok-bot/overview) |
 | 📦 [`marimo/`](collections/marimo/) | 📄 [`INDEX.xml`](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 | [Official](https://docs.marimo.io) |

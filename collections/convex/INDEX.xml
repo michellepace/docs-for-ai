@@ -4,160 +4,160 @@
     <description>Start-here mental model: how subscribed queries rerun when data changes, and transactional mutations keep every client view consistent.</description>
     <source_url>https://docs.convex.dev/understanding/overview</source_url>
     <local_file>understanding-overview.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>The Zen of Convex</title>
     <description>Design philosophy: keep functions under 100ms, let queries drive the UI, and schedule actions from mutations instead of calling them client-side.</description>
     <source_url>https://docs.convex.dev/understanding/zen</source_url>
     <local_file>understanding-zen.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Dev workflow</title>
     <description>What `npx convex dev` does on each save, local versus cloud dev deployments and production, and why to commit `convex/_generated`.</description>
     <source_url>https://docs.convex.dev/understanding/workflow</source_url>
     <local_file>understanding-workflow.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Best Practices</title>
     <description>Pre-launch checklist of anti-patterns in query cost, public function security and transaction consistency, each with a search or lint rule to find it.</description>
     <source_url>https://docs.convex.dev/understanding/best-practices</source_url>
     <local_file>understanding-best-practices.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>TypeScript</title>
     <description>Type args, `ctx` helpers and client props from schema; why database methods return `Promise&lt;any&gt;` without one, and TypeScript 7 support.</description>
     <source_url>https://docs.convex.dev/understanding/best-practices/typescript</source_url>
     <local_file>understanding-best-practices-typescript.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Next.js Quickstart</title>
     <description>From a fresh App Router app to rendering live query data, including a no-account local deployment and the `"use client"` wrapper `ConvexProvider` needs.</description>
     <source_url>https://docs.convex.dev/quickstart/nextjs</source_url>
     <local_file>quickstart-nextjs.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Next.js</title>
     <description>Why reactive data needs Client Components, and adding Clerk or Auth0 auth client-only or via their Next.js SDKs so server code gets `ctx.auth`.</description>
     <source_url>https://docs.convex.dev/client/nextjs/app-router</source_url>
     <local_file>client-nextjs-app-router.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Next.js Server Rendering</title>
     <description>Preload data reactively or fetch once in Server Components, Actions and Route Handlers, with auth tokens; why multiple preloads on a page can disagree.</description>
     <source_url>https://docs.convex.dev/client/nextjs/app-router/server-rendering</source_url>
     <local_file>client-nextjs-app-router-server-rendering.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Schemas</title>
     <description>Define tables with `v` validators; why a push fails on mismatched existing documents, staging stricter validators via `.staged()`, circular ID workarounds.</description>
     <source_url>https://docs.convex.dev/database/schemas</source_url>
     <local_file>database-schemas.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Data Types</title>
     <description>Storable JS values with their validators, size and nesting limits; why `undefined` vanishes except in `db.patch`, and storing dates.</description>
     <source_url>https://docs.convex.dev/database/types</source_url>
     <local_file>database-types.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Document IDs</title>
     <description>Relate documents by storing `Id`s, cap arrays at 5–10 items, and check external ID strings belong to the expected table.</description>
     <source_url>https://docs.convex.dev/database/document-ids</source_url>
     <local_file>database-document-ids.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>dataModel.d.ts</title>
     <description>Type documents and IDs per table from your schema; generated by `npx convex dev`, not importable from the `convex` package.</description>
     <source_url>https://docs.convex.dev/generated-api/data-model</source_url>
     <local_file>generated-api-data-model.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>AI Agents</title>
     <description>Why build LLM agents on `@convex-dev/agent` with persisted, live-updating threads, plus a minimal action example; not for AI coding assistants.</description>
     <source_url>https://docs.convex.dev/agents/overview</source_url>
     <local_file>agents-overview.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Testing</title>
     <description>Signpost only: automated tests on a mocked or real local backend, or manual checks in dev, preview deployments or staging.</description>
     <source_url>https://docs.convex.dev/testing/overview</source_url>
     <local_file>testing-overview.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>convex-test</title>
     <description>Unit-test functions in Vitest against an in-memory mock backend, faking auth, time and globals, and where the mock diverges from production.</description>
     <source_url>https://docs.convex.dev/testing/convex-test</source_url>
     <local_file>testing-convex-test.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Testing Local Backend</title>
     <description>Trade-offs of testing against the real open-source backend versus `convex-test`: real limits enforced, but no mocking, time control or determinism.</description>
     <source_url>https://docs.convex.dev/testing/convex-backend</source_url>
     <local_file>testing-convex-backend.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Continuous Integration</title>
     <description>Minimal GitHub Actions workflow that runs a Convex project's `npm run test` on every push and pull request.</description>
     <source_url>https://docs.convex.dev/testing/ci</source_url>
     <local_file>testing-ci.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Linting</title>
     <description>Searchable reference for every `@convex-dev/eslint-plugin` rule: why it flags code, how to fix or silence it, which are off by default; Oxlint loses type-aware autofixes.</description>
     <source_url>https://docs.convex.dev/linting/overview</source_url>
     <local_file>linting-overview.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>ESLint</title>
     <description>Set up Convex rules in ESLint, with the TypeScript parser they need, custom functions folders, `next lint`, and slower type-aware autofixes.</description>
     <source_url>https://docs.convex.dev/linting/eslint</source_url>
     <local_file>linting-eslint.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Biome</title>
     <description>Biome can't load the Convex ESLint plugin; run the rules on `convex/` with Oxlint or ESLint alongside Biome, without duplicate checks.</description>
     <source_url>https://docs.convex.dev/linting/biome</source_url>
     <local_file>linting-biome.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Convex MCP Server</title>
     <description>Let coding agents inspect data and run functions on a deployment; production stays read-only and PII-free unless flagged, and a deploy key confines access.</description>
     <source_url>https://docs.convex.dev/ai/convex-mcp-server</source_url>
     <local_file>ai-convex-mcp-server.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Using Claude Code with Convex</title>
     <description>Install the official Convex plugin; in cloud or CI setup scripts, non-interactive `npx convex dev --once` auto-provisions a local backend without login.</description>
     <source_url>https://docs.convex.dev/ai/using-claude-code</source_url>
     <local_file>ai-using-claude-code.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
   <source>
     <title>Using Cursor with Convex</title>
     <description>Add the Convex plugin, or set up rules and MCP by hand where plugins don't run (Cloud Agents, CLI); avoid stale-type lint loops.</description>
     <source_url>https://docs.convex.dev/ai/using-cursor</source_url>
     <local_file>ai-using-cursor.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-04</curated_at>
   </source>
 </docs_index>

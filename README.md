@@ -108,18 +108,20 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | Collection | Collection Index | Description | Curated | Source |
 | :--------- | :--------------- | :---------- | :------ | :----- |
 | 📦 [`biome/`](collections/biome/) | 📄 [`INDEX.xml`](collections/biome/INDEX.xml) | Fast linter/formatter | 2026-12-01 | [Official](https://biomejs.dev) |
-| 📦 [`claudeai/`](collections/claudeai/) | 📄 [`INDEX.xml`](collections/claudeai/INDEX.xml) | Chat apps & connectors | 2026-12-01 | [Official](https://claude.com/docs/) |
-| 📦 [`claudecode/`](collections/claudecode/) | 📄 [`INDEX.xml`](collections/claudecode/INDEX.xml) | Agentic coding tool | 2026-12-01 | [Official](https://code.claude.com/docs/) |
-| 📦 [`claudeplat/`](collections/claudeplat/) | 📄 [`INDEX.xml`](collections/claudeplat/INDEX.xml) | Developer platform | 2026-12-01 | [Official](https://platform.claude.com/docs/) |
+| 📦 [`claudeai/`](collections/claudeai/) | 📄 [`INDEX.xml`](collections/claudeai/INDEX.xml) | Chat apps & connectors | 2026-12-04 | [Official](https://claude.com/docs/) |
+| 📦 [`claudecode/`](collections/claudecode/) | 📄 [`INDEX.xml`](collections/claudecode/INDEX.xml) | Agentic coding tool | 2026-12-04 | [Official](https://code.claude.com/docs/) |
+| 📦 [`claudeplat/`](collections/claudeplat/) | 📄 [`INDEX.xml`](collections/claudeplat/INDEX.xml) | Developer platform | 2026-12-04 | [Official](https://platform.claude.com/docs/) |
 | 📦 [`clerk/`](collections/clerk/) | 📄 [`INDEX.xml`](collections/clerk/INDEX.xml) | Authentication | 2026-12-01 | [Official](https://clerk.com) |
 | 📦 [`coderabbit/`](collections/coderabbit/) | 📄 [`INDEX.xml`](collections/coderabbit/INDEX.xml) | AI code review | 2026-12-01 | [Official](https://docs.coderabbit.ai) |
-| 📦 [`convex/`](collections/convex/) | 📄 [`INDEX.xml`](collections/convex/INDEX.xml) | Reactive backend | 2026-12-01 | [Official](https://docs.convex.dev) |
+| 📦 [`convex/`](collections/convex/) | 📄 [`INDEX.xml`](collections/convex/INDEX.xml) | Reactive backend | 2026-12-04 | [Official](https://docs.convex.dev) |
 | 📦 [`firecrawl/`](collections/firecrawl/) | 📄 [`INDEX.xml`](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-01 | [Official](https://docs.firecrawl.dev) |
 | 📦 [`grokbot/`](collections/grokbot/) | 📄 [`INDEX.xml`](collections/grokbot/INDEX.xml) | AI agent teammate | 2026-12-02 | [Official](https://docs.grok.com/grok-bot/overview) |
+| 📦 [`grokbuild-app/`](collections/grokbuild-app/) | 📄 [`INDEX.xml`](collections/grokbuild-app/INDEX.xml) | AI coding desktop app (was Cursor) | 2026-12-04 | [Official](https://docs.grok.com/build) |
+| 📦 [`grokbuild-cli/`](collections/grokbuild-cli/) | 📄 [`INDEX.xml`](collections/grokbuild-cli/INDEX.xml) | AI coding TUI | 2026-12-04 | [Official](https://docs.grok.com/build/overview) |
 | 📦 [`marimo/`](collections/marimo/) | 📄 [`INDEX.xml`](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 | [Official](https://docs.marimo.io) |
 | 📦 [`mcp/`](collections/mcp/) | 📄 [`INDEX.xml`](collections/mcp/INDEX.xml) | AI integration standard | 2026-12-01 | [Official](https://modelcontextprotocol.io) |
 | 📦 [`nextjs/`](collections/nextjs/) | 📄 [`INDEX.xml`](collections/nextjs/INDEX.xml) | React framework | 2026-12-01 | [Official](https://nextjs.org) |
-| 📦 [`playwrightcli/`](collections/playwrightcli/) | 📄 [`INDEX.xml`](collections/playwrightcli/INDEX.xml) | Browser automation CLI | 2026-12-01 | [Official](https://github.com/microsoft/playwright.dev/tree/main/agent-cli) |
+| 📦 [`playwrightcli/`](collections/playwrightcli/) | 📄 [`INDEX.xml`](collections/playwrightcli/INDEX.xml) | Browser automation CLI | 2026-12-04 | [Official](https://github.com/microsoft/playwright.dev/tree/main/agent-cli) |
 | 📦 [`rich/`](collections/rich/) | 📄 [`INDEX.xml`](collections/rich/INDEX.xml) | Terminal text formatting | 2026-12-01 | [Official](https://rich.readthedocs.io) |
 | 📦 [`shiny/`](collections/shiny/) | 📄 [`INDEX.xml`](collections/shiny/INDEX.xml) | Python web apps | 2026-10-19 | [Official](https://shiny.posit.co/py/) |
 | 📦 [`tailwind/`](collections/tailwind/) | 📄 [`INDEX.xml`](collections/tailwind/INDEX.xml) | CSS framework | 2026-12-01 | [Official](https://tailwindcss.com/docs/) |

@@ -18,10 +18,12 @@ The official Convex plugin makes Claude Code work better with your Convex projec
 
 See the [Agent Plugins overview](/ai/convex-plugins.md) for everything the plugin bundles.
 
-To install the plugin, run the following command in Claude Code:
+To install the plugin, add the Convex marketplace and install from it:
 
 ```
-/plugin install convex@claude-plugins-official
+claude plugin marketplace add convex/convex-backend-skill
+
+claude plugin install convex@convex
 ```
 
 ## Starting a new project[​](#starting-a-new-project "Direct link to Starting a new project")

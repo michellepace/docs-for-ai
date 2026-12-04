@@ -7,17 +7,38 @@
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Best practices for Claude Code</title>
-    <description>Get more out of Claude Code: tell Claude what it can't see, give it a check to run, and enforce the rules that can't have exceptions.</description>
-    <source_url>https://code.claude.com/docs/en/best-practices</source_url>
-    <local_file>en-best-practices.md</local_file>
-    <curated_at>2026-12-01</curated_at>
-  </source>
-  <source>
     <title>How Claude remembers your project</title>
     <description>Give Claude persistent instructions with CLAUDE.md or AGENTS.md files, and let Claude accumulate learnings automatically with auto memory.</description>
     <source_url>https://code.claude.com/docs/en/memory</source_url>
     <local_file>en-memory.md</local_file>
+    <curated_at>2026-12-01</curated_at>
+  </source>
+  <source>
+    <title>Manage sessions</title>
+    <description>Name, resume, branch, and switch between Claude Code conversations. Covers `--continue`, `--resume`, `--from-pr`, the `/resume` picker, session naming, exporting transcripts, and where transcripts are stored.</description>
+    <source_url>https://code.claude.com/docs/en/sessions</source_url>
+    <local_file>en-sessions.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Common workflows</title>
+    <description>Step-by-step guides for exploring codebases, fixing bugs, refactoring, testing, and other everyday tasks with Claude Code.</description>
+    <source_url>https://code.claude.com/docs/en/common-workflows</source_url>
+    <local_file>en-common-workflows.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Prompt library</title>
+    <description>Copy-paste prompts for Claude Code, tagged by task and role.</description>
+    <source_url>https://code.claude.com/docs/en/prompt-library</source_url>
+    <local_file>en-prompt-library.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Best practices for Claude Code</title>
+    <description>Get more out of Claude Code: tell Claude what it can't see, give it a check to run, and enforce the rules that can't have exceptions.</description>
+    <source_url>https://code.claude.com/docs/en/best-practices</source_url>
+    <local_file>en-best-practices.md</local_file>
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>

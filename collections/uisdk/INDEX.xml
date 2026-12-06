@@ -217,6 +217,13 @@
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>
+    <title>Build with an Agent</title>
+    <description>Prompting a coding agent to build a custom component: point it at the bundled `llms.txt`, `core.md` and `rendering.md`, install the skill, start small, then have it test interactions.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/build-with-an-agent</source_url>
+    <local_file>agents-build-with-an-agent.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
     <title>Get Started</title>
     <description>Let an AI agent read and change your rendered components; plain HTML links and router links are invisible to it.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent</source_url>

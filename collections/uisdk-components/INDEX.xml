@@ -1,0 +1,387 @@
+<docs_index>
+  <source>
+    <title>Accordion</title>
+    <description>Show and hide sections of content from their headings.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/accordion</source_url>
+    <local_file>react-components-accordion.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Alert Dialog</title>
+    <description>Ask someone to confirm an action before you continue.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/alert-dialog</source_url>
+    <local_file>react-components-alert-dialog.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Autocomplete</title>
+    <description>Suggest text while someone types, without limiting what they can enter.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/autocomplete</source_url>
+    <local_file>react-components-autocomplete.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Avatar</title>
+    <description>Show an image with a fallback while it loads or if it fails.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/avatar</source_url>
+    <local_file>react-components-avatar.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Button</title>
+    <description>Run an action, show that it's working, and keep it reachable when disabled.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/button</source_url>
+    <local_file>react-components-button.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Calendar</title>
+    <description>Choose one date, several dates, or a range from a month grid.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/calendar</source_url>
+    <local_file>react-components-calendar.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Carousel</title>
+    <description>Page through slides with native scrolling, keyboard controls, and optional rotation.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/carousel</source_url>
+    <local_file>react-components-carousel.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Checkbox</title>
+    <description>Choose one or more options, individually or as a group.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/checkbox</source_url>
+    <local_file>react-components-checkbox.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Collapsible</title>
+    <description>Show and hide a panel, preserve its contents, and animate its height.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/collapsible</source_url>
+    <local_file>react-components-collapsible.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Color Picker</title>
+    <description>Choose a color by dragging across an area and along sliders, typing any CSS color, or picking a preset.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/color-picker</source_url>
+    <local_file>react-components-color-picker.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Combobox</title>
+    <description>Search a list of options and choose one or several values.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/combobox</source_url>
+    <local_file>react-components-combobox.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Command</title>
+    <description>Search commands, run actions, and open pages of more choices. You can use it on its own, or put it in a dialog to build a command palette.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/command</source_url>
+    <local_file>react-components-command.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Date Input</title>
+    <description>Type a date one part at a time, in the order your user's language writes it.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/date-input</source_url>
+    <local_file>react-components-date-input.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Date Picker</title>
+    <description>Type a date or choose one from a calendar, with support for ranges and forms.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/date-picker</source_url>
+    <local_file>react-components-date-picker.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Dialog</title>
+    <description>Open a focused task over the page.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/dialog</source_url>
+    <local_file>react-components-dialog.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Drawer</title>
+    <description>A sheet you can open, drag, and resize from an edge of the screen.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/drawer</source_url>
+    <local_file>react-components-drawer.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Field</title>
+    <description>Connect a form control to its label, description, and validation errors.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/field</source_url>
+    <local_file>react-components-field.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>File Input</title>
+    <description>Choose, drop, or paste files, validate them, and submit them with a form.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/file-input</source_url>
+    <local_file>react-components-file-input.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Hover Card</title>
+    <description>Preview a link on hover or keyboard focus while keeping its normal navigation.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/hover-card</source_url>
+    <local_file>react-components-hover-card.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Image Cropper</title>
+    <description>Choose the part of an image to keep by moving and resizing a selection, or by panning and zooming the image under it.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/image-cropper</source_url>
+    <local_file>react-components-image-cropper.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Input</title>
+    <description>Enter text, add a clear button, and connect the value to your form or state.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/input</source_url>
+    <local_file>react-components-input.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Label</title>
+    <description>Name any control with a label, and let a press on the label reach it.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/label</source_url>
+    <local_file>react-components-label.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Listbox</title>
+    <description>Choose one or several options from an always-visible list.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/listbox</source_url>
+    <local_file>react-components-listbox.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Menu</title>
+    <description>Choose actions and settings from a button or a context menu.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/menu</source_url>
+    <local_file>react-components-menu.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Menubar</title>
+    <description>Move between an application’s menus with one tab stop.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/menubar</source_url>
+    <local_file>react-components-menubar.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Meter</title>
+    <description>Show a measurement within a known range, such as storage used or an account quota.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/meter</source_url>
+    <local_file>react-components-meter.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Navigation Menu</title>
+    <description>Groups site links into panels that open from a row of triggers.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/navigation-menu</source_url>
+    <local_file>react-components-navigation-menu.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Number Input</title>
+    <description>Enter numbers, step through values, and format them for a locale.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/number-input</source_url>
+    <local_file>react-components-number-input.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>OTP Input</title>
+    <description>Enter a one-time code with support for pasting, autofill, and native form validation.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/otp-input</source_url>
+    <local_file>react-components-otp-input.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Pagination</title>
+    <description>Navigate pages with buttons, links, or your router.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/pagination</source_url>
+    <local_file>react-components-pagination.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Password Input</title>
+    <description>Enter a password, show or hide it, and use it in a native form.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/password-input</source_url>
+    <local_file>react-components-password-input.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Popover</title>
+    <description>Edit or explore something beside its trigger.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/popover</source_url>
+    <local_file>react-components-popover.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Preferences</title>
+    <description>Apply user preferences to data attributes so your styles can follow them.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/preferences</source_url>
+    <local_file>react-components-preferences.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Progress</title>
+    <description>Show a task’s progress, or an indeterminate state while its progress is unknown.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/progress</source_url>
+    <local_file>react-components-progress.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Radio</title>
+    <description>Choose one option, move the selection with arrow keys, and submit it with a form.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/radio</source_url>
+    <local_file>react-components-radio.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Rating</title>
+    <description>Pick a score from a row of stars, whole or half, with a preview as the pointer moves over them.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/rating</source_url>
+    <local_file>react-components-rating.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Resizable</title>
+    <description>Resize, collapse, and save panel layouts with pointer and keyboard controls.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/resizable</source_url>
+    <local_file>react-components-resizable.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Scroll Area</title>
+    <description>Add styled scrollbars, edge indicators, and follow-to-end behavior to native scrolling.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/scroll-area</source_url>
+    <local_file>react-components-scroll-area.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Segmented Control</title>
+    <description>Pick one of a few options from a row of buttons, with an indicator that slides to the choice.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/segmented-control</source_url>
+    <local_file>react-components-segmented-control.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Select</title>
+    <description>Choose one value or several from a popup list.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/select</source_url>
+    <local_file>react-components-select.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Separator</title>
+    <description>Divide groups of content with a horizontal or vertical line.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/separator</source_url>
+    <local_file>react-components-separator.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Slider</title>
+    <description>Adjust a number or a range with draggable thumbs and keyboard controls.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/slider</source_url>
+    <local_file>react-components-slider.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Switch</title>
+    <description>Turn a setting on or off.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/switch</source_url>
+    <local_file>react-components-switch.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Tabs</title>
+    <description>Switch between related panels with one tab selected at a time.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/tabs</source_url>
+    <local_file>react-components-tabs.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Textarea</title>
+    <description>Enter multiple lines of text, grow the field as you type, and connect it to a form.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/textarea</source_url>
+    <local_file>react-components-textarea.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Time Input</title>
+    <description>Type a time one part at a time, on the clock your user's language uses.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/time-input</source_url>
+    <local_file>react-components-time-input.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Timeline</title>
+    <description>Show dated events in order, like an activity feed, a changelog or an order's progress, with arrow keys between them.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/timeline</source_url>
+    <local_file>react-components-timeline.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Toast</title>
+    <description>Show notifications with actions, timed dismissal, and screen reader announcements.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/toast</source_url>
+    <local_file>react-components-toast.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Toggle</title>
+    <description>Keep a button pressed, or group toggles with a shared value and arrow-key navigation.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/toggle</source_url>
+    <local_file>react-components-toggle.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Token Input</title>
+    <description>Mix editable text with tokens for files, people, tags, and other references.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/token-input</source_url>
+    <local_file>react-components-token-input.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Toolbar</title>
+    <description>Give buttons, toggles, menus and fields one tab stop with arrow-key navigation.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/toolbar</source_url>
+    <local_file>react-components-toolbar.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Tooltip</title>
+    <description>Name a control or add a short hint on hover and keyboard focus.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/tooltip</source_url>
+    <local_file>react-components-tooltip.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Tree</title>
+    <description>Browse a hierarchy of files, pages, or choices with expandable branches.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/tree</source_url>
+    <local_file>react-components-tree.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Trigger Menu</title>
+    <description>Opens suggestions at the caret when you type a trigger such as @, /, or #.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/trigger-menu</source_url>
+    <local_file>react-components-trigger-menu.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Waterfall</title>
+    <description>Show a trace or a page's requests as bars on a shared time axis, with spans that expand to show what they started.</description>
+    <source_url>https://ui-sdk.dev/docs/react/components/waterfall</source_url>
+    <local_file>react-components-waterfall.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+</docs_index>

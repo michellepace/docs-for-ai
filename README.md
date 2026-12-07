@@ -122,6 +122,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`mcp/`](collections/mcp/) | 📄 [`INDEX.xml`](collections/mcp/INDEX.xml) | AI integration standard | 2026-12-01 | [Official](https://modelcontextprotocol.io) |
 | 📦 [`nextjs/`](collections/nextjs/) | 📄 [`INDEX.xml`](collections/nextjs/INDEX.xml) | React framework | 2026-12-01 | [Official](https://nextjs.org) |
 | 📦 [`playwrightcli/`](collections/playwrightcli/) | 📄 [`INDEX.xml`](collections/playwrightcli/INDEX.xml) | Browser automation CLI | 2026-12-04 | [Official](https://github.com/microsoft/playwright.dev/tree/main/agent-cli) |
+| 📦 [`prettier/`](collections/prettier/) | 📄 [`INDEX.xml`](collections/prettier/INDEX.xml) | Opinionated code formatter | 2026-12-07 | [Official](https://github.com/prettier/prettier/tree/main/docs) |
 | 📦 [`rich/`](collections/rich/) | 📄 [`INDEX.xml`](collections/rich/INDEX.xml) | Terminal text formatting | 2026-12-01 | [Official](https://rich.readthedocs.io) |
 | 📦 [`shiny/`](collections/shiny/) | 📄 [`INDEX.xml`](collections/shiny/INDEX.xml) | Python web apps | 2026-10-19 | [Official](https://shiny.posit.co/py/) |
 | 📦 [`tailwind/`](collections/tailwind/) | 📄 [`INDEX.xml`](collections/tailwind/INDEX.xml) | CSS framework | 2026-12-01 | [Official](https://tailwindcss.com/docs/) |

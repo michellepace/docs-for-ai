@@ -1,0 +1,72 @@
+<docs_index>
+  <source>
+    <title>Prettier vs. Linters</title>
+    <description>Why Prettier replaces linters' formatting rules but not their bug-catching ones, and has no rules to toggle.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/comparison.md</source_url>
+    <local_file>comparison.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Option Philosophy</title>
+    <description>Why new options and preserving input line breaks are refused, and which existing options are justified or regretted.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/option-philosophy.md</source_url>
+    <local_file>option-philosophy.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Install</title>
+    <description>End-to-end project setup; pin an exact version locally, since even patch releases change formatting.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/install.md</source_url>
+    <local_file>install.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Ignoring Code</title>
+    <description>Files skipped by default, per-language `prettier-ignore` comment syntax, and the blank line Markdown range ignores require.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/ignore.md</source_url>
+    <local_file>ignore.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Integrating with Linters</title>
+    <description>Turn off clashing linter style rules with `eslint-config-prettier`; running Prettier as a lint rule or before `eslint --fix` is discouraged.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/integrating-with-linters.md</source_url>
+    <local_file>integrating-with-linters.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Pre-commit Hook</title>
+    <description>Choose a hook tool, safely format partially staged files, and fix files still showing modified after committing.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/precommit.md</source_url>
+    <local_file>precommit.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Run Prettier on CI</title>
+    <description>GitHub Actions workflow that auto-commits formatting fixes via the `autofix.ci` app; needs a pinned Prettier version.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/ci.md</source_url>
+    <local_file>ci.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Configuration File</title>
+    <description>Config lookup (never global), `overrides` path matching, `.editorconfig` mapping, and why a top-level `parser` breaks inference.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/configuration.md</source_url>
+    <local_file>configuration.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Options</title>
+    <description>Searchable per-option defaults and CLI/API names; why lines exceed `printWidth`, objects stay expanded, and which defaults changed across versions.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/options.md</source_url>
+    <local_file>options.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+  <source>
+    <title>Related Projects</title>
+    <description>One-line links to third-party integrations, faster CLIs, forks and ports to other languages.</description>
+    <source_url>https://github.com/prettier/prettier/blob/main/docs/related-projects.md</source_url>
+    <local_file>related-projects.md</local_file>
+    <curated_at>2026-12-07</curated_at>
+  </source>
+</docs_index>

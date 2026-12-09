@@ -118,6 +118,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`grokbot/`](collections/grokbot/) | 📄 [`INDEX.xml`](collections/grokbot/INDEX.xml) | AI agent teammate | 2026-12-02 | [Official](https://docs.grok.com/grok-bot/overview) |
 | 📦 [`grokbuild-app/`](collections/grokbuild-app/) | 📄 [`INDEX.xml`](collections/grokbuild-app/INDEX.xml) | AI coding desktop app (was Cursor) | 2026-12-04 | [Official](https://docs.grok.com/build) |
 | 📦 [`grokbuild-cli/`](collections/grokbuild-cli/) | 📄 [`INDEX.xml`](collections/grokbuild-cli/INDEX.xml) | AI coding TUI | 2026-12-04 | [Official](https://docs.grok.com/build/overview) |
+| 📦 [`lefthook/`](collections/lefthook/) | 📄 [`INDEX.xml`](collections/lefthook/INDEX.xml) | Git hooks manager | 2026-12-09 | [Official](https://github.com/evilmartians/lefthook/tree/master/docs) |
 | 📦 [`marimo/`](collections/marimo/) | 📄 [`INDEX.xml`](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 | [Official](https://docs.marimo.io) |
 | 📦 [`mcp/`](collections/mcp/) | 📄 [`INDEX.xml`](collections/mcp/INDEX.xml) | AI integration standard | 2026-12-01 | [Official](https://modelcontextprotocol.io) |
 | 📦 [`nextjs/`](collections/nextjs/) | 📄 [`INDEX.xml`](collections/nextjs/INDEX.xml) | React framework | 2026-12-01 | [Official](https://nextjs.org) |

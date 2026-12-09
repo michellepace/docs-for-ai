@@ -2,6 +2,8 @@
 set -euo pipefail
 [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
 cd "$CLAUDE_PROJECT_DIR"
+# Skills read collections via the ~/.claude/docs-for-ai anchor (README step 6)
+mkdir -p ~/.claude && ln -sfn "$CLAUDE_PROJECT_DIR" ~/.claude/docs-for-ai
 # Claude reads a hook's stdout, not its stderr: send it warnings only
 exec 3>&1 1>&2
 warn() { echo "⚠️ $*" >&3; }

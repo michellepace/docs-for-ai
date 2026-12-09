@@ -70,13 +70,6 @@
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>
-    <title>Reference</title>
-    <description>Signpost, not an API listing: routes each task to the guide for its helper, and warns pre-1.0 APIs may still change.</description>
-    <source_url>https://ui-sdk.dev/docs/core/reference</source_url>
-    <local_file>core-reference.md</local_file>
-    <curated_at>2026-12-01</curated_at>
-  </source>
-  <source>
     <title>Text</title>
     <description>Type-to-find, fuzzy-ranked and highlighted search, locale-aware formatting, IME-safe Enter-to-send and live search, and terminal-style ArrowUp recall of sent messages.</description>
     <source_url>https://ui-sdk.dev/docs/core/text</source_url>
@@ -222,5 +215,61 @@
     <source_url>https://ui-sdk.dev/docs/core/testing</source_url>
     <local_file>core-testing.md</local_file>
     <curated_at>2026-12-01</curated_at>
+  </source>
+  <source>
+    <title>Build with an Agent</title>
+    <description>Prompting a coding agent to build a custom component: point it at the bundled `llms.txt`, `core.md` and `rendering.md`, install the skill, start small, then have it test interactions.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/build-with-an-agent</source_url>
+    <local_file>agents-build-with-an-agent.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Get Started</title>
+    <description>Let an AI agent read and change your rendered components; plain HTML links and router links are invisible to it.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent</source_url>
+    <local_file>agents-connect-an-agent.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Permissions</title>
+    <description>Restrict which actions an agent may run, make risky controls wait for the person, and hide or redact sensitive fields.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/permissions</source_url>
+    <local_file>agents-connect-an-agent-permissions.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>History and Undo</title>
+    <description>Experimental page-wide value history: undo just the agent's changes or preview suggestions; saves and network requests aren't reversed.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/history-and-undo</source_url>
+    <local_file>agents-connect-an-agent-history-and-undo.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Run the Model on Your Server</title>
+    <description>Keep the model and API keys in a Next.js route with the AI SDK while the browser runs the agent's tool calls.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/run-on-your-server</source_url>
+    <local_file>agents-connect-an-agent-run-on-your-server.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Observe Changes</title>
+    <description>Queue what the person changed between turns so the agent sees it; changes made after an `await` report as programmatic.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/observe-changes</source_url>
+    <local_file>agents-connect-an-agent-observe-changes.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>Reference</title>
+    <description>Large reference to search rather than read: every bridge option, tool input and result shape, including how steps find components behind closed tabs.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/reference</source_url>
+    <local_file>agents-connect-an-agent-reference.md</local_file>
+    <curated_at>2026-12-06</curated_at>
+  </source>
+  <source>
+    <title>WebMCP</title>
+    <description>Expose the agent tools to a browser's built-in agent, which needs its own `allow` because you didn't write that agent.</description>
+    <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/webmcp</source_url>
+    <local_file>agents-connect-an-agent-webmcp.md</local_file>
+    <curated_at>2026-12-06</curated_at>
   </source>
 </docs_index>

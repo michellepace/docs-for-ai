@@ -30,7 +30,7 @@ repos:
         types: [toml]
 
   - repo: https://github.com/maxwinterstein/shfmt-py
-    rev: v4.2.0
+    rev: v4.3.0
     hooks:
       - id: shfmt                   # format shell
         args: [-w, -i, '2', -ci, -bn]
@@ -41,7 +41,7 @@ repos:
       - id: shellcheck              # lint shell (read-only, after shfmt)
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.10
+    rev: 0.13.13
     hooks:
       - id: uv-lock                 # sync uv.lock ↔ pyproject.toml
 

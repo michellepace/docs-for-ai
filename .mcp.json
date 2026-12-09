@@ -11,7 +11,23 @@
       "type": "http",
       "url": "https://mcp.context.dev/mcp",
       "headers": {
-        "X-API-Key": "${API_KEY_CONTEXT_DEV}"
+        "Authorization": "Bearer ${API_KEY_CONTEXT_DEV}"
+      }
+    },
+    "exa": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "exa-mcp-server"],
+      "env": {
+        "EXA_API_KEY": "${API_KEY_MCP_EXA}"
+      }
+    },
+    "firecrawl": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${API_KEY_MCP_FIRECRAWL}"
       }
     }
   }

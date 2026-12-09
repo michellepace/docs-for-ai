@@ -21,6 +21,7 @@ Every key below links to its entry. Scope lists the [files](https://code.claude.
 | [`agentPushNotifEnabled`](#agentpushnotifenabled) | Let Claude send a [push notification to your phone](https://code.claude.com/docs/en/remote-control.md#mobile-push-notifications) when it decides to | Remote, desktop, and notifications | Any file |
 | [`allowAllClaudeAiMcps`](#allowallclaudeaimcps) | Load the [claude.ai connectors](https://code.claude.com/docs/en/mcp.md) Claude Code fetches itself alongside a deployed [`managed-mcp.json`](https://code.claude.com/docs/en/managed-mcp#exclusive-control-with-managed-mcp-json) | MCP | Managed |
 | [`allowClaudeInChromeWithManagedMcp`](#allowclaudeinchromewithmanagedmcp) | Let the built-in [Claude in Chrome](https://code.claude.com/docs/en/chrome.md) server run alongside a deployed [`managed-mcp.json`](https://code.claude.com/docs/en/managed-mcp#exclusive-control-with-managed-mcp-json) | MCP | Managed |
+| [`allowedAdminConsoleOrgUUIDs`](#allowedadminconsoleorguuids) | List the Enterprise Admin Console organizations whose settings a machine accepts | Authentication and providers | Managed |
 | [`allowedChannelPlugins`](#allowedchannelplugins) | Replace the default allowlist of [channel plugins](https://code.claude.com/docs/en/channels.md#restrict-which-channel-plugins-can-run) that can push messages | Plugins and skills | Managed |
 | [`allowedHttpHookUrls`](#allowedhttphookurls) | Limit which URLs [HTTP hooks](https://code.claude.com/docs/en/hooks.md) can target | Hooks and automation | Any file |
 | [`allowedMcpServers`](#allowedmcpservers) | Allowlist which [MCP servers](https://code.claude.com/docs/en/mcp.md) users can add | MCP | Any file |
@@ -72,6 +73,7 @@ Every key below links to its entry. Scope lists the [files](https://code.claude.
 | [`defaultToAgentsView`](#defaulttoagentsview) | Open [agent view](https://code.claude.com/docs/en/agent-view.md) instead of a new conversation when you run `claude` with no arguments | Global config settings | Global config |
 | [`deniedMcpServers`](#deniedmcpservers) | Block specific [MCP servers](https://code.claude.com/docs/en/mcp.md) by URL, command, or name | MCP | Any file |
 | [`deniedModels`](#deniedmodels) | [Block specific models](https://code.claude.com/docs/en/model-config.md#block-specific-models-or-versions), even ones `availableModels` permits | Model and responses | Managed |
+| [`desktopMcpServersListScope`](#desktopmcpserverslistscope) | Choose where the managed [MCP](https://code.claude.com/docs/en/mcp.md) lists apply to servers added in the [desktop app](https://code.claude.com/docs/en/desktop.md) | MCP | Managed |
 | [`desktopSessionCleanupPeriodDays`](#desktopsessioncleanupperioddays) | Set an age limit in days for [Claude Desktop and Cowork transcripts](https://code.claude.com/docs/en/claude-directory.md#cleaned-up-automatically) | Privacy and telemetry | User or managed |
 | [`dialogExpiry`](#dialogexpiry) | Set how long Claude Code waits for [Remote Control](https://code.claude.com/docs/en/remote-control.md) or an SDK host to answer a forwarded dialog before it cancels the dialog | Interface and terminal | User or managed |
 | [`diffTool`](#difftool) | Choose whether Claude's proposed file changes open in the [VS Code](https://code.claude.com/docs/en/vs-code.md) or [JetBrains](https://code.claude.com/docs/en/jetbrains.md#features) diff viewer or stay in the terminal | Global config settings | Global config |
@@ -1059,8 +1061,6 @@ Claude Code doesn't refuse shell commands the same way:
 
 A Bash command the shell parser can't trace, such as one that changes directory more than once or runs a subshell, prompts you even in auto mode and `bypassPermissions` mode. The prompt appears even when the command names no path outside the working directories. This prompt doesn't apply when the command runs in the [sandbox](https://code.claude.com/docs/en/sandboxing.md) and the sandbox enforces the block.
 
-Claude Code also writes `true` here when you choose to block such reads on [auto mode's prompt before the first read outside the working directories](https://code.claude.com/docs/en/permission-modes.md#first-read-outside-the-working-directories).
-
 * **Scope**: [`Any file`](#scopes). A `true` in any file applies, so a repository can turn the block on for itself but can't lift yours.
 * **Type**: Boolean
   * `true`: Claude's file tools refuse reads outside the working directories
@@ -1415,7 +1415,10 @@ For example, `cd build && docker compose up` stays sandboxed under a `docker *` 
 
 Excluded commands still go through the regular permission flow. Exclusion is a convenience, not a security boundary: when a tool only needs to write somewhere specific, [`filesystem.allowWrite`](#sandbox-filesystem-allowwrite) keeps it sandboxed.
 
-Entries from the settings scopes the session loads combine into one list unless the sandbox is [admin-required](https://code.claude.com/docs/en/sandboxing.md#repository-settings-under-an-admin-required-sandbox). While it is, Claude Code ignores entries in `.claude/settings.json` and `.claude/settings.local.json`, so a cloned repository can't take commands out of the sandbox. Entries in managed settings, `--settings`, and your `~/.claude/settings.json` still apply, and no managed-only lock covers this list.
+By default, which `excludedCommands` entries apply depends on whether the sandbox is [admin-required](https://code.claude.com/docs/en/sandboxing.md#repository-settings-under-an-admin-required-sandbox):
+
+* **Not admin-required**: entries from the settings scopes the session loads combine into one list.
+* **Admin-required**: Claude Code ignores entries in `.claude/settings.json` and `.claude/settings.local.json`, so a cloned repository can't take commands out of the sandbox. Entries in managed settings, `--settings`, and your `~/.claude/settings.json` still apply.
 
 ### `sandbox.allowUnsandboxedCommands`
 
@@ -1919,7 +1922,7 @@ This masks only the `oauth_token` value in the `gh` hosts file, replaces every o
 
 ### `sandbox.credentials.envVars`
 
-Protect environment variables from sandboxed commands. With `"mode": "deny"`, Claude Code removes the variable from the environment of sandboxed commands. With `"mode": "mask"`, sandboxed commands see a per-session sentinel value, and the sandbox proxy substitutes the real value on outbound requests to that entry's `injectHosts`, so tools such as `gh` and `npm` keep authenticating without ever holding the real credential.
+Protect environment variables from sandboxed commands. With `"mode": "deny"`, Claude Code removes the variable from the environment of sandboxed commands. With `"mode": "mask"`, sandboxed commands see a per-session sentinel value, and the sandbox proxy substitutes the real value on outbound requests to that entry's `injectHosts`, so tools such as `gh` and `npm` keep authenticating.
 
 * **Scope**: [`Any file`](#scopes). Claude Code drops `mask` entries from project `.claude/settings.json` and local `.claude/settings.local.json`.
 * **Type**: array of objects, each with `name` and a `mode` of `"deny"` or `"mask"`, plus the optional [mask fields for environment variables](#mask-fields-for-environment-variables)
@@ -2513,7 +2516,7 @@ This example turns off automatic compaction and routes API requests through a pr
 * [`CLAUDE_CODE_RESTRICTED`](https://code.claude.com/docs/en/env-vars#variables), which Claude Code reads from the launch environment only, is ignored from every file.
 * [`CLAUDE_CODE_ATTRIBUTION_PROJECT`](https://code.claude.com/docs/en/env-vars#variables), which Claude Code reads from the launch environment only, is ignored from every file; requires Claude Code v2.1.305 or later. To name a Project in a settings file, use [`attributionProject`](#attributionproject).
 * [`CLAUDE_CODE_DISABLE_POWERSHELL_CMD_RM_DENY`](https://code.claude.com/docs/en/env-vars#variables), which Claude Code reads from the launch environment only, is ignored from every file. The variable requires Claude Code v2.1.283 or later.
-* [`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT`, `CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT`, `CLAUDE_CODE_DISABLE_INLINE_SHELL_RM_PROMPT`, `CLAUDE_CODE_STRICT_INLINE_SHELL_RM_PROMPT`, `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT`, and `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK`](https://code.claude.com/docs/en/env-vars#variables), which Claude Code reads from the launch environment only, are ignored from every file.
+* [`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT`, `CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT`, `CLAUDE_CODE_DISABLE_INLINE_SHELL_RM_PROMPT`, `CLAUDE_CODE_STRICT_INLINE_SHELL_RM_PROMPT`, `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT`, `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK`, and `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR`](https://code.claude.com/docs/en/env-vars#variables), which Claude Code reads from the launch environment only, are ignored from every file.
 * [`CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS`](https://code.claude.com/docs/en/env-vars#variables), which Claude Code reads from the launch environment only, is ignored from every file.
 * [`CLAUDE_CODE_WARN_DISK_FREE_GIB` and `CLAUDE_CODE_WARN_MEMORY_FREE_GIB`](https://code.claude.com/docs/en/env-vars#variables), which Claude Code reads from the launch environment only, are ignored from every file. The variables require Claude Code v2.1.304 or later.
 
@@ -4013,7 +4016,7 @@ A name takes effect only when the marketplace is registered on the machine and i
 
 ### `pluginTrustMessage`
 
-Add your organization's own text to the plugin trust warning Claude Code shows before installation, for example to confirm that plugins from your internal marketplace are vetted.
+Add your organization's own text to the plugin trust warning in the `/plugin` details pane, for example to confirm that plugins from your internal marketplace are vetted. Users who [install from a git address](https://code.claude.com/docs/en/plugins/install.md#install-from-a-git-address) see your text after the install succeeds.
 
 * **Scope**: [`Managed`](#scopes)
 * **Type**: string
@@ -4552,6 +4555,28 @@ Block specific MCP servers. Claude Code refuses to load a matching server wherev
 
 The denylist takes precedence over [`allowedMcpServers`](#allowedmcpservers), so a server on both lists is blocked. See [Policy-based control with allowlists and denylists](https://code.claude.com/docs/en/managed-mcp.md#policy-based-control-with-allowlists-and-denylists).
 
+### `desktopMcpServersListScope`
+
+Choose where the desktop app checks the [MCP servers people add to it](https://code.claude.com/docs/en/managed-mcp.md#local-servers-in-claude-desktop) against your managed [`allowedMcpServers`](#allowedmcpservers) and [`deniedMcpServers`](#deniedmcpservers) lists. Requires Claude Desktop v6.28899.2 or later.
+
+* **Scope**: [`Managed`](#scopes). Set it, with the same value, in each source that holds your lists, apart from a [Claude apps gateway policy](https://code.claude.com/docs/en/claude-apps-gateway-config.md#what-goes-in-cli), and nowhere else
+* **Type**: string
+  * `"code"`: both lists, in local Code tab sessions
+  * `"all"`: both lists, in local Code tab sessions. Also in Chat and Cowork, for servers in `claude_desktop_config.json` but not desktop extensions. In Claude Desktop v7.37095.0 or later, also in SSH sessions
+  * `"off"`: the denylist only, in local Code tab sessions
+* **Default**: unset, which counts as `"code"`
+
+To use `"off"`, set it in server-managed settings or in an MDM or OS-level policy. Use a managed settings file only on a device with no MDM or OS-level policy and no [Claude Code value in the HKCU registry](https://code.claude.com/docs/en/managed-settings.md#where-each-mechanism-stores-the-policy). If you set it elsewhere, or set [`managedSourcesBehavior`](#managedsourcesbehavior) to `"merge"` in any managed source, Claude Desktop can read `"off"` as `"all"`.
+
+This example also checks `claude_desktop_config.json` servers in Chat and Cowork against your allowlist:
+
+```json managed-settings.json theme={null}
+{
+  "allowedMcpServers": [{ "serverName": "tickets" }],
+  "desktopMcpServersListScope": "all"
+}
+```
+
 ### `disableDirectMcpSkills`
 
 Turn [skills from MCP servers](https://code.claude.com/docs/en/mcp.md#turn-on-skills-for-an-organization) on or off for your organization. This key covers every server except claude.ai connectors. For connectors, an Owner uses the **Skills over MCP** switch in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors) instead. Skills from MCP servers require Claude Code v2.1.331 or later.
@@ -5011,10 +5036,10 @@ Claude Desktop supplies Code sessions with policy derived from your desktop conf
 
 Turn off [Remote Control](https://code.claude.com/docs/en/remote-control.md): Claude Code then refuses `claude remote-control`, the `--remote-control` flag, auto-start, and the in-session toggle. Place it in [managed settings](https://code.claude.com/docs/en/managed-settings.md) for per-device MDM enforcement.
 
-* **Scope**: [`Any file`](#scopes)
+* **Scope**: [`Any file`](#scopes). A `true` from any scope applies even when a higher scope sets `false`, on Claude Code v2.1.339 or later.
 * **Type**: Boolean
   * `true`: Claude Code refuses `claude remote-control`, the `--remote-control` flag, auto-start, and the in-session toggle
-  * `false`: Remote Control stays available
+  * `false`: Remote Control stays available unless another settings source turns it off
 * **Default**: `false`
 
 ```json settings.json theme={null}
@@ -5027,7 +5052,7 @@ Turn off [Remote Control](https://code.claude.com/docs/en/remote-control.md): Cl
 
 Keep scripts from running when people [open an HTML file](https://code.claude.com/docs/en/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) in an SSH or WSL session, in the desktop app's Browser pane or [**Files** pane](https://code.claude.com/docs/en/desktop.md#open-and-edit-files). With the key set to `true`, the file pane shows the file as code. External browsing in the Browser pane is unaffected.
 
-The desktop app reads this key; the terminal CLI ignores it. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane. To stop scripts in the Browser pane's HTML previews on versions before v5.1231.0, also set [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation), which turns off external browsing too.
+The desktop app reads this key; the terminal CLI ignores it. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane. To stop scripts in the Browser pane's HTML previews on versions before v5.1231.0, also set [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation), which turns off external browsing too. Before you set `disableBrowserExternalNavigation`, check [how it affects Cowork and chat](https://code.claude.com/docs/en/desktop.md#external-browsing-settings-also-apply-to-cowork-and-chat).
 
 * **Scope**: [`Managed`](#scopes). The desktop app doesn't read the key from the remote machine or the WSL distribution.
 * **Type**: Boolean; only the JSON Boolean `true` takes effect
@@ -5129,7 +5154,7 @@ Connect [Remote Control](https://code.claude.com/docs/en/remote-control.md) auto
 
 * **Scope**: [`Any file`](#scopes). Claude Code also reads a value left in `~/.claude.json` by older versions.
 * **Type**: Boolean
-  * `true`: Claude Code connects Remote Control automatically when each interactive session starts
+  * `true`: Claude Code connects Remote Control automatically when each interactive session starts, depending on [where you set the key](https://code.claude.com/docs/en/remote-control.md#enable-remote-control-for-all-sessions)
   * `false`: Claude Code waits for `/remote-control`
 * **Default**: unset, so the [auto-connect default](https://code.claude.com/docs/en/remote-control.md#enable-remote-control-for-all-sessions) applies
 * **Per-session overrides**: `--remote-control` turns Remote Control on for one session even when this key is `false`, and no flag turns it off for one session
@@ -5217,6 +5242,24 @@ Before Claude Code v2.1.307, the Edit tool refused a change that added this key 
 ## Authentication and providers
 
 Supply credentials through helper scripts and, for organizations, force a login method or organization. See [Authentication](https://code.claude.com/docs/en/authentication.md).
+
+### `allowedAdminConsoleOrgUUIDs`
+
+List the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code) organizations whose settings a managed machine accepts when a developer signs in. Claude Code refuses a sign-in to any other Enterprise Admin Console organization. Requires Claude Code v2.1.336 or later.
+
+If developers in the listed organizations use `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `apiKeyHelper`, set this key and remove [`forceLoginOrgUUID`](#forceloginorguuid) and [`forceLoginMethod`](#forceloginmethod), which [block those credentials](https://code.claude.com/docs/en/authentication.md#restrict-login-to-your-organization). The `allowedAdminConsoleOrgUUIDs` key doesn't limit claude.ai or Claude Console logins. On v2.1.337 or later, also list each claude.ai or Claude Console organization whose [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md) should apply in full on the machine.
+
+* **Scope**: [`Managed`](#scopes). Set it in the MDM policy if the machine has one, otherwise in a managed settings file. Claude Code ignores the key in HKCU, in server-managed settings, in `policyHelper` output, and in a source that also sets `forceLoginOrgUUID`.
+* **Type**: string, one UUID, or array of strings, several UUIDs
+* **Default**: unset
+
+This example accepts settings from one organization:
+
+```json managed-settings.json theme={null}
+{
+  "allowedAdminConsoleOrgUUIDs": ["xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"]
+}
+```
 
 ### `allowedProviders`
 
@@ -5321,7 +5364,7 @@ Unlike [`awsAuthRefresh`](#awsauthrefresh), Claude Code always runs this command
 
 ### `enforceAnthropicSignIn`
 
-Require a claude.ai login on Anthropic's API, or an [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code) sign-in. An Enterprise Admin Console sign-in counts only when [`forceLoginOrgUUID`](#forceloginorguuid) names your organization and you set no [`policyHelper`](#policyhelper). Requires Claude Code v2.1.329 or later.
+Require a claude.ai login on Anthropic's API, or an [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code) sign-in. An Enterprise Admin Console sign-in meets the requirement only when you list your organization in [`forceLoginOrgUUID`](#forceloginorguuid) or [`allowedAdminConsoleOrgUUIDs`](#allowedadminconsoleorguuids) and leave [`policyHelper`](#policyhelper) unset. Requires Claude Code v2.1.329 or later.
 
 The key also stops Claude Desktop sessions that run on a cloud provider or gateway, so read [Require the sign-in with managed settings](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#require-the-sign-in-with-managed-settings) first.
 
@@ -5534,7 +5577,9 @@ Turn off specific tools in the [Claude Code desktop app](https://code.claude.com
 
 ### `browserExternalPageTools`
 
-Stop Claude from using its tools to read or act on external pages in the desktop app's [Browser pane](https://code.claude.com/docs/en/desktop.md#browse-external-sites). People in your organization can still open external sites themselves, and local dev server previews keep working with Claude's tools. The desktop app reads this key; the terminal CLI ignores it.
+Stop Claude from using its tools to read or act on external pages in the desktop app's [Browser pane](https://code.claude.com/docs/en/desktop.md#browse-external-sites). People in your organization can still open external sites themselves, and local dev server previews in the Code tab keep working with Claude's tools. The desktop app reads this key; the terminal CLI ignores it.
+
+In the desktop app's [Cowork and chat](https://code.claude.com/docs/en/desktop.md#external-browsing-settings-also-apply-to-cowork-and-chat), Claude can't use its tools on pages in the built-in browser, including localhost pages.
 
 * **Scope**: [`Managed`](#scopes)
 * **Type**: string, `"disabled"`; the desktop app also accepts `"disable"`, in either case
@@ -5550,13 +5595,13 @@ Any other value leaves Claude's tools on, and a non-empty string that isn't one 
 
 ### `disableBrowserExternalNavigation`
 
-Turn off external browsing in the desktop app's [Browser pane](https://code.claude.com/docs/en/desktop.md#browse-external-sites) for people and Claude alike. Localhost dev server previews keep working. The Browser pane's HTML previews in SSH and WSL sessions still open, but they [don't run scripts](https://code.claude.com/docs/en/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The desktop app reads this key; the terminal CLI ignores it.
+Turn off external browsing in the desktop app's [Browser pane](https://code.claude.com/docs/en/desktop.md#browse-external-sites) for people and Claude alike. Localhost dev server previews in the Code tab keep working. In the desktop app's [Cowork and chat](https://code.claude.com/docs/en/desktop.md#external-browsing-settings-also-apply-to-cowork-and-chat), the built-in browser is off for people and Claude. The Browser pane's HTML previews in SSH and WSL sessions still open, but they [don't run scripts](https://code.claude.com/docs/en/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). The desktop app reads this key; the terminal CLI ignores it.
 
 With the key set to `true`, in SSH and WSL sessions, the [**Files** pane](https://code.claude.com/docs/en/desktop.md#open-and-edit-files) opens HTML files as code, which requires Claude Desktop v7.37095.0 or later.
 
 * **Scope**: [`Managed`](#scopes)
 * **Type**: Boolean; only the JSON Boolean `true` takes effect
-  * `true`: the desktop app turns off external browsing in the Browser pane for people and Claude alike; localhost previews keep working
+  * `true`: the desktop app turns off external browsing in the Browser pane for people and Claude alike; localhost previews in the Code tab keep working
   * `false`: external browsing stays on
 * **Default**: unset, so external browsing is on
 
@@ -5815,12 +5860,12 @@ A truncated command usually fails with a syntax error in the Bash tool's output,
 
 Block CLI startup until Claude Code has freshly fetched [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md). If the fetch fails, Claude Code exits instead of continuing with cached or no settings. Set it when your environment can't accept even a brief window in which a session runs without its managed policy.
 
-When the key is unset, Claude Code doesn't block startup on the fetch, though when the developer signs in at startup it waits up to five seconds for the fetch. On a saved Team or Enterprise claude.ai login, [Anthropic usually requires the settings](https://code.claude.com/docs/en/server-managed-settings.md#fetch-and-caching-behavior), and then a session with no recent cached copy can't start until they load. A Cloud gateway session waits, and exits if the gateway can't be reached.
+When you leave the key unset, developers might start a session before the fetch succeeds. On a saved Team or Enterprise claude.ai login, [Anthropic usually requires the settings](https://code.claude.com/docs/en/server-managed-settings.md#fetch-and-caching-behavior), and then a session with no recent cached copy can't start until the settings load. A Cloud gateway session waits, and exits if the gateway can't be reached.
 
 * **Scope**: [`Managed`](#scopes). Claude Code honors a `true` from any admin-controlled managed source, even one that isn't the highest-priority source.
 * **Type**: Boolean
   * `true`: Claude Code blocks startup until it has freshly fetched server-managed settings, and exits if the fetch fails
-  * `false`: unless Anthropic requires the settings, Claude Code doesn't block startup on the fetch, though at a sign-in startup it waits up to five seconds for the fetch
+  * `false`: developers might start a session before the fetch succeeds
 * **Default**: `false`
 
 ```json managed-settings.json theme={null}
@@ -5872,7 +5917,7 @@ A few keys add a condition that the table doesn't show:
 * **[`modelOverrides`](#modeloverrides)**: pairs with `availableModels`. Claude Code takes `modelOverrides` from the highest source that sets it, unless a higher source sets `availableModels` without `modelOverrides`. In that case it ignores `modelOverrides` from every source.
 * **[`forceLoginGatewayUrl`](#forcelogingatewayurl), [`gatewayInternalNetworks`](#gatewayinternalnetworks), and the `"gateway"` value of [`forceLoginMethod`](#forceloginmethod)**: Claude Code never reads any of them from server-managed settings, so a value there neither applies nor hides one set in an MDM policy or managed settings file. Among the admin sources on the machine, only the highest-ranked one that carries a policy key supplies them, whether or not server-managed settings are also present.
 * **[`forceLoginOrgUUID`](#forceloginorguuid) and the `"claudeai"` and `"console"` values of [`forceLoginMethod`](#forceloginmethod)**: look up which value applies in [Which managed source supplies login keys](https://code.claude.com/docs/en/managed-settings.md#which-managed-source-supplies-login-keys) rather than in the table.
-* **[`enforceAnthropicSignIn`](#enforceanthropicsignin)**: its entry's Scope note says which sources supply it.
+* **[`enforceAnthropicSignIn`](#enforceanthropicsignin) and [`allowedAdminConsoleOrgUUIDs`](#allowedadminconsoleorguuids)**: each entry's Scope note says which sources supply the key.
 * **[`allowedProviders`](#allowedproviders)**: after the table's rule, the machine's own list still limits the result, as its entry's Scope note states.
 
 To confirm which sources combined on a machine, run `/status` and [read the `Setting sources` line](https://code.claude.com/docs/en/managed-settings#read-the-source-in-/status).

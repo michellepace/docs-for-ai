@@ -127,7 +127,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`rich/`](collections/rich/) | 📄 [`INDEX.xml`](collections/rich/INDEX.xml) | Terminal text formatting | 2026-12-01 | [Official](https://rich.readthedocs.io) |
 | 📦 [`shiny/`](collections/shiny/) | 📄 [`INDEX.xml`](collections/shiny/INDEX.xml) | Python web apps | 2026-10-19 | [Official](https://shiny.posit.co/py/) |
 | 📦 [`tailwind/`](collections/tailwind/) | 📄 [`INDEX.xml`](collections/tailwind/INDEX.xml) | CSS framework | 2026-12-01 | [Official](https://tailwindcss.com/docs/) |
-| 📦 [`ty/`](collections/ty/) | 📄 [`INDEX.xml`](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-12-01 | [Official](https://docs.astral.sh/ty/) |
+| 📦 [`ty/`](collections/ty/) | 📄 [`INDEX.xml`](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-12-09 | [Official](https://docs.astral.sh/ty/) |
 | 📦 [`uisdk/`](collections/uisdk/) | 📄 [`INDEX.xml`](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2026-12-01 | [Official](https://ui-sdk.dev/docs) |
 | 📦 [`uv/`](collections/uv/) | 📄 [`INDEX.xml`](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-12-09 | [Official](https://github.com/astral-sh/uv/tree/main/docs) |
 | 📦 [`vercel/`](collections/vercel/) | 📄 [`INDEX.xml`](collections/vercel/INDEX.xml) | Deployment platform | 2026-12-01 | [Official](https://vercel.com) |

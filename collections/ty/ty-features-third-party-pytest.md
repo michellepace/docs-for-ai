@@ -85,12 +85,15 @@ For a test parameter, ty searches for fixture definitions at the following locat
 2. The test module.
 3. `conftest.py` files, starting in the test's directory and working up through its parent
     directories in the project.
-4. The core plugins in your pytest installation.
+4. pytest's built-in legacy `tmpdir` and `tmpdir_factory` fixtures.
+5. Plugins registered through `pytest_plugins` declarations in the test module or its `conftest.py` files.
+6. The remaining core plugins in your pytest installation.
 
 ## [Known limitations](https://docs.astral.sh/ty/features/third-party/pytest/\#known-limitations)
 
 - When one fixture requests another, ty searches from the requesting fixture's definition. As a result, it can
 miss an override of the fixture that is visible only from the test from which the fixture is requested.
-- ty does not yet discover fixtures registered by third-party plugins.
+- ty does not discover fixtures from plugins loaded only through `pytest11` entry points, the `-p` flag,
+or the `PYTEST_PLUGINS` environment variable.
 
 Back to top

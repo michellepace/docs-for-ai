@@ -35,7 +35,13 @@ Each customer workspace, meaning the customer's tenant in your product, trusts o
 * **Identity provider-issued**: the customer's identity provider issues and signs the assertion under its own issuer URL, for a user who signed in to Claude through the organization's single sign-on (SSO).
 * **Claude-issued**: Claude issues and signs the assertion under an issuer URL that belongs to the customer's Claude organization. The URL has the form `https://identity.anthropic.com/issuers/<issuer-id>`, where `<issuer-id>` differs for each Claude organization and isn't the organization's ID.
 
-Right now, Claude supports identity provider-issued assertions only from Okta. The token format and the exchange at your token endpoint are the same for both kinds.
+The token format and the exchange at your token endpoint are the same for both kinds.
+
+Identity provider-issued assertions work with Okta today. If you accept them, build for any identity provider:
+
+* Let each workspace's administrators register their own issuer URL, and don't limit it to Okta domains. Issuer URLs can include a path.
+* Get the signing keys through the issuer's discovery document, and run the [same validation checks](#validate-the-identity-assertion) for every issuer.
+* Keep provider names out of your setting names and error messages. In your [setup documentation](#provide-setup-documentation), put the general steps first, then a short section for each provider.
 
 ## Prerequisites
 
@@ -46,7 +52,7 @@ Before you add Enterprise Managed Auth, make sure that:
 
 Enterprise Managed Auth sign-ins don't use a client ID and secret that you entered in the developer portal. If Claude is registered with you that way, email `mcp-review@anthropic.com` with your listing's name and its exact server URLs, and don't put the secret in the email.
 
-Enterprise Managed Auth works with [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md), and doesn't apply to authless servers.
+Enterprise Managed Auth works with [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md). It doesn't apply to authless servers, and isn't available for servers behind an [MCP tunnel](https://claude.com/docs/connectors/mcp-tunnels/overview).
 
 ## Authorization server requirements
 

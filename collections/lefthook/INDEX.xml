@@ -1,0 +1,401 @@
+<docs_index>
+  <source>
+    <title>NPM</title>
+    <description>Install lefthook as an npm, yarn, or pnpm dev dependency package.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/installation/node.md</source_url>
+    <local_file>installation-node.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Python</title>
+    <description>Install lefthook as a Python package with pip, uv, or pipx.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/installation/python.md</source_url>
+    <local_file>installation-python.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Configuration</title>
+    <description>Config file names and formats, lefthook-local overrides, and editor schema support.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration.md</source_url>
+    <local_file>configuration.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>ai</title>
+    <description>Make Claude Code or Cursor run your lefthook hooks on agent events like Stop.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/ai.md</source_url>
+    <local_file>configuration-ai.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>extends</title>
+    <description>Extend your config by merging other YAML files into it.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/extends.md</source_url>
+    <local_file>configuration-extends.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>glob_matcher</title>
+    <description>Choose the glob matching engine, gobwas or doublestar, for filtering files.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/glob_matcher.md</source_url>
+    <local_file>configuration-glob-matcher.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>lefthook</title>
+    <description>Set the path or command used to run the lefthook executable.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/lefthook.md</source_url>
+    <local_file>configuration-lefthook.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>min_version</title>
+    <description>Require a minimum lefthook binary version for the config to run.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/min_version.md</source_url>
+    <local_file>configuration-min-version.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>no_auto_install</title>
+    <description>Disable automatic installation and syncing of git hooks during lefthook run.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/no_auto_install.md</source_url>
+    <local_file>configuration-no-auto-install.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>output</title>
+    <description>Control lefthook's output verbosity by choosing which log sections get printed.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/output.md</source_url>
+    <local_file>configuration-output.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>rc</title>
+    <description>Source an rc shell script to set environment variables before hooks run.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/rc.md</source_url>
+    <local_file>configuration-rc.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>source_dir</title>
+    <description>Change the directory holding script files, organized in per-hook subfolders.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/source_dir.md</source_url>
+    <local_file>configuration-source-dir.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>source_dir_local</title>
+    <description>Change the directory holding local script files not stored in VCS.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/source_dir_local.md</source_url>
+    <local_file>configuration-source-dir-local.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>templates</title>
+    <description>Define your own {placeholders} for run, e.g. a shared wrapper, overridable in lefthook-local.yml.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/templates.md</source_url>
+    <local_file>configuration-templates.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Hook</title>
+    <description>Top-level key naming the hook: any Git hook, or a custom name.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/Hook.md</source_url>
+    <local_file>configuration-hook.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>parallel</title>
+    <description>Run a hook's commands and scripts concurrently instead of sequentially.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/parallel.md</source_url>
+    <local_file>configuration-parallel.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>piped</title>
+    <description>Run commands and scripts sequentially, stopping if one of them fails.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/piped.md</source_url>
+    <local_file>configuration-piped.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>follow</title>
+    <description>Stream command output live while it runs; avoid with parallel.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/follow.md</source_url>
+    <local_file>configuration-follow.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>files (hook-level)</title>
+    <description>Hook-level command that lists files for the {files} template of all jobs.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/files-global.md</source_url>
+    <local_file>configuration-files-global.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>fail_on_changes</title>
+    <description>Fail the hook when commands modify tracked files: never, always, ci, non-ci.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/fail_on_changes.md</source_url>
+    <local_file>configuration-fail-on-changes.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>fail_on_changes_diff</title>
+    <description>Print or suppress a diff of changed files when fail_on_changes triggers.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/fail_on_changes_diff.md</source_url>
+    <local_file>configuration-fail-on-changes-diff.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>exclude_tags</title>
+    <description>Exclude commands from a hook by tag or command name.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/exclude_tags.md</source_url>
+    <local_file>configuration-exclude-tags.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>exclude</title>
+    <description>Exclude files matching globs from file templates, at hook or job level.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/exclude.md</source_url>
+    <local_file>configuration-exclude.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>only</title>
+    <description>Run a hook, command, or script only on matching branches or Git states.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/only.md</source_url>
+    <local_file>configuration-only.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>skip</title>
+    <description>Skip a hook, command, or script on branches, merge, rebase, or conditions.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/skip.md</source_url>
+    <local_file>configuration-skip.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>setup</title>
+    <description>Run setup instructions before any of a hook's jobs, like installing tools.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/setup.md</source_url>
+    <local_file>configuration-setup.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>jobs</title>
+    <description>Define a hook's list of jobs (run, script, group); newer alternative to commands and scripts.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/jobs.md</source_url>
+    <local_file>configuration-jobs.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>name</title>
+    <description>Name a job for the summary and for merging across configs.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/name.md</source_url>
+    <local_file>configuration-name.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>run</title>
+    <description>Set the shell command a job runs, with file and argument templates.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/run.md</source_url>
+    <local_file>configuration-run.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>script</title>
+    <description>Run a script file from a job with the script key, not a scripts map.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/script.md</source_url>
+    <local_file>configuration-script.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>runner</title>
+    <description>Set the program that executes a script file, such as bash or node.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/runner.md</source_url>
+    <local_file>configuration-runner.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>args</title>
+    <description>Append arguments to a job's run or script; drops Git's hook arguments.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/args.md</source_url>
+    <local_file>configuration-args.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>group</title>
+    <description>Group jobs to run in parallel or piped, inheriting shared options.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/group.md</source_url>
+    <local_file>configuration-group.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>tags</title>
+    <description>Tag commands and scripts so they can be excluded as a group.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/tags.md</source_url>
+    <local_file>configuration-tags.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>glob</title>
+    <description>Filter a job's files by glob patterns, including how ** matches directories.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/glob.md</source_url>
+    <local_file>configuration-glob.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>files (job-level)</title>
+    <description>Job-level command that lists files for {files}, overriding the hook-level files.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/files.md</source_url>
+    <local_file>configuration-files.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>file_types</title>
+    <description>Filter files in run templates by type: text, binary, executable, symlink, MIME.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/file_types.md</source_url>
+    <local_file>configuration-file-types.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>env</title>
+    <description>Set environment variables for a command or script, including extending PATH.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/env.md</source_url>
+    <local_file>configuration-env.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>root</title>
+    <description>Run a command in a subdirectory, limiting its files to it; globs still match from repo root.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/root.md</source_url>
+    <local_file>configuration-root.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>fail_text</title>
+    <description>Set a custom message shown when a command or script fails.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/fail_text.md</source_url>
+    <local_file>configuration-fail-text.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>stage_fixed</title>
+    <description>Automatically git add files fixed by a pre-commit command or script.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/stage_fixed.md</source_url>
+    <local_file>configuration-stage-fixed.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>interactive</title>
+    <description>Run a command or script interactively, reading input from the terminal TTY.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/interactive.md</source_url>
+    <local_file>configuration-interactive.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>use_stdin</title>
+    <description>Pass the OS stdin to a command or script, e.g. pre-push refs.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/use_stdin.md</source_url>
+    <local_file>configuration-use-stdin.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>commands</title>
+    <description>Define a hook's named commands and their options; the older alternative to jobs.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/Commands.md</source_url>
+    <local_file>configuration-commands.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>priority</title>
+    <description>Set the execution order of commands and scripts in sequential or piped hooks.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/priority.md</source_url>
+    <local_file>configuration-priority.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Scripts</title>
+    <description>Define a hook's scripts map, run from .lefthook/&lt;hook&gt;/; older alternative to jobs.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/configuration/Scripts.md</source_url>
+    <local_file>configuration-scripts.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Usage</title>
+    <description>Cheat sheet of basic lefthook CLI commands and skipping hooks on commit.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/usage.md</source_url>
+    <local_file>usage.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>lefthook install</title>
+    <description>The lefthook install command: install configured hooks into Git hooks.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/usage/commands/install.md</source_url>
+    <local_file>usage-commands-install.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>lefthook run</title>
+    <description>The lefthook run command: execute a hook's configured jobs and scripts.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/usage/commands/run.md</source_url>
+    <local_file>usage-commands-run.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>lefthook-local.yml</title>
+    <description>Example: lefthook-local.yml overrides, a new local hook, and the merged config they produce.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/examples/lefthook-local.md</source_url>
+    <local_file>examples-lefthook-local.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Wrap commands in local config</title>
+    <description>Example: wrap one job's command in lefthook-local.yml via {cmd}, e.g. with dip.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/examples/wrap-commands.md</source_url>
+    <local_file>examples-wrap-commands.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Stage fixed files</title>
+    <description>Example: stage files your linter fixed in pre-commit, using stage_fixed.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/examples/stage_fixed.md</source_url>
+    <local_file>examples-stage-fixed.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Filters</title>
+    <description>Example: combine glob, exclude, file_types and root to filter a command's files.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/examples/filters.md</source_url>
+    <local_file>examples-filters.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Skip or run on condition</title>
+    <description>Example: run commands only on certain branches, or skip via env var.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/examples/skip.md</source_url>
+    <local_file>examples-skip.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Protect a branch from direct push</title>
+    <description>Example: block direct pushes to main or master with a pre-push hook.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/examples/protect-branch.md</source_url>
+    <local_file>examples-protect-branch.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Remotes</title>
+    <description>Example: merge in hook configs from another Git repository using remotes.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/examples/remotes.md</source_url>
+    <local_file>examples-remotes.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+  <source>
+    <title>Commitlint and commitzen</title>
+    <description>Example: generate messages with commitizen in prepare-commit-msg, validate them with commitlint in commit-msg.</description>
+    <source_url>https://github.com/evilmartians/lefthook/blob/master/docs/examples/commitlint.md</source_url>
+    <local_file>examples-commitlint.md</local_file>
+    <curated_at>2026-12-09</curated_at>
+  </source>
+</docs_index>

@@ -331,7 +331,7 @@ Toggle a server off in the `/mcp` panel to stop Claude Code from connecting to i
 When you toggle a server, Claude Code records your choice per project in `~/.claude.json`, in one of two lists that cover disjoint sets of servers:
 
 * `disabledMcpServers`: an opt-out list for user-configured servers, plugin servers, servers your organization [provides through managed settings](https://code.claude.com/docs/en/managed-mcp.md#provide-servers-through-managed-settings), the claude.ai connectors Claude Code [fetches itself](#how-connectors-reach-claude-code), and built-in servers that default to on. Claude Code doesn't connect to a server you list here. When you disable a claude.ai connector with the per-project `/mcp` toggle described in [Disable claude.ai connectors](#disable-claude-ai-connectors), Claude Code writes it to this list under its display name, for example `claude.ai Slack`.
-* `enabledMcpServers`: an opt-in list for built-in servers that default to off, such as `computer-use`. Claude Code connects to a default-off server only when you list it here.
+* `enabledMcpServers`: an opt-in list for built-in servers that default to off, such as `computer-use`. To turn on `computer-use`, see [Enable computer use](https://code.claude.com/docs/en/computer-use.md#enable-computer-use).
 
 Claude Code consults exactly one of the two lists for each server, so neither list overrides the other. If you add a regular server to `enabledMcpServers`, or a default-off built-in server to `disabledMcpServers`, Claude Code ignores the entry.
 
@@ -542,7 +542,7 @@ A task on a remote server keeps running after you exit. A stdio server's process
 
 #### What a call needs to become an MCP task
 
-For the cloud, see [MCP tasks in cloud sessions and claude.ai chats](#mcp-tasks-in-the-cloud). Elsewhere, a tool call becomes an MCP task only when it meets all of these conditions:
+For the cloud, see [MCP tasks in cloud sessions and claude.ai chats](#mcp-tasks-in-the-cloud). Elsewhere, a tool call can become an MCP task only when it meets all of these conditions, and the server still decides on each call whether to start one:
 
 * The server supports tasks
 * The server is an HTTP, stdio, or claude.ai connector server connected on [protocol revision 2026-07-28](#mcp-client-runtimes). Setting [`MCP_SDK_GENERATION=v1` or `MCP_PROTOCOL_NEGOTIATION=legacy`](https://code.claude.com/docs/en/env-vars) rules that out
@@ -819,7 +819,7 @@ Plugin servers appear in `/mcp` with indicators showing they come from plugins.
 
 `claude mcp get` hides the values configured for a plugin's stdio or WebSocket server, because they can carry credentials:
 
-* **stdio server**: it prints `Command: stdio`, an empty `Args:` line, and each environment variable as `NAME=[REDACTED]`
+* **stdio server**: it prints `Command: stdio` and each environment variable as `NAME=[REDACTED]`
 * **WebSocket server**: it prints `URL: ws` and each header as `<name>: [REDACTED]`, and `claude mcp list` shows `ws` in place of the URL
 
 To see what the plugin configured, [find the plugin on disk](https://code.claude.com/docs/en/plugins/loading.md#find-plugins-on-disk) and read its `.mcp.json` or `plugin.json`.
@@ -1609,6 +1609,34 @@ Your organization can set per-tool controls on [claude.ai connectors](https://cl
 
 The desktop app and claude.ai chat apply the same `blocked` setting, so Claude can't use a blocked tool there either, and you can't withhold a tool from the desktop app's sessions while keeping it available in chat. The desktop app skips a connector whose tools are all blocked.
 
+### Send files to a connector
+
+To send a file from your computer to a connector that supports file transfers, ask Claude and name the file:
+
+```text wrap theme={null}
+Attach ./reports/q3-summary.pdf to the ticket I opened today
+```
+
+Approve the [permission prompt](#approve-files-sent-to-a-connector) if one appears.
+
+#### File transfer requirements
+
+File transfers are in beta and have these requirements:
+
+* **Session**: an interactive local session you start in the terminal or [VS Code](https://code.claude.com/docs/en/vs-code.md)
+* **Version**: Claude Code v2.1.333 or later
+* **Settings**: [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on, [Code Mode](https://code.claude.com/docs/en/code-mode.md) off, and no custom `ANTHROPIC_BASE_URL` value
+* **Connector**: one added in claude.ai from the [Anthropic Directory](https://claude.ai/directory). Google Drive, Gmail, and Microsoft 365 use their own file tools instead.
+* **File size**: up to 499 MiB
+
+On Team and Enterprise plans, also ask an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can't turn the setting on, see [which organizations can't use file transfers](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_b21b85d4ad). An Owner can't block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
+
+#### Approve files sent to a connector
+
+You see a permission prompt before the first file transfer from your computer to each connector other than Google Drive, Gmail, and Microsoft 365, even in auto or `bypassPermissions` mode. In `dontAsk` mode, that transfer fails, so approve it in another permission mode.
+
+Any other file you send can go without a prompt, as your permission mode and [rules](https://code.claude.com/docs/en/permissions.md#manage-permissions) allow. That includes files sent in later sessions on the same computer, and every upload to Google Drive, Gmail, and Microsoft 365.
+
 ### Disable claude.ai connectors
 
 Claude Code applies [`disableClaudeAiConnectors`](https://code.claude.com/docs/en/settings-reference#disableclaudeaiconnectors) only to the connectors it [fetches itself](#how-connectors-reach-claude-code), not to the connectors a cloud host or the desktop app delivers. To turn off the connectors it fetches, set the setting to `true` in any settings scope:
@@ -1949,7 +1977,7 @@ Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` for a co
 
 When Claude loads an MCP skill in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), the default, you don't see a prompt. The classifier decides whether the skill loads, without reading it. In Manual or `acceptEdits` mode, you see a prompt. Select **Allow this version** to skip the prompt and the classifier until the server changes the skill's files. To remove that approval in the terminal, delete its rule in `/permissions`.
 
-With an [ask rule](#block-a-servers-skills-or-ask-first) or a connector set to [**Restrict to Ask**](#restrict-mcp-skills-for-organizations), Claude needs your approval each time, including in auto and `bypassPermissions` modes. In plan mode, you see the prompt even for a version you allowed, unless your terminal session has [bypass available](https://code.claude.com/docs/en/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). Typing a skill's command at the prompt doesn't need approval. For Remote Control, see [Where MCP skills are supported](#where-mcp-skills-are-supported).
+With an [ask rule](#block-a-servers-skills-or-ask-first) or a connector set to [**Restrict to Always ask**](#restrict-mcp-skills-for-organizations), Claude needs your approval each time, including in auto and `bypassPermissions` modes. In plan mode, you see the prompt even for a version you allowed, unless your terminal session has [bypass available](https://code.claude.com/docs/en/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). Typing a skill's command at the prompt doesn't need approval. For Remote Control, see [Where MCP skills are supported](#where-mcp-skills-are-supported).
 
 #### Set rules for a server's skills
 
@@ -1990,7 +2018,7 @@ With a [long-lived token](https://code.claude.com/docs/en/authentication.md#gene
 
 #### Where MCP skills are supported
 
-You can use MCP skills in a terminal, including in JetBrains IDEs, and in local sessions you start in the Desktop app. In the VS Code extension, they're rolling out and turn on without a setting. When you control an interactive terminal session over [Remote Control](https://code.claude.com/docs/en/remote-control.md), ask Claude to use a skill instead of sending its command.
+You can use MCP skills in a terminal, including in JetBrains IDEs, and in local sessions you start in the Desktop app. In the VS Code extension, they're rolling out and turn on without a setting.
 
 You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later, and a direct connection to Anthropic with [feature flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren't supported:
 
@@ -1998,6 +2026,8 @@ You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later, 
 * **Servers in the Desktop app**: connectors, Desktop extensions, and servers from [`claude_desktop_config.json`](https://code.claude.com/docs/en/desktop#mcp-servers-from-the-claude-desktop-chat-app)
 * **Connections**: cloud providers, a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`
 * **Compliance settings**: organizations with a setting such as [HIPAA](https://code.claude.com/docs/en/hipaa-setup.md) or [zero data retention](https://code.claude.com/docs/en/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek).
+
+To use an MCP skill from your phone or browser, connect to an interactive terminal session over [Remote Control](https://code.claude.com/docs/en/remote-control.md), then ask Claude to use the skill. In Claude Code v2.1.332 or later, you can also send the skill's command. A command you send needs the same [approval](#approvals-for-mcp-skills) as a skill Claude loads.
 
 ### MCP skill limitations
 
@@ -2022,7 +2052,7 @@ To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 
 To restrict one connector's skills, open the connector in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors) and change **Default restriction for unconfigured tools**:
 
-* **Restrict to Ask**: Claude needs approval each time it loads a skill
+* **Restrict to Always ask**: Claude needs approval each time it loads a skill
 * **Restrict to Blocked**: no skill loads, including typed commands
 
 Either way, you also restrict the connector's tools that have no restriction of their own. [Per-tool controls](#organization-controls-on-connector-tools) don't apply to skills.
@@ -2047,6 +2077,7 @@ If skills from MCP servers are missing, check the [supported setups](#requiremen
 | `scan cannot take it` or `scan stopped this version` | Tell the server's owner |
 | A connector shows tools but no skills | Ask its provider whether it serves skills to Claude Code. During the beta, Anthropic keeps skills off for some connectors, and no setting changes that. |
 | No **Protocol** row on a connected server's `/mcp` page | Confirm the server supports [MCP revision](#mcp-client-runtimes) 2026-07-28 or later, over HTTP or stdio. If a stdio server takes over 3 seconds to start, change its command from `npx` to the installed program, then select **Reconnect**. |
+| On v2.1.331, a **Protocol** row but no **View skills** option on a connected server's `/mcp` page | Update to Claude Code v2.1.332 or later. Some servers don't list skills to earlier versions. |
 
 ## Scale with MCP tool search
 
@@ -2210,7 +2241,7 @@ Type `/` to see the commands available to you, including those from MCP servers.
 
 **3. Execute a prompt with arguments**
 
-Many prompts accept arguments. Pass them space-separated after the command. Claude Code splits the arguments on whitespace, so each argument is a single token:
+Pass the prompt's arguments space-separated after the command:
 
 ```text wrap theme={null}
 /mcp__github__pr_review 456

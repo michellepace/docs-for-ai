@@ -4,195 +4,195 @@
     <description>Large reference of every `[tool.uv]` and `uv.toml` setting with type, default and example; grep by name. Flags settings read only from the workspace root or only by `uv pip`.</description>
     <source_url>https://docs.astral.sh/uv/reference/settings/index.md</source_url>
     <local_file>uv-reference-settings-index.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>CLI Reference</title>
     <description>Huge reference (≈106k words) to grep by command or flag, never read whole: what each command does, plus every option's default, allowed values and `UV_*` variable.</description>
     <source_url>https://docs.astral.sh/uv/reference/cli/index.md</source_url>
     <local_file>uv-reference-cli-index.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Environment variables</title>
     <description>Large reference of `UV_*` and external variables uv reads, many with no CLI flag, like index credentials, mirrors and TLS certificates; search by name.</description>
     <source_url>https://docs.astral.sh/uv/reference/environment/index.md</source_url>
     <local_file>uv-reference-environment-index.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Features</title>
     <description>One-line map of uv commands by job; which tools `uv pip` replaces, and why it isn't an exact drop-in.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/getting-started/features.md</source_url>
     <local_file>getting-started-features.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Working on projects</title>
     <description>Beginner walkthrough from `uv init` to `uv build`: what each generated file is for, migrating `requirements.txt`, upgrading one package, and `uv run` versus activating `.venv`.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/projects.md</source_url>
     <local_file>guides-projects.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Managing dependencies</title>
     <description>Choose between main, optional and dev group dependencies, and pull packages from Git, local paths or a pinned index via uv-only `tool.uv.sources`.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/dependencies.md</source_url>
     <local_file>concepts-projects-dependencies.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Running commands in projects</title>
     <description>Run any command in the auto-synced project env instead of plain `python`; gotchas: `--with` overrides project pins, inline-metadata scripts ignore the project, and Ctrl-C forwarding.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/run.md</source_url>
     <local_file>concepts-projects-run.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Configuration files</title>
-    <description>How project, user and system config merge, why workspace-member or `pyproject.toml` settings get ignored, plus `.env` loading for `uv run`.</description>
+    <description>How project, user and system settings merge and override each other, and why a setting silently has no effect.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/configuration-files.md</source_url>
     <local_file>concepts-configuration-files.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Python versions</title>
     <description>How uv finds, requests, installs and upgrades interpreters: version formats, `.python-version`, free-threaded and debug builds, managed-versus-system preference and turning off auto-downloads; system search takes first match, not newest.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/python-versions.md</source_url>
     <local_file>concepts-python-versions.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Building and publishing a package</title>
     <description>Build without `tool.uv.sources` before release, bump versions, authenticate with tokens or trusted publishing, and resume a half-failed upload.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/package.md</source_url>
     <local_file>guides-package.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Using uv with pre-commit</title>
     <description>Official `uv-pre-commit` hooks that keep `uv.lock` and exported or compiled requirements files in sync, including compiling several files at once.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/integration/pre-commit.md</source_url>
     <local_file>guides-integration-pre-commit.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Using uv with Jupyter</title>
     <description>Connect notebooks to a project's `.venv` via a kernel, including VS Code; gotcha: without one, `!uv pip install` lands in Jupyter's throwaway env.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/integration/jupyter.md</source_url>
     <local_file>guides-integration-jupyter.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Installing and managing Python</title>
     <description>uv downloads Python on demand or reuses a fitting system one; gotcha: only versioned executables like `python3.12` go on `PATH` without `--default`.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/install-python.md</source_url>
     <local_file>guides-install-python.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Project structure and files</title>
     <description>Role of `.venv` and `uv.lock`: commit the lock, never hand-edit or `uv pip install` into them, and `uv.lock` versus `pylock.toml`.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/layout.md</source_url>
     <local_file>concepts-projects-layout.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Creating projects</title>
     <description>Pick a starting layout and see the files each creates; apps are packaged by default since v0.12, and Rust/C extension edits may need `--reinstall`.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/init.md</source_url>
     <local_file>concepts-projects-init.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Locking and syncing</title>
     <description>When uv relocks and resyncs, `--locked` versus `--frozen`, choosing extras or groups, upgrading pins, `uv export`, layered Docker installs; gotchas: new releases never relock, `uv sync` removes unlisted packages.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/sync.md</source_url>
     <local_file>concepts-projects-sync.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Configuring projects</title>
     <description>Project settings beyond dependencies: entry points need a build system, packaging on or off, relocating `.venv`, fixing `flash-attn`-style build-isolation failures, declaring conflicting extras/groups and limiting or requiring lock platforms.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/config.md</source_url>
     <local_file>concepts-projects-config.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Building distributions</title>
     <description>Build sdists and wheels (included files are the backend's call, not uv's), hash-verify build dependencies, and block accidental PyPI uploads.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/projects/build.md</source_url>
     <local_file>concepts-projects-build.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>The uv build backend</title>
     <description>Pure Python only; point it at a non-`src/` or namespace module layout, and control which files reach the sdist versus the wheel.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/build-backend.md</source_url>
     <local_file>concepts-build-backend.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Using uv with marimo</title>
     <description>Choose where a notebook's dependencies live and where marimo's UI installs them; with `--with marimo`, UI-installed packages skip the project and can vanish.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/integration/marimo.md</source_url>
     <local_file>guides-integration-marimo.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Using uv in GitHub Actions</title>
-    <description>Workflow recipes from cached, multi-Python test runs to a split-job trusted-publishing release; gotchas: `uv pip` needs `UV_SYSTEM_PYTHON`, private Git deps need a PAT.</description>
+    <description>Install uv with verified checksums, test across Python versions, publish to PyPI without stored credentials; private Git deps need a PAT.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/integration/github.md</source_url>
     <local_file>guides-integration-github.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Installing uv</title>
     <description>Install, pin, upgrade or fully remove uv and enable shell completion; `uv self update` only works for standalone installs and can edit shell profiles.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/getting-started/installation.md</source_url>
     <local_file>getting-started-installation.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Running scripts</title>
     <description>Run standalone scripts with self-declared dependencies that bypass any surrounding project, lock or date-pin them, and make them shebang executables.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/scripts.md</source_url>
     <local_file>guides-scripts.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Tools</title>
     <description>Why `uvx` reuses a stale cached or installed version, upgrades keep original constraints, `.python-version` is ignored, and when to prefer `uv run`.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/tools.md</source_url>
     <local_file>concepts-tools.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Using tools</title>
     <description>Run package CLIs ad hoc or install them onto `PATH`, and why `pytest` or `mypy` need `uv run` instead.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/tools.md</source_url>
     <local_file>guides-tools.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Caching</title>
     <description>Why a changed local package isn't rebuilt and how to force it, plus safe concurrent use, slimming CI caches and where the cache lives.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/concepts/cache.md</source_url>
     <local_file>concepts-cache.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Storage</title>
     <description>Where uv stores each kind of data per OS and how to relocate it; gotchas: cache must share the venvs' filesystem, and moving Pythons breaks existing venvs.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/reference/storage.md</source_url>
     <local_file>reference-storage.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
   <source>
     <title>Using uv with Dependabot</title>
     <description>Enable Dependabot updates to `uv.lock` (support still partial), and match its `cooldown` to `exclude-newer` so its PRs can still lock.</description>
     <source_url>https://github.com/astral-sh/uv/blob/main/docs/guides/integration/dependabot.md</source_url>
     <local_file>guides-integration-dependabot.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-09</curated_at>
   </source>
 </docs_index>

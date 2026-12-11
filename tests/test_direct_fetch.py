@@ -120,7 +120,25 @@ class TestResolveRoute:
             (f"{MD}.md", ("markdown", f"{MD}.md", MD, "index.md")),
             (
                 f"{MD}/v1.2.md",
-                ("markdown", f"{MD}/v1.2.md", f"{MD}/v1.2.md", "v1-2.md"),
+                ("markdown", f"{MD}/v1.2.md", f"{MD}/v1.2", "v1-2.md"),
+            ),
+            (
+                f"{MD}/config/app.config.ts",
+                (
+                    "markdown",
+                    f"{MD}/config/app.config.ts.md",
+                    f"{MD}/config/app.config.ts",
+                    "config-app-config-ts.md",
+                ),
+            ),
+            (
+                f"{MD}/page.html.md",
+                (
+                    "markdown",
+                    f"{MD}/page.html.md",
+                    f"{MD}/page.html.md",
+                    "page-html.md",
+                ),
             ),
             (
                 f"{MD}/llms.txt",
@@ -178,7 +196,9 @@ class TestResolveRoute:
             "registry-html-suffix-declines-firecrawls",
             "registry-mdx-suffix-declines-firecrawls",
             "registry-root-md-twin-collapses-to-page",
-            "registry-dotted-md-falls-through-to-raw",
+            "registry-dotted-md-twin-collapses-to-page",
+            "registry-dotted-page-appends-md",
+            "registry-doc-suffixed-md-falls-through-to-raw",
             "registry-txt-falls-through-to-raw",
             "off-registry-md-fetched-and-recorded-as-is",
             "off-registry-txt-read-as-markdown",
@@ -200,6 +220,7 @@ class TestResolveRoute:
             f"{MD}/storage.md",
             f"{MD}.md",
             f"{MD}/v1.2.md",
+            f"{MD}/page.html.md",
             "https://example.com/docs/notes.md",
             "https://example.com/llms.txt",
             "https://example.com/_sources/panel.rst.txt",
@@ -211,6 +232,7 @@ class TestResolveRoute:
             "registry-md-twin",
             "registry-root-md-twin",
             "registry-dotted-md",
+            "registry-doc-suffixed-md",
             "off-registry-md",
             "off-registry-txt",
             "off-registry-rst-txt",

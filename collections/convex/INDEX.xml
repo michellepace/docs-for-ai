@@ -84,6 +84,48 @@
     <curated_at>2026-12-04</curated_at>
   </source>
   <source>
+    <title>AI Code Generation</title>
+    <description>Why Convex's TypeScript queries, reactivity and transactions suit AI-generated code.</description>
+    <source_url>https://docs.convex.dev/ai/overview</source_url>
+    <local_file>ai-overview.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Convex Agent Plugins</title>
+    <description>Official Claude Code, Codex and Cursor plugins that let agents read the live deployment, catch their own errors, and scaffold features.</description>
+    <source_url>https://docs.convex.dev/ai/convex-plugins</source_url>
+    <local_file>ai-convex-plugins.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Using Claude Code with Convex</title>
+    <description>Install the official Convex plugin; in cloud or CI setup scripts, non-interactive `npx convex dev --once` auto-provisions a local backend without login.</description>
+    <source_url>https://docs.convex.dev/ai/using-claude-code</source_url>
+    <local_file>ai-using-claude-code.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Using Cursor with Convex</title>
+    <description>Add the Convex plugin, or set up rules and MCP by hand where plugins don't run (Cloud Agents, CLI); avoid stale-type lint loops.</description>
+    <source_url>https://docs.convex.dev/ai/using-cursor</source_url>
+    <local_file>ai-using-cursor.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Convex MCP Server</title>
+    <description>Let coding agents inspect data and run functions on a deployment; production stays read-only and PII-free unless flagged, and a deploy key confines access.</description>
+    <source_url>https://docs.convex.dev/ai/convex-mcp-server</source_url>
+    <local_file>ai-convex-mcp-server.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Convex Agent Skills</title>
+    <description>Install Convex skills into your agent via `npx skills add`, choosing workflows from auth setup to performance and cost audits.</description>
+    <source_url>https://docs.convex.dev/ai/agent-skills</source_url>
+    <local_file>ai-agent-skills.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
     <title>AI Agents</title>
     <description>Why build LLM agents on `@convex-dev/agent` with persisted, live-updating threads, plus a minimal action example; not for AI coding assistants.</description>
     <source_url>https://docs.convex.dev/agents/overview</source_url>
@@ -137,27 +179,6 @@
     <description>Biome can't load the Convex ESLint plugin; run the rules on `convex/` with Oxlint or ESLint alongside Biome, without duplicate checks.</description>
     <source_url>https://docs.convex.dev/linting/biome</source_url>
     <local_file>linting-biome.md</local_file>
-    <curated_at>2026-12-04</curated_at>
-  </source>
-  <source>
-    <title>Convex MCP Server</title>
-    <description>Let coding agents inspect data and run functions on a deployment; production stays read-only and PII-free unless flagged, and a deploy key confines access.</description>
-    <source_url>https://docs.convex.dev/ai/convex-mcp-server</source_url>
-    <local_file>ai-convex-mcp-server.md</local_file>
-    <curated_at>2026-12-04</curated_at>
-  </source>
-  <source>
-    <title>Using Claude Code with Convex</title>
-    <description>Install the official Convex plugin; in cloud or CI setup scripts, non-interactive `npx convex dev --once` auto-provisions a local backend without login.</description>
-    <source_url>https://docs.convex.dev/ai/using-claude-code</source_url>
-    <local_file>ai-using-claude-code.md</local_file>
-    <curated_at>2026-12-04</curated_at>
-  </source>
-  <source>
-    <title>Using Cursor with Convex</title>
-    <description>Add the Convex plugin, or set up rules and MCP by hand where plugins don't run (Cloud Agents, CLI); avoid stale-type lint loops.</description>
-    <source_url>https://docs.convex.dev/ai/using-cursor</source_url>
-    <local_file>ai-using-cursor.md</local_file>
     <curated_at>2026-12-04</curated_at>
   </source>
 </docs_index>

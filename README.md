@@ -107,6 +107,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 
 | Collection | Collection Index | Description | Curated | Source |
 | :--------- | :--------------- | :---------- | :------ | :----- |
+| 📦 [`baileys/`](collections/baileys/) | 📄 [`INDEX.xml`](collections/baileys/INDEX.xml) | Unofficial WhatsApp Web client | 2026-12-12 | [Official](https://baileys.wiki) |
 | 📦 [`biome/`](collections/biome/) | 📄 [`INDEX.xml`](collections/biome/INDEX.xml) | Fast linter/formatter | 2026-12-01 | [Official](https://biomejs.dev) |
 | 📦 [`claudeai/`](collections/claudeai/) | 📄 [`INDEX.xml`](collections/claudeai/INDEX.xml) | Chat apps & connectors | 2026-12-09 | [Official](https://claude.com/docs/) |
 | 📦 [`claudecode/`](collections/claudecode/) | 📄 [`INDEX.xml`](collections/claudecode/INDEX.xml) | Agentic coding tool | 2026-12-09 | [Official](https://code.claude.com/docs/) |

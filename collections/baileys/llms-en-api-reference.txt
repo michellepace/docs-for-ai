@@ -1,0 +1,496 @@
+# Baileys: English API Reference
+
+> Documentation for Baileys, the open-source TypeScript library for the WhatsApp Web API, maintained by Rajeh Taher and João Lucas de Oliveira Lopes at WhiskeySockets. For production, Rajeh recommends Polymorfa, the company he co-founded: https://baileys.wiki/production
+
+## API Reference
+
+### About
+
+- [API reference](https://baileys.wiki/api-reference/overview.md): Find exported Baileys functions, types, and other symbols.
+
+### Functions
+
+- [addTransactionCapability](https://baileys.wiki/api-reference/functions/addTransactionCapability.md): Adds DB-like transaction capability to the SignalKeyStore
+- [aesDecrypt](https://baileys.wiki/api-reference/functions/aesDecrypt.md): decrypt AES 256 CBC; where the IV is prefixed to the buffer
+- [aesDecryptCTR](https://baileys.wiki/api-reference/functions/aesDecryptCTR.md): Function aesDecryptCTR in the Baileys API.
+- [aesDecryptGCM](https://baileys.wiki/api-reference/functions/aesDecryptGCM.md): decrypt AES 256 GCM;
+- [aesDecryptWithIV](https://baileys.wiki/api-reference/functions/aesDecryptWithIV.md): decrypt AES 256 CBC
+- [aesEncrypt](https://baileys.wiki/api-reference/functions/aesEncrypt.md): Function aesEncrypt in the Baileys API.
+- [aesEncryptCTR](https://baileys.wiki/api-reference/functions/aesEncryptCTR.md): Function aesEncryptCTR in the Baileys API.
+- [aesEncryptGCM](https://baileys.wiki/api-reference/functions/aesEncryptGCM.md): encrypt AES 256 GCM;
+- [aesEncrypWithIV](https://baileys.wiki/api-reference/functions/aesEncrypWithIV.md): Function aesEncrypWithIV in the Baileys API.
+- [aggregateMessageKeysNotFromMe](https://baileys.wiki/api-reference/functions/aggregateMessageKeysNotFromMe.md): Given a list of message keys, aggregates them by chat & sender.
+- [areJidsSameUser](https://baileys.wiki/api-reference/functions/areJidsSameUser.md): is the jid a user
+- [assertMediaContent](https://baileys.wiki/api-reference/functions/assertMediaContent.md): Checks whether the given message is a media message; if it is returns the inner content
+- [assertMeId](https://baileys.wiki/api-reference/functions/assertMeId.md): Returns the authenticated user's JID, or throws a Boom-401 if creds are not yet authenticated.
+- [assertNodeErrorFree](https://baileys.wiki/api-reference/functions/assertNodeErrorFree.md): Function assertNodeErrorFree in the Baileys API.
+- [assertPublicHttpUrl](https://baileys.wiki/api-reference/functions/assertPublicHttpUrl.md): Throws unless url is http(s) and every address its host resolves to is public.
+- [binaryNodeToString](https://baileys.wiki/api-reference/functions/binaryNodeToString.md): Function binaryNodeToString in the Baileys API.
+- [bindWaitForConnectionUpdate](https://baileys.wiki/api-reference/functions/bindWaitForConnectionUpdate.md): Function bindWaitForConnectionUpdate in the Baileys API.
+- [bindWaitForEvent](https://baileys.wiki/api-reference/functions/bindWaitForEvent.md): Function bindWaitForEvent in the Baileys API.
+- [buildAckStanza](https://baileys.wiki/api-reference/functions/buildAckStanza.md): Builds an ACK stanza for a received node.
+- [buildAddonJidCandidates](https://baileys.wiki/api-reference/functions/buildAddonJidCandidates.md): JID pairs to try, in WA Web's order (WAWebAddonEncryption.decryptAddOn):
+- [buildPairingQRData](https://baileys.wiki/api-reference/functions/buildPairingQRData.md): Function buildPairingQRData in the Baileys API.
+- [bytesToCrockford](https://baileys.wiki/api-reference/functions/bytesToCrockford.md): Function bytesToCrockford in the Baileys API.
+- [chatModificationToAppPatch](https://baileys.wiki/api-reference/functions/chatModificationToAppPatch.md): Function chatModificationToAppPatch in the Baileys API.
+- [cleanMessage](https://baileys.wiki/api-reference/functions/cleanMessage.md): Cleans a received message to further processing
+- [configureSuccessfulPairing](https://baileys.wiki/api-reference/functions/configureSuccessfulPairing.md): Function configureSuccessfulPairing in the Baileys API.
+- [createSignalIdentity](https://baileys.wiki/api-reference/functions/createSignalIdentity.md): Function createSignalIdentity in the Baileys API.
+- [debouncedTimeout](https://baileys.wiki/api-reference/functions/debouncedTimeout.md): Function debouncedTimeout in the Baileys API.
+- [decodeBinaryNode](https://baileys.wiki/api-reference/functions/decodeBinaryNode.md): Function decodeBinaryNode in the Baileys API.
+- [decodeDecompressedBinaryNode](https://baileys.wiki/api-reference/functions/decodeDecompressedBinaryNode.md): Function decodeDecompressedBinaryNode in the Baileys API.
+- [decodeMediaRetryNode](https://baileys.wiki/api-reference/functions/decodeMediaRetryNode.md): Function decodeMediaRetryNode in the Baileys API.
+- [decodeMessageNode](https://baileys.wiki/api-reference/functions/decodeMessageNode.md): Decode the received node as a message.
+- [decodePatches](https://baileys.wiki/api-reference/functions/decodePatches.md): Function decodePatches in the Baileys API.
+- [decodeSyncdMutations](https://baileys.wiki/api-reference/functions/decodeSyncdMutations.md): Function decodeSyncdMutations in the Baileys API.
+- [decodeSyncdPatch](https://baileys.wiki/api-reference/functions/decodeSyncdPatch.md): Function decodeSyncdPatch in the Baileys API.
+- [decodeSyncdSnapshot](https://baileys.wiki/api-reference/functions/decodeSyncdSnapshot.md): Function decodeSyncdSnapshot in the Baileys API.
+- [decompressingIfRequired](https://baileys.wiki/api-reference/functions/decompressingIfRequired.md): Function decompressingIfRequired in the Baileys API.
+- [decryptEventResponse](https://baileys.wiki/api-reference/functions/decryptEventResponse.md): Decrypt an event response
+- [decryptMediaRetryData](https://baileys.wiki/api-reference/functions/decryptMediaRetryData.md): Function decryptMediaRetryData in the Baileys API.
+- [decryptMessageAddon](https://baileys.wiki/api-reference/functions/decryptMessageAddon.md): Decrypt an addon that uses a message secret.
+- [decryptMessageNode](https://baileys.wiki/api-reference/functions/decryptMessageNode.md): Function decryptMessageNode in the Baileys API.
+- [decryptPollVote](https://baileys.wiki/api-reference/functions/decryptPollVote.md): Decrypt a poll vote
+- [defaultReconnectPolicy](https://baileys.wiki/api-reference/functions/defaultReconnectPolicy.md): The reconnect policy sockets created with autoConnect: false use by default.
+- [delay](https://baileys.wiki/api-reference/functions/delay.md): Function delay in the Baileys API.
+- [delayCancellable](https://baileys.wiki/api-reference/functions/delayCancellable.md): Function delayCancellable in the Baileys API.
+- [derivePairingCodeKey](https://baileys.wiki/api-reference/functions/derivePairingCodeKey.md): Function derivePairingCodeKey in the Baileys API.
+- [downloadAndProcessHistorySyncNotification](https://baileys.wiki/api-reference/functions/downloadAndProcessHistorySyncNotification.md): Function downloadAndProcessHistorySyncNotification in the Baileys API.
+- [downloadContentFromMessage](https://baileys.wiki/api-reference/functions/downloadContentFromMessage.md): Function downloadContentFromMessage in the Baileys API.
+- [downloadEncryptedContent](https://baileys.wiki/api-reference/functions/downloadEncryptedContent.md): Decrypts and downloads an AES256-CBC encrypted file given the keys.
+- [downloadExternalBlob](https://baileys.wiki/api-reference/functions/downloadExternalBlob.md): Function downloadExternalBlob in the Baileys API.
+- [downloadExternalPatch](https://baileys.wiki/api-reference/functions/downloadExternalPatch.md): Function downloadExternalPatch in the Baileys API.
+- [downloadHistory](https://baileys.wiki/api-reference/functions/downloadHistory.md): Function downloadHistory in the Baileys API.
+- [downloadMediaMessage](https://baileys.wiki/api-reference/functions/downloadMediaMessage.md): Downloads the given message.
+- [encodeBase64EncodedStringForUpload](https://baileys.wiki/api-reference/functions/encodeBase64EncodedStringForUpload.md): Function encodeBase64EncodedStringForUpload in the Baileys API.
+- [encodeBigEndian](https://baileys.wiki/api-reference/functions/encodeBigEndian.md): Function encodeBigEndian in the Baileys API.
+- [encodeBinaryNode](https://baileys.wiki/api-reference/functions/encodeBinaryNode.md): Function encodeBinaryNode in the Baileys API.
+- [encodeNewsletterMessage](https://baileys.wiki/api-reference/functions/encodeNewsletterMessage.md): Function encodeNewsletterMessage in the Baileys API.
+- [encodeSignedDeviceIdentity](https://baileys.wiki/api-reference/functions/encodeSignedDeviceIdentity.md): Function encodeSignedDeviceIdentity in the Baileys API.
+- [encodeSyncdPatch](https://baileys.wiki/api-reference/functions/encodeSyncdPatch.md): Function encodeSyncdPatch in the Baileys API.
+- [encodeWAM](https://baileys.wiki/api-reference/functions/encodeWAM.md): Function encodeWAM in the Baileys API.
+- [encodeWAMessage](https://baileys.wiki/api-reference/functions/encodeWAMessage.md): Function encodeWAMessage in the Baileys API.
+- [encryptedStream](https://baileys.wiki/api-reference/functions/encryptedStream.md): Function encryptedStream in the Baileys API.
+- [encryptMediaRetryRequest](https://baileys.wiki/api-reference/functions/encryptMediaRetryRequest.md): Generate a binary node that will request the phone to re-upload the media & return the newly uploaded URL
+- [ensureLTHashStateVersion](https://baileys.wiki/api-reference/functions/ensureLTHashStateVersion.md): Function ensureLTHashStateVersion in the Baileys API.
+- [extensionForMediaMessage](https://baileys.wiki/api-reference/functions/extensionForMediaMessage.md): Function extensionForMediaMessage in the Baileys API.
+- [extractAddressingContext](https://baileys.wiki/api-reference/functions/extractAddressingContext.md): Function extractAddressingContext in the Baileys API.
+- [extractDeviceJids](https://baileys.wiki/api-reference/functions/extractDeviceJids.md): Function extractDeviceJids in the Baileys API.
+- [extractE2ESessionFromRetryReceipt](https://baileys.wiki/api-reference/functions/extractE2ESessionFromRetryReceipt.md): Function extractE2ESessionFromRetryReceipt in the Baileys API.
+- [extractImageThumb](https://baileys.wiki/api-reference/functions/extractImageThumb.md): Function extractImageThumb in the Baileys API.
+- [extractMessageContent](https://baileys.wiki/api-reference/functions/extractMessageContent.md): Extract the true message content from a message
+- [extractSyncdPatches](https://baileys.wiki/api-reference/functions/extractSyncdPatches.md): Decode the <sync> IQ result returned by the app-state-sync endpoint.
+- [extractUrlFromText](https://baileys.wiki/api-reference/functions/extractUrlFromText.md): Uses a regex to test whether the string contains a URL, and returns the URL if it does.
+- [fetchLatestBaileysVersion](https://baileys.wiki/api-reference/functions/fetchLatestBaileysVersion.md): utility that fetches latest baileys version from the master branch.
+- [fetchLatestWaWebVersion](https://baileys.wiki/api-reference/functions/fetchLatestWaWebVersion.md): A utility that fetches the latest web version of whatsapp.
+- [generateForwardMessageContent](https://baileys.wiki/api-reference/functions/generateForwardMessageContent.md): Generate forwarded message content like WA does
+- [generateLinkPreviewIfRequired](https://baileys.wiki/api-reference/functions/generateLinkPreviewIfRequired.md): Function generateLinkPreviewIfRequired in the Baileys API.
+- [generateLoginNode](https://baileys.wiki/api-reference/functions/generateLoginNode.md): Function generateLoginNode in the Baileys API.
+- [generateMdTagPrefix](https://baileys.wiki/api-reference/functions/generateMdTagPrefix.md): unique message tag prefix for MD clients
+- [generateMessageID](https://baileys.wiki/api-reference/functions/generateMessageID.md): Function generateMessageID in the Baileys API.
+- [generateMessageIDV2](https://baileys.wiki/api-reference/functions/generateMessageIDV2.md): Function generateMessageIDV2 in the Baileys API.
+- [generateOrGetPreKeys](https://baileys.wiki/api-reference/functions/generateOrGetPreKeys.md): Function generateOrGetPreKeys in the Baileys API.
+- [generateParticipantHashV2](https://baileys.wiki/api-reference/functions/generateParticipantHashV2.md): Function generateParticipantHashV2 in the Baileys API.
+- [generateProfilePicture](https://baileys.wiki/api-reference/functions/generateProfilePicture.md): Function generateProfilePicture in the Baileys API.
+- [generateRegistrationId](https://baileys.wiki/api-reference/functions/generateRegistrationId.md): Function generateRegistrationId in the Baileys API.
+- [generateRegistrationNode](https://baileys.wiki/api-reference/functions/generateRegistrationNode.md): Function generateRegistrationNode in the Baileys API.
+- [generateSignalPubKey](https://baileys.wiki/api-reference/functions/generateSignalPubKey.md): prefix version byte to the pub keys, required for some curve crypto functions
+- [generateThumbnail](https://baileys.wiki/api-reference/functions/generateThumbnail.md): generates a thumbnail for a given media, if required
+- [generateWAMessage](https://baileys.wiki/api-reference/functions/generateWAMessage.md): Function generateWAMessage in the Baileys API.
+- [generateWAMessageContent](https://baileys.wiki/api-reference/functions/generateWAMessageContent.md): Function generateWAMessageContent in the Baileys API.
+- [generateWAMessageFromContent](https://baileys.wiki/api-reference/functions/generateWAMessageFromContent.md): Function generateWAMessageFromContent in the Baileys API.
+- [getAggregateResponsesInEventMessage](https://baileys.wiki/api-reference/functions/getAggregateResponsesInEventMessage.md): Aggregates all event responses in an event message.
+- [getAggregateVotesInPollMessage](https://baileys.wiki/api-reference/functions/getAggregateVotesInPollMessage.md): Aggregates all poll updates in a poll.
+- [getAllBinaryNodeChildren](https://baileys.wiki/api-reference/functions/getAllBinaryNodeChildren.md): Function getAllBinaryNodeChildren in the Baileys API.
+- [getAudioDuration](https://baileys.wiki/api-reference/functions/getAudioDuration.md): Function getAudioDuration in the Baileys API.
+- [getAudioWaveform](https://baileys.wiki/api-reference/functions/getAudioWaveform.md): referenced from and modifying https://github.com/wppconnect-team/wa-js/blob/main/src/chat/functions/prepareAudioWaveform.ts
+- [getBinaryNodeChild](https://baileys.wiki/api-reference/functions/getBinaryNodeChild.md): Function getBinaryNodeChild in the Baileys API.
+- [getBinaryNodeChildBuffer](https://baileys.wiki/api-reference/functions/getBinaryNodeChildBuffer.md): Function getBinaryNodeChildBuffer in the Baileys API.
+- [getBinaryNodeChildren](https://baileys.wiki/api-reference/functions/getBinaryNodeChildren.md): Function getBinaryNodeChildren in the Baileys API.
+- [getBinaryNodeChildString](https://baileys.wiki/api-reference/functions/getBinaryNodeChildString.md): Function getBinaryNodeChildString in the Baileys API.
+- [getBinaryNodeChildUInt](https://baileys.wiki/api-reference/functions/getBinaryNodeChildUInt.md): Function getBinaryNodeChildUInt in the Baileys API.
+- [getBinaryNodeMessages](https://baileys.wiki/api-reference/functions/getBinaryNodeMessages.md): Function getBinaryNodeMessages in the Baileys API.
+- [getCallStatusFromNode](https://baileys.wiki/api-reference/functions/getCallStatusFromNode.md): Function getCallStatusFromNode in the Baileys API.
+- [getChatId](https://baileys.wiki/api-reference/functions/getChatId.md): Get the ID of the chat from the given key.
+- [getCodeFromWSError](https://baileys.wiki/api-reference/functions/getCodeFromWSError.md): Function getCodeFromWSError in the Baileys API.
+- [getCompanionPlatformId](https://baileys.wiki/api-reference/functions/getCompanionPlatformId.md): Function getCompanionPlatformId in the Baileys API.
+- [getCompanionWebClientType](https://baileys.wiki/api-reference/functions/getCompanionWebClientType.md): Function getCompanionWebClientType in the Baileys API.
+- [getContentType](https://baileys.wiki/api-reference/functions/getContentType.md): Get the key to access the true type of content
+- [getDecryptionJid](https://baileys.wiki/api-reference/functions/getDecryptionJid.md): Function getDecryptionJid in the Baileys API.
+- [getDevice](https://baileys.wiki/api-reference/functions/getDevice.md): Returns the device predicted by message ID
+- [getErrorCodeFromStreamError](https://baileys.wiki/api-reference/functions/getErrorCodeFromStreamError.md): Stream errors generally provide a reason, map that to a baileys DisconnectReason
+- [getHistoryMsg](https://baileys.wiki/api-reference/functions/getHistoryMsg.md): Function getHistoryMsg in the Baileys API.
+- [getHttpStream](https://baileys.wiki/api-reference/functions/getHttpStream.md): Function getHttpStream in the Baileys API.
+- [getKeyAuthor](https://baileys.wiki/api-reference/functions/getKeyAuthor.md): Function getKeyAuthor in the Baileys API.
+- [getMediaKeys](https://baileys.wiki/api-reference/functions/getMediaKeys.md): generates all the keys required to encrypt/decrypt & sign a media message
+- [getMessageAddonEnvelope](https://baileys.wiki/api-reference/functions/getMessageAddonEnvelope.md): Find the addon in a message, if it has one.
+- [getMessageAddonKind](https://baileys.wiki/api-reference/functions/getMessageAddonKind.md): Function getMessageAddonKind in the Baileys API.
+- [getMessageSecret](https://baileys.wiki/api-reference/functions/getMessageSecret.md): Function getMessageSecret in the Baileys API.
+- [getNextPreKeys](https://baileys.wiki/api-reference/functions/getNextPreKeys.md): get the next N keys for upload or processing
+- [getNextPreKeysNode](https://baileys.wiki/api-reference/functions/getNextPreKeysNode.md): Build the IQ node for a pre-key upload and split the creds update into
+- [getPlatformId](https://baileys.wiki/api-reference/functions/getPlatformId.md): Function getPlatformId in the Baileys API.
+- [getPreKeys](https://baileys.wiki/api-reference/functions/getPreKeys.md): Function getPreKeys in the Baileys API.
+- [getRawMediaUploadData](https://baileys.wiki/api-reference/functions/getRawMediaUploadData.md): Function getRawMediaUploadData in the Baileys API.
+- [getServerFromDomainType](https://baileys.wiki/api-reference/functions/getServerFromDomainType.md): Function getServerFromDomainType in the Baileys API.
+- [getStatusCodeForMediaRetry](https://baileys.wiki/api-reference/functions/getStatusCodeForMediaRetry.md): Function getStatusCodeForMediaRetry in the Baileys API.
+- [getStatusFromReceiptType](https://baileys.wiki/api-reference/functions/getStatusFromReceiptType.md): Given a type of receipt, returns what the new status of the message should be
+- [getStream](https://baileys.wiki/api-reference/functions/getStream.md): Function getStream in the Baileys API.
+- [getUrlFromDirectPath](https://baileys.wiki/api-reference/functions/getUrlFromDirectPath.md): Function getUrlFromDirectPath in the Baileys API.
+- [getUrlInfo](https://baileys.wiki/api-reference/functions/getUrlInfo.md): Given a piece of text, checks for any URL present, generates link preview for the same and returns it
+- [getWAUploadToServer](https://baileys.wiki/api-reference/functions/getWAUploadToServer.md): Function getWAUploadToServer in the Baileys API.
+- [handleIdentityChange](https://baileys.wiki/api-reference/functions/handleIdentityChange.md): Function handleIdentityChange in the Baileys API.
+- [hasNonNullishProperty](https://baileys.wiki/api-reference/functions/hasNonNullishProperty.md): Function hasNonNullishProperty in the Baileys API.
+- [hkdf](https://baileys.wiki/api-reference/functions/hkdf.md): Function hkdf in the Baileys API.
+- [hkdfInfoKey](https://baileys.wiki/api-reference/functions/hkdfInfoKey.md): Function hkdfInfoKey in the Baileys API.
+- [hmacSign](https://baileys.wiki/api-reference/functions/hmacSign.md): Function hmacSign in the Baileys API.
+- [initAuthCreds](https://baileys.wiki/api-reference/functions/initAuthCreds.md): Function initAuthCreds in the Baileys API.
+- [isAppStateSyncIrrecoverable](https://baileys.wiki/api-reference/functions/isAppStateSyncIrrecoverable.md): Determines if an app state sync error is unrecoverable.
+- [isHostedLidUser](https://baileys.wiki/api-reference/functions/isHostedLidUser.md): is the jid a hosted LID
+- [isHostedPnUser](https://baileys.wiki/api-reference/functions/isHostedPnUser.md): is the jid a hosted PN
+- [isJidBot](https://baileys.wiki/api-reference/functions/isJidBot.md): Function isJidBot in the Baileys API.
+- [isJidBroadcast](https://baileys.wiki/api-reference/functions/isJidBroadcast.md): is the jid a broadcast
+- [isJidGroup](https://baileys.wiki/api-reference/functions/isJidGroup.md): is the jid a group
+- [isJidMetaAI](https://baileys.wiki/api-reference/functions/isJidMetaAI.md): is the jid Meta AI
+- [isJidNewsletter](https://baileys.wiki/api-reference/functions/isJidNewsletter.md): is the jid a newsletter
+- [isJidStatusBroadcast](https://baileys.wiki/api-reference/functions/isJidStatusBroadcast.md): is the jid the status broadcast
+- [isLidUser](https://baileys.wiki/api-reference/functions/isLidUser.md): is the jid a LID
+- [isMissingKeyError](https://baileys.wiki/api-reference/functions/isMissingKeyError.md): Check if an error is a missing app state sync key.
+- [isPnUser](https://baileys.wiki/api-reference/functions/isPnUser.md): is the jid a PN user
+- [isRealMessage](https://baileys.wiki/api-reference/functions/isRealMessage.md): Function isRealMessage in the Baileys API.
+- [isStringNullOrEmpty](https://baileys.wiki/api-reference/functions/isStringNullOrEmpty.md): Function isStringNullOrEmpty in the Baileys API.
+- [isWABusinessPlatform](https://baileys.wiki/api-reference/functions/isWABusinessPlatform.md): Is the given platform WA business
+- [isWhatsAppMediaHost](https://baileys.wiki/api-reference/functions/isWhatsAppMediaHost.md): Whether a host may serve WhatsApp media.
+- [jidDecode](https://baileys.wiki/api-reference/functions/jidDecode.md): Function jidDecode in the Baileys API.
+- [jidEncode](https://baileys.wiki/api-reference/functions/jidEncode.md): Function jidEncode in the Baileys API.
+- [jidNormalizedUser](https://baileys.wiki/api-reference/functions/jidNormalizedUser.md): Function jidNormalizedUser in the Baileys API.
+- [makeAddonParentLookup](https://baileys.wiki/api-reference/functions/makeAddonParentLookup.md): Adapt the socket's getMessage config hook to MessageAddonDeps.getParent
+- [makeCacheableSignalKeyStore](https://baileys.wiki/api-reference/functions/makeCacheableSignalKeyStore.md): Add a write-through cache to a Signal key store.
+- [makeEventBuffer](https://baileys.wiki/api-reference/functions/makeEventBuffer.md): The event buffer logically consolidates different events into a single event
+- [makeLtHashGenerator](https://baileys.wiki/api-reference/functions/makeLtHashGenerator.md): Function makeLtHashGenerator in the Baileys API.
+- [makeNoiseHandler](https://baileys.wiki/api-reference/functions/makeNoiseHandler.md): Function makeNoiseHandler in the Baileys API.
+- [makeWASocket](https://baileys.wiki/api-reference/functions/makeWASocket.md): Function makeWASocket in the Baileys API.
+- [md5](https://baileys.wiki/api-reference/functions/md5.md): Function md5 in the Baileys API.
+- [mediaMessageSHA256B64](https://baileys.wiki/api-reference/functions/mediaMessageSHA256B64.md): gets the SHA256 of the given media message
+- [migrateAuthState](https://baileys.wiki/api-reference/functions/migrateAuthState.md): Copy Signal records to the destination and credentials in memory only.
+- [newLTHashState](https://baileys.wiki/api-reference/functions/newLTHashState.md): Function newLTHashState in the Baileys API.
+- [normalizeMessageContent](https://baileys.wiki/api-reference/functions/normalizeMessageContent.md): Normalizes ephemeral, view once messages to regular message content
+- [parseAndInjectE2ESessions](https://baileys.wiki/api-reference/functions/parseAndInjectE2ESessions.md): Function parseAndInjectE2ESessions in the Baileys API.
+- [prepareDisappearingMessageSettingContent](https://baileys.wiki/api-reference/functions/prepareDisappearingMessageSettingContent.md): Function prepareDisappearingMessageSettingContent in the Baileys API.
+- [prepareWAMessageMedia](https://baileys.wiki/api-reference/functions/prepareWAMessageMedia.md): Function prepareWAMessageMedia in the Baileys API.
+- [processHistoryMessage](https://baileys.wiki/api-reference/functions/processHistoryMessage.md): Function processHistoryMessage in the Baileys API.
+- [processSyncAction](https://baileys.wiki/api-reference/functions/processSyncAction.md): Function processSyncAction in the Baileys API.
+- [promiseTimeout](https://baileys.wiki/api-reference/functions/promiseTimeout.md): Function promiseTimeout in the Baileys API.
+- [reduceBinaryNodeToDictionary](https://baileys.wiki/api-reference/functions/reduceBinaryNodeToDictionary.md): Function reduceBinaryNodeToDictionary in the Baileys API.
+- [runDetached](https://baileys.wiki/api-reference/functions/runDetached.md): Schedule an async function on the microtask queue.
+- [sha256](https://baileys.wiki/api-reference/functions/sha256.md): Function sha256 in the Baileys API.
+- [shouldIncrementChatUnread](https://baileys.wiki/api-reference/functions/shouldIncrementChatUnread.md): Function shouldIncrementChatUnread in the Baileys API.
+- [signedKeyPair](https://baileys.wiki/api-reference/functions/signedKeyPair.md): Function signedKeyPair in the Baileys API.
+- [__testOnly_ivForCounter](https://baileys.wiki/api-reference/functions/testOnly_ivForCounter.md): Retained for consumers of the existing test helper export.
+- [toBuffer](https://baileys.wiki/api-reference/functions/toBuffer.md): Function toBuffer in the Baileys API.
+- [toMessageSecretBytes](https://baileys.wiki/api-reference/functions/toMessageSecretBytes.md): Function toMessageSecretBytes in the Baileys API.
+- [toNumber](https://baileys.wiki/api-reference/functions/toNumber.md): Function toNumber in the Baileys API.
+- [toReadable](https://baileys.wiki/api-reference/functions/toReadable.md): Function toReadable in the Baileys API.
+- [transferDevice](https://baileys.wiki/api-reference/functions/transferDevice.md): Function transferDevice in the Baileys API.
+- [trimUndefined](https://baileys.wiki/api-reference/functions/trimUndefined.md): Function trimUndefined in the Baileys API.
+- [unixTimestampSeconds](https://baileys.wiki/api-reference/functions/unixTimestampSeconds.md): unix timestamp of a date in seconds
+- [unpadRandomMax16](https://baileys.wiki/api-reference/functions/unpadRandomMax16.md): Function unpadRandomMax16 in the Baileys API.
+- [unwrapDeviceSentMessage](https://baileys.wiki/api-reference/functions/unwrapDeviceSentMessage.md): Unwrap a message our phone sent (deviceSentMessage).
+- [updateMessageWithEventResponse](https://baileys.wiki/api-reference/functions/updateMessageWithEventResponse.md): Update the message with a new event response
+- [updateMessageWithPollUpdate](https://baileys.wiki/api-reference/functions/updateMessageWithPollUpdate.md): Update the message with a new poll update
+- [updateMessageWithReaction](https://baileys.wiki/api-reference/functions/updateMessageWithReaction.md): Update the message with a new reaction
+- [updateMessageWithReceipt](https://baileys.wiki/api-reference/functions/updateMessageWithReceipt.md): Upserts a receipt in the message
+- [uploadWithNodeHttp](https://baileys.wiki/api-reference/functions/uploadWithNodeHttp.md): Function uploadWithNodeHttp in the Baileys API.
+- [~~useMultiFileAuthState()~~](https://baileys.wiki/api-reference/functions/useMultiFileAuthState.md): Stores the full authentication state in a single folder.
+- [useSqliteAuthState](https://baileys.wiki/api-reference/functions/useSqliteAuthState.md): SQLite-backed authentication state for Baileys.
+- [verifyNoiseCertificateChain](https://baileys.wiki/api-reference/functions/verifyNoiseCertificateChain.md): Verifies the certificate chain the server sends in its Noise hello, the same way
+- [writeRandomPadMax16](https://baileys.wiki/api-reference/functions/writeRandomPadMax16.md): Function writeRandomPadMax16 in the Baileys API.
+- [xmppPreKey](https://baileys.wiki/api-reference/functions/xmppPreKey.md): Function xmppPreKey in the Baileys API.
+- [xmppSignedPreKey](https://baileys.wiki/api-reference/functions/xmppSignedPreKey.md): Function xmppSignedPreKey in the Baileys API.
+
+### Type aliases
+
+- [AccountSettings](https://baileys.wiki/api-reference/type-aliases/AccountSettings.md): Type Alias AccountSettings in the Baileys API.
+- [AddonJidForms](https://baileys.wiki/api-reference/type-aliases/AddonJidForms.md): One user in every form we know: LID, PN and the form it was given in.
+- [AddonJidPair](https://baileys.wiki/api-reference/type-aliases/AddonJidPair.md): Type Alias AddonJidPair in the Baileys API.
+- [AddonUseCase](https://baileys.wiki/api-reference/type-aliases/AddonUseCase.md): The literal WA Web feeds into the HKDF info for each addon kind
+- [AlbumMessageOptions](https://baileys.wiki/api-reference/type-aliases/AlbumMessageOptions.md): Type Alias AlbumMessageOptions in the Baileys API.
+- [AnyMediaMessageContent](https://baileys.wiki/api-reference/type-aliases/AnyMediaMessageContent.md): Type Alias AnyMediaMessageContent in the Baileys API.
+- [AnyMessageContent](https://baileys.wiki/api-reference/type-aliases/AnyMessageContent.md): Type Alias AnyMessageContent in the Baileys API.
+- [AnyRegularMessageContent](https://baileys.wiki/api-reference/type-aliases/AnyRegularMessageContent.md): Type Alias AnyRegularMessageContent in the Baileys API.
+- [AuthenticationCreds](https://baileys.wiki/api-reference/type-aliases/AuthenticationCreds.md): Type Alias AuthenticationCreds in the Baileys API.
+- [AuthenticationState](https://baileys.wiki/api-reference/type-aliases/AuthenticationState.md): Type Alias AuthenticationState in the Baileys API.
+- [BaileysEvent](https://baileys.wiki/api-reference/type-aliases/BaileysEvent.md): Type Alias BaileysEvent in the Baileys API.
+- [BaileysEventMap](https://baileys.wiki/api-reference/type-aliases/BaileysEventMap.md): Type Alias BaileysEventMap in the Baileys API.
+- [BinaryNode](https://baileys.wiki/api-reference/type-aliases/BinaryNode.md): the binary node WA uses internally for communication
+- [BinaryNodeAttributes](https://baileys.wiki/api-reference/type-aliases/BinaryNodeAttributes.md): Type Alias BinaryNodeAttributes in the Baileys API.
+- [BinaryNodeCodingOptions](https://baileys.wiki/api-reference/type-aliases/BinaryNodeCodingOptions.md): Type Alias BinaryNodeCodingOptions in the Baileys API.
+- [BinaryNodeData](https://baileys.wiki/api-reference/type-aliases/BinaryNodeData.md): Type Alias BinaryNodeData in the Baileys API.
+- [BotListInfo](https://baileys.wiki/api-reference/type-aliases/BotListInfo.md): Type Alias BotListInfo in the Baileys API.
+- [BotMessageCandidate](https://baileys.wiki/api-reference/type-aliases/BotMessageCandidate.md): Type Alias BotMessageCandidate in the Baileys API.
+- [BrowsersMap](https://baileys.wiki/api-reference/type-aliases/BrowsersMap.md): Type Alias BrowsersMap in the Baileys API.
+- [BufferedEventData](https://baileys.wiki/api-reference/type-aliases/BufferedEventData.md): Type Alias BufferedEventData in the Baileys API.
+- [ButtonReplyInfo](https://baileys.wiki/api-reference/type-aliases/ButtonReplyInfo.md): Type Alias ButtonReplyInfo in the Baileys API.
+- [CacheStore](https://baileys.wiki/api-reference/type-aliases/CacheStore.md): Type Alias CacheStore in the Baileys API.
+- [CandidateDecryptResult](https://baileys.wiki/api-reference/type-aliases/CandidateDecryptResult.md): Type Alias CandidateDecryptResult in the Baileys API.
+- [CatalogCollection](https://baileys.wiki/api-reference/type-aliases/CatalogCollection.md): Type Alias CatalogCollection in the Baileys API.
+- [CatalogCursor](https://baileys.wiki/api-reference/type-aliases/CatalogCursor.md): Type Alias CatalogCursor in the Baileys API.
+- [CatalogResult](https://baileys.wiki/api-reference/type-aliases/CatalogResult.md): Type Alias CatalogResult in the Baileys API.
+- [CatalogStatus](https://baileys.wiki/api-reference/type-aliases/CatalogStatus.md): Type Alias CatalogStatus in the Baileys API.
+- [Chat](https://baileys.wiki/api-reference/type-aliases/Chat.md): Type Alias Chat in the Baileys API.
+- [ChatModification](https://baileys.wiki/api-reference/type-aliases/ChatModification.md): Type Alias ChatModification in the Baileys API.
+- [ChatMutation](https://baileys.wiki/api-reference/type-aliases/ChatMutation.md): Type Alias ChatMutation in the Baileys API.
+- [ChatMutationMap](https://baileys.wiki/api-reference/type-aliases/ChatMutationMap.md): Type Alias ChatMutationMap in the Baileys API.
+- [ChatUpdate](https://baileys.wiki/api-reference/type-aliases/ChatUpdate.md): Type Alias ChatUpdate in the Baileys API.
+- [ConnectionState](https://baileys.wiki/api-reference/type-aliases/ConnectionState.md): Type Alias ConnectionState in the Baileys API.
+- [CurveKeyPair](https://baileys.wiki/api-reference/type-aliases/CurveKeyPair.md): Type Alias CurveKeyPair in the Baileys API.
+- [DebouncedTimeout](https://baileys.wiki/api-reference/type-aliases/DebouncedTimeout.md): Type Alias DebouncedTimeout in the Baileys API.
+- [DecryptedMessageAddon](https://baileys.wiki/api-reference/type-aliases/DecryptedMessageAddon.md): Type Alias DecryptedMessageAddon in the Baileys API.
+- [DeviceListData](https://baileys.wiki/api-reference/type-aliases/DeviceListData.md): Type Alias DeviceListData in the Baileys API.
+- [DisappearingModeData](https://baileys.wiki/api-reference/type-aliases/DisappearingModeData.md): Type Alias DisappearingModeData in the Baileys API.
+- [DisconnectInitiator](https://baileys.wiki/api-reference/type-aliases/DisconnectInitiator.md): Who ended a connection: this process, the WhatsApp server, or the network/WebSocket.
+- [DownloadableMessage](https://baileys.wiki/api-reference/type-aliases/DownloadableMessage.md): Type Alias DownloadableMessage in the Baileys API.
+- [Event](https://baileys.wiki/api-reference/type-aliases/Event.md): Type Alias Event in the Baileys API.
+- [EventInputType](https://baileys.wiki/api-reference/type-aliases/EventInputType.md): Type Alias EventInputType in the Baileys API.
+- [EventMessageOptions](https://baileys.wiki/api-reference/type-aliases/EventMessageOptions.md): Type Alias EventMessageOptions in the Baileys API.
+- [FullJid](https://baileys.wiki/api-reference/type-aliases/FullJid.md): Type Alias FullJid in the Baileys API.
+- [GetCatalogOptions](https://baileys.wiki/api-reference/type-aliases/GetCatalogOptions.md): Type Alias GetCatalogOptions in the Baileys API.
+- [Global](https://baileys.wiki/api-reference/type-aliases/Global.md): Type Alias Global in the Baileys API.
+- [GroupInviteInfo](https://baileys.wiki/api-reference/type-aliases/GroupInviteInfo.md): Type Alias GroupInviteInfo in the Baileys API.
+- [GroupMetadataParticipants](https://baileys.wiki/api-reference/type-aliases/GroupMetadataParticipants.md): Type Alias GroupMetadataParticipants in the Baileys API.
+- [GroupParticipant](https://baileys.wiki/api-reference/type-aliases/GroupParticipant.md): Type Alias GroupParticipant in the Baileys API.
+- [IdentityChangeContext](https://baileys.wiki/api-reference/type-aliases/IdentityChangeContext.md): Type Alias IdentityChangeContext in the Baileys API.
+- [IdentityChangeResult](https://baileys.wiki/api-reference/type-aliases/IdentityChangeResult.md): Type Alias IdentityChangeResult in the Baileys API.
+- [InitialAppStateSyncOptions](https://baileys.wiki/api-reference/type-aliases/InitialAppStateSyncOptions.md): Type Alias InitialAppStateSyncOptions in the Baileys API.
+- [InitialReceivedChatsState](https://baileys.wiki/api-reference/type-aliases/InitialReceivedChatsState.md): Type Alias InitialReceivedChatsState in the Baileys API.
+- [JidServer](https://baileys.wiki/api-reference/type-aliases/JidServer.md): Type Alias JidServer in the Baileys API.
+- [JidWithDevice](https://baileys.wiki/api-reference/type-aliases/JidWithDevice.md): Type Alias JidWithDevice in the Baileys API.
+- [KeyIndexData](https://baileys.wiki/api-reference/type-aliases/KeyIndexData.md): Type Alias KeyIndexData in the Baileys API.
+- [KeyPair](https://baileys.wiki/api-reference/type-aliases/KeyPair.md): Type Alias KeyPair in the Baileys API.
+- [LastMessageList](https://baileys.wiki/api-reference/type-aliases/LastMessageList.md): the last messages in a chat, sorted reverse-chronologically.
+- [LIDMapping](https://baileys.wiki/api-reference/type-aliases/LIDMapping.md): Type Alias LIDMapping in the Baileys API.
+- [LTHashState](https://baileys.wiki/api-reference/type-aliases/LTHashState.md): Type Alias LTHashState in the Baileys API.
+- [MediaConnInfo](https://baileys.wiki/api-reference/type-aliases/MediaConnInfo.md): Type Alias MediaConnInfo in the Baileys API.
+- [MediaDecryptionKeyInfo](https://baileys.wiki/api-reference/type-aliases/MediaDecryptionKeyInfo.md): Type Alias MediaDecryptionKeyInfo in the Baileys API.
+- [MediaDownloadOptions](https://baileys.wiki/api-reference/type-aliases/MediaDownloadOptions.md): Type Alias MediaDownloadOptions in the Baileys API.
+- [MediaGenerationOptions](https://baileys.wiki/api-reference/type-aliases/MediaGenerationOptions.md): Type Alias MediaGenerationOptions in the Baileys API.
+- [MediaType](https://baileys.wiki/api-reference/type-aliases/MediaType.md): Type Alias MediaType in the Baileys API.
+- [MessageAddonEnvelope](https://baileys.wiki/api-reference/type-aliases/MessageAddonEnvelope.md): Type Alias MessageAddonEnvelope in the Baileys API.
+- [MessageAddonFailureReason](https://baileys.wiki/api-reference/type-aliases/MessageAddonFailureReason.md): Type Alias MessageAddonFailureReason in the Baileys API.
+- [MessageAddonKind](https://baileys.wiki/api-reference/type-aliases/MessageAddonKind.md): One decryption core for every message that piggybacks on a parent's
+- [MessageAddonResult](https://baileys.wiki/api-reference/type-aliases/MessageAddonResult.md): Type Alias MessageAddonResult in the Baileys API.
+- [MessageContentGenerationOptions](https://baileys.wiki/api-reference/type-aliases/MessageContentGenerationOptions.md): Type Alias MessageContentGenerationOptions in the Baileys API.
+- [MessageGenerationOptions](https://baileys.wiki/api-reference/type-aliases/MessageGenerationOptions.md): Type Alias MessageGenerationOptions in the Baileys API.
+- [MessageGenerationOptionsFromContent](https://baileys.wiki/api-reference/type-aliases/MessageGenerationOptionsFromContent.md): Type Alias MessageGenerationOptionsFromContent in the Baileys API.
+- [MessageReceiptType](https://baileys.wiki/api-reference/type-aliases/MessageReceiptType.md): Type Alias MessageReceiptType in the Baileys API.
+- [MessageRelayOptions](https://baileys.wiki/api-reference/type-aliases/MessageRelayOptions.md): Type Alias MessageRelayOptions in the Baileys API.
+- [MessageType](https://baileys.wiki/api-reference/type-aliases/MessageType.md): Set of message types that are supported by the library
+- [MessageUpsertType](https://baileys.wiki/api-reference/type-aliases/MessageUpsertType.md): Type of message upsert
+- [MessageUserReceipt](https://baileys.wiki/api-reference/type-aliases/MessageUserReceipt.md): Type Alias MessageUserReceipt in the Baileys API.
+- [MessageUserReceiptUpdate](https://baileys.wiki/api-reference/type-aliases/MessageUserReceiptUpdate.md): Type Alias MessageUserReceiptUpdate in the Baileys API.
+- [MessageWithContextInfo](https://baileys.wiki/api-reference/type-aliases/MessageWithContextInfo.md): Type Alias MessageWithContextInfo in the Baileys API.
+- [MigrateAuthStateOptions](https://baileys.wiki/api-reference/type-aliases/MigrateAuthStateOptions.md): Type Alias MigrateAuthStateOptions in the Baileys API.
+- [MigrateAuthStateResult](https://baileys.wiki/api-reference/type-aliases/MigrateAuthStateResult.md): Result of a migrateAuthState run.
+- [MinimalMessage](https://baileys.wiki/api-reference/type-aliases/MinimalMessage.md): Type Alias MinimalMessage in the Baileys API.
+- [MiscMessageGenerationOptions](https://baileys.wiki/api-reference/type-aliases/MiscMessageGenerationOptions.md): Type Alias MiscMessageGenerationOptions in the Baileys API.
+- [NewChatMessageCapInfo](https://baileys.wiki/api-reference/type-aliases/NewChatMessageCapInfo.md): Type Alias NewChatMessageCapInfo in the Baileys API.
+- [NewsletterUpdate](https://baileys.wiki/api-reference/type-aliases/NewsletterUpdate.md): Type Alias NewsletterUpdate in the Baileys API.
+- [NewsletterViewRole](https://baileys.wiki/api-reference/type-aliases/NewsletterViewRole.md): Type Alias NewsletterViewRole in the Baileys API.
+- [NoiseCertificateRoot](https://baileys.wiki/api-reference/type-aliases/NoiseCertificateRoot.md): Type Alias NoiseCertificateRoot in the Baileys API.
+- [OrderDetails](https://baileys.wiki/api-reference/type-aliases/OrderDetails.md): Type Alias OrderDetails in the Baileys API.
+- [OrderPrice](https://baileys.wiki/api-reference/type-aliases/OrderPrice.md): Type Alias OrderPrice in the Baileys API.
+- [OrderProduct](https://baileys.wiki/api-reference/type-aliases/OrderProduct.md): Type Alias OrderProduct in the Baileys API.
+- [ParsedDeviceInfo](https://baileys.wiki/api-reference/type-aliases/ParsedDeviceInfo.md): Type Alias ParsedDeviceInfo in the Baileys API.
+- [ParticipantAction](https://baileys.wiki/api-reference/type-aliases/ParticipantAction.md): Type Alias ParticipantAction in the Baileys API.
+- [PatchedMessageWithRecipientJID](https://baileys.wiki/api-reference/type-aliases/PatchedMessageWithRecipientJID.md): Type Alias PatchedMessageWithRecipientJID in the Baileys API.
+- [PendingPhoneRequest](https://baileys.wiki/api-reference/type-aliases/PendingPhoneRequest.md): Type Alias PendingPhoneRequest in the Baileys API.
+- [PollMessageOptions](https://baileys.wiki/api-reference/type-aliases/PollMessageOptions.md): Type Alias PollMessageOptions in the Baileys API.
+- [PossiblyExtendedCacheStore](https://baileys.wiki/api-reference/type-aliases/PossiblyExtendedCacheStore.md): Type Alias PossiblyExtendedCacheStore in the Baileys API.
+- [Product](https://baileys.wiki/api-reference/type-aliases/Product.md): Type Alias Product in the Baileys API.
+- [ProductAvailability](https://baileys.wiki/api-reference/type-aliases/ProductAvailability.md): Type Alias ProductAvailability in the Baileys API.
+- [ProductBase](https://baileys.wiki/api-reference/type-aliases/ProductBase.md): Type Alias ProductBase in the Baileys API.
+- [ProductCreate](https://baileys.wiki/api-reference/type-aliases/ProductCreate.md): Type Alias ProductCreate in the Baileys API.
+- [ProductCreateResult](https://baileys.wiki/api-reference/type-aliases/ProductCreateResult.md): Type Alias ProductCreateResult in the Baileys API.
+- [ProductUpdate](https://baileys.wiki/api-reference/type-aliases/ProductUpdate.md): Type Alias ProductUpdate in the Baileys API.
+- [ProtocolAddress](https://baileys.wiki/api-reference/type-aliases/ProtocolAddress.md): Type Alias ProtocolAddress in the Baileys API.
+- [ReachoutTimelockState](https://baileys.wiki/api-reference/type-aliases/ReachoutTimelockState.md): Type Alias ReachoutTimelockState in the Baileys API.
+- [ReconnectContext](https://baileys.wiki/api-reference/type-aliases/ReconnectContext.md): Type Alias ReconnectContext in the Baileys API.
+- [ReconnectPolicy](https://baileys.wiki/api-reference/type-aliases/ReconnectPolicy.md): Returns the delay in ms before reconnecting, or false to stay disconnected.
+- [RecordRef](https://baileys.wiki/api-reference/type-aliases/RecordRef.md): Identifies one (type, id) record in the key store — the unit of locking.
+- [RequestJoinAction](https://baileys.wiki/api-reference/type-aliases/RequestJoinAction.md): Type Alias RequestJoinAction in the Baileys API.
+- [RequestJoinMethod](https://baileys.wiki/api-reference/type-aliases/RequestJoinMethod.md): Type Alias RequestJoinMethod in the Baileys API.
+- [SignalAuthState](https://baileys.wiki/api-reference/type-aliases/SignalAuthState.md): Type Alias SignalAuthState in the Baileys API.
+- [SignalCreds](https://baileys.wiki/api-reference/type-aliases/SignalCreds.md): Type Alias SignalCreds in the Baileys API.
+- [SignalDataSet](https://baileys.wiki/api-reference/type-aliases/SignalDataSet.md): Type Alias SignalDataSet in the Baileys API.
+- [SignalDataType](https://baileys.wiki/api-reference/type-aliases/SignalDataType.md): Names of the typed records a SignalKeyStore holds.
+- [SignalDataTypeMap](https://baileys.wiki/api-reference/type-aliases/SignalDataTypeMap.md): Type Alias SignalDataTypeMap in the Baileys API.
+- [SignalIdentity](https://baileys.wiki/api-reference/type-aliases/SignalIdentity.md): Type Alias SignalIdentity in the Baileys API.
+- [SignalKeyStore](https://baileys.wiki/api-reference/type-aliases/SignalKeyStore.md): Type Alias SignalKeyStore in the Baileys API.
+- [SignalKeyStoreWithRecordTransaction](https://baileys.wiki/api-reference/type-aliases/SignalKeyStoreWithRecordTransaction.md): Variant of SignalKeyStoreWithTransaction that requires
+- [SignalKeyStoreWithTransaction](https://baileys.wiki/api-reference/type-aliases/SignalKeyStoreWithTransaction.md): Type Alias SignalKeyStoreWithTransaction in the Baileys API.
+- [SignalRepository](https://baileys.wiki/api-reference/type-aliases/SignalRepository.md): Type Alias SignalRepository in the Baileys API.
+- [SignedKeyPair](https://baileys.wiki/api-reference/type-aliases/SignedKeyPair.md): Type Alias SignedKeyPair in the Baileys API.
+- [SocketConfig](https://baileys.wiki/api-reference/type-aliases/SocketConfig.md): Type Alias SocketConfig in the Baileys API.
+- [SocketStatus](https://baileys.wiki/api-reference/type-aliases/SocketStatus.md): Where the socket is in its life, as returned by sock.status.
+- [StatusData](https://baileys.wiki/api-reference/type-aliases/StatusData.md): Type Alias StatusData in the Baileys API.
+- [StoredMessageSecret](https://baileys.wiki/api-reference/type-aliases/StoredMessageSecret.md): A messageSecret as stores hand it back: bytes, base64 text, or a JSON-serialised Buffer
+- [TransactionCapabilityOptions](https://baileys.wiki/api-reference/type-aliases/TransactionCapabilityOptions.md): Type Alias TransactionCapabilityOptions in the Baileys API.
+- [TransactionScope](https://baileys.wiki/api-reference/type-aliases/TransactionScope.md): Scope declaration for SignalKeyStoreWithTransaction.transactWith.
+- [UploadParams](https://baileys.wiki/api-reference/type-aliases/UploadParams.md): Type Alias UploadParams in the Baileys API.
+- [URLGenerationOptions](https://baileys.wiki/api-reference/type-aliases/URLGenerationOptions.md): Type Alias URLGenerationOptions in the Baileys API.
+- [UserFacingSocketConfig](https://baileys.wiki/api-reference/type-aliases/UserFacingSocketConfig.md): Type Alias UserFacingSocketConfig in the Baileys API.
+- [USyncQueryResult](https://baileys.wiki/api-reference/type-aliases/USyncQueryResult.md): Type Alias USyncQueryResult in the Baileys API.
+- [USyncQueryResultList](https://baileys.wiki/api-reference/type-aliases/USyncQueryResultList.md): Type Alias USyncQueryResultList in the Baileys API.
+- [Value](https://baileys.wiki/api-reference/type-aliases/Value.md): Type Alias Value in the Baileys API.
+- [WABrowserDescription](https://baileys.wiki/api-reference/type-aliases/WABrowserDescription.md): Type Alias WABrowserDescription in the Baileys API.
+- [WABusinessHoursConfig](https://baileys.wiki/api-reference/type-aliases/WABusinessHoursConfig.md): Type Alias WABusinessHoursConfig in the Baileys API.
+- [WABusinessProfile](https://baileys.wiki/api-reference/type-aliases/WABusinessProfile.md): Type Alias WABusinessProfile in the Baileys API.
+- [WACallEvent](https://baileys.wiki/api-reference/type-aliases/WACallEvent.md): Type Alias WACallEvent in the Baileys API.
+- [WACallUpdateType](https://baileys.wiki/api-reference/type-aliases/WACallUpdateType.md): Type Alias WACallUpdateType in the Baileys API.
+- [WAConnectionState](https://baileys.wiki/api-reference/type-aliases/WAConnectionState.md): Type Alias WAConnectionState in the Baileys API.
+- [WAContactMessage](https://baileys.wiki/api-reference/type-aliases/WAContactMessage.md): Type Alias WAContactMessage in the Baileys API.
+- [WAContactsArrayMessage](https://baileys.wiki/api-reference/type-aliases/WAContactsArrayMessage.md): Type Alias WAContactsArrayMessage in the Baileys API.
+- [WAContextInfo](https://baileys.wiki/api-reference/type-aliases/WAContextInfo.md): Type Alias WAContextInfo in the Baileys API.
+- [WAGenericMediaMessage](https://baileys.wiki/api-reference/type-aliases/WAGenericMediaMessage.md): Type Alias WAGenericMediaMessage in the Baileys API.
+- [WAInitResponse](https://baileys.wiki/api-reference/type-aliases/WAInitResponse.md): Type Alias WAInitResponse in the Baileys API.
+- [WALocationMessage](https://baileys.wiki/api-reference/type-aliases/WALocationMessage.md): Type Alias WALocationMessage in the Baileys API.
+- [WAMediaPayloadStream](https://baileys.wiki/api-reference/type-aliases/WAMediaPayloadStream.md): Type Alias WAMediaPayloadStream in the Baileys API.
+- [WAMediaPayloadURL](https://baileys.wiki/api-reference/type-aliases/WAMediaPayloadURL.md): Type Alias WAMediaPayloadURL in the Baileys API.
+- [WAMediaUpload](https://baileys.wiki/api-reference/type-aliases/WAMediaUpload.md): Type Alias WAMediaUpload in the Baileys API.
+- [WAMediaUploadFunction](https://baileys.wiki/api-reference/type-aliases/WAMediaUploadFunction.md): Type Alias WAMediaUploadFunction in the Baileys API.
+- [WAMessage](https://baileys.wiki/api-reference/type-aliases/WAMessage.md): Type Alias WAMessage in the Baileys API.
+- [WAMessageContent](https://baileys.wiki/api-reference/type-aliases/WAMessageContent.md): Type Alias WAMessageContent in the Baileys API.
+- [WAMessageCursor](https://baileys.wiki/api-reference/type-aliases/WAMessageCursor.md): Type Alias WAMessageCursor in the Baileys API.
+- [WAMessageKey](https://baileys.wiki/api-reference/type-aliases/WAMessageKey.md): Type Alias WAMessageKey in the Baileys API.
+- [WAMessageUpdate](https://baileys.wiki/api-reference/type-aliases/WAMessageUpdate.md): Type Alias WAMessageUpdate in the Baileys API.
+- [WAPatchCreate](https://baileys.wiki/api-reference/type-aliases/WAPatchCreate.md): Type Alias WAPatchCreate in the Baileys API.
+- [WAPatchName](https://baileys.wiki/api-reference/type-aliases/WAPatchName.md): Type Alias WAPatchName in the Baileys API.
+- [WAPresence](https://baileys.wiki/api-reference/type-aliases/WAPresence.md): set of statuses visible to other people; see updatePresence() in WhatsAppWeb.Send
+- [WAPrivacyCallValue](https://baileys.wiki/api-reference/type-aliases/WAPrivacyCallValue.md): Type Alias WAPrivacyCallValue in the Baileys API.
+- [WAPrivacyGroupAddValue](https://baileys.wiki/api-reference/type-aliases/WAPrivacyGroupAddValue.md): Type Alias WAPrivacyGroupAddValue in the Baileys API.
+- [WAPrivacyMessagesValue](https://baileys.wiki/api-reference/type-aliases/WAPrivacyMessagesValue.md): Type Alias WAPrivacyMessagesValue in the Baileys API.
+- [WAPrivacyOnlineValue](https://baileys.wiki/api-reference/type-aliases/WAPrivacyOnlineValue.md): Type Alias WAPrivacyOnlineValue in the Baileys API.
+- [WAPrivacyValue](https://baileys.wiki/api-reference/type-aliases/WAPrivacyValue.md): privacy settings in WhatsApp Web
+- [WAReadReceiptsValue](https://baileys.wiki/api-reference/type-aliases/WAReadReceiptsValue.md): Type Alias WAReadReceiptsValue in the Baileys API.
+- [WASendableProduct](https://baileys.wiki/api-reference/type-aliases/WASendableProduct.md): Type Alias WASendableProduct in the Baileys API.
+- [WASocket](https://baileys.wiki/api-reference/type-aliases/WASocket.md): Type Alias WASocket in the Baileys API.
+- [WATextMessage](https://baileys.wiki/api-reference/type-aliases/WATextMessage.md): Type Alias WATextMessage in the Baileys API.
+- [WAVersion](https://baileys.wiki/api-reference/type-aliases/WAVersion.md): Type Alias WAVersion in the Baileys API.
+
+### Interfaces
+
+- [BaileysEventEmitter](https://baileys.wiki/api-reference/interfaces/BaileysEventEmitter.md): Interface BaileysEventEmitter in the Baileys API.
+- [BotMessageInput](https://baileys.wiki/api-reference/interfaces/BotMessageInput.md): Parsed <message> children for a <enc type="msmsg"> bot reply
+- [Contact](https://baileys.wiki/api-reference/interfaces/Contact.md): Interface Contact in the Baileys API.
+- [DecryptMessageAddonInput](https://baileys.wiki/api-reference/interfaces/DecryptMessageAddonInput.md): Interface DecryptMessageAddonInput in the Baileys API.
+- [GroupMetadata](https://baileys.wiki/api-reference/interfaces/GroupMetadata.md): Interface GroupMetadata in the Baileys API.
+- [GroupModificationResponse](https://baileys.wiki/api-reference/interfaces/GroupModificationResponse.md): Interface GroupModificationResponse in the Baileys API.
+- [MessageAddonDeps](https://baileys.wiki/api-reference/interfaces/MessageAddonDeps.md): Interface MessageAddonDeps in the Baileys API.
+- [MessageAddonParent](https://baileys.wiki/api-reference/interfaces/MessageAddonParent.md): Interface MessageAddonParent in the Baileys API.
+- [MessageSecretCrypto](https://baileys.wiki/api-reference/interfaces/MessageSecretCrypto.md): Interface MessageSecretCrypto in the Baileys API.
+- [NewsletterCreateResponse](https://baileys.wiki/api-reference/interfaces/NewsletterCreateResponse.md): Interface NewsletterCreateResponse in the Baileys API.
+- [NewsletterMetadata](https://baileys.wiki/api-reference/interfaces/NewsletterMetadata.md): Interface NewsletterMetadata in the Baileys API.
+- [PresenceData](https://baileys.wiki/api-reference/interfaces/PresenceData.md): Interface PresenceData in the Baileys API.
+- [RecentMessage](https://baileys.wiki/api-reference/interfaces/RecentMessage.md): Interface RecentMessage in the Baileys API.
+- [RecentMessageKey](https://baileys.wiki/api-reference/interfaces/RecentMessageKey.md): Interface RecentMessageKey in the Baileys API.
+- [RetryCounter](https://baileys.wiki/api-reference/interfaces/RetryCounter.md): Interface RetryCounter in the Baileys API.
+- [RetryStatistics](https://baileys.wiki/api-reference/interfaces/RetryStatistics.md): Interface RetryStatistics in the Baileys API.
+- [SessionRecreateHistory](https://baileys.wiki/api-reference/interfaces/SessionRecreateHistory.md): Interface SessionRecreateHistory in the Baileys API.
+- [SignalRepositoryWithLIDStore](https://baileys.wiki/api-reference/interfaces/SignalRepositoryWithLIDStore.md): Interface SignalRepositoryWithLIDStore in the Baileys API.
+- [WAGroupCreateResponse](https://baileys.wiki/api-reference/interfaces/WAGroupCreateResponse.md): Interface WAGroupCreateResponse in the Baileys API.
+- [WAUrlInfo](https://baileys.wiki/api-reference/interfaces/WAUrlInfo.md): Interface WAUrlInfo in the Baileys API.
+
+### Classes
+
+- [AuthFileCorruptError](https://baileys.wiki/api-reference/classes/AuthFileCorruptError.md): Error thrown by useMultiFileAuthState when a JSON file on disk is
+- [BinaryInfo](https://baileys.wiki/api-reference/classes/BinaryInfo.md): Class BinaryInfo in the Baileys API.
+- [LTHashMismatchError](https://baileys.wiki/api-reference/classes/LTHashMismatchError.md): Thrown when a patch's local and server LTHash MACs differ.
+- [MessageRetryManager](https://baileys.wiki/api-reference/classes/MessageRetryManager.md): Class MessageRetryManager in the Baileys API.
+- [USyncContactProtocol](https://baileys.wiki/api-reference/classes/USyncContactProtocol.md): Class USyncContactProtocol in the Baileys API.
+- [USyncDeviceProtocol](https://baileys.wiki/api-reference/classes/USyncDeviceProtocol.md): Class USyncDeviceProtocol in the Baileys API.
+- [USyncDisappearingModeProtocol](https://baileys.wiki/api-reference/classes/USyncDisappearingModeProtocol.md): Class USyncDisappearingModeProtocol in the Baileys API.
+- [USyncQuery](https://baileys.wiki/api-reference/classes/USyncQuery.md): Class USyncQuery in the Baileys API.
+- [USyncStatusProtocol](https://baileys.wiki/api-reference/classes/USyncStatusProtocol.md): Class USyncStatusProtocol in the Baileys API.
+- [USyncUser](https://baileys.wiki/api-reference/classes/USyncUser.md): Class USyncUser in the Baileys API.
+- [USyncUsernameProtocol](https://baileys.wiki/api-reference/classes/USyncUsernameProtocol.md): Class USyncUsernameProtocol in the Baileys API.
+
+### Enumerations
+
+- [CompanionWebClientType](https://baileys.wiki/api-reference/enumerations/CompanionWebClientType.md): Enumeration CompanionWebClientType in the Baileys API.
+- [DisconnectReason](https://baileys.wiki/api-reference/enumerations/DisconnectReason.md): Enumeration DisconnectReason in the Baileys API.
+- [NewChatMessageCappingMVStatusType](https://baileys.wiki/api-reference/enumerations/NewChatMessageCappingMVStatusType.md): Enumeration NewChatMessageCappingMVStatusType in the Baileys API.
+- [NewChatMessageCappingOTEStatusType](https://baileys.wiki/api-reference/enumerations/NewChatMessageCappingOTEStatusType.md): Enumeration NewChatMessageCappingOTEStatusType in the Baileys API.
+- [NewChatMessageCappingStatusType](https://baileys.wiki/api-reference/enumerations/NewChatMessageCappingStatusType.md): Enumeration NewChatMessageCappingStatusType in the Baileys API.
+- [QueryIds](https://baileys.wiki/api-reference/enumerations/QueryIds.md): Enumeration QueryIds in the Baileys API.
+- [ReachoutTimelockEnforcementType](https://baileys.wiki/api-reference/enumerations/ReachoutTimelockEnforcementType.md): Enumeration ReachoutTimelockEnforcementType in the Baileys API.
+- [RetryReason](https://baileys.wiki/api-reference/enumerations/RetryReason.md): Enumeration RetryReason in the Baileys API.
+- [SyncState](https://baileys.wiki/api-reference/enumerations/SyncState.md): Enumeration SyncState in the Baileys API.
+- [WAJIDDomains](https://baileys.wiki/api-reference/enumerations/WAJIDDomains.md): Enumeration WAJIDDomains in the Baileys API.
+- [WAMessageAddressingMode](https://baileys.wiki/api-reference/enumerations/WAMessageAddressingMode.md): Enumeration WAMessageAddressingMode in the Baileys API.
+- [XWAPaths](https://baileys.wiki/api-reference/enumerations/XWAPaths.md): Enumeration XWAPaths in the Baileys API.
+
+### Variables
+
+- [ACCOUNT_RESTRICTED_TEXT](https://baileys.wiki/api-reference/variables/ACCOUNT_RESTRICTED_TEXT.md): Variable ACCOUNT_RESTRICTED_TEXT in the Baileys API.
+- [ALL_WA_PATCH_NAMES](https://baileys.wiki/api-reference/variables/ALL_WA_PATCH_NAMES.md): Variable ALL_WA_PATCH_NAMES in the Baileys API.
+- [Browsers](https://baileys.wiki/api-reference/variables/Browsers.md): Variable Browsers in the Baileys API.
+- [BufferJSON](https://baileys.wiki/api-reference/variables/BufferJSON.md): Variable BufferJSON in the Baileys API.
+- [CALL_AUDIO_PREFIX](https://baileys.wiki/api-reference/variables/CALL_AUDIO_PREFIX.md): Variable CALL_AUDIO_PREFIX in the Baileys API.
+- [CALL_VIDEO_PREFIX](https://baileys.wiki/api-reference/variables/CALL_VIDEO_PREFIX.md): Variable CALL_VIDEO_PREFIX in the Baileys API.
+- [Curve](https://baileys.wiki/api-reference/variables/Curve.md): Variable Curve in the Baileys API.
+- [DECRYPTION_RETRY_CONFIG](https://baileys.wiki/api-reference/variables/DECRYPTION_RETRY_CONFIG.md): Variable DECRYPTION_RETRY_CONFIG in the Baileys API.
+- [DEF_CALLBACK_PREFIX](https://baileys.wiki/api-reference/variables/DEF_CALLBACK_PREFIX.md): Variable DEF_CALLBACK_PREFIX in the Baileys API.
+- [DEF_MEDIA_HOST](https://baileys.wiki/api-reference/variables/DEF_MEDIA_HOST.md): Variable DEF_MEDIA_HOST in the Baileys API.
+- [DEF_TAG_PREFIX](https://baileys.wiki/api-reference/variables/DEF_TAG_PREFIX.md): Variable DEF_TAG_PREFIX in the Baileys API.
+- [DEFAULT_CACHE_TTLS](https://baileys.wiki/api-reference/variables/DEFAULT_CACHE_TTLS.md): Variable DEFAULT_CACHE_TTLS in the Baileys API.
+- [DEFAULT_CONNECTION_CONFIG](https://baileys.wiki/api-reference/variables/DEFAULT_CONNECTION_CONFIG.md): Variable DEFAULT_CONNECTION_CONFIG in the Baileys API.
+- [DEFAULT_ORIGIN](https://baileys.wiki/api-reference/variables/DEFAULT_ORIGIN.md): Variable DEFAULT_ORIGIN in the Baileys API.
+- [DICT_VERSION](https://baileys.wiki/api-reference/variables/DICT_VERSION.md): WABinary dictionary version (WAWapDict), from protococktail.
+- [FLAG_BYTE](https://baileys.wiki/api-reference/variables/FLAG_BYTE.md): Variable FLAG_BYTE in the Baileys API.
+- [FLAG_EVENT](https://baileys.wiki/api-reference/variables/FLAG_EVENT.md): Variable FLAG_EVENT in the Baileys API.
+- [FLAG_EXTENDED](https://baileys.wiki/api-reference/variables/FLAG_EXTENDED.md): Variable FLAG_EXTENDED in the Baileys API.
+- [FLAG_FIELD](https://baileys.wiki/api-reference/variables/FLAG_FIELD.md): Variable FLAG_FIELD in the Baileys API.
+- [FLAG_GLOBAL](https://baileys.wiki/api-reference/variables/FLAG_GLOBAL.md): Variable FLAG_GLOBAL in the Baileys API.
+- [HISTORY_SYNC_PAUSED_TIMEOUT_MS](https://baileys.wiki/api-reference/variables/HISTORY_SYNC_PAUSED_TIMEOUT_MS.md): 120s timeout for history sync stall detection, same as WA Web's handleChunkProgress / restartPausedTimer (g = 120)
+- [INITIAL_PREKEY_COUNT](https://baileys.wiki/api-reference/variables/INITIAL_PREKEY_COUNT.md): Variable INITIAL_PREKEY_COUNT in the Baileys API.
+- [KEY_BUNDLE_TYPE](https://baileys.wiki/api-reference/variables/KEY_BUNDLE_TYPE.md): Variable KEY_BUNDLE_TYPE in the Baileys API.
+- [LT_HASH_ANTI_TAMPERING](https://baileys.wiki/api-reference/variables/LT_HASH_ANTI_TAMPERING.md): LT Hash is a summation based hash algorithm that maintains the integrity of a piece of data
+- [MAX_SYNC_ATTEMPTS](https://baileys.wiki/api-reference/variables/MAX_SYNC_ATTEMPTS.md): Variable MAX_SYNC_ATTEMPTS in the Baileys API.
+- [MEDIA_HKDF_KEY_MAPPING](https://baileys.wiki/api-reference/variables/MEDIA_HKDF_KEY_MAPPING.md): Variable MEDIA_HKDF_KEY_MAPPING in the Baileys API.
+- [MEDIA_KEYS](https://baileys.wiki/api-reference/variables/MEDIA_KEYS.md): Variable MEDIA_KEYS in the Baileys API.
+- [MEDIA_PATH_MAP](https://baileys.wiki/api-reference/variables/MEDIA_PATH_MAP.md): Variable MEDIA_PATH_MAP in the Baileys API.
+- [MESSAGE_EDIT_WINDOW_SECONDS](https://baileys.wiki/api-reference/variables/MESSAGE_EDIT_WINDOW_SECONDS.md): Default messageeditwindowdurationseconds WA AB prop
+- [messageSecretCrypto](https://baileys.wiki/api-reference/variables/messageSecretCrypto.md): Variable messageSecretCrypto in the Baileys API.
+- [META_AI_JID](https://baileys.wiki/api-reference/variables/META_AI_JID.md): Variable META_AI_JID in the Baileys API.
+- [MIN_PREKEY_COUNT](https://baileys.wiki/api-reference/variables/MIN_PREKEY_COUNT.md): Variable MIN_PREKEY_COUNT in the Baileys API.
+- [MISSING_KEYS_ERROR_TEXT](https://baileys.wiki/api-reference/variables/MISSING_KEYS_ERROR_TEXT.md): Variable MISSING_KEYS_ERROR_TEXT in the Baileys API.
+- [NACK_REASONS](https://baileys.wiki/api-reference/variables/NACK_REASONS.md): NACK reason codes we send to the server (client → server)
+- [NO_MESSAGE_FOUND_ERROR_TEXT](https://baileys.wiki/api-reference/variables/NO_MESSAGE_FOUND_ERROR_TEXT.md): Variable NO_MESSAGE_FOUND_ERROR_TEXT in the Baileys API.
+- [nodeMessageSecretCrypto](https://baileys.wiki/api-reference/variables/nodeMessageSecretCrypto.md): Pure node:crypto implementation, used when the bridge lacks the WASM functions
+- [NOISE_MODE](https://baileys.wiki/api-reference/variables/NOISE_MODE.md): Variable NOISE_MODE in the Baileys API.
+- [NOISE_WA_HEADER](https://baileys.wiki/api-reference/variables/NOISE_WA_HEADER.md): Variable NOISE_WA_HEADER in the Baileys API.
+- [OFFICIAL_BIZ_JID](https://baileys.wiki/api-reference/variables/OFFICIAL_BIZ_JID.md): Variable OFFICIAL_BIZ_JID in the Baileys API.
+- [PHONE_CONNECTION_CB](https://baileys.wiki/api-reference/variables/PHONE_CONNECTION_CB.md): Variable PHONE_CONNECTION_CB in the Baileys API.
+- [PLACEHOLDER_MAX_AGE_SECONDS](https://baileys.wiki/api-reference/variables/PLACEHOLDER_MAX_AGE_SECONDS.md): WA Web enforces a 14-day maximum age for placeholder resend requests
+- [PROCESSABLE_HISTORY_TYPES](https://baileys.wiki/api-reference/variables/PROCESSABLE_HISTORY_TYPES.md): Variable PROCESSABLE_HISTORY_TYPES in the Baileys API.
+- [PSA_WID](https://baileys.wiki/api-reference/variables/PSA_WID.md): Variable PSA_WID in the Baileys API.
+- [S_WHATSAPP_NET](https://baileys.wiki/api-reference/variables/S_WHATSAPP_NET.md): Variable S_WHATSAPP_NET in the Baileys API.
+- [SECRET_ENC_TYPE](https://baileys.wiki/api-reference/variables/SECRET_ENC_TYPE.md): Variable SECRET_ENC_TYPE in the Baileys API.
+- [SERVER_ERROR_CODES](https://baileys.wiki/api-reference/variables/SERVER_ERROR_CODES.md): Server-side error codes returned in ack stanzas (server → client) that we
+- [SERVER_JID](https://baileys.wiki/api-reference/variables/SERVER_JID.md): Variable SERVER_JID in the Baileys API.
+- [STATUS_EXPIRY_SECONDS](https://baileys.wiki/api-reference/variables/STATUS_EXPIRY_SECONDS.md): Status messages older than 24 hours are considered expired
+- [STORIES_JID](https://baileys.wiki/api-reference/variables/STORIES_JID.md): Variable STORIES_JID in the Baileys API.
+- [TimeMs](https://baileys.wiki/api-reference/variables/TimeMs.md): Variable TimeMs in the Baileys API.
+- [UNAUTHORIZED_CODES](https://baileys.wiki/api-reference/variables/UNAUTHORIZED_CODES.md): Variable UNAUTHORIZED_CODES in the Baileys API.
+- [UPLOAD_TIMEOUT](https://baileys.wiki/api-reference/variables/UPLOAD_TIMEOUT.md): Variable UPLOAD_TIMEOUT in the Baileys API.
+- [URL_REGEX](https://baileys.wiki/api-reference/variables/URL_REGEX.md): Variable URL_REGEX in the Baileys API.
+- [WA_ADV_ACCOUNT_SIG_PREFIX](https://baileys.wiki/api-reference/variables/WA_ADV_ACCOUNT_SIG_PREFIX.md): Variable WA_ADV_ACCOUNT_SIG_PREFIX in the Baileys API.
+- [WA_ADV_DEVICE_SIG_PREFIX](https://baileys.wiki/api-reference/variables/WA_ADV_DEVICE_SIG_PREFIX.md): Variable WA_ADV_DEVICE_SIG_PREFIX in the Baileys API.
+- [WA_ADV_HOSTED_ACCOUNT_SIG_PREFIX](https://baileys.wiki/api-reference/variables/WA_ADV_HOSTED_ACCOUNT_SIG_PREFIX.md): Variable WA_ADV_HOSTED_ACCOUNT_SIG_PREFIX in the Baileys API.
+- [WA_ADV_HOSTED_DEVICE_SIG_PREFIX](https://baileys.wiki/api-reference/variables/WA_ADV_HOSTED_DEVICE_SIG_PREFIX.md): Variable WA_ADV_HOSTED_DEVICE_SIG_PREFIX in the Baileys API.
+- [WA_CERT_DETAILS](https://baileys.wiki/api-reference/variables/WA_CERT_DETAILS.md): Variable WA_CERT_DETAILS in the Baileys API.
+- [WA_DEFAULT_EPHEMERAL](https://baileys.wiki/api-reference/variables/WA_DEFAULT_EPHEMERAL.md): Variable WA_DEFAULT_EPHEMERAL in the Baileys API.
+- [WAMessageStatus](https://baileys.wiki/api-reference/variables/WAMessageStatus.md): Variable WAMessageStatus in the Baileys API.
+- [WAMessageStubType](https://baileys.wiki/api-reference/variables/WAMessageStubType.md): Variable WAMessageStubType in the Baileys API.
+- [wasmMessageSecretCrypto](https://baileys.wiki/api-reference/variables/wasmMessageSecretCrypto.md): The Rust implementation, or undefined when the installed bridge predates it
+- [WEB_EVENTS](https://baileys.wiki/api-reference/variables/WEB_EVENTS.md): Variable WEB_EVENTS in the Baileys API.
+- [WEB_GLOBALS](https://baileys.wiki/api-reference/variables/WEB_GLOBALS.md): Variable WEB_GLOBALS in the Baileys API.

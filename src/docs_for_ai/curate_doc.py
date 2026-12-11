@@ -290,7 +290,8 @@ def _parse_args() -> argparse.Namespace:
 fetch route (picked from the URL; first match wins):
   1. GitHub blob on main/master ending .md/.mdx/.qmd → its raw file; any
      other github.com or raw.githubusercontent.com URL is rejected
-  2. extensionless page, or its .md twin, under a prefix in
+  2. page not ending .html/.md/.mdx/.qmd/.rst/.txt (dotted names like
+     convex.config.ts count), or its .md twin, under a prefix in
      src/docs_for_ai/direct-fetch-rules.toml → <page>.md, recorded as <page>
   3. any other URL ending .md or .txt → fetched and recorded as-is
   4. anything else → FireCrawl scrape

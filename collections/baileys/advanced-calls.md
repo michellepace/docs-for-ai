@@ -1,0 +1,50 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://baileys.wiki/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://baileys.wiki/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Calls
+
+> Listen for incoming calls and reject them.
+
+WhatsApp calls surface through the `call` event on the socket. Baileys does not answer calls, but you can detect them and reject them programmatically.
+
+## Listen for incoming calls
+
+Subscribe to the `call` event to receive `WACallEvent[]` payloads. Each event carries the `id` of the call and the `from` JID of the caller, along with a `status` field (`offer`, `accept`, `reject`, `timeout`).
+
+```typescript theme={null}
+sock.ev.on('call', async (calls) => {
+  for (const call of calls) {
+    console.log(`Call ${call.status} from ${call.from}`)
+  }
+})
+```
+
+## Reject a call
+
+Use `sock.rejectCall(callId, callFrom)` to decline an incoming call. Pass the `id` and `from` values from a `call` event whose `status` is `'offer'`.
+
+```typescript theme={null}
+sock.ev.on('call', async (calls) => {
+  for (const call of calls) {
+    if (call.status === 'offer') {
+      await sock.rejectCall(call.id, call.from)
+    }
+  }
+})
+```
+
+> [!NOTE]
+>
+> Baileys itself cannot accept or carry voice or video calls. Rejecting is the only action it supports for incoming calls. To answer and place calls, use the [`baileys-voip`](https://baileys.wiki/calls/overview) package.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

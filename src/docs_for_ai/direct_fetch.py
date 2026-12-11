@@ -92,9 +92,9 @@ def _strip_query_fragment(url: str) -> str:
     return urlunparse(urlparse(url)._replace(query="", fragment=""))
 
 
-def _has_no_file_suffix(url: str) -> bool:
-    """True when the URL's final path segment carries no `.` file suffix."""
-    return "." not in urlparse(url).path.rstrip("/").rsplit("/", 1)[-1]
+def _has_doc_suffix(url: str) -> bool:
+    """True when the URL's path ends in a doc/view suffix (`.html`, `.md`, …)."""
+    return _STRIPPED_SUFFIX_RE.search(urlparse(url).path) is not None
 
 
 def _slugify(text: str) -> str:
@@ -149,16 +149,16 @@ def _github_route(url: str) -> FetchRoute:
 
 
 def _append_md_route(url: str) -> FetchRoute | None:
-    """Map a suffix-less page and its `.md` twin, both saved as one `.md` file.
+    """Map a page and its `.md` twin to one route, recorded as the page.
 
-    Any other suffix (`.mdx`, `.html`, …) is declined, as is a `.md` whose page
-    would carry a suffix (`v1.2.md`): that page wouldn't route back here.
+    Dotted names (`convex.config.ts`, `v1.2`) are pages too. A twin whose page
+    has a doc suffix (`page.html.md`) is declined: that page wouldn't route back.
     """
-    if url.endswith(".md"):  # reverse — check first
+    if url.endswith(".md"):  # before the page check: `.md` is itself a doc suffix
         canonical = url.removesuffix(".md")
-        if not _has_no_file_suffix(canonical):
+        if _has_doc_suffix(canonical):
             return None
-    elif _has_no_file_suffix(url):  # forward page
+    elif not _has_doc_suffix(url):
         canonical = url
     else:
         return None

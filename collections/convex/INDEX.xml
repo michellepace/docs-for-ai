@@ -1,16 +1,16 @@
 <docs_index>
   <source>
+    <title>Next.js Quickstart</title>
+    <description>From a fresh App Router app to rendering live query data, including a no-account local deployment and the `"use client"` wrapper `ConvexProvider` needs.</description>
+    <source_url>https://docs.convex.dev/quickstart/nextjs</source_url>
+    <local_file>quickstart-nextjs.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
     <title>Convex Overview</title>
     <description>Start-here mental model: how subscribed queries rerun when data changes, and transactional mutations keep every client view consistent.</description>
     <source_url>https://docs.convex.dev/understanding/overview</source_url>
     <local_file>understanding-overview.md</local_file>
-    <curated_at>2026-12-04</curated_at>
-  </source>
-  <source>
-    <title>The Zen of Convex</title>
-    <description>Design philosophy: keep functions under 100ms, let queries drive the UI, and schedule actions from mutations instead of calling them client-side.</description>
-    <source_url>https://docs.convex.dev/understanding/zen</source_url>
-    <local_file>understanding-zen.md</local_file>
     <curated_at>2026-12-04</curated_at>
   </source>
   <source>
@@ -35,38 +35,66 @@
     <curated_at>2026-12-04</curated_at>
   </source>
   <source>
-    <title>Next.js Quickstart</title>
-    <description>From a fresh App Router app to rendering live query data, including a no-account local deployment and the `"use client"` wrapper `ConvexProvider` needs.</description>
-    <source_url>https://docs.convex.dev/quickstart/nextjs</source_url>
-    <local_file>quickstart-nextjs.md</local_file>
+    <title>The Zen of Convex</title>
+    <description>Design philosophy: keep functions under 100ms, let queries drive the UI, and schedule actions from mutations instead of calling them client-side.</description>
+    <source_url>https://docs.convex.dev/understanding/zen</source_url>
+    <local_file>understanding-zen.md</local_file>
     <curated_at>2026-12-04</curated_at>
   </source>
   <source>
-    <title>Next.js</title>
-    <description>Why reactive data needs Client Components, and adding Clerk or Auth0 auth client-only or via their Next.js SDKs so server code gets `ctx.auth`.</description>
-    <source_url>https://docs.convex.dev/client/nextjs/app-router</source_url>
-    <local_file>client-nextjs-app-router.md</local_file>
-    <curated_at>2026-12-04</curated_at>
+    <title>Queries</title>
+    <description>Fetch data from the database with caching and reactivity</description>
+    <source_url>https://docs.convex.dev/functions/query-functions</source_url>
+    <local_file>functions-query-functions.md</local_file>
+    <curated_at>2026-12-11</curated_at>
   </source>
   <source>
-    <title>Next.js Server Rendering</title>
-    <description>Preload data reactively or fetch once in Server Components, Actions and Route Handlers, with auth tokens; why multiple preloads on a page can disagree.</description>
-    <source_url>https://docs.convex.dev/client/nextjs/app-router/server-rendering</source_url>
-    <local_file>client-nextjs-app-router-server-rendering.md</local_file>
-    <curated_at>2026-12-04</curated_at>
+    <title>Mutations</title>
+    <description>Insert, update, and remove data from the database</description>
+    <source_url>https://docs.convex.dev/functions/mutation-functions</source_url>
+    <local_file>functions-mutation-functions.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Actions</title>
+    <description>Call third-party services and external APIs from Convex</description>
+    <source_url>https://docs.convex.dev/functions/actions</source_url>
+    <local_file>functions-actions.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Argument and Return Value Validation</title>
+    <description>Validate function arguments and return values for security</description>
+    <source_url>https://docs.convex.dev/functions/validation</source_url>
+    <local_file>functions-validation.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Reading Data</title>
+    <description>Query and read data from Convex database tables</description>
+    <source_url>https://docs.convex.dev/database/reading-data</source_url>
+    <local_file>database-reading-data.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Indexes</title>
+    <description>Speed up queries with database indexes</description>
+    <source_url>https://docs.convex.dev/database/reading-data/indexes</source_url>
+    <local_file>database-reading-data-indexes.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Writing Data</title>
+    <description>Insert, update, and delete data in Convex database tables</description>
+    <source_url>https://docs.convex.dev/database/writing-data</source_url>
+    <local_file>database-writing-data.md</local_file>
+    <curated_at>2026-12-11</curated_at>
   </source>
   <source>
     <title>Schemas</title>
     <description>Define tables with `v` validators; why a push fails on mismatched existing documents, staging stricter validators via `.staged()`, circular ID workarounds.</description>
     <source_url>https://docs.convex.dev/database/schemas</source_url>
     <local_file>database-schemas.md</local_file>
-    <curated_at>2026-12-04</curated_at>
-  </source>
-  <source>
-    <title>Data Types</title>
-    <description>Storable JS values with their validators, size and nesting limits; why `undefined` vanishes except in `db.patch`, and storing dates.</description>
-    <source_url>https://docs.convex.dev/database/types</source_url>
-    <local_file>database-types.md</local_file>
     <curated_at>2026-12-04</curated_at>
   </source>
   <source>
@@ -77,11 +105,81 @@
     <curated_at>2026-12-04</curated_at>
   </source>
   <source>
-    <title>dataModel.d.ts</title>
-    <description>Type documents and IDs per table from your schema; generated by `npx convex dev`, not importable from the `convex` package.</description>
-    <source_url>https://docs.convex.dev/generated-api/data-model</source_url>
-    <local_file>generated-api-data-model.md</local_file>
+    <title>Data Types</title>
+    <description>Storable JS values with their validators, size and nesting limits; why `undefined` vanishes except in `db.patch`, and storing dates.</description>
+    <source_url>https://docs.convex.dev/database/types</source_url>
+    <local_file>database-types.md</local_file>
     <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Paginated Queries</title>
+    <description>Paginate a query and load it in React; why page sizes shift reactively, and why a changed query invalidates its cursors.</description>
+    <source_url>https://docs.convex.dev/database/pagination</source_url>
+    <local_file>database-pagination.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Getting started</title>
+    <description>Set up Convex Auth in your project.</description>
+    <source_url>https://docs.convex.dev/auth/convex-auth/getting-started</source_url>
+    <local_file>auth-convex-auth-getting-started.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Setting up Next.js</title>
+    <description>Use Convex Auth with server-side rendering in a Next.js App Router app.</description>
+    <source_url>https://docs.convex.dev/auth/convex-auth/ssr-nextjs/setup</source_url>
+    <local_file>auth-convex-auth-ssr-nextjs-setup.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Sign-in methods with Next.js</title>
+    <description>How the sign-in method guides apply to a Next.js app.</description>
+    <source_url>https://docs.convex.dev/auth/convex-auth/ssr-nextjs/methods</source_url>
+    <local_file>auth-convex-auth-ssr-nextjs-methods.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Auth in Functions</title>
+    <description>Access user authentication in Convex functions</description>
+    <source_url>https://docs.convex.dev/auth/functions-auth</source_url>
+    <local_file>auth-functions-auth.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>What to use when, on Convex</title>
+    <description>Which Convex feature or component fits a common need, what it can't do, and what to pair it with</description>
+    <source_url>https://docs.convex.dev/recipes/what-to-use-when</source_url>
+    <local_file>recipes-what-to-use-when.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Components</title>
+    <description>Intro: sandboxed mini-backends with their own tables, isolated from app data.</description>
+    <source_url>https://docs.convex.dev/components/overview</source_url>
+    <local_file>components-overview.md</local_file>
+    <curated_at>2026-12-12</curated_at>
+  </source>
+  <source>
+    <title>Understanding Components</title>
+    <description>Mental model of what components store, how they're isolated, and transactional writes.</description>
+    <source_url>https://docs.convex.dev/components/understanding</source_url>
+    <local_file>components-understanding.md</local_file>
+    <curated_at>2026-12-12</curated_at>
+  </source>
+  <source>
+    <title>Using Components</title>
+    <description>Install a component, call its API from your functions, and how its writes commit or roll back with the calling mutation.</description>
+    <source_url>https://docs.convex.dev/components/using</source_url>
+    <local_file>components-using.md</local_file>
+    <curated_at>2026-12-12</curated_at>
+  </source>
+  <source>
+    <title>Authoring Components</title>
+    <description>Build and publish a component; inside one, IDs become strings and `ctx.auth` is unavailable.</description>
+    <source_url>https://docs.convex.dev/components/authoring</source_url>
+    <local_file>components-authoring.md</local_file>
+    <curated_at>2026-12-12</curated_at>
   </source>
   <source>
     <title>AI Code Generation</title>
@@ -179,6 +277,55 @@
     <description>Biome can't load the Convex ESLint plugin; run the rules on `convex/` with Oxlint or ESLint alongside Biome, without duplicate checks.</description>
     <source_url>https://docs.convex.dev/linting/biome</source_url>
     <local_file>linting-biome.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Using Convex with Vercel</title>
+    <description>Host your frontend on Vercel and your backend on Convex</description>
+    <source_url>https://docs.convex.dev/production/hosting/vercel</source_url>
+    <local_file>production-hosting-vercel.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Environment Variables</title>
+    <description>Declare, store, and access environment variables in Convex</description>
+    <source_url>https://docs.convex.dev/production/environment-variables</source_url>
+    <local_file>production-environment-variables.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>Next.js</title>
+    <description>Why reactive data needs Client Components, and adding Clerk or Auth0 auth client-only or via their Next.js SDKs so server code gets `ctx.auth`.</description>
+    <source_url>https://docs.convex.dev/client/nextjs/app-router</source_url>
+    <local_file>client-nextjs-app-router.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Next.js Server Rendering</title>
+    <description>Preload data reactively or fetch once in Server Components, Actions and Route Handlers, with auth tokens; why multiple preloads on a page can disagree.</description>
+    <source_url>https://docs.convex.dev/client/nextjs/app-router/server-rendering</source_url>
+    <local_file>client-nextjs-app-router-server-rendering.md</local_file>
+    <curated_at>2026-12-04</curated_at>
+  </source>
+  <source>
+    <title>Local Deployments for Development</title>
+    <description>Develop with Convex using deployments running locally on your machine</description>
+    <source_url>https://docs.convex.dev/cli/local-deployments</source_url>
+    <local_file>cli-local-deployments.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>convex.config.ts</title>
+    <description>Declare typed environment variables and install components in the convex.config.ts file.</description>
+    <source_url>https://docs.convex.dev/config/convex.config.ts</source_url>
+    <local_file>config-convex-config-ts.md</local_file>
+    <curated_at>2026-12-11</curated_at>
+  </source>
+  <source>
+    <title>dataModel.d.ts</title>
+    <description>Type documents and IDs per table from your schema; generated by `npx convex dev`, not importable from the `convex` package.</description>
+    <source_url>https://docs.convex.dev/generated-api/data-model</source_url>
+    <local_file>generated-api-data-model.md</local_file>
     <curated_at>2026-12-04</curated_at>
   </source>
 </docs_index>

@@ -10,10 +10,10 @@ just closing the window), reopen it, and try again before anything else.
 ## Sign-in does not complete
 
 1. Keep Grok Bot open while authentication runs in your browser.
-2. Confirm the browser shows a successful Cursor sign-in.
+2. Confirm the browser shows a successful Grok Build sign-in.
 3. Return to the app manually if it does not regain focus.
-4. Choose **Sign in** on the welcome screen again. If you are already in the
-   app, use **Sign in with Cursor** from Settings.
+4. Choose **Sign in** on the welcome screen again. If you're already in the
+   app, use **Sign in with Grok Build** from Settings.
 5. Confirm that your account has Grok Bot access.
 
 If your organization uses SSO, complete the organization login rather than
@@ -25,10 +25,10 @@ If you are stuck in a sign-in loop or see a persistent authentication error:
 
 1. Update the desktop app to the latest version, then sign out and sign back
    in.
-2. Clear browser cache and cookies for cursor.com and x.ai, then sign in again
+2. Clear browser cache and cookies for `cursor.com` and `x.ai`, then sign in again
    in a private or incognito window.
 3. On desktop, also try signing in at [x.ai/bot](https://x.ai/bot) with the
-   same Cursor account. If the phone loops, sign in on desktop first.
+   same Grok Build account. If the phone loops, sign in on desktop first.
 4. If the error started recently, wait 30 to 60 minutes and retry. Some
    authentication errors clear on their own as your session refreshes.
 
@@ -41,14 +41,14 @@ X Premium+ linking; for a phone verification block, include a screenshot of
 the access-blocked screen.
 
 An error about Legacy Privacy Mode means the account is using a data mode that
-does not permit Grok Bot's required storage. Update the Cursor account data
+does not permit Grok Bot's required storage. Update the account's data
 setting or contact your organization administrator.
 
 ## Is Grok Bot down?
 
-Check [status.cursor.com](https://status.cursor.com) and look at the
-**Grok Bot** row. The app doesn't show service status, so the status page is
-the place to check. You can subscribe to updates there.
+The app doesn't show service status, so check the
+[status page](https://status.cursor.com) and look at the **Grok Bot** row.
+You can subscribe to updates there.
 
 If the status page shows a Grok Bot incident, wait for it to be resolved, then
 send your message again. Don't **Reset** the computer or reinstall the app.
@@ -153,7 +153,7 @@ you do anything else:
    the phone. **Hide from sidebar** removes a Bot from the list only; hidden
    Bots stay active and keep their history. To show one again, choose
    **Show in sidebar** on desktop or **Unhide** on the phone.
-4. Confirm you are in the same Cursor account, not a different login.
+4. Confirm you are in the same account, not a different login.
 
 Don't use **Recover** or **Reset** to look for them. If they are still missing
 on every device after these checks,
@@ -207,7 +207,7 @@ be redirected before another one can start.
 
 If the Bot stopped replying and says you hit your usage limit, it isn't broken:
 your weekly usage is used up. It resets each week. To keep going now, add
-prepaid credit (The X Subscription), turn on on-demand usage (legacy Cursor
+prepaid credit (The X Subscription), turn on on-demand usage (legacy Grok Build
 plans), or move to a bigger plan. If on-demand is on, the
 **On-demand monthly limit** caps it; a Bot already working can finish past
 that limit. See
@@ -236,7 +236,7 @@ password with a code or a push approval on your phone, then choose
 
 ## A website times out or won't connect
 
-The Bot's computer reaches the internet through Cursor's shared network. Some
+The Bot's computer reaches the internet through Grok Build's shared network. Some
 sites and services drop connections from it, even when the same address opens
 on your own device. The Bot may report a timeout, a secure connection error, or
 a page that never loads. **Update**, **Recover**, and **Reset** don't change
@@ -284,7 +284,7 @@ status in **Connect apps**:
 
 * **Needs auth** or **Disconnected**: choose **Authenticate** and finish the
   sign-in.
-* **Disabled by team admin**: ask your Cursor team admin to turn it on.
+* **Disabled by team admin**: ask your team admin to turn it on.
 * **Connected**: send the Bot a new message and ask it to try the app again.
 
 If it still doesn't work, or authentication was revoked in the source service,
@@ -317,7 +317,7 @@ posts. It runs on your own X developer account, which needs X API credits.
    there. You buy these from X.
 3. Retry the request in Grok Bot. You don't need to reconnect the plugin.
 
-Reconnecting the plugin and changing your Grok Bot or Cursor plan do not add X
+Reconnecting the plugin and changing your Grok Bot or Grok Build plan do not add X
 API credits. Connecting [X](https://x.ai/bot/plugin/49086599) does not always apply starter X API credits yet, so
 console.x.com can show $0.00 until you add credits.
 
@@ -405,7 +405,7 @@ commands on the computer in front of you.
 
 A Bot may say "Local tools are turned off. The user has set local tool access
 to Never." even though **Execution on this computer** is set to
-**Always allow** or **Ask every time**. This is a known issue on Cursor's side.
+**Always allow** or **Ask every time**. This is a known issue on Grok Build's side.
 Your setting is correct, and restarting or reinstalling Grok Bot, or changing
 the setting, won't clear the error.
 
@@ -470,13 +470,13 @@ The Grok Bot app and Grok Bot's computer have separate updates.
   **Update Bot's computer**.
 
 Updating the desktop app does not reset the cloud computer. Product changes are
-listed on the [changelog](https://cursor.com/changelog).
+listed on the [changelog](https://grok.com/product/bot/changelog).
 
 If Grok Bot closed to update but is still on the old version, check the version
 under **Support → About** in the account menu, fully quit and reopen Grok Bot,
 then choose **Check for Updates** and **Restart to Update** again. If the
 version still hasn't changed, download the latest version from
-[grok.com/dashboard/grok-bot](https://grok.com/dashboard/grok-bot) and install it
+the [Grok Bot dashboard](https://grok.com/dashboard/grok-bot) and install it
 over the current app. Your Bots and chats belong to your account, so they are
 still there after you reinstall. On Linux, run the update command for your
 system. If the old version keeps coming back,

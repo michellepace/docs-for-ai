@@ -44,6 +44,19 @@ and privacy](/grok-bot/approvals-security-and-privacy).
 One change doesn't wait for a yes: moving a routine to an event trigger. The Bot
 tells you after each move.
 
+## What does my Bot read during a check-in?
+
+From time to time, your primary Bot checks in on its own to look for work worth
+offering. During a check-in it reads your [connected
+apps](/grok-bot/computer-and-apps#connect-an-app), such as Google Calendar,
+without you asking, along with its chats, memory, and routines. It reads them to
+decide whether anything is worth bringing to you, and it stays quiet when
+nothing is.
+
+A check-in can read only what your connected apps can already reach. To keep
+check-ins out of an app, disconnect that app. Apps are account-wide, so this
+also removes it from your other Bots.
+
 ## How do I get fewer alerts from my Bot?
 
 Turn off **Notifications** for that Bot. On the phone, the switch is in the

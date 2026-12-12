@@ -161,8 +161,8 @@ erases its profile, conversations, memory, routines, and attachments, including
 the shared facts it saved for your other Bots. It also deletes any template
 you shared from the Bot, so that template's link stops working. It can't be
 undone. Files and sign-ins on the shared computer aren't isolated per Bot and
-can remain there; clean them up separately. Backend retention follows the
-applicable Cursor terms.
+can remain there; clean them up separately. Backend retention follows Grok
+Build's terms.
 
 If you may need the work later, or want to keep the Bot's memory, choose **Hide
 from sidebar** instead.
@@ -254,7 +254,7 @@ Memory is not a substitute for an authoritative source:
 * Ask the Bot to cite or reopen current data for consequential decisions
 * Correct stale assumptions directly
 * Back safety boundaries with approvals and
-  [Auto-review rules](/grok-bot/security#approvals-and-auto-review) rather
+  [Auto-review rules](/grok-bot/security/approvals-and-auto-review) rather
   than memory alone
 
 Bots have separate roles and conversations, but they share the computer. They

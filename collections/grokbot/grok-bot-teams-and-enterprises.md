@@ -5,15 +5,14 @@
 Grok Bot gives each person on your team standing Bots for everyday work:
 research, operations, documents, browsing, and automations. This page is for
 team and organization admins rolling Grok Bot out. Security reviewers should
-start with [Grok Bot security](/grok-bot/security) and the
-[Grok Bot security FAQ](/grok-bot/security-faq). Members who want the approval
-model should start there too.
+start with [Grok Bot security](/grok-bot/security). Members who want the
+approval model should start there too.
 
 ## Availability
 
 | Plan | Access |
 | --- | --- |
-| Individuals | Included with every paid Cursor plan, through an individual SuperGrok link, or with a seat on a self-serve Grok Business plan |
+| Individuals | Included with every paid Grok Build plan, through an individual SuperGrok link, or with a seat on a self-serve Grok Business plan |
 | Teams | Included; every member has access, and usage follows the seat's allowance |
 | Enterprise | Enable Grok Bot for your team from [your dashboard](https://grok.com/dashboard/grok-bot) |
 
@@ -40,8 +39,8 @@ enabled, you can give access to all team members or limit it to specific
 deleting their computers.
 
 Admins on either plan can bring members in with **Invite Team** on the Grok Bot
-page. Existing Cursor users on your team get an email with a download link. New
-users get an invitation to your Cursor team, by email or invite link, that also
+page. Existing users on your team get an email with a download link. New
+users get an invitation to your team, by email or invite link, that also
 points them to Grok Bot. Teams that manage membership through SCIM see only the
 existing-users option.
 
@@ -54,14 +53,14 @@ To install the desktop app on managed devices yourself and plan updates, see
   you are prompted to change it before enabling. Check the privacy setting in
   Team Settings.
 * Plan for shared egress addresses. If your company restricts services by
-  source IP, see [static egress IPs](/grok-bot/security#static-egress-ips).
+  source IP, see [static egress IPs](/grok-bot/security/network-and-connectivity#where-traffic-comes-from).
 * Clear your gateway. If member devices sit behind Zscaler or another
-  TLS-inspecting proxy, allow Cursor's domains, including the nested
+  TLS-inspecting proxy, allow Grok Build's domains, including the nested
   `*.*.cursorvm.com` pattern, and exempt them from inspection before members
   connect. See
   [Configure TLS-inspecting proxies](/grok-bot/proxies).
 * Decide how members sign in to company tools from the computer. See
-  [identity and sign-ins](/grok-bot/security#identity-and-sign-ins).
+  [identity and sign-ins](/grok-bot/security#identity-and-access).
 * Review the policies Grok Bot inherits: Team Rules and the connector policy on
   every plan, plus team Auto-review rules and the MCP allowlist on Enterprise.
 
@@ -70,7 +69,7 @@ To install the desktop app on managed devices yourself and plan updates, see
 ### How Grok Bot is built
 
 Grok Bot is a computer-use agent that operates applications, browsers, and
-development environments. It runs in Cursor's cloud, and each user's work
+development environments. It runs in Grok Build's cloud, and each user's work
 executes on a dedicated cloud computer. The desktop and mobile apps are thin
 clients for chat, review, and approvals.
 
@@ -92,7 +91,7 @@ The pieces fit together like this:
 
 1. Local machine. Chat, review, and approvals happen on the member's device.
    Work runs in the hosted computer. Optional
-   [local execution](/grok-bot/security#local-execution) requires per-command
+   [local execution](/grok-bot/security/approvals-and-auto-review#local-execution) requires per-command
    approval by default and can be turned off.
 2. Environment. One persistent Firecracker microVM per user. Every Bot that
    user runs shares that computer. Admins manage Grok Bot from the Grok Bot
@@ -104,14 +103,14 @@ The pieces fit together like this:
    into. It fills logins and cards from the member's Vault, a connected
    password manager, or a Secure Form without seeing the values, and hands
    steps such as single sign-on and passkeys to the member.
-4. Connected apps. Your team's Cursor MCP (Model Context Protocol) policy
+4. Connected apps. Your team's MCP (Model Context Protocol) policy
    applies in full, allowing or blocking each connector. OAuth tokens stay on
-   Cursor's connector backend, and Bots invoke tools without receiving them.
+   Grok Build's connector backend, and Bots invoke tools without receiving them.
 5. Cloud Agents. Grok Bot can delegate coding tasks to separate computers under
    your existing [Cloud Agent](/build/agents-window/cloud-agent) controls.
    Admins can disable spawning.
 6. Models and data. Grok Bot manages model selection. With Privacy Mode enabled,
-   customer data is not used for training; Cursor enforces this on its servers,
+   customer data is not used for training; this is enforced server-side,
    and when the setting cannot be verified, the system defaults to not training.
 
 ### How users are isolated
@@ -125,7 +124,7 @@ computer, and Bots isolate personalities and workspaces, not compute. Treat a
 login or file on the computer as available to every Bot that user runs, sign
 the browser out of accounts a Bot no longer needs, and remove sensitive
 temporary files when work completes. When a workload needs its own computer and
-credential set, give it its own Cursor user.
+credential set, give it its own user account.
 
 [Team Bots](/grok-bot/team-bots) are the exception to one Bot per user. A
 Bot is either personal or shared: a member shares a cloud-hosted Bot with
@@ -167,7 +166,7 @@ Available on the Enterprise plan.
 #### SCIM
 
 SCIM 2.0 provisioning and deprovisioning through your identity provider.
-Members sign in to Grok Bot with their Cursor account, so your existing
+Members sign in to Grok Bot with their Grok Build account, so your existing
 [SCIM](/build/agents-window/account/teams/scim) and SSO setup carries over.
 For Okta and Entra ID steps, including app assignment and sign-in rules for the
 computer browser, see
@@ -188,7 +187,7 @@ Bots.
 
 #### Cloud Agents
 
-Allows or blocks Bots delegating coding tasks to Cursor
+Allows or blocks Bots delegating coding tasks to Grok Build
 [Cloud Agents](/build/agents-window/cloud-agent). The switch is on the Grok
 Bot page, applies to the whole team, and is on by default. Delegated work runs
 on separate computers under your existing Cloud Agent controls. Turn it off
@@ -197,7 +196,7 @@ when your team does not need delegation.
 #### Public template sharing
 
 Controls whether members can publish Bot templates outside your team. Off keeps
-sharing team-only, and Cursor enforces the policy on its servers, including for
+sharing team-only, and the policy is enforced server-side, including for
 templates that are already public. Enterprise teams start with public sharing
 off; other teams start with it allowed. For what a shared template contains,
 see [Share a Bot](/grok-bot/bots#share-a-bot).
@@ -207,8 +206,8 @@ see [Share a Bot](/grok-bot/bots#share-a-bot).
 Controls who may share a Bot with teammates. Find **Bot sharing** under
 **Sharing** on the Grok Bot page and pick **Everyone** or **Admins only**.
 **Everyone** is the default. With **Admins only**, members see **Only team
-admins can share Bots** and the **Share** control is disabled for them; Cursor
-enforces this on its servers. Bots already shared stay shared, and the access
+admins can share Bots** and the **Share** control is disabled for them; this
+is enforced server-side. Bots already shared stay shared, and the access
 an admin sets in **Manage Bots** still applies. See [Who can do
 what](/grok-bot/team-bots#who-can-do-what)
 
@@ -270,7 +269,7 @@ joins meetings only when its own team allows them. See
 
 #### Page sharing
 
-Controls how members can share [Pages](/grok-bot/files-and-results#pages)
+Controls how members can share [Pages](/grok-bot/pages)
 inside your team. Find **Page sharing** under **Sharing** on the Grok Bot page
 and pick **Anyone on the team**, **Specific teammates**, or **Off**.
 **Anyone on the team** is the default. Pages already shared stay shared when you
@@ -291,7 +290,7 @@ routines; existing addresses keep receiving mail. See
 
 #### Connector policy
 
-Grok Bot inherits your team's Cursor connector policy. There is no separate
+Grok Bot inherits your team's connector policy. There is no separate
 Grok Bot connector list, and members find permitted connectors under **Connect
 apps** in Grok Bot. Set which servers members can use from your Team
 Marketplace on the dashboard's
@@ -303,7 +302,7 @@ one shows as **Disabled by team admin**. Pushing connectors to members, whether
 mandatory or default-on, is not available. If your team uses an allowlist
 network policy and wants remote MCP servers held to the same list, turn on
 **Apply to MCP servers** under **Network**; it is off by default. See
-[MCP servers and the network policy](/grok-bot/security#mcp-servers-and-the-network-policy).
+[MCP servers and the network policy](/grok-bot/security/network-and-connectivity#connectors-and-the-allowlist).
 
 #### Execution on local computer
 
@@ -315,7 +314,7 @@ every time** makes every local task ask for approval, and **Never allow** turns
 local execution off for the whole team. A member's own setting still applies
 when it is stricter than the team's. Pick **Never allow** unless Bots have a
 specific reason to work on member machines. See
-[local execution](/grok-bot/security#local-execution).
+[local execution](/grok-bot/security/approvals-and-auto-review#local-execution).
 
 #### Allow local egress routing
 
@@ -347,7 +346,7 @@ requests.
 #### Team rules
 
 Rules that every member's Bots follow. Add them from the Grok Bot page and
-scope each rule to Cursor, Grok Bot, or both. Rules applied to Grok Bot are
+scope each rule to Grok Build, Grok Bot, or both. Rules applied to Grok Bot are
 always required, so members cannot turn them off. Keep them short and few,
 like "never move company data to personal accounts." Rules guide a Bot; for
 approval behavior, use [Auto-review rules](#auto-review-rules). For guidance
@@ -374,7 +373,7 @@ the Grok Bot page; changes save automatically. Members see the team rules under
 **Settings → General → Auto-review** but cannot edit or delete them, and **Ask
 first** wins when rules conflict. Turning enforcement off stops applying the
 team rules. See
-[approvals and Auto Review](/grok-bot/security#approvals-and-auto-review).
+[approvals and Auto Review](/grok-bot/security/approvals-and-auto-review).
 
 Available on the Enterprise plan.
 
@@ -405,7 +404,7 @@ Restricts which destinations team computers can reach. Find it under
 ranges for the allowlist modes, or the sites to block under **Blocked Sites**.
 Directory groups can carry their own policy, and a lock makes the team policy
 apply to everyone. Teams without a policy default to allow-all. See
-[network policy](/grok-bot/security#network-policy) for the modes and how a
+[network policy](/grok-bot/security/network-and-connectivity#network-access) for the modes and how a
 new policy reaches running computers.
 
 **Allow All Sites Except These** lets computers reach everything except the
@@ -413,7 +412,7 @@ sites you list. Enter one hostname per line, such as `example.com`, with no
 scheme, port, or path. Each site also blocks its subdomains. A team and its
 groups can block up to 50 sites in all. Blocking works on a best-effort basis
 and is not a security boundary. See
-[Blocked sites](/grok-bot/security#blocked-sites) for what it covers and its
+[Blocked sites](/grok-bot/security/network-and-connectivity#blocked-sites) for what it covers and its
 limits.
 
 In an allowlist mode, the **Apply to MCP servers** switch appears below the
@@ -421,7 +420,7 @@ destination list. It is off by default. When it is on, every connected app,
 including built-in connectors such as GitHub, X, and Origin, must match an
 allowed destination by the hosts it sends requests to, and a Bot's connection
 to one that does not match is refused. Command servers are unaffected. See
-[MCP servers and the network policy](/grok-bot/security#mcp-servers-and-the-network-policy)
+[MCP servers and the network policy](/grok-bot/security/network-and-connectivity#connectors-and-the-allowlist)
 for the hosts each built-in connector needs.
 
 Available on the Enterprise plan.
@@ -445,8 +444,8 @@ Available on the Enterprise plan.
 Team-wide values that Team Setup scripts read as environment variables, so a
 script can hold a license key, auth key, or service token without the value
 appearing in the manifest. Add them under **Team Secrets** on the Grok Bot
-page: each secret is an environment variable name and a value. Cursor stores
-the value encrypted, and the dashboard never shows it again after you save it.
+page: each secret is an environment variable name and a value. The value is
+stored encrypted, and the dashboard never shows it again after you save it.
 Team admins, including unpaid admins, can add, replace, or delete them.
 
 How they reach the computer:
@@ -462,8 +461,8 @@ How they reach the computer:
   are redacted.
 * A computer receives secrets only when its Team Setup comes from exactly one
   team. A member whose computer applies setup from two or more teams gets no
-  secrets from any of them, since scripts from different teams share one
-  computer user.
+  secrets from any of them, since scripts from different teams share the same
+  execution account on that computer.
 * Changes, including rotated values, take effect the next time the scripts
   run: when a computer starts, on the periodic refresh, or when you recreate
   it. See
@@ -529,7 +528,7 @@ appear on the Audit Log page. To receive them in your own collector, configure
 which delivers each event tagged `cursor.surface=grok_bot`; the
 [Wire Reference](/build/agents-window/enterprise/opentelemetry-export/wire#shared-grok_bot-attributes)
 lists every event and attribute. Retention details are on
-[logging and audit](/grok-bot/security#logging-and-audit).
+[logging and audit](/grok-bot/security/logging-and-audit).
 
 Available on the Enterprise plan.
 
@@ -548,7 +547,7 @@ Available on the Enterprise plan.
 
 #### OpenTelemetry export
 
-Streams Cursor usage metrics and logs, including recorded Grok Bot actions, to
+Streams Grok Build usage metrics and logs, including recorded Grok Bot actions, to
 a collector you run. It is the customer path for Action Recording events.
 Configure it under **Team Settings → OpenTelemetry Export**. Endpoint
 requirements and the event schema are on
@@ -645,10 +644,9 @@ serves every team a member belongs to.
 ## Security
 
 The security model, network policy, approvals and Auto Review, identity,
-logging, data handling, and certifications live on
-[Grok Bot security](/grok-bot/security). Common review questions are on
-[Grok Bot security FAQ](/grok-bot/security-faq). To have your own AI security
-server check each model request, see
+logging, data handling, certifications, and common review questions live on
+[Grok Bot security](/grok-bot/security). To have your own AI security server
+check each model request, see
 [Grok Bot inference hooks](/grok-bot/inference-hooks).
 
 ## Recommended configuration
@@ -662,7 +660,7 @@ For administrators:
    mode and want it to cover connected apps too, add the hosts your connectors
    use (for example `api.github.com`, `api.x.com`, `api.origin.cursor.com`) to
    the list, then turn on **Apply to MCP servers**; it is off until you do. See
-   [Grok Bot security](/grok-bot/security#network-policy).
+   [Grok Bot security](/grok-bot/security/network-and-connectivity#network-access).
 2. Audit connector policy in Teams Marketplace before enabling Grok Bot. Any
    permitted connector is available to every Bot a member runs.
 3. Turn on Enforce Auto-review before you rely on team rules. Enterprise only.
@@ -705,7 +703,7 @@ For members:
 ### Can I turn Grok Bot on or off for my team?
 
 The organization-wide **Enable Grok Bot** switch is Enterprise only. It lives
-on the Grok Bot page of the Cursor dashboard. Self-serve Teams do not get this
+on the Grok Bot page of the dashboard. Self-serve Teams do not get this
 switch. Disabling blocks members without deleting their computers.
 
 ### Can I manage Grok Bot through the Admin API?
@@ -743,13 +741,12 @@ Work and Level of Automation. See
 [Grok Bot Conversation Insights](/build/agents-window/account/teams/analytics#grok-bot-conversation-insights).
 
 Isolation, egress, approvals, logging, and data-handling questions are on
-[Grok Bot security FAQ](/grok-bot/security-faq).
+[Grok Bot security](/grok-bot/security#faq).
 
 ## Related pages
 
 * [Deploy Grok Bot to your organization](/grok-bot/deployment)
 * [Grok Bot security](/grok-bot/security)
-* [Grok Bot security FAQ](/grok-bot/security-faq)
 * [Grok Bot inference hooks](/grok-bot/inference-hooks)
 * [Configure identity and access](/grok-bot/identity-and-access)
 * [Connect to private networks](/grok-bot/private-networks)
@@ -761,5 +758,5 @@ Isolation, egress, approvals, logging, and data-handling questions are on
 * [How much does Grok Bot cost?](/grok-bot/faq#how-much-does-grok-bot-cost)
 * [Privacy and Data Governance](/build/agents-window/enterprise/privacy-and-data-governance)
 
-Contact your Cursor account team about Enterprise plan enablement, egress
+Contact your account team about Enterprise plan enablement, egress
 ranges, residency commitments, and security review support.

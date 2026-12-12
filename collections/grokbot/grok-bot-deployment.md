@@ -7,7 +7,7 @@ it already uses for other software: download a versioned installer, push it,
 and decide when devices move to a new release. Dashboard controls for turning
 Grok Bot on and scoping access are on
 [Grok Bot for teams and enterprises](/grok-bot/teams-and-enterprises), and
-deploying the Cursor editor is covered in
+deploying the Grok Build editor is covered in
 [Deployment patterns](/build/agents-window/enterprise/deployment-patterns).
 
 ## What you deploy
@@ -118,10 +118,10 @@ Linux packages sit under the release's `commitSha`, in
   Android 9 or later. To push it to managed devices, approve it in managed
   Google Play from Intune or another Android device management tool.
 
-Members sign in with their Cursor account through your normal SSO flow; Grok
+Members sign in with their Grok Build account through your normal SSO flow; Grok
 Bot has no separate login.
-To assign the Cursor app in Okta or Entra ID, see
-[Assign the Cursor app](/grok-bot/identity-and-access#assign-the-cursor-app).
+For Okta or Entra ID, see
+[Assign the Grok Build app](/grok-bot/identity-and-access#assign-the-grok-build-app).
 
 ## Choose a version
 
@@ -221,9 +221,9 @@ them from TLS inspection before you push the app.
 2. Clear your network: allow the Grok Bot domains on your gateway and exempt
    them from TLS inspection. See
    [Configure TLS-inspecting proxies](/grok-bot/proxies).
-3. Assign the Cursor app in your identity provider, since Grok Bot sign-in uses
+3. Assign the Grok Build app in your identity provider, since Grok Bot sign-in uses
    your SSO. See
-   [Assign the Cursor app](/grok-bot/identity-and-access#assign-the-cursor-app).
+   [how to assign it](/grok-bot/identity-and-access#assign-the-grok-build-app).
 4. Turn on Grok Bot and choose who gets it. On Enterprise, an admin turns Grok
    Bot on from the dashboard and scopes it with **Manage Group Access**; on
    Teams, every member already has access. See

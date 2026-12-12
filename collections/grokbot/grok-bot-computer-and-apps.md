@@ -126,14 +126,14 @@ requires can't be removed.
 * **Apps are account-wide.** A connected app is available to every Bot you run.
   A teammate's [Team Bot](/grok-bot/team-bots) asks before it uses your
   accounts.
-* **App logins stay off the computer.** OAuth tokens are held on Cursor's
+* **App logins stay off the computer.** OAuth tokens are held on Grok Build's
   connector backend, and the Bot invokes tools without receiving them.
 * **Team policy applies.** An app blocked by your team's
   [connector policy](/grok-bot/teams-and-enterprises#connector-policy) shows
   **Disabled by team admin**; ask your admin to enable it. Blocking an app
   doesn't block that service's website. Closing that second path takes
   **Network Controls**, which is Enterprise only. See [Network
-  policy](/grok-bot/security#network-policy).
+  policy](/grok-bot/security/network-and-connectivity#network-access).
 
 The **Email** app is different: it gives your Bots [their own email
 address](#give-your-bots-an-email-address) instead of connecting an account you
@@ -225,8 +225,8 @@ you don't see **Add Another Account**, that app connects one account at a time.
 
 A company Google account can stop the connection before [Gmail](https://x.ai/bot/plugin/45893410), [Google Calendar](https://x.ai/bot/plugin/45893411), [Google Drive](https://x.ai/bot/plugin/45893413),
 [Google Docs](https://x.ai/bot/plugin/45893412), Sheets, [Google Slides](https://x.ai/bot/plugin/45893415), or BigQuery finishes signing in. Grok Bot signs in to
-Google as **Grok**, not Cursor. This is separate from the Cursor **Disabled by
-team admin** control.
+Google as **Grok**. This is separate from the **Disabled by team admin**
+control.
 
 If the Google page says **Your admin needs to review Grok**, Grok is not
 approved for that Workspace yet. Request access if that button is there, and
@@ -240,7 +240,7 @@ admin approves **Grok** in the Google Admin console:
 4. Set Grok to **Trusted** for the people who use Grok Bot.
 
 That approval covers the Google apps those people connect. It does not turn an
-app back on in Cursor.
+app back on in Grok Build.
 
 If the page says **Access blocked**, Google refused the sign-in. A personal
 [Gmail](https://x.ai/bot/plugin/45893410) account does not need a company admin; a company account often hits this
@@ -346,7 +346,7 @@ asks. The old vault stays in 1Password.
 * **Zoom error 4700:** Zoom authorization from the Grok Bot desktop app
   currently fails with error 4700 (Invalid redirect). There is no workaround
   yet, and no change on your end resolves it.
-* **SharePoint AADSTS50011:** when a Cursor team admin connects SharePoint from
+* **SharePoint AADSTS50011:** when a team admin connects SharePoint from
   the dashboard **Integrations** page with **Application-level permissions**,
   Microsoft shows a redirect URI mismatch before the consent prompt. Nothing in
   your tenant causes this. Connect with **Delegated permissions** instead:
@@ -445,7 +445,7 @@ Sending limits:
 If you delete your Grok Bot account, your mail and attachments are deleted, and
 the address is retired.
 
-On a Cursor team, agent email is off by default; an admin turns on [Agent
+On a team, agent email is off by default; an admin turns on [Agent
 Email](/grok-bot/teams-and-enterprises#agent-email) before members can claim an
 address. If an admin turns it off later, Bots lose their email tools and email
 routines stop running, but mail sent to existing addresses is still received and

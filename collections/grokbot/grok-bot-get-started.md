@@ -29,8 +29,8 @@ Choose **Sign in** on the welcome screen and finish in your browser.
 **Which plans include Grok Bot**
 
 Premium, Super, and Ultra on The X Subscription include Grok Bot, for an
-individual or a team seat. On a legacy Cursor plan, every paid individual plan
-and self-serve Cursor Teams include it. You can also link an individual SuperGrok,
+individual or a team seat. On a legacy Grok Build plan, every paid individual plan
+and self-serve Teams include it. You can also link an individual SuperGrok,
 SuperGrok Plus, SuperGrok Heavy, or X Premium+ subscription, or use a seat on a
 self-serve Grok Business plan. See
 [Grok Bot on The X Subscription](/x-subscription/grok-bot) and
@@ -42,16 +42,16 @@ admin changes the team's privacy setting.
 
 **Single sign-on and Grok accounts**
 
-Grok Bot uses your Cursor account, so there's no separate login. If your company
-uses single sign-on, sign in the usual way; your Cursor SSO setup applies.
+Grok Bot uses your Grok Build account, so there's no separate login. If your company
+uses single sign-on, sign in the usual way; your Grok Build SSO setup applies.
 
 If your access comes from a seat on a self-serve Grok Business plan, choose
 **Sign in with Grok** in the browser and use the Grok account that holds the
 seat.
 
 If your access comes from a SuperGrok or X Premium+ subscription, add a Grok
-account link. On desktop, choose **Link Grok Account** on the **Get Started with
-Grok Bot** page at [cursor.com/bot/onboarding](https://cursor.com/bot/onboarding).
+account link. On desktop, choose **Link Grok Account** on the
+[**Get Started with Grok Bot**](https://cursor.com/bot/onboarding) page.
 On iPhone and Android, choose **Link Grok Account** on the access screen, finish
 signing in to Grok, then choose **Finished Linking? Refresh My Status**.
 

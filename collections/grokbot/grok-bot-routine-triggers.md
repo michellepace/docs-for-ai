@@ -35,10 +35,10 @@ this way.
 ## Before you add a trigger
 
 * Slack, GitHub, Microsoft Teams, Linear, Sentry, and PagerDuty triggers use
-  apps connected to your Cursor account, which are separate from the apps a Bot
+  apps connected to your Grok Build account, which are separate from the apps a Bot
   uses to read and post. When Slack or GitHub isn't connected, the Bot shows a
   card to connect it. Gmail triggers and watched apps use the Bot's apps.
-* For Slack, invite the Cursor app to the channel, or the Bot itself if it has
+* For Slack, invite the Grok Build app to the channel, or the Bot itself if it has
   its own Slack app; without it, the trigger never runs. Slack triggers can't
   hear direct messages, so for those the Bot checks your Slack on an interval
   instead.

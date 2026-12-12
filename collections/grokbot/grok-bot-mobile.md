@@ -13,8 +13,8 @@ the app is closed.
 
 * iPhone with iOS 18 or later, or a phone with Android 9 or later
 * An eligible plan: Premium, Super, or Ultra on The X Subscription, for an
-  individual or a team seat. On a legacy Cursor plan, every paid individual
-  plan and Cursor Teams include Grok Bot, and you can also link an individual
+  individual or a team seat. On a legacy Grok Build plan, every paid individual
+  plan and Teams include Grok Bot, and you can also link an individual
   SuperGrok, SuperGrok Plus, SuperGrok Heavy, or X Premium+ subscription. See
   [Grok Bot on The X Subscription](/x-subscription/grok-bot) and
   [How much does Grok Bot cost?](/grok-bot/faq#how-much-does-grok-bot-cost).
@@ -43,7 +43,7 @@ Android.
    subscription, choose **Link Grok Account** when the access screen asks,
    finish signing in to Grok in the browser, then choose
    **Finished Linking? Refresh My Status**. A link made on desktop or the web
-   also works on the phone with the same Cursor account.
+   also works on the phone with the same account.
 
 New users can complete the first-run tour, choose a first Bot, and wait while
 the shared computer is set up. Existing users go directly to their synced Bot
@@ -67,25 +67,25 @@ notifications for Grok Bot there only if you want them back.
 
 ## Access and subscriptions
 
-Grok Bot access carries into mobile when you sign in with the same Cursor
+Grok Bot access carries into mobile when you sign in with the same Grok Build
 account. This includes:
 
 * **Premium**, **Super**, or **Ultra** on The X Subscription, including team
   seats
-* Legacy **Cursor Ultra**, **Cursor Pro+**, or **Cursor Pro**
-* Legacy **Cursor Teams** (self-serve) seats
+* Legacy Grok Build **Ultra**, **Pro+**, or **Pro**
+* Legacy **Teams** (self-serve) seats
 * **SuperGrok**, **SuperGrok Plus**, or **SuperGrok Heavy** account links
 * **X Premium+** account links
 
 You should not buy a second subscription through Apple or Google Play in these
 cases. You can still upgrade within your plans, such as **Pro+** to **Ultra**.
-A Cursor plan and a SuperGrok or X Premium+ link do not add together; Grok Bot
+A Grok Build plan and a SuperGrok or X Premium+ link do not add together; Grok Bot
 uses whichever one grants more weekly usage. Your phone and desktop share the
-same usage on your Cursor account.
+same usage on your account.
 
 ### Subscribe from the phone
 
-If your Cursor account doesn't already include Grok Bot, subscribe from the
+If your account doesn't already include Grok Bot, subscribe from the
 mobile app:
 
 1. Open Grok Bot on your phone.
@@ -94,14 +94,14 @@ mobile app:
    Android.
 
 Only monthly individual plans are available through the mobile app. For yearly
-billing, Teams, or Enterprise plans, subscribe on
-[grok.com](https://grok.com/dashboard/billing). If you subscribed in the
+billing, Teams, or Enterprise plans, use your
+[billing dashboard](https://grok.com/dashboard/billing). If you subscribed in the
 app and want on-demand usage, enable it on the web.
 
 ### Manage or cancel a phone subscription
 
 The store you bought through handles the subscription, including store free
-trials (intro offers). Cursor can't cancel an in-app plan or refund it for you.
+trials (intro offers). Grok Build can't cancel an in-app plan or refund it for you.
 
 * **iOS:** Apple handles in-app subscriptions. Cancel or change the plan in
   **Apple ID → Subscriptions** before a trial ends if you do not want it to
@@ -348,9 +348,9 @@ actions provide quick access to common controls such as pin and hide.
 
 ## Pages and the library
 
-Tap a page's card in a conversation to open it. To change who can view a page
+Tap a page's card in a conversation to open it. To change who can open a page
 you own, tap the share button at the top of the open page; see
-[Share a page](/grok-bot/files-and-results#share-a-page). Renaming a page
+[Share a page](/grok-bot/make-and-share-a-page#share-a-page). Renaming a page
 currently requires the desktop app. To change what's on a page, ask the Bot in
 the conversation.
 

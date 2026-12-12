@@ -133,26 +133,26 @@ includes it, and it needs the latest version of the X app.
 
 You need a plan that includes Grok Bot. On [The X
 Subscription](/x-subscription/overview), that's **Premium**, **Super**, or
-**Ultra**; **Plus** doesn't include Grok Bot. Legacy Cursor plans and linked
+**Ultra**; **Plus** doesn't include Grok Bot. Legacy Grok Build plans and linked
 SuperGrok or X Premium+ accounts that include Grok Bot also work. See [Grok Bot
 on The X Subscription](/x-subscription/grok-bot).
 
-Your Grok account also needs to be connected to a Cursor account. Connecting
+Your Grok account also needs to be connected to a Grok Build account. Connecting
 from X Chat works only for personal accounts. It isn't available when your
-email is on a domain your company manages, your Cursor account is on a team, or
-your Cursor account is on a [legacy request-based
+email is on a domain your company manages, that account is on a team, or
+it's on a [legacy request-based
 plan](/build/agents-window/models-and-pricing#legacy-request-based-pricing).
-If a Cursor account already uses your email, you need to agree before it's
+If a Grok Build account already uses your email, you need to agree before it's
 connected.
 
 | What's happening | What to do |
 | --- | --- |
 | Your plan doesn't include Grok Bot | Choose **Premium** or higher on The X Subscription. |
-| Your Cursor account, or its team, uses Privacy Mode (Legacy) | Switch your Cursor account to Privacy Mode. On a team, a team admin changes the team's privacy setting. |
-| Your Cursor account is on a legacy request-based plan | Grok Bot isn't available on legacy request-based plans. |
-| Your email is on a domain your company manages, or your Cursor account is on a team | Connecting from X Chat isn't available. Use Grok Bot in the Grok Bot app instead. |
+| Your Grok Build account, or its team, uses Privacy Mode (Legacy) | Switch your account to Privacy Mode. On a team, a team admin changes the team's privacy setting. |
+| Your account is on a legacy request-based plan | Grok Bot isn't available on legacy request-based plans. |
+| Your email is on a domain your company manages, or your Grok Build account is on a team | Connecting from X Chat isn't available. Use Grok Bot in the Grok Bot app instead. |
 | Your Grok account's email isn't verified | Verify your email on Grok, then try again. |
-| More than one Cursor account uses your email | [Contact support](/grok-bot/troubleshooting) with the email address. |
+| More than one Grok Build account uses your email | [Contact support](/grok-bot/troubleshooting) with the email address. |
 | You've used up your Grok Bot usage | See [How much does Grok Bot cost?](/grok-bot/faq#how-much-does-grok-bot-cost) |
 | Your Bots don't show up in X Chat | Update the X app to the latest version, then quit and reopen it. |
 | You see a new Bot instead of your own, or tapping your Bot shows **Something went wrong** | Your X account may be connected to a different Grok account. Follow the steps below. |

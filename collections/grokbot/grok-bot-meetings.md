@@ -61,7 +61,7 @@ meeting.
 ## What happens after a meeting?
 
 When the call ends, the Bot sends a summary and action items in its chat. If you
-have [Pages](/grok-bot/files-and-results#pages), a longer report goes on a page,
+have [Pages](/grok-bot/pages), a longer report goes on a page,
 with the link in the chat. Ask the Bot anytime for the summary or transcript of
 a past meeting.
 

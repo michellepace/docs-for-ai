@@ -3,7 +3,7 @@
 # Configure TLS-inspecting proxies
 
 The Grok Bot desktop app connects from each member's device to two places:
-Cursor's API at `*.cursor.sh` for chat, sign-in, and approvals, and the
+Grok Build's API at `*.cursor.sh` for chat, sign-in, and approvals, and the
 member's hosted computer at a nested `*.*.cursorvm.com` hostname for computer
 setup, screen, and shell. Secure web gateways that inspect TLS often let the
 first through and break the second. The desktop app then hangs or errors during
@@ -15,9 +15,9 @@ domain list and streaming tests live on
 [Enterprise network configuration](/build/agents-window/enterprise/network-configuration);
 this page covers what Grok Bot adds.
 
-This page is about the path from a member's device to Cursor. It does not
+This page is about the path from a member's device to Grok Build. It does not
 change where the hosted computer itself may connect; that is the
-[network policy](/grok-bot/security#network-policy). Reaching services on your
+[network policy](/grok-bot/security/network-and-connectivity#network-access). Reaching services on your
 private network from the computer is covered in
 [Connect to private networks](/grok-bot/private-networks).
 
@@ -42,7 +42,7 @@ computer.
 
 | Pattern | Used for |
 | --- | --- |
-| `*.cursor.sh` | Chat, sign-in, approvals, and the rest of the Cursor API |
+| `*.cursor.sh` | Chat, sign-in, approvals, and the rest of the Grok Build API |
 | `*.cursor-cdn.com` | Static assets |
 | `*.cursorapi.com` | Extension marketplace and related APIs |
 | `*.cursorvm.com` | The hosted computer and its control plane |
@@ -62,7 +62,7 @@ Allowing the traffic is not enough. On every domain above:
 
 * **Bypass TLS (SSL) inspection.** When the gateway re-signs the connection
   with its own certificate, the computer setup handshake fails even though the
-  hostname is allowed. Cursor's connections are already encrypted end to end.
+  hostname is allowed. Grok Build's connections are already encrypted end to end.
 * **Turn off response buffering.** Chat and the computer link stream. A gateway
   that holds responses until they complete leaves the app waiting on output
   that never arrives.
@@ -70,7 +70,7 @@ Allowing the traffic is not enough. On every domain above:
 If your policy requires inspecting all traffic, the gateway must meet the
 requirements under
 [SSL inspection and DLP](/build/agents-window/enterprise/network-configuration#ssl-inspection-and-dlp):
-HTTP/2 or Cursor's HTTP/1.1 fallback, Server-Sent Events passthrough without
+HTTP/2 or Grok Build's HTTP/1.1 fallback, Server-Sent Events passthrough without
 buffering, and long-lived connections without forced timeouts.
 
 ## Apply to every profile, including off-network
@@ -130,13 +130,13 @@ Three controls are easy to confuse:
 
 | You want to | Use |
 | --- | --- |
-| Let member devices reach Cursor and their hosted computer through your gateway | This page |
-| Limit which destinations the hosted computer may reach | [Network policy](/grok-bot/security#network-policy), Enterprise only |
+| Let member devices reach Grok Build and their hosted computer through your gateway | This page |
+| Limit which destinations the hosted computer may reach | [Network policy](/grok-bot/security/network-and-connectivity#network-access), Enterprise only |
 | Route hosted computer traffic through a member device | [Route traffic through your desktop](/grok-bot/settings-and-notifications#route-traffic-through-your-desktop) |
 | Install a networking client on every hosted computer | [Team Setup Scripts](/grok-bot/private-networks#install-a-networking-client-with-team-setup), Enterprise only |
 
-By default, the hosted computer's own traffic leaves from Cursor's
-[shared static egress IPs](/grok-bot/security#static-egress-ips) and does not
+By default, the hosted computer's own traffic leaves from Grok Build's
+[shared static egress IPs](/grok-bot/security/network-and-connectivity#where-traffic-comes-from) and does not
 pass through the gateway on member devices. When a member enables **Route
 traffic through this computer**, routed traffic uses that device's network and is
 subject to its gateway policy.
@@ -170,10 +170,10 @@ too.
 Then the gateway has to pass streaming through untouched. The requirements are
 under
 [SSL inspection and DLP](/build/agents-window/enterprise/network-configuration#ssl-inspection-and-dlp).
-Exempting Cursor's domains is the reliable path; Cursor's connections are
+Exempting Grok Build's domains is the reliable path; its connections are
 encrypted end to end already.
 
-### Does this list also cover the Cursor editor?
+### Does this list also cover the Grok Build editor?
 
 Yes. It is the same list as
 [Enterprise network configuration](/build/agents-window/enterprise/network-configuration#ip-allowlisting).
@@ -188,5 +188,5 @@ which is why a gateway that is fine for the editor can still break Grok Bot.
 * [Connect to private networks](/grok-bot/private-networks)
 * [Network, proxy, and remote connections](/build/agents-window/help/troubleshooting/network)
 
-Need help with your gateway configuration? Contact your Cursor account team for
+Need help with your gateway configuration? Contact your Grok Build account team for
 deployment assistance and priority support.

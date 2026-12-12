@@ -53,7 +53,7 @@ yet either. In all of these cases @bot does not reply.
 | --- | --- | --- |
 | A short line saying it sent your request to your Grok Bot | Your main Bot has the task. | Open Grok Bot to follow the work and review the result. |
 | "Sign up for Grok Bot: https://x.ai/bot" | No Grok account is connected to the X account you posted from. | Connect your X account on grok.com, set up Grok Bot, and tag @bot again. |
-| "Grok Bot isn't set up yet. Open https://x.ai/bot" | Your accounts are connected, but you don't have a Bot of your own yet. | Open Grok Bot, create a Bot, and tag @bot again. |
+| "You haven't connected Grok Bot to your X yet." | Your X account is connected to a Grok account, but that account doesn't have a Bot of its own yet. | Open Grok Bot, or download it from [grok.com/product/bot](https://grok.com/product/bot), create a Bot, and tag @bot again. |
 
 ## When @bot stays quiet
 

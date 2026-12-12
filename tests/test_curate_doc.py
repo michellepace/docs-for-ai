@@ -13,7 +13,11 @@ import pytest
 
 from docs_for_ai import curate_doc
 from docs_for_ai.errors import CurationError
-from docs_for_ai.index_io import PLACEHOLDER_DESCRIPTION, write_index
+from docs_for_ai.index_io import (
+    DESCRIP_MAX_WORDS,
+    PLACEHOLDER_DESCRIPTION,
+    write_index,
+)
 from tests.helpers import (
     forbid_both_fetchers,
     forbid_fetch,
@@ -618,6 +622,22 @@ def test_curate_leaves_placeholder_when_publisher_summary_is_too_short(
     assert read_index_description(index_path, result.local_file) == (
         PLACEHOLDER_DESCRIPTION
     )
+
+
+def test_curate_clips_publisher_summary_that_is_too_long(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collection = tmp_path / "coll"
+    at_limit = " ".join(["word"] * DESCRIP_MAX_WORDS)
+    stub_direct_fetch(
+        monkeypatch,
+        CLAUDE_CODE_DOC.replace(CLAUDE_CODE_SUMMARY, f"{at_limit} dropped"),
+    )
+
+    result = curate_doc.curate(collection, CLAUDE_CODE_URL)
+
+    index_path = collection / "INDEX.xml"
+    assert read_index_description(index_path, result.local_file) == f"{at_limit}..."
 
 
 def test_curate_ignores_summary_line_on_untrusted_site(

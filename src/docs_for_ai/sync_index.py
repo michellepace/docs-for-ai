@@ -242,7 +242,7 @@ changes:
   - Re-fetches each doc from its <source_url>, overwriting the file and
     updating its entry. <description> is kept if the content is unchanged
     (ignoring whitespace); otherwise it becomes PLACEHOLDER, or for a
-    doc from a trusted site, its own summary when it fits the word band.
+    doc from a trusted site, its own summary (clipped if too long).
   - Deletes files not listed as a <local_file>. INDEX.xml, README.md,
     dotfiles and subdirectories are kept.
   - Never removes an INDEX.xml source; a failed one is left as it was.

@@ -3,6 +3,7 @@
 import re
 
 from docs_for_ai.direct_fetch import split_frontmatter
+from docs_for_ai.index_io import DESCRIP_MAX_WORDS
 
 # Opt-in per trusted publisher
 TRUSTED_SUMMARY_SITES = (
@@ -33,9 +34,17 @@ def _summary_line_under_h1(body: str) -> str | None:
     return None
 
 
+def _clip_to_max_words(summary: str) -> str:
+    words = summary.split()
+    if len(words) <= DESCRIP_MAX_WORDS:
+        return summary
+    return " ".join(words[:DESCRIP_MAX_WORDS]) + "..."
+
+
 def publisher_summary(content: str, source_url: str) -> str | None:
-    """Summary line a trusted site publishes atop its doc, if any."""
+    """Summary a trusted site publishes atop its doc, clipped to the word limit."""
     if not source_url.startswith(TRUSTED_SUMMARY_SITES):
         return None
     frontmatter, body = split_frontmatter(content)
-    return _frontmatter_summary(frontmatter) or _summary_line_under_h1(body)
+    summary = _frontmatter_summary(frontmatter) or _summary_line_under_h1(body)
+    return _clip_to_max_words(summary) if summary else None

@@ -2,7 +2,7 @@
 
 # Remote control
 
-Remote Control lets you start, follow, and answer sessions on one computer from another device: Grok Build for iOS, or another computer running Grok Build. The session stays on the first computer, so commands, file edits, and tests still run there.
+Remote Control lets you start, follow, and answer sessions on your computer from Grok Build for iOS. The session stays on the computer, so commands, file edits, and tests still run there. Grok Build on one computer can't control another computer.
 
 Remote Control requires [Grok Build 2.0](/build/whats-new) or later, and the device signs in to the same account. The computer stays reachable while Grok is running on it: in the TUI, or in an editor or app that runs [`grok agent stdio`](/build/cli/headless-scripting#acp). A `grok -p` run doesn't count. Closing Grok doesn't turn Remote Control off: devices can't reach the computer while no Grok runs there, and it reconnects the next time Grok starts. To stop access, [pause or remove the computer](#pausing-and-removing).
 
@@ -18,24 +18,9 @@ The **Computer name** row holds the name your devices see; press `Enter` on it t
 
 A device can control the computer only after you approve it there once: both screens show a short code, and you approve when the codes match. Approve only a request you started yourself.
 
-When Grok Build for iOS asks to pair, the TUI tells you. Run `/remote`, select the device tagged `asking` under **Controlling this computer**, compare its code with the one in the app, and press `Enter` to approve or `x` to reject.
+\[Figure: The Remote Control panel: Remote Control is Connected on the computer studio-mac, a tablet is asking to pair with a code, and a phone is paired]
 
-To control one computer from another, say a desk computer from a laptop:
-
-1. On the desk computer, turn Remote Control on.
-2. On the laptop, run `/remote`, select the desk computer under **Computers you control**, and press `Enter` to request access.
-3. On the desk computer, run `/remote`, compare the code, and approve the laptop.
-4. On the laptop, press `r`, then `Enter` on the desk computer to connect.
-
-Connecting starts a new session, so Grok asks first if your current one has content.
-
-## Working on a connected computer
-
-While you're connected, new sessions open on the other computer, and the session header shows its name.
-
-You can't switch a session on another computer to [plan mode](/build/features/plan-mode) or ask mode from here; its prompts run in the mode the other computer shows for it. Actions that work on the computer you're typing on are refused there, such as `!` shell commands, `/btw`, `/fork`, `/rewind`, `/goal`, `/delete`, `/rename`, `/compact`, git actions, and hook, plugin, and skill toggles. Most refusals end with `; the session is on "<name>"`. `/new` isn't refused, but it opens the session without a [worktree](/build/features/worktrees), in the other computer's own folders.
-
-To go back, run `/remote` and press `Enter` on the connected computer. `x`, then `Enter`, removes the pairing; you'd have to request access again.
+Pairing starts in the app, not in `/remote`: while Remote Control is on and no device is paired, the panel reads `No device is paired or asking to pair` and `Pair from Grok Build on your phone`. When Grok Build for iOS asks to pair, the TUI tells you. Run `/remote`, select the device tagged `asking` under **Controlling this computer**, compare its code with the one in the app, and press `Enter` to approve or `x` to reject.
 
 ## Checking the connection
 
@@ -76,8 +61,8 @@ To cut access right away, pause or remove the computer. To turn Remote Control o
 
 ## Troubleshooting
 
+`/remote` lists the devices that control this computer and no other computer. Earlier builds also listed **Computers you control**, with keys to request access to another computer and connect to it. That list is gone, because Grok Build on a computer can't control another computer. To work on another computer, pair Grok Build for iOS with it, or run Grok on that computer.
+
 If `/remote` isn't in the slash menu, run `grok --version`. Before 2.0 the command doesn't exist. On 2.0 or later, type `/remote` and press `Enter`; the reply says why it's off.
 
 For `the relay needs a signed-in login, not an API key`, sign in with `/login`. **Can't resume** or **Can't take over** means another account turned Remote Control on; sign in as that account. A **Last failure** that reads `<organization> forbids Remote Control`, or a **Failed** row that reads `remote control is denied by policy`, means that organization doesn't allow it. Trying again fails the same way, so ask one of its administrators to allow Remote Control.
-
-`"<name>" did not answer in time` means the other computer isn't reachable. Check that Grok is running there and that `/remote` reads `Connected`.

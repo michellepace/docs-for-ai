@@ -2,7 +2,10 @@
 
 # Terminal UI
 
-The Grok Build TUI runs Grok Build in your terminal as the `grok` command. Use it interactively, headlessly in scripts or bots, or through the Agent Client Protocol (ACP) in other apps. For the desktop app, see the [Agents Window](/build).
+**The Grok Build TUI runs Grok Build in your terminal as the `grok` command.** Use it interactively, headlessly in scripts or bots, or through the Agent Client Protocol (ACP) in other apps. For the desktop app, see the [Agents Window](/build).
+
+* [Install](#install)
+* [CLI reference](/build/cli/reference)
 
 ## Install
 
@@ -55,6 +58,14 @@ Then point it at a file with `@`:
 
 In a session, `/usage` shows your credit usage.
 
+## Features
+
+* [Modes](/build/modes-and-commands) — Shift+Tab cycles modes; in Plan, Grok edits only Markdown until you approve.
+* [Agent Dashboard](/build/features/dashboard) — Sessions grouped by state, with prompts answered inline from the number keys.
+* [Plugins and MCP](/build/features/skills-plugins-marketplaces) — Add an MCP server with one command, and its tools sit beside the built-in ones.
+
+In depth: [CLI reference](/build/cli/reference) · [Headless and scripting](/build/cli/headless-scripting) · [MCP servers](/build/features/mcp-servers) · [Custom models](/build/settings/reference#modelid) · [Enterprise deployments](/build/enterprise) · [Grok 4.7 on the API](/developers/grok-4-7#using-the-api) · [Grok Bot](/grok-bot/overview)
+
 ## Run headlessly
 
 Headless mode is ideal for scripts, automations, or integration into other apps:
@@ -74,7 +85,7 @@ One command updates Grok for both interactive and headless use:
 grok update
 ```
 
-To see what each release changed, read the [Changelog](https://x.ai/changelog/build).
+To see what each release changed, read the [Changelog](https://grok.com/product/build/changelog).
 
 ## Requirements
 
@@ -82,16 +93,52 @@ To see what each release changed, read the [Changelog](https://x.ai/changelog/bu
 * A terminal, and a project folder to run Grok in.
 * A SpaceXSI account to sign in with, or an API key.
 
-## Features
+## Explore the Terminal UI documentation
 
-* [Plugins, skills](/build/features/skills-plugins-marketplaces) and [MCP servers](/build/features/mcp-servers). Extend what Grok can do.
-* [Agent Dashboard](/build/features/dashboard). Every session at a glance, and which agents need input.
-* [Modes and Commands](/build/modes-and-commands). Switch modes with Shift+Tab and use slash commands.
-* [CLI Reference](/build/cli/reference). The `grok` subcommands and common flags.
+**Get started**
 
-## Next
+* [Getting started](/build/overview)
+* [What’s new](/build/whats-new)
+* [Changelog](https://grok.com/product/build/changelog)
 
-* [Custom Models](/build/settings/reference#modelid). Use any model through `~/.grok/config.toml`.
-* [Grok 4.7 on the API](/developers/grok-4-7#using-the-api). Call the model from your own agent or tool.
-* [Enterprise Deployments](/build/enterprise)
-* [Grok Bot](/grok-bot/overview): AI teammates on a cloud computer
+**Everyday use**
+
+* [Modes and commands](/build/modes-and-commands)
+* [Keyboard shortcuts](/build/keyboard-shortcuts)
+* [Plan mode](/build/features/plan-mode)
+* [Sessions](/build/features/sessions)
+* [Background tasks](/build/features/background-tasks)
+* [Agent dashboard](/build/features/dashboard)
+* [Remote control](/build/features/remote-control)
+
+**Agents and automation**
+
+* [Subagents](/build/features/subagents)
+* [Agent messaging](/build/features/agent-messaging)
+* [Workflows](/build/features/workflows)
+* [Worktrees](/build/features/worktrees)
+* [Cloud send](/build/features/cloud-send)
+* [Headless and scripting](/build/cli/headless-scripting)
+
+**Customize**
+
+* [AGENTS.md](/build/features/project-rules)
+* [Skills and plugins](/build/features/skills-plugins-marketplaces)
+* [MCP servers](/build/features/mcp-servers)
+* [Hooks](/build/features/hooks)
+* [Status line](/build/features/status-line)
+* [Theming](/build/features/theming)
+
+**Security and enterprise**
+
+* [Permissions](/build/features/permissions)
+* [Sandbox](/build/features/sandbox)
+* [Enterprise deployments](/build/enterprise)
+* [ZDR video storage](/build/settings/zdr-video-storage)
+
+**Reference**
+
+* [Settings](/build/settings)
+* [Settings reference](/build/settings/reference)
+* [CLI reference](/build/cli/reference)
+* [Terminal support](/build/cli/terminal-support)

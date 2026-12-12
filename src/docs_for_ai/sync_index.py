@@ -238,14 +238,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Re-curate every doc in a collection's INDEX.xml from source.",
         epilog="""\
-changes:
-  - Re-fetches each doc from its <source_url>, overwriting the file and
-    updating its entry. <description> is kept if the content is unchanged
-    (ignoring whitespace); otherwise it becomes PLACEHOLDER, or for a
-    doc from a trusted site, its own summary (clipped if too long).
-  - Deletes files not listed as a <local_file>. INDEX.xml, README.md,
-    dotfiles and subdirectories are kept.
-  - Never removes an INDEX.xml source; a failed one is left as it was.
+behaviour:
+  - Re-fetches every source, overwriting its doc and updating its entry.
+    FireCrawl scrapes are paid: see fetch route in curate-doc --help.
+  - Keeps a description unless its doc changed. The report lists any that
+    need writing: set them with update-descriptions.
+  - A source that fails keeps its doc and entry.
+  - Deletes files not listed as a <local_file>, except INDEX.xml, README.md
+    and dotfiles. Subdirectories are kept.
 
 exit:
   0 even if sources failed; 1 with `❌ <reason>`, having changed nothing.

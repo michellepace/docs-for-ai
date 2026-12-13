@@ -180,7 +180,7 @@ Regenerate "Descriptions":
 - Get status `uv run scripts/collection_status.py`
 - Framing shifted from "semantic search" to **LLM routing**, re-curate all.
 
-`scripts/run-parallel.sh`
+`scripts/run-claude-prompts.sh`
 
 - Bulk-curates from a prompt file (`/curate-doc <collection> <url>` per line), one `claude -p` session each; use `jobs=1` for one collection to avoid `INDEX.xml` edit races.
 - One day to replace `/recurate-docs` and `sync-index`... maybe (look deeply).

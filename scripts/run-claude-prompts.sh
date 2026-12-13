@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run each line of a file as its own `claude -p` session, several at once.
-# Usage and caveats: scripts/run-parallel.sh --help
+# Usage and caveats: scripts/run-claude-prompts.sh --help
 #
 # Constraints:
 #   1. `claude -p` reads stdin as prompt input, so it always gets </dev/null.
@@ -11,7 +11,7 @@ usage() {
   cat <<'EOF'
 Run each line of a file as its own `claude -p` session, in parallel.
 
-Usage: scripts/run-parallel.sh --effort <level> <prompt-file> [jobs]
+Usage: scripts/run-claude-prompts.sh --effort <level> <prompt-file> [jobs]
 
   --effort <level>  low|medium|high|xhigh|max (all sessions, even inside
                     skills whose frontmatter sets its own effort)
@@ -27,7 +27,7 @@ Exits non-zero if any session failed.
 Starts are staggered 2s so sessions editing the same file rarely clash.
 If an edit is lost, rerun that prompt.
 
-Example: scripts/run-parallel.sh --effort high prompts.txt 4
+Example: scripts/run-claude-prompts.sh --effort high prompts.txt 4
 EOF
 }
 
@@ -78,7 +78,7 @@ command -v claude >/dev/null || {
 
 cd "$(dirname "$0")/.." || exit 1 # start claude here so this repo's .claude/ loads
 
-log_dir=$(mktemp -d -t run-parallel-XXXXXX)
+log_dir=$(mktemp -d -t run-claude-prompts-XXXXXX)
 printf '=== logs: %s  (effort: %s)\n' "$log_dir" "$effort"
 
 # xargs -d '\n' passes each "NN <prompt>" line whole (by default it splits on

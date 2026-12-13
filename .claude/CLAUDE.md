@@ -25,23 +25,17 @@ Every collection's `INDEX.xml` follows this exact schema, each leaf element on o
 </docs_index>
 ```
 
-## Workflows
-
-Skills (`.claude/skills/`), invoked by the user:
-
-- `/curate-doc <collection> <url>`: curate doc into a collection
-- `/ask-docs <collection> <question>`: ask a question about a collection
-- `/recurate-docs <collection>`: re-curate all docs & regenerate descriptions
-
-CLIs, run directly or called by the skills above:
+## CLIs
 
 ```shell
-uv run curate-doc --help          # Fetch a doc from a URL into a collection
-uv run sync-index --help          # Re-sync a collection to its INDEX.xml
-uv run update-descriptions --help # Pipe file|description lines into INDEX.xml
+uv run curate-doc --help             # Fetch a doc from a URL into a collection
+uv run sync-index --help             # Re-sync a collection to its INDEX.xml
+uv run update-descriptions --help    # Pipe file|description lines into INDEX.xml
 
-scripts/run-parallel.sh --help    # Write multiple descriptions with `claude -p`
+scripts/run-claude-prompts.sh --help # Run prompt file as parallel Claude sessions
 ```
+
+Skills in `.claude/skills/` call the `uv run` CLIs.
 
 ## Development
 

@@ -1,4 +1,4 @@
-# CLAUDE.md
+# Docs for AI
 
 Curated documentation collections — fetched directly when possible, else scraped via FireCrawl. Each collection's INDEX.xml routes an LLM reader to the right doc (via `/ask-docs`).
 
@@ -25,6 +25,8 @@ Every collection's `INDEX.xml` follows this exact schema, each leaf element on o
 </docs_index>
 ```
 
+Ignore `xdocs/` unless I reference it — personal notes, often stale.
+
 ## CLIs
 
 ```shell
@@ -41,11 +43,11 @@ Skills in `.claude/skills/` call the `uv run` CLIs.
 
 ### Code Design
 
-Elegant and pragmatic choices; easy to maintain and comprehend for an AI coding agent.
+Elegant, pragmatic code that is a pleasure to maintain.
 
-- **Names reveal intent** — functions, tests, variables, classes alike; coherent across the codebase
-- **Focused functions and classes** — one responsibility each, kept small; compose, don't grow
-- **Types and structure over prose** — encode meaning in signatures and data shapes; docstrings only where names can't reach
+- **Names reveal intent:** functions, tests, variables, classes; consistent across the codebase
+- **Focused functions and classes:** one responsibility each; compose, don't grow
+- **Types and structure over prose:** encode meaning in signatures and data shapes
 
 ### Testing (TDD)
 
@@ -60,14 +62,7 @@ Failing test first (red → green), shaping the interface as you go. No bulk wri
 ### Commands
 
 ```shell
+uv run pytest -m "not firecrawl"  # free tests (pre-commit)
+uv run pytest                     # all tests; paid, hits FireCrawl (pre-push)
 uv run pre-commit run --all-files # ruff, pyright, free tests, linters
-
-uv run pytest -m "not firecrawl"  # default, runs on pre-commit
-uv run pytest -m firecrawl        # paid
-uv run pytest                     # runs on pre-push
 ```
-
-## Rules
-
-- Never run firecrawl tests unless asked — paid API
-- Ignore `xdocs/` unless I reference it — personal notes, often stale

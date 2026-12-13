@@ -37,7 +37,7 @@ uv run update-descriptions --help    # Pipe file|description lines into INDEX.xm
 scripts/run-claude-prompts.sh --help # Run prompt file as parallel Claude sessions
 ```
 
-Skills in `.claude/skills/` call the `uv run` CLIs.
+The `curate-doc` and `recurate-docs` skills call these `uv run` CLIs.
 
 ## Development
 

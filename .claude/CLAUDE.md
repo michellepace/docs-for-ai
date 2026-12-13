@@ -49,15 +49,14 @@ Elegant, pragmatic code that is a pleasure to maintain.
 - **Focused functions and classes:** one responsibility each; compose, don't grow
 - **Types and structure over prose:** encode meaning in signatures and data shapes
 
-### Testing (TDD)
+### Testing
 
-Failing test first (red → green), shaping the interface as you go. No bulk writing.
+Write sociable tests, so I can refactor with confidence.
 
-**Test the behaviour a caller depends on, not how the code produces it** — assert observable outputs and effects, so tests survive refactors and fail when real behaviour breaks.
-
-- One behaviour per test (be pragmatic not perfect)
-- Prefer pytest's `tmp_path` fixture over real files
-- Self-documenting test names over docstrings
+- **Test what callers use**, not its helpers; test a helper directly only if it has many input cases, e.g. URL routing
+- **Stub only the edges:** network, paid APIs, clock; use `tmp_path` for files
+- **See each test fail for the right reason:** for a bug, before fixing it
+- **One behaviour per test**, named so it needs no docstring; don't repeat coverage
 
 ### Commands
 

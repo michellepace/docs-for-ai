@@ -6,7 +6,7 @@ Grok Bot is your AI teammate with a computer. Each Bot works in your apps and on
 a computer in the cloud, so it keeps working while you're away.
 
 Bots can use other services through plugins and custom MCP servers. They can
-also hand coding work to Cursor Cloud Agents and attach the results to their
+also hand coding work to Grok Build cloud agents and attach the results to their
 reply.
 
 This page explains how Grok Bot works by following one common request from
@@ -146,7 +146,7 @@ service-account credentials.
 
 Never shown to your Bots:
 
-* **App sign-ins** — They stay on Cursor's servers. Bots use your apps without ever getting them.
+* **App sign-ins** — They stay on Grok Build's servers. Bots use your apps without ever getting them.
 
 * **Vault** — Saved logins and cards fill into the page without your Bot seeing them.
 

@@ -30,7 +30,7 @@ Using it here:
 
 ## `claude -p` — run skills unattended
 
-**Why it fits:** the skills are this project's real end-to-end workflows, and `claude -p "/<skill> …"` runs one without you at the keyboard. `scripts/curate-collection.sh` runs one URL at a time, and `scripts/run-parallel.sh` runs several prompts at once. The mechanics of calling `claude -p` safely are recorded in each script's header comments, so they aren't repeated here.
+**Why it fits:** the skills are this project's real end-to-end workflows, and `claude -p "/<skill> …"` runs one without you at the keyboard. `scripts/run-claude-prompts.sh` runs several prompts at once. The mechanics of calling `claude -p` safely are recorded in its header comments, so they aren't repeated here.
 
 The scripts pass no `--allowedTools` or `--permission-mode` because each skill's `allowed-tools` pre-approves what it needs. A `-p` run is one turn, so the grant covers the whole session. If you add a tool call to a skill, add the tool to its `allowed-tools`. Otherwise the headless run is denied that tool.
 

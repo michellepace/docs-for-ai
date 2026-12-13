@@ -223,7 +223,7 @@ across your Bot roster.
 * Delete a connector or revoke its authorization in the source service when
   access is no longer needed.
 
-Do not treat this user assignment as a guarantee that is broader than Cursor's
+Do not treat this user assignment as a guarantee that is broader than Grok Build's
 published security documentation. Review current infrastructure and encryption
 controls there.
 
@@ -239,15 +239,15 @@ Bot, and the apps, secrets, skills, and files its owner adds work in every
 teammate's chat. Only add keys and files you're happy for everyone you share it
 with to use.
 
-## Cursor account and data settings
+## Grok Build account and data settings
 
-Grok Bot uses Cursor authentication and account data settings.
+Grok Bot uses Grok Build authentication and account data settings.
 
 * Grok Bot requires data storage and does not support Legacy Privacy Mode.
-* Privacy and data-sharing choices are managed through Cursor account settings
+* Privacy and data-sharing choices are managed through your account settings
   and, when required, the Grok Bot access flow.
-* Training opt-out follows the applicable Cursor account and privacy settings.
-* Review the current [Cursor Privacy Policy](https://cursor.com/privacy) and
+* Training opt-out follows your account and privacy settings.
+* Review the current [privacy policy](https://cursor.com/privacy) and
   [security information](https://cursor.com/security) for contractual details.
 
 Organization administrators can restrict local-computer execution and may
@@ -263,10 +263,10 @@ When a project or login should no longer be available:
 3. Uninstall connectors and revoke their authorization in the source service.
 4. Remove sensitive project files from `/workspace`.
 5. Hide or delete Bots that should no longer appear in Grok Bot.
-6. Use the account settings flow if you need to delete the Cursor account.
+6. Use the account settings flow if you need to delete your account.
 
 Deleting a Bot does not remove shared-computer files or browser sessions.
-Backend retention and account deletion follow the applicable Cursor terms.
+Backend retention and account deletion follow Grok Build's terms.
 
 ## Use a least-privilege setup
 

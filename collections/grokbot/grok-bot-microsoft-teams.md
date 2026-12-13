@@ -10,7 +10,7 @@ usage, and asks before risky actions.
 ## What do I need before adding a Bot to Microsoft Teams?
 
 * A published Team Bot. You must be its owner or a Manager.
-* Microsoft Teams turned on for your Cursor team by a team admin. See [How does
+* Microsoft Teams turned on for your Grok Build team by a team admin. See [How does
   a team admin turn on Microsoft
   Teams?](#how-does-a-team-admin-turn-on-microsoft-teams)
 * A Microsoft account in the organization that uses Teams.
@@ -58,7 +58,7 @@ Choose it and sign in with your Microsoft account.
 
 You can also link first: open **Settings** > **General** > **Team Bots** and
 choose **Link** next to **Microsoft Teams account**. If it says your admin
-hasn't turned on Microsoft Teams for your organization yet, ask a Cursor team
+hasn't turned on Microsoft Teams for your organization yet, ask a Grok Build team
 admin to enable it.
 
 ## What can a Bot do in Microsoft Teams?
@@ -101,7 +101,7 @@ meetings](/grok-bot/meetings).
 | **Microsoft Teams didn't accept the app** | Your organization doesn't allow custom apps in Teams. A Teams admin can allow them. Choose **Download app package** and send it to your Teams admin to upload. |
 | **Blocked by your organization's Teams app policy** | A Microsoft Teams admin needs to allow the app in the Teams admin center. |
 | **Need admin approval** | The Microsoft sign-in needs an admin's consent. Send a Microsoft Teams or Global admin the link the dialog shows, then connect again. |
-| **Microsoft Teams stopped working for your team** | The team's connection expired. A Cursor team admin needs to choose **Reconnect Microsoft Teams** on the dashboard. |
+| **Microsoft Teams stopped working for your team** | The team's connection expired. A Grok Build team admin needs to choose **Reconnect Microsoft Teams** on the dashboard. |
 | **Finishing setup in Microsoft Teams** | The Bot is approved and Teams is still setting it up. This can take up to an hour and finishes on its own. |
 | A **Link Account** card | Your Microsoft account isn't linked yet. Choose it and sign in. |
 

@@ -1,37 +1,44 @@
 <docs_index>
   <source>
     <title>Introduction</title>
-    <description>Overview of what Firecrawl does on the web and through Alexandria data providers, with first-call examples; most calls need no API key until you hit rate limits.</description>
+    <description>Start here: the web and Alexandria capabilities side by side, each with a minimal first call, most working without an API key.</description>
     <source_url>https://docs.firecrawl.dev/introduction</source_url>
     <local_file>introduction.md</local_file>
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Build with AI</title>
-    <description>Onboard a coding agent: get a key or fall back to keyless, install skills with `firecrawl init` (build skills need a separate step), and self-debug failures via `/support/ask`.</description>
+    <description>Get a coding agent credentials and skills, know which skill or tool fits a task, and have it debug failed calls via `/support/ask`.</description>
     <source_url>https://docs.firecrawl.dev/ai-onboarding</source_url>
     <local_file>ai-onboarding.md</local_file>
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>CLI</title>
-    <description>Flag-by-flag reference for the `firecrawl` command and its coding-agent skills, including keyless and self-hosted use and when output switches to JSON.</description>
+    <description>Reference to search for every `firecrawl` command and flag, plus pointing it at a self-hosted instance and when output switches to JSON.</description>
     <source_url>https://docs.firecrawl.dev/sdks/cli</source_url>
     <local_file>sdks-cli.md</local_file>
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Advanced Scraping Guide</title>
-    <description>Large reference to search, not read whole, for every scrape, crawl, map and agent option, with gotchas like 2-day cached results and `includePaths` that must match the start URL.</description>
+    <description>Reference to search for any scrape, crawl, map or agent request option: its default, limits and gotchas, like results cached for two days.</description>
     <source_url>https://docs.firecrawl.dev/advanced-scraping-guide</source_url>
     <local_file>advanced-scraping-guide.md</local_file>
     <curated_at>2026-12-01</curated_at>
   </source>
   <source>
     <title>Python</title>
-    <description>Sync and async clients for the whole API, with gotchas: keyless free-tier limits, `snake_case` response fields, and crawl auto-pagination on by default.</description>
+    <description>SDK client, sync and async, with a method per endpoint; responses use `snake_case` fields and job results auto-paginate unless you turn it off.</description>
     <source_url>https://docs.firecrawl.dev/sdks/python</source_url>
     <local_file>sdks-python.md</local_file>
     <curated_at>2026-12-01</curated_at>
+  </source>
+  <source>
+    <title>Rate Limits</title>
+    <description>Concurrency and per-minute limits behind a `429`, by plan and without a key; queued time counts against `timeout` and team keys share counters.</description>
+    <source_url>https://docs.firecrawl.dev/rate-limits</source_url>
+    <local_file>rate-limits.md</local_file>
+    <curated_at>2026-12-13</curated_at>
   </source>
 </docs_index>

@@ -197,7 +197,7 @@ Bot's secret name is gone and you did not choose **Remove**:
 
 1. Fully quit Grok Bot and reopen it. On Mac, choose **Quit** from the menu bar,
    not just close the window.
-2. Open the same Bot on another device signed into the same Cursor account.
+2. Open the same Bot on another device signed into the same Grok Build account.
 3. If the list says **Something went wrong. Try again.**, choose **Try Again**
    before you add anything.
 

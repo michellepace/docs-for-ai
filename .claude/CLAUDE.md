@@ -1,4 +1,4 @@
-# CLAUDE.md
+# Docs for AI
 
 Curated documentation collections — fetched directly when possible, else scraped via FireCrawl. Each collection's INDEX.xml routes an LLM reader to the right doc (via `/ask-docs`).
 
@@ -25,55 +25,43 @@ Every collection's `INDEX.xml` follows this exact schema, each leaf element on o
 </docs_index>
 ```
 
-## Workflows
+Ignore `xdocs/` unless I reference it — personal notes, often stale.
 
-Skills (`.claude/skills/`), invoked by the user:
-
-- `/curate-doc <collection> <url>`: curate doc into a collection
-- `/ask-docs <collection> <question>`: ask a question about a collection
-- `/recurate-docs <collection>`: re-curate all docs & regenerate descriptions
-
-CLIs, run directly or called by the skills above:
+## CLIs
 
 ```shell
-uv run curate-doc --help          # Fetch a doc from a URL into a collection
-uv run sync-index --help          # Re-sync a collection to its INDEX.xml
-uv run update-descriptions --help # Pipe file|description lines into INDEX.xml
+uv run curate-doc --help             # Fetch a doc from a URL into a collection
+uv run sync-index --help             # Re-sync a collection to its INDEX.xml
+uv run update-descriptions --help    # Pipe file|description lines into INDEX.xml
 
-scripts/run-parallel.sh --help    # Write multiple descriptions with `claude -p`
+scripts/run-claude-prompts.sh --help # Run prompt file as parallel Claude sessions
 ```
+
+Skills in `.claude/skills/` call the `uv run` CLIs.
 
 ## Development
 
 ### Code Design
 
-Elegant and pragmatic choices; easy to maintain and comprehend for an AI coding agent.
+Elegant, pragmatic code that is a pleasure to maintain.
 
-- **Names reveal intent** — functions, tests, variables, classes alike; coherent across the codebase
-- **Focused functions and classes** — one responsibility each, kept small; compose, don't grow
-- **Types and structure over prose** — encode meaning in signatures and data shapes; docstrings only where names can't reach
+- **Names reveal intent:** functions, tests, variables, classes; consistent across the codebase
+- **Focused functions and classes:** one responsibility each; compose, don't grow
+- **Types and structure over prose:** encode meaning in signatures and data shapes
 
-### Testing (TDD)
+### Testing
 
-Failing test first (red → green), shaping the interface as you go. No bulk writing.
+Write sociable tests, so I can refactor with confidence.
 
-**Test the behaviour a caller depends on, not how the code produces it** — assert observable outputs and effects, so tests survive refactors and fail when real behaviour breaks.
-
-- One behaviour per test (be pragmatic not perfect)
-- Prefer pytest's `tmp_path` fixture over real files
-- Self-documenting test names over docstrings
+- **Test what callers use**, not its helpers; test a helper directly only if it has many input cases, e.g. URL routing
+- **Stub only the edges:** network, paid APIs, clock; use `tmp_path` for files
+- **See each test fail for the right reason:** for a bug, before fixing it
+- **One behaviour per test**, named so it needs no docstring; don't repeat coverage
 
 ### Commands
 
 ```shell
+uv run pytest -m "not firecrawl"  # free tests (pre-commit)
+uv run pytest                     # all tests; paid, hits FireCrawl (pre-push)
 uv run pre-commit run --all-files # ruff, pyright, free tests, linters
-
-uv run pytest -m "not firecrawl"  # default, runs on pre-commit
-uv run pytest -m firecrawl        # paid
-uv run pytest                     # runs on pre-push
 ```
-
-## Rules
-
-- Never run firecrawl tests unless asked — paid API
-- Ignore `xdocs/` unless I reference it — personal notes, often stale

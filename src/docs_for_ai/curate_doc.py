@@ -287,24 +287,20 @@ def _parse_args() -> argparse.Namespace:
             "Fetch a doc from a URL into a collection and record it in INDEX.xml."
         ),
         epilog="""\
-fetch route (picked from the URL; first match wins):
-  1. GitHub blob on main/master ending .md/.mdx/.qmd → its raw file; any
-     other github.com or raw.githubusercontent.com URL is rejected
-  2. page not ending .html/.md/.mdx/.qmd/.rst/.txt (dotted names like
-     convex.config.ts count), or its .md twin, under a prefix in
-     src/docs_for_ai/direct-fetch-rules.toml → <page>.md, recorded as <page>
-  3. any other URL ending .md or .txt → fetched and recorded as-is
-  4. anything else → FireCrawl scrape
+fetch route (first match wins):
+  1. GitHub blob (.md, .mdx or .qmd on main/master): raw file;
+     any other GitHub URL fails
+  2. URL prefix listed in src/docs_for_ai/direct-fetch-rules.toml: <page>.md,
+     unless the URL ends .html, .mdx, .qmd, .rst or .txt
+  3. URL ending .md or .txt: as-is
+  4. anything else: FireCrawl scrape (paid)
 
-changes:
-  Curating a URL already in INDEX.xml (under a rule prefix, a page and its
-  .md twin count as one) overwrites its doc and updates its entry in
-  place. <description> is kept if the content is unchanged (ignoring
-  whitespace); otherwise it becomes PLACEHOLDER.
+re-curating:
+  A URL already in INDEX.xml has its doc overwritten and entry updated.
 
 description:
-  A doc from a trusted site whose description would be PLACEHOLDER gets
-  the site's own summary instead, if that is within the word band.
+  Kept if the doc is unchanged, else a trusted site's own summary, else
+  PLACEHOLDER: write one, then set it with update-descriptions.
 
 exit:
   0 on success; 1 with `❌ <reason>`, having changed nothing.

@@ -20,7 +20,7 @@ rollout, so some options described below may not appear.
 
 ### Account
 
-Sign in or out of the Cursor account used by Grok Bot. The account menu also
+Sign in or out of your Grok Build account. The account menu also
 has **Get Grok Bot for mobile**, which opens the App Store listing, and
 **Support → About** shows the installed Grok Bot version.
 
@@ -80,10 +80,10 @@ rules with `Required by your admin. You can't edit or delete this rule.` You
 can add your own rules on top, but they only make behavior stricter; **Ask
 first** wins when rules conflict. If your admin turns enforcement off, the
 locked team rules go away and your own rules apply, unless your team shares
-Auto-review instructions from the Cursor dashboard; then those apply to your
+Auto-review instructions from the Grok Build dashboard; then those apply to your
 Bots instead of your own rules, and the section says so. Your personal rules
 are saved to your account, so the same rules apply on every desktop and on
-iPhone. Read [Approvals and Auto Review](/grok-bot/security#approvals-and-auto-review)
+iPhone. Read [Approvals and Auto Review](/grok-bot/security/approvals-and-auto-review)
 before changing them.
 
 ## Computer
@@ -103,7 +103,7 @@ remove another computer while it's offline. Phones can't be removed.
 desktop. Each listed desktop under **Your computer** has its own setting. Until
 a desktop is listed, the page shows **Execution on local computer** instead.
 Per-command approval is the default, and the setting applies to that desktop
-alone. Read [Approvals and Auto Review](/grok-bot/security#approvals-and-auto-review)
+alone. Read [Approvals and Auto Review](/grok-bot/security/approvals-and-auto-review)
 before changing it. For what local execution can reach, see
 [Control access to your local computer](/grok-bot/approvals-security-and-privacy#control-access-to-your-local-computer).
 
@@ -186,7 +186,7 @@ use. See [Connect an app](/grok-bot/computer-and-apps#connect-an-app).
   [Use a usage limit reset](#use-a-usage-limit-reset).
 
 The account menu can also show **Weekly usage** at a glance. If neither surface
-appears, review usage from the Cursor account page or contact your
+appears, review usage from the Grok Build account page or contact your
 organization's admin.
 
 You can also ask your Bot about your plan and usage in your private chat with
@@ -216,7 +216,7 @@ shows **Refer a friend to get a free reset**, and the usage banners offer
 ## Team setup scripts
 
 **Team Setup Scripts** is Enterprise only. Admins manage these scripts on the
-Grok Bot page of the Cursor dashboard, and they run on every member's computer.
+Grok Bot page of the Grok Build dashboard, and they run on every member's computer.
 Members don't see them in settings. See
 [Team Setup Scripts](/grok-bot/teams-and-enterprises#team-setup-scripts).
 

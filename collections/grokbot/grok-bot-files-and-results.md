@@ -58,18 +58,18 @@ credentials or approving an external action.
 
 ## Move files to and from your apps
 
-When you've connected [Google Drive](https://x.ai/bot/plugin/45893413), [OneDrive](https://x.ai/bot/plugin/57302028), SharePoint, [Gmail](https://x.ai/bot/plugin/45893410), or [Outlook](https://x.ai/bot/plugin/57302029), a
+When you've connected Google Drive, OneDrive, SharePoint, Gmail, or Outlook, a
 Bot can move files between its computer and those accounts without pasting
 their contents into the chat:
 
-* Save a file it made or downloaded to [Google Drive](https://x.ai/bot/plugin/45893413), [OneDrive](https://x.ai/bot/plugin/57302028), or SharePoint,
-  or attach it to a [Gmail](https://x.ai/bot/plugin/45893410) or [Outlook](https://x.ai/bot/plugin/57302029) draft.
-* Bring a [Google Drive](https://x.ai/bot/plugin/45893413), [OneDrive](https://x.ai/bot/plugin/57302028), or SharePoint file, or an email attachment, onto its
+* Save a file it made or downloaded to Google Drive, OneDrive, or SharePoint,
+  or attach it to a Gmail or Outlook draft.
+* Bring a Google Drive, OneDrive, or SharePoint file, or an email attachment, onto its
   computer to work on it. Google Docs, Sheets, Slides, and Drawings arrive as
   `.docx`, `.xlsx`, `.pptx`, and `.png` files.
 
-Say where the file should go. Saving to [Google Drive](https://x.ai/bot/plugin/45893413) always creates a new file,
-even when one with the same name exists. [OneDrive](https://x.ai/bot/plugin/57302028) and SharePoint refuse a name
+Say where the file should go. Saving to Google Drive always creates a new file,
+even when one with the same name exists. OneDrive and SharePoint refuse a name
 that already exists unless you tell the Bot to overwrite it.
 
 ## Ask for a reviewable result
@@ -108,7 +108,7 @@ copies:
 The Bot can create pictures and short video clips. It creates them only when
 you ask, from a description or from images you share in the conversation. It
 sends each image and video it makes to the conversation, and you can find them
-again in the Bot's [Library](#find-a-page-later). Images it creates still load
+again in the Bot's [Library](#find-past-work-in-the-library). Images it creates still load
 in the conversation while its computer is asleep.
 
 ### Ask for an image
@@ -124,7 +124,7 @@ reference.
 
 Images can be square, wide, or tall: 1:1, 4:3, 3:4, 16:9, or 9:16. Image
 creation isn't used for charts, plots, or tables; for those, ask for a
-[page](#pages).
+[page](/grok-bot/pages).
 
 ### Ask for a video
 
@@ -194,61 +194,9 @@ In the phone app:
 * Tap a video to play it in the conversation. Touch and hold it for
   **Save to Photos**.
 
-## Pages
+## Find past work in the Library
 
-A page is something a Bot builds for you to read, such as a report, a memo, a
-dashboard, a tracker, or an explainer. It can hold text, tables, charts, and
-controls like filters and switches. A page lives in the Bot's Library, so you
-can come back to it later and share it.
-
-Pages is rolling out gradually, and it isn't available on Enterprise teams yet.
-If you don't see pages, update Grok Bot to version 0.60.0 or later on your
-computer and 1.14.0 or later on your phone.
-
-To make a page, ask the Bot in chat. Say what the page is for and what should
-be on it, for example:
-
-> Make a page that compares the three quotes in this thread, with a table and a
-> short recommendation.
-
-> Build a dashboard of signups, trials, and conversions for the last 30 days.
-
-> Create a launch tracker that organizes open tasks, owners, and statuses.
-
-The Bot builds the page and posts it in the chat as a card with the page's
-title and **Open**. You can also ask a Bot to create or update a page from a
-[routine](/grok-bot/skills-routines-and-automations).
-
-### Open a page
-
-In the desktop app, click a page's card in the conversation to open it. The
-page fills the window, and the chat stays open in a smaller panel beside it, so
-you can keep talking to the Bot while you read.
-
-When the Bot updates a page, the earlier card in the chat says **Updated
-below**. Click it to open the latest version.
-
-In the phone app, tap a page's card to open it. Tap the close button to go
-back to the conversation.
-
-### Change a page
-
-Ask the Bot. While the page is open, type in the chat panel beside it, labeled
-**Message about** and the page's title. The Bot edits the same page, so everyone
-who can open it sees the change.
-
-Filters, switches, and other controls on a page change what you see, not what
-the page holds. Nothing you do on the page is saved. To change the page itself,
-ask the Bot.
-
-To rename a page you made, click its title at the top of the open page, type a
-new name, and press Enter. Press Escape to keep the old name.
-
-### Find a page later
-
-In the desktop app, press `Cmd/Ctrl+K` and type a page's title to find it.
-
-Each Bot also has a **Library**. Click the Bot's name at the top of the chat
+Each Bot has a **Library**. Click the Bot's name at the top of the chat
 (**View conversation details**) and open the **Library** tab. It lists the
 pages, files, and apps the Bot has made and the images, videos, and links it
 sent in your conversation, newest first under **Today**, **This week**, and
@@ -263,8 +211,9 @@ chat to open its profile, then tap **Library**.
   mark on its row.
 * Click **More actions** (the three dots) on a row and choose **Pin** to keep
   the item at the top of the Library under **Pinned**. Choose **Unpin** to
-  take it off. A page's menu also has **Open**, and **Share…** for pages you
-  own.
+  take it off. A page's menu also has **Open** and, in the desktop app,
+  **Delete…** for pages you own. To share a page, open it and click **Share**.
+  See [Make and share a page](/grok-bot/make-and-share-a-page#share-a-page).
 * In the desktop app, choose a type above the list, such as **Pages**,
   **Media**, **Links**, **Files**, **Apps**, or **Pinned**, to show only that
   kind. Choose **All** to see everything again.
@@ -274,67 +223,6 @@ Bot made for you under **Private to you**, and pages shared with your team and
 the Bot's own files under **Bot's files**. There's no **Pinned** heading: hover
 over a row in **Private to you** and click its pin to keep it at the top. The
 pin stays shown while the row is pinned; click it again to unpin.
-
-### Share a page
-
-A new page is private to you until you share it. You can change who can view a
-page you own.
-
-* In the desktop app, open the page and click **Share** at the top, or choose
-  **Share…** from the page's menu in the Library. Click the current setting
-  and choose who can view the page.
-* In the phone app, open the page, tap the share button, and choose an option
-  under **Who can view**.
-
-| Option | Who can open the page |
-| --- | --- |
-| **People you invite** | You and the teammates and groups you add. Each one gets **Viewer** access; open it and choose **Remove** to take someone off. On a personal account, this option is **Only you**. |
-| Your team's name, or **Your team** | Everyone on your Cursor team. |
-| **Anyone with the link** | Anyone, with no sign-in needed. |
-
-Some teams also see an option for everyone in their organization. People who
-open a team or invite link sign in with their Cursor account first. Everyone you
-share with can read the page and use its controls; only the Bot can change it.
-To share a page with fewer people, open **Share** again and choose a narrower
-option, or change it from your
-[dashboard](#see-pages-youve-shared).
-
-When an option isn't available, the share menu says why:
-
-| What you see | What it means |
-| --- | --- |
-| **Public sharing is off for Enterprise teams** | Your team is on the Enterprise plan. Share the page with your team or with people you invite instead. |
-| **Pages in your personal space can't be team-shared** | The page belongs to your personal account, not a team. Keep it private, or share it with anyone who has the link. |
-| **Couldn't update access** | The change didn't save. Try again. |
-| **This page's access changed. Make your change again.** | Someone changed who can view the page while you had the menu open. Make your change again. |
-
-To send the link, use **Copy link** at the bottom of the desktop share menu or
-at the top of the phone's share screen. The desktop menu also has
-**Open in browser**. In the phone app, once someone besides you can open the
-page, the share screen also has **Share**, which opens your phone's share
-sheet, and **Open in browser**.
-
-A page you share with anyone who has the link opens at its own address on
-`pages.grok.bot`, based on the page's title. Anyone with that address can open
-the page without signing in, so share a page this way only when it holds
-nothing private. The address stays the same when you rename the page, and you
-can't choose a custom address yet. In the phone app, the address is under
-**Address**; tap it to copy it. Public sharing is off on Enterprise teams; with
-a personal account, or on a team that isn't on the Enterprise plan, you can
-share a page with anyone who has the link.
-
-If a change doesn't save, choose **Retry**.
-
-### See pages you've shared
-
-To see every page you've shared, open the
-[dashboard](https://grok.com/dashboard/shared-resources) and find
-**Grok Bot Pages**. Each row shows the **Page**, its **Visibility**, and the
-**Date**. Click a row to open the page, or use **Visibility** to change who can
-view it.
-
-Click the three dots on a row for **Copy Link** or **Delete**. When you delete
-a page, anyone with the link loses access.
 
 ## Results from Cloud Agents
 
@@ -350,7 +238,7 @@ In the phone app, the Cloud Agent's card shows the same files once the run is
 files. Tap an image to view it full screen, a video to play it, or another
 file to open your phone's share sheet. If a file doesn't load, tap **Retry**.
 If the run opened a pull request and hasn't expired, **View PR** opens it.
-**Open in Cursor** opens the run in the Cursor app or on the web.
+**Open in Grok Build** opens the run there or on the web.
 
 ## Preserve evidence
 

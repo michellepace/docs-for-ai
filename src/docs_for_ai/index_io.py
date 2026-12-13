@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from pathlib import Path
 
-# Default <description> for a new/uncurated source
 PLACEHOLDER_DESCRIPTION = "PLACEHOLDER"
 
 DESCRIP_MIN_WORDS = 10

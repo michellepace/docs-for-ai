@@ -109,16 +109,16 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | :--------- | :--------------- | :---------- | :------ | :----- |
 | 📦 [`baileys/`](collections/baileys/) | 📄 [`INDEX.xml`](collections/baileys/INDEX.xml) | Unofficial WhatsApp Web client | 2026-12-12 | [Official](https://baileys.wiki) |
 | 📦 [`biome/`](collections/biome/) | 📄 [`INDEX.xml`](collections/biome/INDEX.xml) | Fast linter/formatter | 2026-12-01 | [Official](https://biomejs.dev) |
-| 📦 [`claudeai/`](collections/claudeai/) | 📄 [`INDEX.xml`](collections/claudeai/INDEX.xml) | Chat apps & connectors | 2026-12-09 | [Official](https://claude.com/docs/) |
-| 📦 [`claudecode/`](collections/claudecode/) | 📄 [`INDEX.xml`](collections/claudecode/INDEX.xml) | Agentic coding tool | 2026-12-09 | [Official](https://code.claude.com/docs/) |
-| 📦 [`claudeplat/`](collections/claudeplat/) | 📄 [`INDEX.xml`](collections/claudeplat/INDEX.xml) | Developer platform | 2026-12-09 | [Official](https://platform.claude.com/docs/) |
+| 📦 [`claudeai/`](collections/claudeai/) | 📄 [`INDEX.xml`](collections/claudeai/INDEX.xml) | Chat apps & connectors | 2026-12-12 | [Official](https://claude.com/docs/) |
+| 📦 [`claudecode/`](collections/claudecode/) | 📄 [`INDEX.xml`](collections/claudecode/INDEX.xml) | Agentic coding tool | 2026-12-12 | [Official](https://code.claude.com/docs/) |
+| 📦 [`claudeplat/`](collections/claudeplat/) | 📄 [`INDEX.xml`](collections/claudeplat/INDEX.xml) | Developer platform | 2026-12-12 | [Official](https://platform.claude.com/docs/) |
 | 📦 [`clerk/`](collections/clerk/) | 📄 [`INDEX.xml`](collections/clerk/INDEX.xml) | Authentication | 2026-12-01 | [Official](https://clerk.com) |
 | 📦 [`coderabbit/`](collections/coderabbit/) | 📄 [`INDEX.xml`](collections/coderabbit/INDEX.xml) | AI code review | 2026-12-01 | [Official](https://docs.coderabbit.ai) |
 | 📦 [`convex/`](collections/convex/) | 📄 [`INDEX.xml`](collections/convex/INDEX.xml) | Reactive backend | 2026-12-04 | [Official](https://docs.convex.dev) |
-| 📦 [`firecrawl/`](collections/firecrawl/) | 📄 [`INDEX.xml`](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-01 | [Official](https://docs.firecrawl.dev) |
-| 📦 [`grokbot/`](collections/grokbot/) | 📄 [`INDEX.xml`](collections/grokbot/INDEX.xml) | AI agent teammate | 2026-12-02 | [Official](https://docs.grok.com/grok-bot/overview) |
+| 📦 [`firecrawl/`](collections/firecrawl/) | 📄 [`INDEX.xml`](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-13 | [Official](https://docs.firecrawl.dev) |
+| 📦 [`grokbot/`](collections/grokbot/) | 📄 [`INDEX.xml`](collections/grokbot/INDEX.xml) | AI agent teammate | 2026-12-13 | [Official](https://docs.grok.com/grok-bot/overview) |
 | 📦 [`grokbuild-app/`](collections/grokbuild-app/) | 📄 [`INDEX.xml`](collections/grokbuild-app/INDEX.xml) | AI coding desktop app (was Cursor) | 2026-12-04 | [Official](https://docs.grok.com/build) |
-| 📦 [`grokbuild-cli/`](collections/grokbuild-cli/) | 📄 [`INDEX.xml`](collections/grokbuild-cli/INDEX.xml) | AI coding TUI | 2026-12-04 | [Official](https://docs.grok.com/build/overview) |
+| 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | 📄 [`INDEX.xml`](collections/grokbuild-tui/INDEX.xml) | AI coding TUI | 2026-12-13 | [Official](https://docs.grok.com/build/overview) |
 | 📦 [`lefthook/`](collections/lefthook/) | 📄 [`INDEX.xml`](collections/lefthook/INDEX.xml) | Git hooks manager | 2026-12-09 | [Official](https://github.com/evilmartians/lefthook/tree/master/docs) |
 | 📦 [`marimo/`](collections/marimo/) | 📄 [`INDEX.xml`](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 | [Official](https://docs.marimo.io) |
 | 📦 [`mcp/`](collections/mcp/) | 📄 [`INDEX.xml`](collections/mcp/INDEX.xml) | AI integration standard | 2026-12-01 | [Official](https://modelcontextprotocol.io) |
@@ -180,7 +180,7 @@ Regenerate "Descriptions":
 - Get status `uv run scripts/collection_status.py`
 - Framing shifted from "semantic search" to **LLM routing**, re-curate all.
 
-`scripts/run-parallel.sh`
+`scripts/run-claude-prompts.sh`
 
 - Bulk-curates from a prompt file (`/curate-doc <collection> <url>` per line), one `claude -p` session each; use `jobs=1` for one collection to avoid `INDEX.xml` edit races.
 - One day to replace `/recurate-docs` and `sync-index`... maybe (look deeply).

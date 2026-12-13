@@ -64,4 +64,4 @@ MCP Apps (`ui://`) protocol or OpenAI Apps SDK metadata.
 
 * [Use the computer and apps](/grok-bot/computer-and-apps#connect-an-app)
 * [Teams and enterprises](/grok-bot/teams-and-enterprises#connector-policy)
-* [Security](/grok-bot/security#mcp-servers-and-the-network-policy)
+* [Network and connectivity](/grok-bot/security/network-and-connectivity#connectors-and-the-allowlist)

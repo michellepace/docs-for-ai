@@ -4,13 +4,13 @@
 
 This guide is for admins running Okta or Microsoft Entra ID as their identity
 provider (IdP). It covers giving people outside your engineering organization
-access to Grok Bot through your Cursor team, and letting members sign in to
+access to Grok Bot through your team, and letting members sign in to
 IdP-provisioned apps from the Bot's computer. For the broader security model,
 see [Grok Bot security](/grok-bot/security).
 
-Grok Bot uses your Cursor account, so there is no separate Grok Bot app in Okta
-or Entra ID. Everything in this guide happens on the Cursor app you already
-have. Cursor single sign-on is SAML 2.0 and works with Okta, Microsoft Entra,
+Grok Bot uses your Grok Build account, so there is no separate Grok Bot app in Okta
+or Entra ID. Everything in this guide happens on the Grok Build app you already
+have. Grok Build single sign-on is SAML 2.0 and works with Okta, Microsoft Entra,
 Google Workspace, and OneLogin; this guide details the two where device-trust
 policies most often need attention.
 
@@ -18,8 +18,8 @@ policies most often need attention.
 
 You will make two changes, and they do different jobs:
 
-* [Assign the Cursor app](#assign-the-cursor-app) so users outside your
-  engineering organization can access Grok Bot through your Cursor team.
+* [Assign the Grok Build app](#assign-the-grok-build-app) so users outside your
+  engineering organization can access Grok Bot through your team.
 * [Add an authentication rule](#allow-sign-in-to-idp-apps-from-the-computer) so
   users can sign in to IdP-provisioned apps from the Bot's computer, which runs
   Linux and is not a managed device.
@@ -30,40 +30,40 @@ go through the computer.
 
 ## Before you start
 
-Grok Bot access requires the user to be a member of your Cursor team. Members
-sign in with their Cursor account, so your existing
-[Cursor SSO](/build/agents-window/account/teams/sso) applies. With
+Grok Bot access requires the user to be a member of your team. Members
+sign in with their Grok Build account, so your existing
+[SSO](/build/agents-window/account/teams/sso) applies. With
 auto-provisioning on, a user joins the team at first sign-in; otherwise,
-provision the user, then have them sign in to Cursor for a seat or invite them
+provision the user, then have them sign in to Grok Build for a seat or invite them
 from the [dashboard](https://grok.com/dashboard).
 
 **SCIM is Enterprise only.** If you use
 [SCIM](/build/agents-window/account/teams/scim), provisioning is SCIM 2.0,
-and deprovisioning is automatic: removing the user in your identity provider
-removes them from Cursor.
+and deprovisioning is automatic when you remove the user in your identity
+provider.
 
-## Assign the Cursor app
+## Assign the Grok Build app
 
-A user can sign in only if they have a Cursor account, and they get one through
-assignment to your existing Cursor SSO app, plus the SCIM app if you use SCIM.
-If Cursor is assigned only to engineering, everyone else fails with
+A user can sign in only if they have a Grok Build account, and they get one through
+assignment to your existing SSO app, plus the SCIM app if you use SCIM.
+If that app is assigned only to engineering, everyone else fails with
 **User is not assigned to this application**, or their invite never completes.
-Do not create a second Grok Bot application; widen assignment on the Cursor app
+Do not create a second Grok Bot application; widen assignment on the app
 you already have.
 
 ### Assign the app in Okta
 
 1. Go to **Admin Console → Applications → Applications** and open your existing
-   Cursor app.
+   Grok Build app.
 2. Open **Assignments** and select **Assign → Assign to Groups**. To assign
    individuals instead, select **Assign to People**.
 3. Add every group that should get Grok Bot, not only engineering.
-4. If you use SCIM, assign the same groups to the Cursor SCIM app and push them.
-   Users appear in Cursor only after they are assigned to the SCIM app.
+4. If you use SCIM, assign the same groups to the SCIM app and push them.
+   Users appear in Grok Build only after they are assigned to it.
 5. Confirm each group is also assigned to the SAML app. SCIM assignment without
    SSO assignment still blocks first sign-in.
 
-If you use org-level identity in Cursor, map the directory group to the Grok Bot
+If you use org-level identity, map the directory group to the Grok Bot
 team after it syncs; see
 [Organizations](/build/agents-window/enterprise/organizations). Use separate
 groups for app assignment and Group Push.
@@ -71,25 +71,25 @@ groups for app assignment and Group Push.
 ### Assign the app in Microsoft Entra ID
 
 1. Go to **Microsoft Entra admin center → Enterprise applications** and open
-   your existing Cursor enterprise app.
+   your existing Grok Build enterprise app.
 2. Open **Users and groups** and select **Add user/group**.
 3. Add every group that should get Grok Bot, not only engineering.
-4. If you use SCIM, assign the same groups to the Cursor provisioning app. Turn
+4. If you use SCIM, assign the same groups to the provisioning app. Turn
    provisioning on and scope it to assigned users and groups.
 5. Confirm the assignment grants SSO rather than report-only access.
 
 Group-based assignment requires Entra ID P1 or P2, and nested groups are not
 included. Users must be explicitly assigned, unassigning blocks SSO sign-in, and
-with SCIM it also removes them from Cursor.
+with SCIM it also deprovisions them.
 
 For either provider, the assignment works when:
 
 * A user outside the original engineering assignment can open Grok Bot and
-  complete Cursor SSO without **User is not assigned to this application**.
-* With auto-provisioning on, that user appears on the Cursor team after first
+  complete SSO without **User is not assigned to this application**.
+* With auto-provisioning on, that user appears on the team after first
   sign-in, without a manual invite.
 * With auto-provisioning off, that user is on the team after they sign in to
-  Cursor for a seat, or after you invite them from the dashboard.
+  Grok Build for a seat, or after you invite them from the dashboard.
 
 ## Allow sign-in to IdP apps from the computer
 
@@ -121,7 +121,7 @@ These sign-in methods work in the computer browser:
   managed-device rules.
 
 > Requiring managed devices for Grok Bot sign-in itself still works. Grok Bot
-> uses your Cursor SSO, so a device-aware sign-in policy in your identity
+> uses your SSO, so a device-aware sign-in policy in your identity
 > provider applies to it. That policy gates sign-in on the member's device, not
 > the hosted computer.
 
@@ -136,7 +136,7 @@ IdP-provisioned app the Bot opens in the computer browser.
    the app, then **Sign On**.
 2. Add a rule above the FastPass, managed-device, and deny catch-all rules. Name
    it so you can find it later, for example **Grok Bot computer (Linux)**.
-3. In the IF conditions, scope the rule to a group. The Cursor-assigned group
+3. In the IF conditions, scope the rule to a group. The Grok Build-assigned group
    works if you do not want the rule company-wide.
 4. Set **Device platform** to **Other Desktop** and **Device state** to **Any**.
    Do not require **Registered**, **Managed**, or a device assurance policy that
@@ -164,7 +164,7 @@ client app or app protection policy.
 2. Find every policy that applies those grants to the IdP apps the Bot needs.
 3. Leave those policies on. Add a higher-priority policy for Grok Bot users on
    Linux, or exclude them from the blocking policies.
-4. In the new policy, set the users to the Cursor-assigned group and target the
+4. In the new policy, set the users to the Grok Build-assigned group and target the
    IdP apps they must open on the computer. Select **All resources** only if you
    accept that scope.
 5. Under **Device platforms**, include **Linux** and exclude **Windows** and
@@ -184,7 +184,7 @@ unchanged.
 
 Revocation stays with you either way: revoking the user in your identity
 provider ends their in-computer application sessions, and an organization admin
-can [terminate the member's computer](/grok-bot/security#identity-and-sign-ins)
+can [terminate the member's computer](/grok-bot/security/data-and-privacy#deletion)
 at any time.
 
 ## Limitations
@@ -200,7 +200,7 @@ at any time.
 
 ### Do I need a separate Grok Bot app in Okta or Entra ID?
 
-No. Grok Bot sign-in uses the Cursor account, so your existing Cursor app
+No. Grok Bot sign-in uses your Grok Build account, so your existing app
 controls access. Widen assignment on that app instead of creating a new one.
 
 ### Does the device-trust change affect connected-app sign-in?
@@ -210,13 +210,13 @@ rules for the computer browser do not apply to it.
 
 ### Will these changes weaken sign-in on employee laptops?
 
-No. Scope the new rule or policy to the Linux platform and the Cursor-assigned
+No. Scope the new rule or policy to the Linux platform and the Grok Build-assigned
 group, and laptop sign-ins keep your existing requirements.
 
-### If I unassign a user from the Cursor app, do they lose access?
+### If I unassign a user from the Grok Build app, do they lose access?
 
-Yes, they can no longer sign in through SSO. With SCIM, unassigning also removes
-them from Cursor automatically; without SCIM, remove them from the team in the
+Yes, they can no longer sign in through SSO. With SCIM, unassigning also
+deprovisions them automatically; without SCIM, remove them from the team in the
 dashboard.
 
 ## Related pages

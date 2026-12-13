@@ -5,7 +5,7 @@
 This guide is for Okta admins whose sign-in policies require Okta FastPass.
 Grok Bot computers ship with a setup script that installs Okta Verify and starts
 the services FastPass needs, so Bots can sign in to Okta-protected apps in the
-computer browser. For assigning the Cursor app and other Okta and Entra ID
+computer browser. For assigning the Grok Build app and other Okta and Entra ID
 settings, see [Configure identity and access](/grok-bot/identity-and-access).
 
 > Okta Verify installs through
@@ -14,9 +14,9 @@ settings, see [Configure identity and access](/grok-bot/identity-and-access).
 
 ## Before you start
 
-* You're an Okta admin and a Cursor team admin on the Enterprise plan.
+* You're an Okta admin and a Grok Build team admin on the Enterprise plan.
 * If your team restricts egress with
-  [Network Controls](/grok-bot/security#network-policy), allowlist
+  [Network Controls](/grok-bot/security/network-and-connectivity#network-access), allowlist
   `anysphere.okta.com` and your own Okta org, for example `yourorg.okta.com`.
   Every team downloads the Okta Verify package from `anysphere.okta.com`,
   whatever org it signs in to.

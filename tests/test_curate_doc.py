@@ -379,7 +379,6 @@ def test_curate_same_url_again_updates_the_existing_source(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """Re-curating a URL (or its slash twin) updates the source, never duplicating."""
-    monkeypatch.setattr(curate_doc.direct_fetch, "load_direct_fetch_rules", dict)
     scraped_urls = stub_scrape(monkeypatch, "# Body\n\ntext\n", "Updating State")
     collection = tmp_path / "zustand"
     url = "https://example.com/docs/updating-state"
@@ -745,7 +744,6 @@ def test_curate_rejects_filename_collision_without_clobbering(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """Two DIFFERENT canonical URLs that slugify to one filename fail loud."""
-    monkeypatch.setattr(curate_doc.direct_fetch, "load_direct_fetch_rules", dict)
     # The collision is rejected before the (paid) fetch.
     forbid_both_fetchers(monkeypatch)
 

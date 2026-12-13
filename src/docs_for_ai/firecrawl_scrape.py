@@ -56,10 +56,8 @@ def _perform_scrape(firecrawl: Firecrawl, url: str) -> tuple[str, str]:
         msg = f"No content scraped: {url}"
         raise CurationError(msg)
 
-    title = "Untitled"
-    if result.metadata:
-        title = getattr(result.metadata, "title", "Untitled")
-    return result.markdown, title
+    title = result.metadata.title if result.metadata else None
+    return result.markdown, title or "Untitled"
 
 
 def scrape(url: str, max_attempts: int = 2) -> tuple[str, str]:

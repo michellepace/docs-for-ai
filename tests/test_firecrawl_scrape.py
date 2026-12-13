@@ -1,10 +1,24 @@
-"""FireCrawl scrape path: offline helpers (retry parsing, missing-key guard)."""
+"""FireCrawl scrape path, offline: untitled pages, retry parsing, missing-key guard."""
 
 import pytest
+from firecrawl.v2.client import FirecrawlClient
+from firecrawl.v2.types import Document, DocumentMetadata
 from firecrawl.v2.utils.error_handler import RateLimitError
 
 from docs_for_ai.errors import CurationError
-from docs_for_ai.firecrawl_scrape import _get_firecrawl_client, parse_retry_seconds
+from docs_for_ai.firecrawl_scrape import (
+    _get_firecrawl_client,
+    parse_retry_seconds,
+    scrape,
+)
+
+
+def test_page_without_a_title_is_untitled(monkeypatch: pytest.MonkeyPatch) -> None:
+    page = Document(markdown="body", metadata=DocumentMetadata(title=None))
+    monkeypatch.setenv("API_KEY_MCP_FIRECRAWL", "unused")
+    monkeypatch.setattr(FirecrawlClient, "scrape", lambda *_args, **_kwargs: page)
+
+    assert scrape("https://example.com/page") == ("body", "Untitled")
 
 
 class TestParseRetrySeconds:

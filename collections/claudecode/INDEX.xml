@@ -321,4 +321,11 @@
     <local_file>en-agent-sdk-python.md</local_file>
     <curated_at>2026-12-12</curated_at>
   </source>
+  <source>
+    <title>Customize your status line</title>
+    <description>Configure a custom status bar to monitor context window usage, costs, and git status in Claude Code</description>
+    <source_url>https://code.claude.com/docs/en/statusline</source_url>
+    <local_file>en-statusline.md</local_file>
+    <curated_at>2026-12-13</curated_at>
+  </source>
 </docs_index>

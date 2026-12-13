@@ -134,7 +134,7 @@ def stub_scrape(monkeypatch: pytest.MonkeyPatch, body: str, title: str) -> list[
     """Serve a canned FireCrawl scrape, offline; returns the scraped URLs."""
     scraped_urls: list[str] = []
 
-    def scrape(url: str, _max_attempts: int = 2) -> tuple[str, str]:
+    def scrape(url: str) -> tuple[str, str]:
         scraped_urls.append(url)
         return body, title
 

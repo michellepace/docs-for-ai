@@ -1,6 +1,5 @@
 """FireCrawl scrape path, dispatched from curate-doc orchestrator."""
 
-import re
 import time
 import warnings
 from os import environ
@@ -16,10 +15,10 @@ with warnings.catch_warnings():
     )
     from firecrawl import Firecrawl
     from firecrawl.v2.types import Document
-    from firecrawl.v2.utils.error_handler import (
-        FirecrawlError,
-        RateLimitError,
-    )
+    from firecrawl.v2.utils.error_handler import FirecrawlError, RateLimitError
+
+RATE_LIMIT_WINDOW_SECONDS = 60  # FireCrawl counts requests per minute
+RETRY_MARGIN_SECONDS = 2  # retrying a moment early would waste the one retry
 
 
 def _get_firecrawl_client() -> Firecrawl:
@@ -29,15 +28,6 @@ def _get_firecrawl_client() -> Firecrawl:
         msg = "Missing API key: set API_KEY_MCP_FIRECRAWL"
         raise CurationError(msg)
     return Firecrawl(api_key=api_key)
-
-
-def parse_retry_seconds(error: RateLimitError) -> int:
-    """Parse retry-after seconds from rate limit error message."""
-    retry_match = re.search(r"retry after (\d+)s", str(error), re.IGNORECASE)
-    if retry_match:
-        return int(retry_match.group(1))
-    # Default to 60s if pattern not found (rate limit window is per minute)
-    return 60
 
 
 def _perform_scrape(firecrawl: Firecrawl, url: str) -> tuple[str, str]:
@@ -60,48 +50,48 @@ def _perform_scrape(firecrawl: Firecrawl, url: str) -> tuple[str, str]:
     return result.markdown, title or "Untitled"
 
 
-def scrape(url: str, max_attempts: int = 2) -> tuple[str, str]:
+def _seconds_until_retry(error: RateLimitError) -> int:
+    """How long FireCrawl asks us to wait: its `Retry-After` header, else a minute."""
+    headers = error.response.headers if error.response is not None else {}
+    retry_after = headers.get("Retry-After", "")
+    asked = int(retry_after) if retry_after.isdigit() else RATE_LIMIT_WINDOW_SECONDS
+    return asked + RETRY_MARGIN_SECONDS
+
+
+def _scrape_waiting_out_rate_limit(firecrawl: Firecrawl, url: str) -> tuple[str, str]:
+    """Scrape; if rate limited, wait as FireCrawl asks and scrape once more."""
+    try:
+        return _perform_scrape(firecrawl, url)
+    except RateLimitError as error:
+        wait_seconds = _seconds_until_retry(error)
+        # The fetch layer's one print: a silent wait looks like a hang.
+        print(f"⏳ Rate limited: retrying in {wait_seconds}s")
+        time.sleep(wait_seconds)
+        return _perform_scrape(firecrawl, url)
+
+
+def scrape(url: str) -> tuple[str, str]:
     """Scrape URL via the Firecrawl SDK, returning `(markdown, title)`.
 
-    Retries on `RateLimitError` for the retry-after duration + buffer
+    A rate-limited scrape waits and retries once; any other failure, or a
+    second rate limit, raises `CurationError`.
     """
     firecrawl = _get_firecrawl_client()
 
-    for attempt in range(max_attempts):
-        try:
-            return _perform_scrape(firecrawl, url)
+    try:
+        return _scrape_waiting_out_rate_limit(firecrawl, url)
 
-        except CurationError:
-            # Already a structured failure (e.g. empty content) — don't re-wrap
-            raise
+    except CurationError:
+        raise  # already a clean failure (e.g. empty content), so don't re-wrap it
 
-        except RateLimitError as e:
-            if attempt < max_attempts - 1:
-                wait_time = parse_retry_seconds(e) + 2  # Add 2s safety buffer
-                # The fetch layer's one print: a silent wait looks like a hang.
-                print(f"⏳ Rate limited: retrying in {wait_time}s")
-                time.sleep(wait_time)
-                continue
+    except FirecrawlError as e:
+        msg = f"Firecrawl error: {e} — {url}"
+        raise CurationError(msg) from e
 
-            # Final attempt exhausted
-            msg = f"Rate limited: no content after {max_attempts} attempts — {url}"
-            raise CurationError(msg) from e
+    except OSError as e:  # connection and timeout failures are OSErrors
+        msg = f"Network error: {e} — {url}"
+        raise CurationError(msg) from e
 
-        except FirecrawlError as e:
-            # All other Firecrawl API errors
-            msg = f"Firecrawl error: {e} — {url}"
-            raise CurationError(msg) from e
-
-        except OSError as e:
-            # Network/connection failures (timeouts, DNS errors, etc.)
-            msg = f"Network error: {e} — {url}"
-            raise CurationError(msg) from e
-
-        except Exception as e:
-            # Unexpected errors (ValueError, RuntimeError, SDK bugs, etc.)
-            msg = f"Unexpected error: {type(e).__name__}: {e} — {url}"
-            raise CurationError(msg) from e
-
-    # Defensive fallback (unreachable in normal execution)
-    msg = f"Network error: failed after {max_attempts} attempts — {url}"
-    raise CurationError(msg)
+    except Exception as e:
+        msg = f"Unexpected error: {type(e).__name__}: {e} — {url}"
+        raise CurationError(msg) from e

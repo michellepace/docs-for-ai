@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def forbid_scrape(_url: str, _max_attempts: int = 2) -> tuple[str, str]:
+def forbid_scrape(_url: str) -> tuple[str, str]:
     """Stand in for `firecrawl_scrape.scrape` to prove FireCrawl is never touched."""
     # pytest.fail raises a BaseException, so `sync_index`'s catch-all lets it through.
     pytest.fail("FireCrawl must not be called in this test")

@@ -217,6 +217,13 @@
     <curated_at>2026-12-12</curated_at>
   </source>
   <source>
+    <title>Plugin loading reference</title>
+    <description>Trace where Claude Code loads each plugin from, which settings file decides whether it loads, and why an update changed nothing.</description>
+    <source_url>https://code.claude.com/docs/en/plugins/loading</source_url>
+    <local_file>en-plugins-loading.md</local_file>
+    <curated_at>2026-12-13</curated_at>
+  </source>
+  <source>
     <title>Plugin manifest reference</title>
     <description>Reference for plugin.json: fields with types and defaults, accepted path forms, and the userConfig and environment variable schemas.</description>
     <source_url>https://code.claude.com/docs/en/plugins/manifest-reference</source_url>
@@ -236,6 +243,13 @@
     <source_url>https://code.claude.com/docs/en/plugins/cli-reference</source_url>
     <local_file>en-plugins-cli-reference.md</local_file>
     <curated_at>2026-12-12</curated_at>
+  </source>
+  <source>
+    <title>Settings files and precedence</title>
+    <description>Change Claude Code settings, pick the scope a key belongs in, verify the change, and learn which value Claude Code uses when a key is set in several places.</description>
+    <source_url>https://code.claude.com/docs/en/settings</source_url>
+    <local_file>en-settings.md</local_file>
+    <curated_at>2026-12-13</curated_at>
   </source>
   <source>
     <title>All settings</title>

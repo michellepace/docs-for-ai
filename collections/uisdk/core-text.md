@@ -24,7 +24,7 @@ The third argument is the current index. Pressing “p” searches after Apple; 
 
 Try it below. Type “p” repeatedly to cycle through the matching fruit, or type “pl” quickly to find Plum.
 
-In a keydown handler, use `isTypeaheadKey(event)` from `@ui-sdk/core` to check whether a key types a character. It leaves arrows and shortcuts such as Ctrl+C out of the search. [Focus and Keys](/docs/core/behaviors/focus#typeahead) shows how to connect the result to roving focus.
+In a keydown handler, use `isTypeaheadKey(event)` from `@ui-sdk/core` to check whether a key types a character. It leaves arrows and shortcuts such as Ctrl+C out of the search. [`createTypeahead`](/docs/core/behaviors/create-typeahead) shows how to connect the result to roving focus.
 
 ## What an Item Is Called
 

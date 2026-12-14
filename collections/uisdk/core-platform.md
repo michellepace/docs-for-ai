@@ -19,7 +19,7 @@ async function copyText(text: string) {
 }
 ```
 
-`announce` writes to a shared live region. By default, it asks the screen reader to wait for a pause before reading the message. Try it with a screen reader:
+`announce` writes to a shared live region. By default, it asks the screen reader to wait for a pause before reading the message. The region empties again seven seconds later, so someone reading the page doesn't come across an old message. Try it with a screen reader:
 
 This is useful for results that aren't otherwise announced, like a list finishing a sort or a file being copied. Call it after the action succeeds, in an event handler or `bind`. Keep `attrs` and `state` free of side effects.
 
@@ -60,7 +60,7 @@ function isForwardKey(event: KeyboardEvent, el: HTMLElement) {
 
 Call this from your key handler so it follows changes to the page's direction. Focus the pager below and try the arrow keys, then turn on **Right to left**:
 
-[Roving Focus](/docs/core/behaviors/focus#roving-focus) already handles this for Left and Right. For language rather than direction, see [The Page's Language](/docs/core/text#the-pages-language). To follow the light or dark scheme people choose or their browser prefers, see [Preferences](/docs/core/behaviors/preferences).
+[`createRovingFocus`](/docs/core/behaviors/create-roving-focus) already handles this for Left and Right. For language rather than direction, see [The Page's Language](/docs/core/text#the-pages-language). To follow the light or dark scheme people choose or their browser prefers, see [`createColorScheme`](/docs/core/behaviors/create-color-scheme).
 
 ## Shortcuts
 
@@ -86,6 +86,8 @@ formatShortcut("mod+b") // Displays “⌘B” on Apple platforms, “Ctrl+B” 
 ariaKeyshortcuts("mod+b") // "Meta+B" or "Control+B".
 ```
 
+When an action has more than one shortcut, put them in one string with a space between, like `"mod+shift+z mod+y"`. `matchesShortcut` matches either, `formatShortcut` shows the first, and `ariaKeyshortcuts` lists both.
+
 These labels depend on the user's platform. In a primitive, set them in `bind` so the server and initial client render stay consistent:
 
 ```ts
@@ -102,7 +104,7 @@ Try the shortcut while typing in the note:
 
 ## Layers and Positioning
 
-Building a popup? [Placing a Popup](/docs/core/behaviors/popups#placing-a-popup) introduces `position`. [Layers of Your Own](/docs/core/behaviors/popups#layers-of-your-own) covers `bindLayer`, the top layer, and keeping an element usable over a modal.
+Building a popup? [`position`](/docs/core/behaviors/position) places it beside its anchor. [`bindLayer`](/docs/core/behaviors/bind-layer) covers the top layer and keeping an element usable over a modal.
 
 ## API Reference
 

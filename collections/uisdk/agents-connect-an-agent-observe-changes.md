@@ -10,8 +10,85 @@ Reuse the bridge from the [Guide](/docs/agents/connect-an-agent/guide). The exam
 
 This subscription collects changes made outside the bridge. That includes a person's interactions and changes made by your application:
 
+**React**
+
 ```ts
 import type { ObservedChange } from "@ui-sdk/react/observe"
+import { agent } from "./agent"
+
+const changes: ObservedChange[] = []
+
+const stop = agent.subscribe((change) => {
+  if (change.source !== "agent") {
+    changes.push(change)
+  }
+})
+```
+
+**Vue**
+
+```ts
+import type { ObservedChange } from "@ui-sdk/vue/observe"
+import { agent } from "./agent"
+
+const changes: ObservedChange[] = []
+
+const stop = agent.subscribe((change) => {
+  if (change.source !== "agent") {
+    changes.push(change)
+  }
+})
+```
+
+**Svelte**
+
+```ts
+import type { ObservedChange } from "@ui-sdk/svelte/observe"
+import { agent } from "./agent"
+
+const changes: ObservedChange[] = []
+
+const stop = agent.subscribe((change) => {
+  if (change.source !== "agent") {
+    changes.push(change)
+  }
+})
+```
+
+**Solid**
+
+```ts
+import type { ObservedChange } from "@ui-sdk/solid/observe"
+import { agent } from "./agent"
+
+const changes: ObservedChange[] = []
+
+const stop = agent.subscribe((change) => {
+  if (change.source !== "agent") {
+    changes.push(change)
+  }
+})
+```
+
+**Web Components**
+
+```ts
+import type { ObservedChange } from "@ui-sdk/web/observe"
+import { agent } from "./agent"
+
+const changes: ObservedChange[] = []
+
+const stop = agent.subscribe((change) => {
+  if (change.source !== "agent") {
+    changes.push(change)
+  }
+})
+```
+
+**Angular**
+
+```ts
+import type { ObservedChange } from "@ui-sdk/angular/observe"
 import { agent } from "./agent"
 
 const changes: ObservedChange[] = []

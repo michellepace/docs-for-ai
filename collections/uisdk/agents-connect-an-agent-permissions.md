@@ -10,8 +10,65 @@ The examples below use the **Region** Select from the [Guide](/docs/agents/conne
 
 Without an `allow` callback, the bridge accepts supported actions. Add one to the `createAgent` call in `src/agent.ts` to let the agent change only Region:
 
+**React**
+
 ```ts
 import { createAgent } from "@ui-sdk/react/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action }) =>
+    component === "select" && label === "Region" && action === "setValue",
+})
+```
+
+**Vue**
+
+```ts
+import { createAgent } from "@ui-sdk/vue/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action }) =>
+    component === "select" && label === "Region" && action === "setValue",
+})
+```
+
+**Svelte**
+
+```ts
+import { createAgent } from "@ui-sdk/svelte/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action }) =>
+    component === "select" && label === "Region" && action === "setValue",
+})
+```
+
+**Solid**
+
+```ts
+import { createAgent } from "@ui-sdk/solid/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action }) =>
+    component === "select" && label === "Region" && action === "setValue",
+})
+```
+
+**Web Components**
+
+```ts
+import { createAgent } from "@ui-sdk/web/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action }) =>
+    component === "select" && label === "Region" && action === "setValue",
+})
+```
+
+**Angular**
+
+```ts
+import { createAgent } from "@ui-sdk/angular/agent"
 
 const agent = createAgent({
   allow: ({ component, label, action }) =>
@@ -29,8 +86,90 @@ The callback runs before the step changes anything. A `press` that opens a close
 
 To ask the person before changing Region, return their answer from `allow`:
 
+**React**
+
 ```ts
 import { createAgent } from "@ui-sdk/react/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action, args }) => {
+    if (component !== "select" || label !== "Region" || action !== "setValue") {
+      return false
+    }
+
+    return window.confirm(`Change Region to ${args[0]}?`)
+  },
+})
+```
+
+**Vue**
+
+```ts
+import { createAgent } from "@ui-sdk/vue/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action, args }) => {
+    if (component !== "select" || label !== "Region" || action !== "setValue") {
+      return false
+    }
+
+    return window.confirm(`Change Region to ${args[0]}?`)
+  },
+})
+```
+
+**Svelte**
+
+```ts
+import { createAgent } from "@ui-sdk/svelte/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action, args }) => {
+    if (component !== "select" || label !== "Region" || action !== "setValue") {
+      return false
+    }
+
+    return window.confirm(`Change Region to ${args[0]}?`)
+  },
+})
+```
+
+**Solid**
+
+```ts
+import { createAgent } from "@ui-sdk/solid/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action, args }) => {
+    if (component !== "select" || label !== "Region" || action !== "setValue") {
+      return false
+    }
+
+    return window.confirm(`Change Region to ${args[0]}?`)
+  },
+})
+```
+
+**Web Components**
+
+```ts
+import { createAgent } from "@ui-sdk/web/agent"
+
+const agent = createAgent({
+  allow: ({ component, label, action, args }) => {
+    if (component !== "select" || label !== "Region" || action !== "setValue") {
+      return false
+    }
+
+    return window.confirm(`Change Region to ${args[0]}?`)
+  },
+})
+```
+
+**Angular**
+
+```ts
+import { createAgent } from "@ui-sdk/angular/agent"
 
 const agent = createAgent({
   allow: ({ component, label, action, args }) => {

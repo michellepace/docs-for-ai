@@ -12,8 +12,55 @@ These helpers are experimental. The examples reuse the bridge from the [Guide](/
 
 Start recording before the changes you want to keep:
 
+**React**
+
 ```ts
 import { createHistory } from "@ui-sdk/react/history"
+import { agent } from "./agent"
+
+const history = createHistory(agent)
+```
+
+**Vue**
+
+```ts
+import { createHistory } from "@ui-sdk/vue/history"
+import { agent } from "./agent"
+
+const history = createHistory(agent)
+```
+
+**Svelte**
+
+```ts
+import { createHistory } from "@ui-sdk/svelte/history"
+import { agent } from "./agent"
+
+const history = createHistory(agent)
+```
+
+**Solid**
+
+```ts
+import { createHistory } from "@ui-sdk/solid/history"
+import { agent } from "./agent"
+
+const history = createHistory(agent)
+```
+
+**Web Components**
+
+```ts
+import { createHistory } from "@ui-sdk/web/history"
+import { agent } from "./agent"
+
+const history = createHistory(agent)
+```
+
+**Angular**
+
+```ts
+import { createHistory } from "@ui-sdk/angular/history"
 import { agent } from "./agent"
 
 const history = createHistory(agent)
@@ -36,10 +83,54 @@ Keep password, card and one-time-code fields outside the recorded panel. Their v
 
 `history.entries()` returns entries from oldest to newest. Each has an `id`, component `ref`, `label`, state `key`, `value`, `previous`, `source` and `reason`.
 
+When an agent's step [looks behind closed tabs and sections](/docs/agents/connect-an-agent/reference#behind-a-closed-tab-or-section) for its component, the places it opens and closes again get no entry. The tab or section the step selects does.
+
 Use `describeEntry` when you want a short sentence for each entry:
+
+**React**
 
 ```ts
 import { describeEntry } from "@ui-sdk/react/history"
+
+const labels = history.entries().map(describeEntry)
+```
+
+**Vue**
+
+```ts
+import { describeEntry } from "@ui-sdk/vue/history"
+
+const labels = history.entries().map(describeEntry)
+```
+
+**Svelte**
+
+```ts
+import { describeEntry } from "@ui-sdk/svelte/history"
+
+const labels = history.entries().map(describeEntry)
+```
+
+**Solid**
+
+```ts
+import { describeEntry } from "@ui-sdk/solid/history"
+
+const labels = history.entries().map(describeEntry)
+```
+
+**Web Components**
+
+```ts
+import { describeEntry } from "@ui-sdk/web/history"
+
+const labels = history.entries().map(describeEntry)
+```
+
+**Angular**
+
+```ts
+import { describeEntry } from "@ui-sdk/angular/history"
 
 const labels = history.entries().map(describeEntry)
 ```
@@ -64,6 +155,18 @@ The history restores recorded component values. It doesn't undo a network reques
 `seek` resolves with the changes it couldn't put back, each as `{ ref, key, value }`, and with an empty array when everything went back. If nothing went back, the position stays where it was.
 
 The history doesn't record its own restoring, but it records every other change made meanwhile. When someone changes a control the history hasn't restored yet, their change stays, and the control is in the result.
+
+Each value put back reports the source `seek` or `undoSource` is called with to change callbacks, `observe` and `agent.subscribe`. A call from your code reports `"programmatic"`. For an Undo button, call it inside `withSource` with the source the handler receives, so the restore reports the person who pressed it:
+
+```tsx
+<Button
+  onClick={(event, { source }) =>
+    withSource(source, () => history.seek(history.position() - 1))
+  }
+>
+  Undo
+</Button>
+```
 
 ## Undo the Agent's Changes
 
@@ -115,8 +218,60 @@ Call `history.clear()` to forget every entry and keep the controls as they are. 
 
 `stageChanges` puts suggested values on the real controls. Try a different region in the Guide's Select:
 
+**React**
+
 ```ts
 import { stageChanges } from "@ui-sdk/react/history"
+
+const staged = await stageChanges(agent, [
+  { ref: "Region", value: "north-america" },
+])
+```
+
+**Vue**
+
+```ts
+import { stageChanges } from "@ui-sdk/vue/history"
+
+const staged = await stageChanges(agent, [
+  { ref: "Region", value: "north-america" },
+])
+```
+
+**Svelte**
+
+```ts
+import { stageChanges } from "@ui-sdk/svelte/history"
+
+const staged = await stageChanges(agent, [
+  { ref: "Region", value: "north-america" },
+])
+```
+
+**Solid**
+
+```ts
+import { stageChanges } from "@ui-sdk/solid/history"
+
+const staged = await stageChanges(agent, [
+  { ref: "Region", value: "north-america" },
+])
+```
+
+**Web Components**
+
+```ts
+import { stageChanges } from "@ui-sdk/web/history"
+
+const staged = await stageChanges(agent, [
+  { ref: "Region", value: "north-america" },
+])
+```
+
+**Angular**
+
+```ts
+import { stageChanges } from "@ui-sdk/angular/history"
 
 const staged = await stageChanges(agent, [
   { ref: "Region", value: "north-america" },

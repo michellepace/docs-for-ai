@@ -106,7 +106,7 @@ const weeks = monthGrid("2026-10-01", {
 // The first week runs from "2026-09-28" to "2026-10-04".
 ```
 
-Render one row per week and one button per date. This example adds [roving focus](/docs/core/behaviors/focus#roving-focus), using each date as a key. Its custom `move` adds one day for a horizontal arrow or seven for a vertical arrow. When focus reaches another month, the example renders that month.
+Render one row per week and one button per date. This example adds [roving focus](/docs/core/behaviors/create-roving-focus), using each date as a key. Its custom `move` adds one day for a horizontal arrow or seven for a vertical arrow. When focus reaches another month, the example renders that month.
 
 Tab into the month and use the arrow keys to move by days and weeks. Move beyond the month to turn the page, or change the locale to see a different first weekday.
 

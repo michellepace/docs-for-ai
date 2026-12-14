@@ -1,0 +1,293 @@
+# createListbox
+
+Move a highlight through options with the arrow keys, and filter them as someone types.
+
+`createListbox` lets people find an option and choose it without leaving the keyboard: a command in a command palette, a teammate in an assignee picker, an emoji in a reaction search. One option is highlighted at a time. The arrow keys move the highlight, typing narrows the list, and Enter or a click chooses.
+
+Type to filter the commands, by name or by a word like dark or alarm. Use Up and Down to move the highlight, and press Enter or click a command to run it.
+
+## What It Does
+
+You keep the highlighted option's key in state. `createListbox` moves it for you:
+
+- **Keys.** Up and Down move the highlight one option, and wrap around at the ends. PageUp and PageDown move it ten. Disabled options are skipped.
+- **Two kinds of focus.** The highlight can move real focus from option to option, or leave focus in a search input and point the input at the option.
+- **Filtering.** Give it the text someone typed, and it narrows the options by name, ignoring case and accents. A function of your own can rank them too.
+- **Markup or data.** The options can be the parts you render, or data with groups and separators.
+- **A highlight that stays true.** After the text changes, the highlight moves to the best match, or to nothing when none match, so Enter never chooses an option nobody can see.
+
+## Use It
+
+Import `createListbox` from `@ui-sdk/core`. It lives in a [primitive](/docs/core/kernel/define-a-primitive)'s `api`, next to the state it moves.
+
+### Keep the Highlight in State
+
+The highlight is the key of one option, or `null` for none. Start it at `null`, next to the value people choose and the text they type:
+
+```ts
+type FruitPickerState = {
+  value: string | null
+  query: string
+  highlighted: string | null
+}
+```
+
+### Add the Behavior
+
+Call `createListbox` in `api` and tell it which field holds the highlight:
+
+```ts
+import { createListbox } from "@ui-sdk/core"
+
+const listbox = createListbox(context, {
+  key: "highlighted",
+  focus: "virtual",
+})
+```
+
+With `focus: "virtual"`, focus stays where it is, like in a search input, and the input points `aria-activedescendant` at the highlighted option. Leave `focus` out and the highlight moves real focus from option to option instead, as [Move Real Focus](#move-real-focus) shows.
+
+### Connect the Options
+
+Each option joins in its slot's `bind`, and `attrs` gives it an `id`, `data-highlighted` and `aria-disabled`:
+
+```ts
+option: slot<{ value: string }>({
+  role: "option",
+  focus: "active-descendant",
+  props: { value: "string" },
+  selects: selects({ highlighted: ({ key }) => [key, null] }),
+  attrs: (state, part) => ({
+    ...part.api.listbox.attrs(state, part),
+    "aria-selected": String(state.value === part.key),
+  }),
+  press: ({ key, api }, event) => api.choose(key, event),
+  on: {
+    pointerdown: (event) => event.preventDefault(),
+    pointermove: (event, { key, api }) => api.listbox.highlight(key, { event }),
+  },
+  bind: (el, part) => part.api.listbox.bind(el, part),
+}),
+```
+
+[`selects`](/docs/core/kernel/handle-changes#live-state) lets a move reach only the option it leaves and the one it lands on. `pointermove` highlights the option under the pointer, and `pointerdown` keeps focus in the input when someone clicks an option. Given the pointer's `event`, `highlight` leaves the list's scroll where it is, while the keys scroll the highlighted option into view.
+
+### Connect the Input
+
+On the input, set `aria-activedescendant` to `api.listbox.activeId(state)` and pass its keys on:
+
+```ts
+input: slot({
+  attrs: (state, { id, api }) => ({
+    role: "combobox",
+    "aria-expanded": "true",
+    "aria-controls": `${id}-list`,
+    "aria-activedescendant": api.listbox.activeId(state),
+  }),
+  on: {
+    input: (event, { api }) =>
+      api.search((event.target as HTMLInputElement).value),
+    keydown: (event, { api }) => api.keydown(event),
+  },
+}),
+```
+
+Choosing an option is yours. On Enter, read the highlighted key from state and write your value with [`createChange`](/docs/core/kernel/handle-changes#changes), or with [`createSelection`](/docs/core/behaviors/create-selection) when people can choose several. Hand every other key to the behavior:
+
+```ts
+keydown(event: KeyboardEvent) {
+  const { highlighted } = context.store.get()
+  if (event.key === "Enter" && highlighted !== null) {
+    event.preventDefault()
+    choose(highlighted, event)
+    return
+  }
+  listbox.keydown(event)
+},
+```
+
+## Filter as You Type
+
+Pass the text to filter by as `query`:
+
+```ts
+const listbox = createListbox(context, {
+  key: "highlighted",
+  focus: "virtual",
+  query: () => context.store.get().query,
+})
+```
+
+When the options are parts you render, an option only renders while it matches, so add [`present`](/docs/core/kernel/define-a-primitive#parts-that-come-and-go) to the option slot:
+
+```ts
+present: (_state, part) => part.api.listbox.shows(part),
+```
+
+Options match by their `label` prop, or by their text when they have none, ignoring case and accents. A `keywords` prop adds more words to match, like `["dark"]` for **Switch Theme**. When the query changes, call `listbox.move("first")` to highlight the best match, as this search does:
+
+```ts
+search(query: string) {
+  context.store.set({ query })
+  listbox.move("first")
+},
+```
+
+Type to filter the fruit. Use Up and Down to move the highlight, and Enter or a click to choose one.
+
+`move("first")` keeps the first match highlighted while the matching options mount. When nothing matches, it highlights nothing, and `activeId` returns `undefined`.
+
+`filter` decides what matches: `"contains"` by default, `"startsWith"`, or a function that returns `true`, `false`, or a score. A score ranks the options, best first, and 0 hides one. Pass `false` to keep every option, for results a server already filtered. `listbox.count()` says how many options match, for a message when none do:
+
+```ts
+empty: slot({
+  present: (_state, { api }) => api.listbox.count() === 0,
+}),
+```
+
+## Options as Data
+
+For options that come from data, pass them as `items`: strings, items with a `value` and `label`, groups and separators. `listbox.items()` returns what matches the query, in order, so render that instead of the full list:
+
+```ts
+const listbox = createListbox(context, {
+  key: "highlighted",
+  items: () => context.options().items,
+  query: () => context.store.get().query,
+})
+```
+
+An item can carry `keywords` and `disabled` too. A group with no matching items drops out of `items()`, heading and all, and a separator only stays between items that are left. Options from `items` always pass `shows`, since `items()` already left the others out.
+
+The command palette on top reads `items()` in its list slot's `state`:
+
+```ts
+list: slot<object, { sections: Section[] }>({
+  state: (_state, { api }) => ({
+    sections: api.listbox.items() as Section[],
+  }),
+  attrs: (_state, { id }) => ({ id: `${id}-list`, role: "listbox" }),
+}),
+```
+
+Then it renders each group and its commands from there:
+
+```tsx
+<LauncherList aria-label="Commands">
+  {({ sections }) =>
+    sections.map((section) => (
+      <div key={section.label} role="group" aria-label={section.label}>
+        {section.items.map((command) => (
+          <LauncherOption key={command.value} value={command.value}>
+            {command.label}
+          </LauncherOption>
+        ))}
+      </div>
+    ))
+  }
+</LauncherList>
+```
+
+## Move Real Focus
+
+Leave `focus` out, and the highlight moves focus to the option itself. Each option gets `tabindex="-1"`, and Home, End and typing an option's name move the highlight too, so the list needs no input. Give the list `role="listbox"` and `tabindex="-1"`, and handle the keys there, where every option's keydown arrives. `keys` lists the ones it handles:
+
+```ts
+root: slot({
+  role: "listbox",
+  keys: [
+    "ArrowUp",
+    "ArrowDown",
+    "Home",
+    "End",
+    "PageUp",
+    "PageDown",
+    "typeahead",
+    "Enter",
+    " ",
+  ],
+  attrs: () => ({ tabindex: "-1" }),
+  on: { keydown: (event, { api }) => api.keydown(event) },
+}),
+```
+
+`keydown` returns the key it moved to, or `undefined` for a key it leaves alone, like Enter or Space, which you then use to choose. Focus that lands on an option another way, like a click or a popup that opens on the chosen option, moves the highlight there. When typing hides the focused option, focus goes back to the list, so it never falls to the page.
+
+## Stop at the Ends
+
+Moving past either end wraps around. Return `false` from `loop` to stop at the first and last options instead:
+
+```ts
+loop: () => false,
+```
+
+## Follow the Highlight
+
+Pass `onHighlight` to hear where the highlight moved. It receives the key, or `null`, and the option's index among those that match, for a [virtualizer](/docs/core/behaviors/create-virtualizer) to scroll to. The index is -1 when nothing is highlighted. Pass `onEnd` to load the next page when the highlight reaches the last option:
+
+```ts
+onHighlight: (key, { index }) => {
+  if (index >= 0) {
+    virtual.scrollToIndex(index)
+  }
+},
+onEnd: () => loadMore(),
+```
+
+To move the highlight from code, call `highlight(key)` for one option, or `move` with a step, `"first"` or `"last"`.
+
+## Examples
+
+### Assignee Picker
+
+A task's assignee, changed from a popover. The picker leaves `focus` out, so focus moves from teammate to teammate and typing a name jumps to it. The popover opens with focus on the person already assigned. Chidi is away, so his option is `disabled`: the keys skip him and a click does nothing. Choosing anyone, even the same person, closes the popover.
+
+Click the assignee or focus it and press Enter. Use Up and Down, or type a name, then press Enter or click a teammate. Chidi is away, so the keys skip him.
+
+### Emoji Search
+
+A reaction search under a message. A `filter` function scores each emoji: names that start with the text rank first, then names with a word that does, then keywords. So "cake" finds Birthday Cake before Shortcake and Cupcake. The list is `aria-multiselectable`, and Enter or a click adds a reaction or takes it back.
+
+Type cake or party to search the emoji. Use Up and Down to move the highlight, and press Enter or click one to add or remove your reaction.
+
+## Keyboard
+
+| Key                   | What It Does                                                                  |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Down / Up             | Moves the highlight to the next or previous option, wrapping at the ends.     |
+| PageDown / PageUp     | Moves it ten options, stopping at the last or first.                          |
+| Cmd + Down / Cmd + Up | Moves it to the last or first option.                                         |
+| Ctrl + N / Ctrl + P   | On a Mac, iPhone or iPad, moves it to the next or previous option.            |
+| Home / End            | With real focus, moves it to the first or last option.                        |
+| Typing                | With real focus, moves it to the next option whose name starts with the text. |
+
+With virtual focus, Home, End and typing stay with the input. Enter, Space and Escape are yours, to choose an option or close the popup the list sits in.
+
+## API Reference
+
+### Options
+
+- `key` (`keyof State & string`): The state key that holds the highlighted option's key. Start it at `null`. Example: [Add the Behavior](#add-the-behavior).
+- `focus?` (`"real" | "virtual"`): `"real"` moves focus to the highlighted option. `"virtual"` keeps it where it is, like in an input that points `aria-activedescendant` at `activeId(state)`. Defaults to `"real"`. Example: [Add the Behavior](#add-the-behavior).
+- `items?` (`(() => ListData<T>)`): The options as data: items, plain strings, groups and separators. Without it, the bound parts are the options, in document order. Example: [Options as Data](#options-as-data).
+- `query?` (`(() => string)`): The text options are filtered by. Empty shows every option. Example: [Filter as You Type](#filter-as-you-type).
+- `filter?` (`(() => ListFilter<T>)`): How `query` narrows the options. A function that returns a number ranks them too, best first. Defaults to `"contains"`. Example: [Filter as You Type](#filter-as-you-type).
+- `loop?` (`(() => boolean)`): Whether moving past either end wraps around. Defaults to `true`. Example: [Stop at the Ends](#stop-at-the-ends).
+- `onHighlight?` (`((key: string | null, details: ListHighlightDetails) => void)`): Runs when the highlight moves, with the option's index among those that match, for a virtualizer to scroll to. Example: [Follow the Highlight](#follow-the-highlight).
+- `onEnd?` (`(() => void)`): Runs when the highlight reaches the last option, so the next page can load. Example: [Follow the Highlight](#follow-the-highlight).
+
+### Methods
+
+`createListbox` returns these methods. Keep them on your `api` so slots can reach them.
+
+| Method                    | What It Does                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `bind(el, part)`          | Joins an option. Call it from the option slot's `bind` and return its cleanup.                          |
+| `attrs(state, part)`      | The option's `id`, `data-highlighted` and `aria-disabled`, with `tabindex` for real focus.              |
+| `activeId(state)`         | The highlighted option's `id`, for `aria-activedescendant`, or `undefined` when nothing is highlighted. |
+| `keydown(event)`          | Moves the highlight for a key. Returns the key it moved to, or `undefined` for a key it leaves alone.   |
+| `highlight(key, options)` | Highlights an option, or none with `null`. `options.event` is the event behind it.                      |
+| `move(step, event)`       | Moves the highlight by a number of options, or to `"first"` or `"last"`, and to none when none match.   |
+| `items()`                 | The `items` that match `query`, in order, with their groups and separators. Empty without `items`.      |
+| `shows(part)`             | Whether a rendered option matches `query`, for the option slot's `present`.                             |
+| `count()`                 | How many options match `query`.                                                                         |

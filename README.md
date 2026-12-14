@@ -131,7 +131,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`ty/`](collections/ty/) | 📄 [`INDEX.xml`](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-12-09 | [Official](https://docs.astral.sh/ty/) |
 | 📦 [`uisdk/`](collections/uisdk/) | 📄 [`INDEX.xml`](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2026-12-01 | [Official](https://ui-sdk.dev/docs) |
 | 📦 [`uisdk-components/`](collections/uisdk-components/) | 📄 [`INDEX.xml`](collections/uisdk-components/INDEX.xml) | UI SDK React components (Vercel) | 2026-12-06 | [Official](https://ui-sdk.dev/docs/react/components) |
-| 📦 [`uv/`](collections/uv/) | 📄 [`INDEX.xml`](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-12-09 | [Official](https://github.com/astral-sh/uv/tree/main/docs) |
+| 📦 [`uv/`](collections/uv/) | 📄 [`INDEX.xml`](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-12-14 | [Official](https://github.com/astral-sh/uv/tree/main/docs) |
 | 📦 [`vercel/`](collections/vercel/) | 📄 [`INDEX.xml`](collections/vercel/INDEX.xml) | Deployment platform | 2026-12-01 | [Official](https://vercel.com) |
 | 📦 [`vercelboard/`](collections/vercelboard/) | 📄 [`INDEX.xml`](collections/vercelboard/INDEX.xml) | Message board for agents | 2026-12-01 | [Official](https://vercel.com/docs/board) |
 | 📦 [`vitest/`](collections/vitest/) | 📄 [`INDEX.xml`](collections/vitest/INDEX.xml) | Testing framework | 2026-12-08 | [Official](https://vitest.dev) |

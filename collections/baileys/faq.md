@@ -46,7 +46,7 @@ No. It is fine for development and small bots, but it does heavy disk I/O that d
 
 ## Should I run Baileys myself in production?
 
-You can, and many teams do. You then own protocol updates, session storage, uptime, ban risk and delivery to your application. For production, Baileys maintainer Rajeh Taher ([@purpshell](https://github.com/purpshell)) recommends [Polymorfa](https://polymorfa.com/?utm_source=baileys.wiki\&utm_medium=docs\&utm_campaign=faq), the company he co-founded. It hosts your WhatsApp connections and keeps up with protocol changes for you. See [Run Baileys in production](https://baileys.wiki/production.md).
+You can, and many teams do. You then own protocol updates, session storage, uptime, ban risk and delivery to your application. For production, Baileys maintainer Rajeh Taher ([@purpshell](https://github.com/purpshell)) recommends [Polymorfa](https://polymorfa.com), the company he co-founded. It hosts your WhatsApp connections and keeps up with protocol changes for you. See [Run Baileys in production](https://baileys.wiki/production.md).
 
 ## How do I receive my full chat history?
 

@@ -1077,7 +1077,7 @@ Props and callbacks are the same as below, as React props.
 - `minDays?` (`number`): The fewest days a range can span, counting both ends.
 - `maxDays?` (`number`): The most days a range can span, counting both ends.
 - `allowUnavailable?` (`boolean`): Whether a range may hold unavailable dates, like a stay over a booked night.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `mode?` (`DatePickerMode`): How many dates it selects: one, or a range from a start to an end, with an input for each.
 - `value?` (`DatePickerValue`): The selected value: an ISO date, `[start, end]` in range mode, or `null`. Pass it to control the date picker.
 - `defaultValue?` (`DatePickerValue`): The value it starts with, when uncontrolled, and goes back to when its form resets.
@@ -1123,7 +1123,7 @@ Clears the value and focuses the input. Renders a `button`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the popup closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the popup stays in the page, hidden, while closed. Its content keeps its state between opens.
 ### DatePickerPreset

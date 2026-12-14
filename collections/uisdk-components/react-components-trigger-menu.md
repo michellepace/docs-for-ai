@@ -134,7 +134,7 @@ Use Trigger Menu with a textarea or an input to insert text. Put it inside a Tok
 
 ## Triggers as Data
 
-Give each trigger a `char` and its `items`. Items can be strings, objects, groups or a loader, and they render themselves when you leave out `TriggerMenuContent`. The same field can offer people after `@`, commands after `/` and channels after `#`.
+Give each trigger a `char` and its `items`. Items can be strings, objects, groups or a loader, and they render themselves when you leave out `TriggerMenuContent`. The same field can offer people after `@`, commands after `/` and channels after `#`. A trigger's `maxVisible` caps how many items show once filtered, like 10 for a long list of people.
 
 ```tsx title="data.tsx"
 "use client"
@@ -870,7 +870,7 @@ Type @ and a name, press Escape, then Control+J to reopen the list. The console 
 
 ## Controller
 
-Create a controller with `createTriggerMenuController()` and pass it as `controller` to open suggestions, insert text at the caret, or read the current match. `open()` types the trigger at the caret and returns a Promise that resolves when the menu closes.
+Create a controller with `createTriggerMenuController()` and pass it as `controller` to open suggestions, insert text at the caret, or read the current match. `open()` types the trigger at the caret and returns a Promise that resolves when the menu closes. `choose(value)` chooses an item of the open menu the way Enter does, running its `onSelect` and inserting it. An agent opens the menu with `open` and picks an item with `choose`.
 
 ```tsx title="controller.tsx"
 "use client"
@@ -1053,7 +1053,7 @@ Every part takes `render`. Render `TriggerMenuInput` as an `<input>`, as the inp
 
 ## Styling
 
-Style the field, the popup and its items. The content shows `data-trigger`, so each trigger's list can look different, like commands in a monospace font. Items show `data-highlighted` and `data-disabled`, and `data-has-icon` when they hold a `TriggerMenuItemIcon`; the list shows `data-has-icons` while any item has one. Fade a loading list with `aria-busy`, and style the hint as ghost text: it's positioned at the caret for you.
+Style the field, the popup and its items. The content shows `data-trigger`, so each trigger's list can look different, like commands in a monospace font. Items show `data-highlighted` and `data-disabled`, and `data-has-icon` when they hold a `TriggerMenuItemIcon`; the list shows `data-has-icons` while any item has one. `data-modality="keyboard"` on the content tells a keyboard highlight from a pointer one. Fade a loading list with `aria-busy`, and style the hint as ghost text: it's positioned at the caret for you.
 
 Each part has a `data-slot`, such as `trigger-menu-item`, and shows its state through the attributes listed under [Data Attributes](#data-attributes).
 
@@ -1082,6 +1082,7 @@ Each part has a `data-slot`, such as `trigger-menu-item`, and shows its state th
 - `data-ending-style`: Present while the list animates out. Style the state you animate to.
 - `data-side` (`top`, `right`, `bottom`, `left`): Where the list ended up, after flipping away from edges.
 - `data-align` (`start`, `center`, `end`): How the list lines up with the trigger.
+- `data-modality` (`keyboard`, `pointer`): Whether the keyboard or a pointer is in use, for focus styles.
 - `data-open`: Present while the list is open.
 - `data-trigger`: The trigger of the current match, like `@`, while there is one.
 - `data-has-icons`: Present while any item inside holds an icon part, so items without one can line up.
@@ -1110,7 +1111,7 @@ Props and callbacks are the same as below, as React props.
 
 ### TriggerMenu
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `triggers` (`TriggerDefinition<T>[]`): The texts that open the menu, and what each one lists.
 - `editor?` (`TextEditorAdapter`): The editor the menu reads and writes, for editors without a part of their own, like Tiptap. TriggerMenuInput and a surrounding TokenInput set it for you.
 - `open?` (`boolean`): Whether the menu is open. Pass it to control it; it shows only while there's a match.
@@ -1139,6 +1140,7 @@ Props and callbacks are the same as below, as React props.
 - `type?` (`string`): The kind of token choosing an item inserts, where the editor takes tokens.
 - `items?` (`TriggerItemsLoader<T> | TriggerMenuData<T>`): Suggestions as data, or a loader given the query and an AbortSignal. Without them, the composed items show.
 - `filter?` (`ListFilter<T>`): How typing narrows data items. Loaded items aren't filtered.
+- `maxVisible?` (`number`): How many data items show at most, after filtering, like 10 for a mention list.
 - `insert?` (`((item: TriggerMenuDataItem<T>, details: { match: TriggerMatch; arguments: Record<string, string>; }) => string | TokenInsert)`): What replaces the trigger and query. Defaults to a token where the editor takes tokens, else the trigger, the label and a space.
 
 ### Items as Data
@@ -1175,7 +1177,7 @@ A polite status that says the count and the keys once typing pauses. Pass a func
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `keepMounted?` (`boolean`): Whether the list stays in the page, hidden, while closed.
 
 ### TriggerMenuEmpty
@@ -1294,7 +1296,8 @@ Create one with `createTriggerMenuController()` and pass it as `controller`.
 - `close(options?)` (`(options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean`): Closes the menu. The match isn't dismissed, so typing in it opens it again. Returns false when the close was canceled or it was already closed.
 - `getQuery()` (`() => string`): The text after the trigger, or after the current argument's start. Empty while closed.
 - `getMatch()` (`() => TriggerMatch | null`): The current match, or null.
-- `insert(content)` (`(content: string | Token) => void`): Replaces the current match with text or a token, or inserts at the caret without one.
+- `insert(content)` (`(content: string | Token) => boolean`): Replaces the current match with text or a token, or inserts at the caret without one. An editor with no caret gets focus first. Returns false when it still has none.
+- `choose(value)` (`(value: string) => boolean`): Chooses an item of the open menu by its value, as Enter on it does: the item's `onSelect`, the menu's, then the insertion. Returns false when the menu is closed or the item is missing or disabled.
 - `focus()` (`() => void`): Moves focus to the editor.
 
 ### Events

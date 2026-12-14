@@ -73,6 +73,7 @@ ToastRegion
 ├── Toast
 │   ├── ToastTitle
 │   ├── ToastDescription
+│   ├── ToastProgress
 │   ├── ToastAction
 │   └── ToastClose
 └── Toast
@@ -525,7 +526,7 @@ Press Save Changes to see Saving changes become Changes saved. Press it again fo
 
 ## Stacking
 
-`maxVisible` limits how many toasts show at once, three by default; the rest wait in the queue, and their timers start when they show. The stack expands while the pointer or focus is in it. Set `expanded` to keep it open. [Styling](#styling) shows the CSS that lays out the stack.
+`maxVisible` limits how many toasts show at once, three by default; the rest wait in the queue, and their timers start when they show. The stack expands while the pointer or keyboard focus is in it, and stays expanded while a toast you close under the pointer animates out. Set `expanded` to keep it open. [Styling](#styling) shows the CSS that lays out the stack.
 
 ```tsx title="stacking.tsx"
 import * as React from "react"
@@ -605,7 +606,7 @@ Press Add Toast a few times, then hover the stack to expand it. Past four toasts
 
 ## Duration
 
-Set `duration` in milliseconds, on the toaster or on one toast, or `Infinity` for a toast that stays until it's dismissed. The default is five seconds. Timers pause while the pointer or focus is in the region, and while the page is hidden or its window is inactive.
+Set `duration` in milliseconds, on the toaster or on one toast, or `Infinity` for a toast that stays until it's dismissed. The default is five seconds. Timers pause while the pointer or keyboard focus is in the region, and while the page is hidden or its window is inactive.
 
 ```tsx title="duration.tsx"
 import * as React from "react"
@@ -665,6 +666,47 @@ export { Example }
 ```
 
 Press each button. Hover a toast to pause its timer. The session toast stays until you press Got It.
+
+`ToastProgress` is a bar that runs out with the toast's timer. Animate it over `--toast-duration` and pause it under `data-paused`. It goes back to its start when an update restarts the timer, a bar that mounts late starts from the time already gone, and a toast that stays shows none. Use one per toast. The toast itself carries `--toast-duration`, how long its timer runs, and `data-paused`, but a bar of your own built on them doesn't start over or pick up midway.
+
+```tsx title="progress.tsx"
+import * as React from "react"
+import {
+  Toast,
+  ToastProgress,
+  ToastRegion,
+  ToastTitle,
+  createToaster,
+} from "@ui-sdk/react/toast"
+
+function Example() {
+  const [toast] = React.useState(() => createToaster())
+  React.useEffect(
+    () => () => {
+      toast.dismiss()
+    },
+    [toast]
+  )
+
+  return (
+    <>
+      <button onClick={() => toast("Changes saved")}>Save Changes</button>
+      <ToastRegion toaster={toast}>
+        {() => (
+          <Toast>
+            <ToastTitle />
+            <ToastProgress />
+          </Toast>
+        )}
+      </ToastRegion>
+    </>
+  )
+}
+
+export { Example }
+```
+
+Press Save Changes and watch the bar run out with the toast. Hover the toast to pause both.
 
 ## Update and Dismiss
 
@@ -1165,6 +1207,7 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 - `--toast-height`: The toast's own height with its content laid out freely, whatever height it's given. Set it as the height to animate the stack.
 - `--toast-swipe-x`: How far a swipe moved the toast sideways, in pixels. Translate the toast by it.
 - `--toast-swipe-y`: How far a swipe moved the toast up or down, in pixels.
+- `--toast-duration`: How long the toast's timer runs, like `5000ms`. Time a progress bar's animation with it. Not set on a toast that stays until it's dismissed.
 
 ## Data Attributes
 
@@ -1175,22 +1218,27 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 
 - `data-side` (`top`, `bottom`): The edge of the viewport the region sits on.
 - `data-align` (`start`, `center`, `end`): Where along that edge.
-- `data-expanded`: Present while the stack is expanded: hovered, focused, or always with `expanded`.
-- `data-keyboard`: Present on the region while the on-screen keyboard covers part of the page.
+- `data-expanded`: Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`.
 
 ### Toast
 `[data-slot="toast"]`
 
 - `data-type` (`default`, `success`, `error`, `info`, `warning`, `loading`): What the toast is about.
 - `data-front`: Present on the newest toast, in front of a collapsed stack. A closing toast keeps it while it animates out.
-- `data-expanded`: Present while the stack is expanded: hovered, focused, or always with `expanded`.
+- `data-expanded`: Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`.
 - `data-starting-style`: Present for a toast's first frame. Style the state you animate from.
 - `data-ending-style`: Present while a toast animates out. Style the state you animate to.
+- `data-paused`: Present on a toast while its timer is paused: the pointer or keyboard focus is in the region, the page or its window is away, it's being swiped, or one of its actions is pending. Pause a progress animation with it.
 
 ### ToastAction
 `[data-slot="toast-action"]`
 
 - `data-pending`: Present on an action or close button while its handler's Promise runs.
+
+### ToastProgress
+`[data-slot="toast-progress"]`
+
+- `data-paused`: Present while the toast's timer is paused, and while the toast closes.
 
 ## API Reference
 
@@ -1226,7 +1274,7 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 - `side?` (`"bottom" | "top"`): The edge of the viewport it sits on. Swiping toward it dismisses a toast.
 - `align?` (`"center" | "end" | "start"`): Where along that edge. `"start"` and `"end"` follow the writing direction, and swiping toward them dismisses too.
 - `maxVisible?` (`number`): How many toasts show at once. Older ones wait, with their timers stopped, until there's room.
-- `expanded?` (`boolean`): Whether the stack is always expanded. Otherwise it expands while the pointer or focus is in it.
+- `expanded?` (`boolean`): Whether the stack is always expanded. Otherwise it expands while the pointer or keyboard focus is in it.
 - `shortcut?` (`string | null`): The key that moves focus into the region and back, like `"F6"` or `"alt+t"`. `null` turns it off.
 - `pendingAnnouncement?` (`string`): What screen readers hear once a toast's action or close button has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.
 - `debug?` (`boolean`): Logs every state change with its reason to the console, in development builds.
@@ -1239,6 +1287,10 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 ### ToastClose
 
 - `action?` (`((event: Event | undefined, details: ToastActionDetails) => unknown)`): Runs before the toast closes. A returned Promise keeps it open and the button pending until it settles. `details.source` says how it was pressed, for changes made after an `await`.
+
+### ToastProgress
+
+Runs out with the toast's timer. Renders a `div`, and nothing for a toast that stays until it's dismissed.
 
 ### Confirm
 
@@ -1262,12 +1314,17 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 - `index` (`number`): Its place in the stack, 0 for the newest.
 - `front` (`boolean`): Whether it's the newest, on top of a collapsed stack. A closing toast keeps it.
 - `expanded` (`boolean`): Whether the stack is expanded.
+- `paused` (`boolean`): Whether its timer is paused: the pointer or keyboard focus is in the region, the page or its window is away, it's being swiped, or one of its actions is pending. Never for a toast that stays until it's dismissed.
 - `leaving` (`boolean`): Whether it's animating out.
 
 `ToastAction` and `ToastClose`:
 
 - `pending` (`boolean`): Whether a Promise its handler returned is still running.
 - `error` (`unknown`): Why its handler failed, until it's pressed again.
+
+`ToastProgress`:
+
+- `paused` (`boolean`): Whether the bar stands still: the toast's timer is paused, or the toast is closing.
 
 ### Reasons
 
@@ -1373,6 +1430,10 @@ Also tested:
 
 **Pausing**
 
+- --toast-duration on a toast is how long it shows, and one that stays has none.
+- An update gives a toast its new --toast-duration.
+- An update that stops a toast being dismissed keeps its --toast-duration.
+- A toast has data-paused while focus is in the region, and one that stays never has.
 - A hidden page pauses timers.
 - Pause reasons hold separately: getting the window back doesn't resume while focus is in the region.
 

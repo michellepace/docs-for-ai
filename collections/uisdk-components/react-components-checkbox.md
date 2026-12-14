@@ -1041,6 +1041,8 @@ Runs in React, Vue and web components.
 In forms:
 
 - The form submits every checked control's name and value.
+- Hidden form inputs add no overflow to the scroller around a scroll area.
+- Right-to-left hidden form inputs add no overflow to a left-to-right scroller around a scroll area.
 - Unchecked controls submit nothing.
 - A checkbox outside the form joins it with the form attribute.
 - Required controls block submission.

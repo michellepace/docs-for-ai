@@ -1080,6 +1080,10 @@ Every line below is an automated test.
 - A controlled field follows its value.
 - Reads and writes the locale's format.
 
+**Web.css**
+
+- A field without step buttons fills its group, and one with them stays a stepper. Web components only.
+
 Runs in React, Vue and web components.
 
 Beyond the pattern:

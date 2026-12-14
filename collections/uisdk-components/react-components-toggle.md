@@ -258,6 +258,10 @@ export { StarButton }
 
 The callback receives the new state and `details`, whose `reason` is `"press"` or `"imperative"`.
 
+## Mixed
+
+Pass `pressed="mixed"` when the toggle is only partly true, like Bold over a selection that's partly bold. It reads as `aria-pressed="mixed"` and has `data-mixed`. A press asks for `true`.
+
 ## Controlled Group
 
 Pass `value` and update it in `onValueChange` to own the group's value, or to show it somewhere else. A toggle's own `onPressedChange` runs before the group's, and calling `details.cancel()` in either cancels the change. A [controller](#togglegroup-controller) from `createToggleGroupController()` changes the value from anywhere: `setValue([])` clears it.
@@ -369,6 +373,7 @@ Each part has a `data-slot`, such as `toggle`, and its state attributes are list
 - `data-disabled`: Present when disabled, by its own prop or its group.
 - `data-orientation` (`horizontal`, `vertical`): Inside a group, the group's orientation.
 - `data-has-icon`: Present while the toggle holds an icon part.
+- `data-mixed`: Present while `pressed` is `mixed`, partly pressed.
 
 ### ToggleIcon
 `[data-slot="toggle-icon"]`
@@ -388,8 +393,8 @@ Props and callbacks are the same as below, as React props.
 
 ### Toggle
 
-- `pressed?` (`boolean`): Whether it's pressed. Pass it to control the toggle. Inside a group, the group's value decides.
-- `defaultPressed?` (`boolean`): Whether it's pressed at first, when uncontrolled.
+- `pressed?` (`TogglePressedState`): Whether it's pressed. Pass it to control the toggle. `"mixed"` shows it as partly pressed, like Bold over text that's only partly bold, and a press asks for `true`. Inside a group, the group's value decides.
+- `defaultPressed?` (`TogglePressedState`): Whether it's pressed at first, when uncontrolled.
 - `onPressedChange?` (`((pressed: boolean, details: ChangeDetails<TogglePressedChangeReason>) => void)`): Runs when a press wants to change it. `details.reason` says why, and `details.cancel()` stops it. Inside a group, it runs before the group's `onValueChange`, and canceling it cancels the group's change too.
 - `value?` (`string`): Identifies the toggle inside a group, whose value lists the pressed toggles' values. Defaults to a generated id.
 - `disabled?` (`boolean`): Stops presses. Alone, the toggle is natively disabled, unless `focusableWhenDisabled` is set. Inside a group or a toolbar, it stays focusable with `aria-disabled`, so arrow keys still reach it.
@@ -418,7 +423,8 @@ Props and callbacks are the same as below, as React props.
 
 What render functions, state-based class names and slots receive.
 
-- `pressed` (`boolean`): Whether it's pressed. Inside a group, it follows the group's value.
+- `pressed` (`boolean`): Whether it's pressed. False while mixed. Inside a group, it follows the group's value.
+- `mixed` (`boolean`): Whether it's `"mixed"`, partly pressed. A press makes it pressed.
 - `disabled` (`boolean`): Whether it's disabled, by itself, its group or a fieldset around it.
 
 In a group, a toggle's `disabled` includes the group's. The group:

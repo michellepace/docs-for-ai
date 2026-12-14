@@ -239,24 +239,27 @@ A feed or a list can share one card instead of rendering one per link. Connect t
 ```tsx
 const profile = createHoverCardController<Person>()
 
-{
-  people.map((person) => (
-    <HoverCardTrigger
-      key={person.handle}
-      controller={profile}
-      payload={person}
-      href={person.url}
-    >
-      {person.name}
-    </HoverCardTrigger>
-  ))
+function People({ people }: { people: Person[] }) {
+  return (
+    <>
+      {people.map((person) => (
+        <HoverCardTrigger
+          key={person.handle}
+          controller={profile}
+          payload={person}
+          href={person.url}
+        >
+          {person.name}
+        </HoverCardTrigger>
+      ))}
+      <HoverCard controller={profile}>
+        <HoverCardContent<Person>>
+          {(state) => <p>{state.payload?.bio}</p>}
+        </HoverCardContent>
+      </HoverCard>
+    </>
+  )
 }
-
-;<HoverCard controller={profile}>
-  <HoverCardContent<Person>>
-    {(state) => <p>{state.payload?.bio}</p>}
-  </HoverCardContent>
-</HoverCard>
 ```
 
 A card can have links of its own. Tab from a link with an open card moves into the card, and Tab past its end moves on to the page after the link. Focus leaving the card closes it.
@@ -349,7 +352,7 @@ Props and callbacks are the same as below, as React props.
 
 ### HoverCard
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the card is open. Pass it to control the card.
 - `defaultOpen?` (`boolean`): Whether the card starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<HoverCardOpenChangeReason>) => void)`): Runs when the card wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
@@ -377,7 +380,7 @@ A trigger outside the card also takes `controller`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `keepMounted?` (`boolean`): Whether the card stays in the page, hidden, while closed. Its content keeps its state between opens.
 
 ### HoverCardArrow

@@ -345,7 +345,7 @@ State is read lazily. A part re-renders for a change only if its render function
 
 - `name`: the field's `name`, for a control that doesn't set its own.
 - `disabled`: whether the field is disabled.
-- `props(props)`: the control's props with the field's merged in: the `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `disabled` and the field's data attributes, and a ref that tells the field which element is its control. The control keeps its own `data-slot`.
+- `props(props)`: the control's props with the field's merged in: the `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `disabled` and the field's data attributes, and a ref that tells the field which element is its control. The control keeps its own `data-slot`. Its `aria-label`, unless it's blank, names it in place of the field's label.
 
 The control re-renders when the field changes, like when its label or errors appear.
 
@@ -537,6 +537,8 @@ Runs in React, Vue and web components.
 In a form:
 
 - The form submits every checked control's name and value.
+- Hidden form inputs add no overflow to the scroller around a scroll area.
+- Right-to-left hidden form inputs add no overflow to a left-to-right scroller around a scroll area.
 - Unchecked controls submit nothing.
 - A checkbox outside the form joins it with the form attribute.
 - Required controls block submission.

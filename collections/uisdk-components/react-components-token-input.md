@@ -980,6 +980,7 @@ Every line below is an automated test.
 
 - Renders text and tokens, each token as one chip.
 - Tokens it starts with show their rendered content once, and read as their label and kind.
+- Token labels and the form input add no overflow to the scroller around a scroll area.
 - Tokens and their remove parts mark a read-only or disabled input.
 - Is empty with a placeholder until something is typed.
 - Typing after a token goes after it.

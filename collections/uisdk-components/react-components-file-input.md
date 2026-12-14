@@ -179,17 +179,21 @@ The list has one Tab stop. Arrow keys, Home, and End move between files; Delete 
 For an image preview, create an object URL for the file and revoke it when the item goes away:
 
 ```tsx
-;<FileInputItem>
-  {({ file }) => (
-    <>
-      <Preview file={file} />
-      <span>{file.name}</span>
-      <FileInputItemRemove>
-        <XIcon aria-hidden="true" />
-      </FileInputItemRemove>
-    </>
-  )}
-</FileInputItem>
+function Item() {
+  return (
+    <FileInputItem>
+      {({ file }) => (
+        <>
+          <Preview file={file} />
+          <span>{file.name}</span>
+          <FileInputItemRemove>
+            <XIcon aria-hidden="true" />
+          </FileInputItemRemove>
+        </>
+      )}
+    </FileInputItem>
+  )
+}
 
 function Preview({ file }: { file: File }) {
   const [url, setUrl] = React.useState<string>()
@@ -204,7 +208,7 @@ function Preview({ file }: { file: File }) {
 
 ## Attachments
 
-Put a textarea inside a drop zone to attach files to a message. `pasteTarget` takes file pastes from the textarea too; text pastes keep their normal behavior. It can also be another element, a CSS selector, or `"document"`.
+Put a textarea inside a drop zone to attach files to a message. `pasteTarget` takes file pastes from the textarea too; text pastes keep their normal behavior, even with a picture of the text beside it, like cells copied from a spreadsheet. It can also be another element, a CSS selector, or `"document"`.
 
 ```tsx
 const message = React.useRef<HTMLTextAreaElement>(null)
@@ -466,7 +470,7 @@ Props are the same as below, as React props.
 ### FileInputDropzone
 
 - `target?` (`FileInputDropzoneTarget`): Where it takes drops. `"document"` takes files dropped anywhere on the page, and the zone shows `data-dragging` while files are over the window, so it can be a full-page overlay.
-- `pasteTarget?` (`FileInputPasteTarget`): Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `"document"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone.
+- `pasteTarget?` (`FileInputPasteTarget`): Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `"document"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone, even with a picture of the text beside it, like cells copied from a spreadsheet.
 
 ### FileInputList
 
@@ -551,6 +555,9 @@ Keep a trigger available alongside a drop zone for people using a keyboard or sc
 - Pasting files while focus is inside the zone reports them.
 - Pasting text is left alone.
 - Pasting files into the paste target reports them.
+- A paste into a text field of text with a picture of it is left to the field.
+- A paste into a text field of a copied image with HTML and no text takes the image.
+- A paste into a text field of a file with only its name as text takes the file.
 - A page-wide zone shows while files are over the window.
 - A page-wide zone takes files dropped anywhere.
 - A drop on a zone doesn't reach a page-wide zone.

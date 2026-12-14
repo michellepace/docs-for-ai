@@ -50,7 +50,7 @@ SegmentedControl
 └── SegmentedControlItem
 ```
 
-Give each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item.
+Give each item a `value`. The control's value is the checked item's value, and the indicator sits behind that item. Values are strings, so for numbers, like a range of days, pass `String(days)` and turn the new value back with `Number(value)`.
 
 ## Usage
 
@@ -111,7 +111,7 @@ Give it `followHover` and it follows the item under the pointer instead, then go
 
 ## Vertical
 
-Set `orientation="vertical"` to stack the items. Arrow keys on both axes still move between them, as in any radio group, and `data-orientation` on every part lets one stylesheet lay out both directions.
+Set `orientation="vertical"` to stack the items. Outside a toolbar, arrow keys on both axes still move between them, as in any radio group, and `data-orientation` on every part lets one stylesheet lay out both directions.
 
 ```tsx title="vertical.tsx"
 "use client"
@@ -312,6 +312,10 @@ Arrow keys wrap from the last item to the first. Set `loop` to `false` to stop a
 </SegmentedControl>
 ```
 
+## Toolbar
+
+Inside a [Toolbar](/docs/react/components/toolbar), the control joins the toolbar's single tab stop. Arrow keys move focus between its items and the toolbar's other items without checking anything, along the toolbar's orientation rather than the control's. Space or Enter checks the focused item. A disabled toolbar or toolbar group disables the items, and they stay focusable.
+
 ## Styling
 
 Parts are unstyled. Use `data-checked` and `data-unchecked` for the checked item, and `data-disabled`, `data-readonly` and `data-required` for the rest. `data-orientation` is on the control and the indicator.
@@ -440,6 +444,8 @@ A segmented control is a radio group, so it follows the [WAI-ARIA radio group pa
 | Space      | Checks the focused item                                                |
 | Enter      | Submits its form                                                       |
 
+Inside a toolbar, arrow keys move without checking, and Enter checks the focused item, as [Toolbar](#toolbar) describes.
+
 ### Tested Behavior
 
 Every line below is an automated test.
@@ -451,6 +457,7 @@ Every line below is an automated test.
 - Clicking a disabled item does nothing.
 - A change can be cancelled.
 - A controller checks an item.
+- A value set as the element upgrades replaces the server's checked state. Web components only.
 
 **Keyboard**
 

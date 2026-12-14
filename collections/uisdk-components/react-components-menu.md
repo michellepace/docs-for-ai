@@ -459,6 +459,45 @@ Right-click or long-press the area, or focus it and press Shift+F10. Choose an a
 <MenuContent sideOffset={8} alignOffset={-4} collisionPadding={24} />
 ```
 
+## Arrow
+
+`MenuArrow` inside the content points at the trigger. It follows the side the menu actually uses, including after a flip, and gets the same `data-side`. `sideOffset` is measured from the menu's own edge, so add the arrow's height to it. `arrowPadding` keeps the arrow away from the corners.
+
+```tsx title="arrow.tsx"
+"use client"
+
+import {
+  Menu,
+  MenuArrow,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+} from "@ui-sdk/react/menu"
+import { useLog } from "./log"
+
+function Example() {
+  const log = useLog()
+
+  return (
+    <Menu onAction={(value) => log(`Chose ${value}`)}>
+      <MenuTrigger>Share</MenuTrigger>
+      <MenuContent sideOffset={10}>
+        <MenuArrow />
+        <MenuItem value="copy">Copy link</MenuItem>
+        <MenuItem value="email">Send by email</MenuItem>
+        <MenuItem value="embed">Embed</MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+}
+
+export { Example }
+```
+
+Open Share. The arrow points at the middle of the button, and the arrow keys still move through the items.
+
+Keep overflow visible on a menu whose arrow extends outside it. If a long menu needs to scroll, put its items in an inner element that scrolls. Screen readers and the arrow keys skip the arrow. A sheet has nothing to point at, so the arrow isn't rendered in one. A context menu opens with its corner at the pointer, so leave the arrow out of it.
+
 ## Modal
 
 The default `modal="pointer"` consumes an outside press while closing the menu. `true` also locks scrolling and makes the page inert. `false` lets the outside press reach its target after closing.
@@ -903,7 +942,7 @@ See [Links and Custom Rendering](#links-and-custom-rendering) for a native link.
 
 ## Styling
 
-Use `data-highlighted` for the active item, `data-disabled` for unavailable actions, and `data-checked` for selected settings. Popup sizing and motion hooks are shared with the [styling guide](/docs/react/styling-and-animation).
+Use `data-highlighted` for the active item, `data-disabled` for unavailable actions, and `data-checked` for selected settings. `data-modality="keyboard"` on the content tells a keyboard highlight from a pointer one. Popup sizing and motion hooks are shared with the [styling guide](/docs/react/styling-and-animation).
 
 Each part has a `data-slot`, such as `menu-item`, and its state attributes are listed under [Data Attributes](#data-attributes).
 
@@ -954,6 +993,7 @@ Each part has a `data-slot`, such as `menu-item`, and its state attributes are l
 - `data-ending-style`: Present while the menu animates out. Style the state you animate to.
 - `data-side` (`top`, `right`, `bottom`, `left`): Where the menu ended up, after flipping away from edges.
 - `data-align` (`start`, `center`, `end`): How the menu lines up with its trigger.
+- `data-modality` (`keyboard`, `pointer`): Whether the keyboard or a pointer is in use, for focus styles.
 - `data-has-icons`: Present while any item inside holds an icon part, so items without one can line up.
 
 ### MenuItem
@@ -988,13 +1028,22 @@ Each part has a `data-slot`, such as `menu-item`, and its state attributes are l
 
 - `data-mirror`: Present on an icon that flips in right-to-left text, with `mirror`.
 
+### MenuArrow
+`[data-slot="menu-arrow"]`
+
+- `data-closed`: Present while the menu is closed, including while it animates out.
+- `data-open`: Present while the menu is open.
+- `data-side` (`top`, `right`, `bottom`, `left`): Where the menu ended up, after flipping away from edges.
+- `data-align` (`start`, `center`, `end`): How the menu lines up with its trigger.
+- `data-arrow-clamped`: Present on the arrow when it stops short of the middle of the trigger, held back by `arrowPadding`.
+
 ## API Reference
 
 Props and callbacks are the same as below, as React props.
 
 ### Menu
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the menu is open. Pass it to control the menu.
 - `defaultOpen?` (`boolean`): Whether the menu starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<MenuOpenChangeReason>) => void)`): Runs when the menu wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
@@ -1040,7 +1089,7 @@ A trigger outside the menu also takes `controller`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the menu closes while focus is inside it. `"trigger"` returns it to the trigger and `"none"` leaves it. A CSS selector, an element or a function picks a specific element.
 - `keepMounted?` (`boolean`): Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.
 
@@ -1085,6 +1134,10 @@ A trigger outside the menu also takes `controller`.
 ### MenuItemIcon
 
 - `mirror?` (`boolean`): Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.
+
+### MenuArrow
+
+Points at the trigger from the side the menu landed on. Renders a `div`.
 
 ### MenuSub
 
@@ -1150,6 +1203,10 @@ What render functions, state-based class names and slots receive, per part.
 `MenuItemIcon`:
 
 - `mirror` (`boolean`): Whether it flips in right-to-left text.
+
+`MenuArrow`:
+
+- `open` (`boolean`): Whether the menu is open. False as soon as it starts closing, while it still animates out.
 
 ### Reasons
 
@@ -1240,6 +1297,7 @@ Every line below is an automated test.
 
 - Advertises its menu and reflects the open state.
 - Click opens the menu and moves focus into it.
+- Focus stays in the menu when its focused element leaves the page.
 - Click on the open trigger closes the menu.
 - Enter opens the menu and focuses the first item.
 - Space opens the menu and focuses the first item.
@@ -1274,6 +1332,7 @@ Every line below is an automated test.
 
 - Escape closes the menu and returns focus to the trigger.
 - Clicking outside closes the menu.
+- A press on empty space returns focus to the trigger.
 - Escape while an input method is composing text leaves the menu open.
 - Pressing a scrollbar outside the menu leaves it open.
 - Tab closes the menu.
@@ -1284,6 +1343,7 @@ Every line below is an automated test.
 - ArrowRight opens the submenu and focuses its first item.
 - Enter opens the submenu and focuses its first item.
 - Space opens the submenu and focuses its first item.
+- Focus stays in the submenu when its focused element leaves the page.
 - ArrowLeft closes the submenu and returns focus to its trigger.
 - Nested submenus open and run their items.
 - Submenu keyboard navigation stays inside the submenu.

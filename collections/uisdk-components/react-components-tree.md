@@ -1308,6 +1308,7 @@ Every line below is an automated test.
 - A change can be canceled.
 - A default can expand nested branches.
 - A controller expands and collapses everything.
+- With keepMounted, groups collapsed as they expand are hidden.
 - Reveal expands an item's ancestors and focuses it.
 
 **Keyboard**

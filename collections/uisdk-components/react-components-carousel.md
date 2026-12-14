@@ -70,7 +70,7 @@ Carousel
 
 Put the slides inside a viewport, then add the controls you need.
 
-The viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like "Featured products", and give Previous, Next, the indicators and the play toggle text, or an `aria-label` when they hold an icon.
+The viewport is the scrolling window, and the content is the row of slides inside it, a flex row (a column when vertical). Name the carousel with `aria-label`, like "Featured products", and give Previous, Next, the indicators and the play toggle text, or an `aria-label` when they hold an icon. Screen readers call it a "carousel" and each item a "slide". In another language, pass `aria-roledescription` on the carousel and its items, and leave it off while the carousel is disabled, since it has no role then.
 
 ## Usage
 
@@ -635,6 +635,8 @@ Start or stop rotation. Hover to pause it, or move keyboard focus inside to stop
 
 Each slide gets its own `--carousel-item-progress`, 0 while its page rests. It rises toward 1 as the slide waits a page ahead and falls toward -1 as it moves a page behind, so slides can fade, scale or tilt as they come and go in CSS. Read it as `var(--carousel-item-progress, 0)` so the first paint has a value too.
 
+`--carousel-page-height` on the root holds the height of the tallest slide on the current page, like `320px`. To let a horizontal carousel grow and shrink with its slides, give the viewport `height: var(--carousel-page-height)` and the content `align-items: start`, so slides keep their own height.
+
 `onPageChangeComplete` runs once the slides come to rest on a page, after a spring, a drag or a scroll.
 Start work there that would stutter the motion, like loading the next slides' images.
 
@@ -948,6 +950,7 @@ Each part has a `data-slot`, such as `carousel-item`, and its state attributes a
 ### Carousel
 - `--carousel-interval`: How long each page shows while rotating, like `500ms`. Time a progress bar's animation with it.
 - `--carousel-progress`: How far the slides have scrolled, from 0 at the first page to 1 at the last, or round the loop. It follows every frame of a scroll or spring.
+- `--carousel-page-height`: The height of the tallest slide on the current page, like `320px`. Give the viewport this height to follow it.
 
 ### CarouselContent
 - `--carousel-display`: Set it yourself: how the content lays out its slides, like `grid`. Flex by default.
@@ -1223,6 +1226,7 @@ Fields and widgets inside slides keep their arrow keys: a text field's caret mov
 - A loop with too few slides to go round says so in development.
 - Next pressed faster than the slides land never scrolls back.
 - A mouse drag back from the first slide shows the last.
+- A long mouse drag keeps slides coming before it lets go.
 - With three slides to a view, the last slide shows before the first.
 - A vertical carousel drags down from the first slide to the last.
 
@@ -1280,6 +1284,7 @@ Beyond the baseline:
 - A horizontal wheel scrolls to the next slide.
 - With loop, a wheel back from the first slide scrolls natively to the last.
 - --carousel-progress on the root follows the slides, for progress bars in CSS.
+- --carousel-page-height on the root follows the current page's tallest slide.
 - With loop, --carousel-progress goes round, whatever the track's rotation.
 - Disabled, it's no carousel until it's turned back on, like at a breakpoint.
 - Turned off while a finger is down, it rotates again once it's back on.

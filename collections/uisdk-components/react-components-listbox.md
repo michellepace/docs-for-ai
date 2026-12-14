@@ -953,7 +953,7 @@ Focus Remix and press Enter, or choose it with the pointer. The option is select
 
 ## Styling
 
-Use `data-selected` for the selection and `data-highlighted` for focus. They can describe different options when selection does not follow focus. Disabled and read-only states have their own attributes.
+Use `data-selected` for the selection and `data-highlighted` for focus. They can describe different options when selection does not follow focus. Disabled and read-only states have their own attributes. `data-modality="keyboard"` on the list tells a keyboard highlight from a pointer one.
 
 Each part has a `data-slot`, such as `listbox-item`, and its state attributes are listed under [Data Attributes](#data-attributes).
 
@@ -968,6 +968,7 @@ Each part has a `data-slot`, such as `listbox-item`, and its state attributes ar
 - `data-disabled`: Present when the listbox is disabled, by its own prop, a Field or a `<fieldset>`.
 - `data-readonly`: Present when the listbox is read-only.
 - `data-required`: Present when the listbox is required.
+- `data-modality` (`keyboard`, `pointer`): Whether the keyboard or a pointer is in use, for focus styles.
 - `data-has-icons`: Present while any item inside holds an icon part, so items without one can line up.
 
 ### ListboxItem

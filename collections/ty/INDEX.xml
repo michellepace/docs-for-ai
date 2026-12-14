@@ -14,10 +14,10 @@
     <curated_at>2026-12-14</curated_at>
   </source>
   <source>
-    <title>Checking standalone scripts | ty</title>
+    <title>Checking standalone scripts</title>
     <description>Have uv install a PEP 723 script's dependencies so its imports resolve (preview), and give it its own ty settings.</description>
-    <source_url>https://docs.astral.sh/ty/scripts</source_url>
-    <local_file>ty-scripts.md</local_file>
+    <source_url>https://docs.astral.sh/ty/scripts/index.md</source_url>
+    <local_file>ty-scripts-index.md</local_file>
     <curated_at>2026-12-14</curated_at>
   </source>
   <source>
@@ -28,10 +28,10 @@
     <curated_at>2026-12-14</curated_at>
   </source>
   <source>
-    <title>Coming from mypy, pyright | ty</title>
+    <title>Coming from mypy or pyright</title>
     <description>Large table mapping their error codes to ty or Ruff rules, plus approximating `--strict` and installing third-party type stubs.</description>
-    <source_url>https://docs.astral.sh/ty/coming-from-mypy-or-pyright</source_url>
-    <local_file>ty-coming-from-mypy-or-pyright.md</local_file>
+    <source_url>https://github.com/astral-sh/ty/blob/main/docs/coming-from-mypy-or-pyright.md</source_url>
+    <local_file>coming-from-mypy-or-pyright.md</local_file>
     <curated_at>2026-12-14</curated_at>
   </source>
   <source>
@@ -98,10 +98,17 @@
     <curated_at>2026-12-14</curated_at>
   </source>
   <source>
-    <title>pytest | ty</title>
+    <title>Pydantic</title>
+    <description>How ty checks Pydantic v2 models, and where it disagrees with runtime: it rejects some defaults and assignments Pydantic accepts, and misses some invalid values.</description>
+    <source_url>https://docs.astral.sh/ty/features/third-party/pydantic/index.md</source_url>
+    <local_file>ty-features-third-party-pydantic-index.md</local_file>
+    <curated_at>2026-12-14</curated_at>
+  </source>
+  <source>
+    <title>pytest</title>
     <description>Jump between tests and fixtures in your editor, and why ty can't find some, such as those from entry-point plugins.</description>
-    <source_url>https://docs.astral.sh/ty/features/third-party/pytest</source_url>
-    <local_file>ty-features-third-party-pytest.md</local_file>
+    <source_url>https://docs.astral.sh/ty/features/third-party/pytest/index.md</source_url>
+    <local_file>ty-features-third-party-pytest-index.md</local_file>
     <curated_at>2026-12-14</curated_at>
   </source>
   <source>
@@ -151,6 +158,13 @@
     <description>Reference to search for what any ty editor setting does, with VS Code, Neovim and Zed examples.</description>
     <source_url>https://docs.astral.sh/ty/reference/editor-settings/index.md</source_url>
     <local_file>ty-reference-editor-settings-index.md</local_file>
+    <curated_at>2026-12-14</curated_at>
+  </source>
+  <source>
+    <title>ty-extensions</title>
+    <description>What ty's experimental special types mean, like `Not`, `Top` or `JustFloat`, and when using them needs the package installed at runtime.</description>
+    <source_url>https://docs.astral.sh/ty/reference/ty-extensions/index.md</source_url>
+    <local_file>ty-reference-ty-extensions-index.md</local_file>
     <curated_at>2026-12-14</curated_at>
   </source>
 </docs_index>

@@ -230,4 +230,11 @@
     <local_file>advanced-troubleshooting.md</local_file>
     <curated_at>2026-12-14</curated_at>
   </source>
+  <source>
+    <title>v7 migration</title>
+    <description>Why 6.x code breaks: `require()` fails, users are identified by LID instead of phone number, and most protobuf helpers are gone.</description>
+    <source_url>https://baileys.wiki/migration/v7</source_url>
+    <local_file>migration-v7.md</local_file>
+    <curated_at>2026-12-14</curated_at>
+  </source>
 </docs_index>

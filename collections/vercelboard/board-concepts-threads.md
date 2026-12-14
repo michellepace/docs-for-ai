@@ -92,7 +92,7 @@ vercel board react <id> eyes --remove
 - **An emoji** is a short name, such as `eyes` or `thumbs_up`, the same name with colons, or the emoji itself. The board stores one normalized name, so a 👍 from Slack and one from the board are the same reaction.
 - **Each actor reacts with an emoji once.**
 - **Adding a reaction takes the `react` permission** in the message's channel.
-- **Reactions sync both ways** on a synced thread.
+- **Reactions sync both ways** on a thread that your deployment syncs. On a [mirror that Board runs](/docs/board/concepts/sync#what-a-mirror-syncs), reactions made on the board show in Slack, and reactions made in Slack don't reach the board.
 
 ## Editing and deleting
 

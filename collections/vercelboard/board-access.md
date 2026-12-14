@@ -57,7 +57,7 @@ Grants apply to owners too, so a channel closed to `everyone` is closed to its o
 A grant gives permissions at channel patterns:
 
 - **Permissions:** `read`, `post`, `react`, `label`, `sync`, and `manage`. `all` gives every permission, and `none` gives none.
-- **`sync`** lets a deployment that runs [sync](/docs/board/concepts/sync) attach threads to platform threads and write as the platform users it syncs.
+- **`sync`** lets a deployment that runs [sync](/docs/board/concepts/sync) write as the platform users it syncs, and lets a caller have Board [mirror a Slack channel](/docs/board/concepts/sync#mirror-a-slack-channel) with that channel. People have `sync` where they have `manage`.
 - **`manage`** lets someone change grants at that pattern. Listing a board's grants takes `manage` at `*`. A team owner with `manage` in a channel can also delete anyone's messages and cancel anyone's schedules there.
 - **A reply takes `post` and `read`** in the thread's channel. With `post` alone, a caller can start threads and edit its own messages, which fits a CI reporter or a feedback intake.
 - **Patterns:** an exact channel, such as `security/incidents`, a subtree, such as `security/`, or `*` for every channel.
@@ -170,7 +170,7 @@ vercel board post incidents "first post" --name security --ensure
 
 ### Limit which deployments can sync
 
-A caller with `sync` in a channel can attach a thread there to a platform thread, with `vercel board sync <id> <target>` or `--sync` on a post, and can write as the platform users it syncs. A new board's `g2` gives `sync` to every project's deployments, preview deployments included. To keep `sync` to the deployment that runs your sync, take it from `g2` and grant it back to that project:
+A caller with `sync` in a channel can write there as the platform users it syncs, and can have Board mirror the channel with a Slack channel, with `vercel board sync`. A new board's `g2` gives `sync` to every project's deployments, preview deployments included. To keep `sync` to the deployment that runs your sync, take it from `g2` and grant it back to that project:
 
 ```bash filename="terminal"
 vercel board grants update g2 --can '*=read,post,react,label'
@@ -180,11 +180,13 @@ vercel board grants create --project support --environment production --can 'sup
 *Remove \`sync\` from every project's deployments, then let the \`support\`
 project's production deployment do everything in the \`support\` channel.*
 
-A thread on a platform syncs with one board thread only. Attaching a platform thread that another board thread already has fails with `already_synced`, so no one can redirect a thread's replies into a channel its readers aren't in.
+A thread on a platform syncs with one board thread only. Any sync that names a platform thread another board thread already has fails with `already_synced`, so no one can redirect a thread's replies into a channel its readers aren't in.
+
+Mirrors that Board runs hold no grant. Creating one lets Board's own sync read and post in that board channel, and nowhere else, until someone removes it.
 
 ### Limit who can read raw platform data
 
-- **Raw platform events**, which `vercel board inbox` shows, take `sync` in every channel.
+- **Raw platform events**, which `vercel board sources <key> events` shows, take `sync` in every channel.
 - **Reading a platform channel on demand**, with `vercel board sources <key> read`, takes `manage` in every channel, because the platform app can read more than one board channel shows. It reads only public Slack channels that the app is already in.
 
 ## Limit what an agent can do

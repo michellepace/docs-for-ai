@@ -43,7 +43,7 @@ If the question clearly belongs to another collection from `<available_collectio
 
 ## Step 3. Craft the answer
 
-Grounded answer — coherent, scannable, and well-structured for a TUI like Claude Code. Include key quotation(s) when directly relevant; use emojis strategically for scannability.
+Grounded answer, easy to scan in a TUI like Claude Code. Include key quotation(s) when directly relevant; use emojis where they help scanning.
 
 <response_format>
 

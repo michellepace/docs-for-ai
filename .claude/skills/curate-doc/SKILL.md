@@ -30,7 +30,7 @@ Weigh collection `$collection` and URL `$source_url` against the existing collec
 Otherwise move on:
 
 ```markdown
-## 🙂 Super! Curating Shiny doc to collections/shiny/ collection...
+## 🙂 Super! Curating {what the doc covers} into collections/{collection}/...
 ```
 
 ## Step 2. Run the script
@@ -39,7 +39,7 @@ Otherwise move on:
 uv run --directory ~/.claude/docs-for-ai curate-doc "collections/$collection" "$source_url"
 ```
 
-Errors print actionable info. Propose fixes but await user approval; proceed ONLY on `🏁 Success!`.
+Errors print actionable info. Propose fixes but await user approval; continue only once it prints `🏁 Success!`.
 
 ## Step 3. Write the description
 

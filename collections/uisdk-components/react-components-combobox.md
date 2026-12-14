@@ -2802,7 +2802,7 @@ A combobox submits the selected value under `name`, rather than the query text. 
 
 The server HTML includes the hidden inputs for the selection, so their values can submit before hydration. [Forms](/docs/react/forms) covers the shared integration.
 
-In a [Field](/docs/react/components/field), the field supplies the input's accessible name, description and error. Submitting a required field without a selection sets `aria-invalid` and `data-invalid`.
+In a [Field](/docs/react/components/field), the field supplies the input's accessible name, description and error. When the input sits in the content, the field describes the trigger instead, and names it unless the trigger has an `aria-label` of its own. Submitting a required field without a selection sets `aria-invalid` and `data-invalid`.
 
 ```tsx title="form.tsx"
 "use client"
@@ -3191,7 +3191,7 @@ Props and callbacks are the same as below, as React props.
 
 ### Combobox
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `query?` (`string`): The input's text, which filters the list. Pass it to control it. Choosing an item sets it to the item's label, or empties it with `multiple`.
 - `defaultQuery?` (`string`): The input's text at first, when uncontrolled. Defaults to the selected item's label.
 - `onQueryChange?` (`((query: string, details: TextChangeDetails<ComboboxQueryChangeReason>) => void)`): Runs when the input's text wants to change: typing, choosing an item, or closing with text that wasn't chosen. While an input method composes, `details.composing` is `true`; search once it's `false`.
@@ -3283,7 +3283,7 @@ Shows the selected item's icon beside the input. It takes no props of its own, a
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `keepMounted?` (`boolean`): Whether the list stays in the page, hidden, while closed.
 
 ### ComboboxArrow

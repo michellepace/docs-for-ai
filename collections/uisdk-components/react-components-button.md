@@ -32,7 +32,9 @@ Use `onClick` to run an action. Button renders a native `<button>` with `type="b
 ```tsx
 import { Button } from "@ui-sdk/react/button"
 
-;<Button onClick={() => save()}>Save</Button>
+function SaveButton() {
+  return <Button onClick={() => save()}>Save</Button>
+}
 ```
 
 ## Pending
@@ -269,7 +271,7 @@ Focus Title, then press Tab to reach Publish while it is disabled. Enter a title
 
 ## Links
 
-Pass an `<a>` to `render` to make a link. It keeps its `href` and link semantics, including opening in a new tab. A disabled link cannot navigate and leaves the tab order.
+Pass an `<a>` to `render` to make a link. It keeps its `href` and link semantics, including opening in a new tab. A disabled link cannot navigate and leaves the tab order. An `<a>` without an `href` stays a link when you give it `role="link"`.
 
 ```tsx
 <Button render={<a href="/docs/react" />}>Get started</Button>

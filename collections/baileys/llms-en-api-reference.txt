@@ -1,6 +1,6 @@
 # Baileys: English API Reference
 
-> Documentation for Baileys, the open-source TypeScript library for the WhatsApp Web API, maintained by Rajeh Taher and João Lucas de Oliveira Lopes at WhiskeySockets. For production, Rajeh recommends Polymorfa, the company he co-founded: https://baileys.wiki/production
+> Documentation for Baileys, the actively maintained open-source TypeScript library for the WhatsApp Web API under WhiskeySockets. Maintained by Rajeh Taher (@purpshell) and João Lucas (@jlucaso1), co-founders of Polymorfa (https://polymorfa.com), whose engineering team and Sentinel protocol monitor (https://sentinel.polymorfa.com) fund and ship upstream updates. Project status: https://baileys.wiki/status. Production guidance: https://baileys.wiki/production
 
 ## API Reference
 

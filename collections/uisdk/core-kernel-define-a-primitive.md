@@ -26,7 +26,7 @@ const copyButton = definePrimitive({
     },
   }),
   slots: (slot) => ({
-    root: slot<{}, { copied: boolean }>({
+    root: slot<object, { copied: boolean }>({
       state: (state) => ({ copied: state.copied }),
       attrs: () => ({ type: "button" }),
       press: ({ api }) => api.copy(),
@@ -89,15 +89,15 @@ To keep a controlled value in sync instead, use `sync`, as shown in [Handle Chan
 
 The same kinds work in a slot's `props` schema, which gives each part values of its own, like a star's `value` in [Compose Behaviors](/docs/core/compose-behaviors#add-a-star).
 
-| Kind                                | Use it for                                                                                       |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `"string"`, `"number"`, `"boolean"` | Values that can be read from attributes.                                                         |
-| `"list"`                            | A string or a list of strings. An attribute uses commas between values.                          |
-| `"value"`                           | Other values, such as objects, elements or functions. Set these as properties on web components. |
-| `"callback"`                        | A callback that reports something. Vue treats it as an emit; web components fire an event.       |
-| `"action"`                          | A function whose return value matters, such as a Promise. Vue keeps it as a function prop.       |
-| `"id"`                              | A string the adapter generates when it's omitted.                                                |
-| `"key"`                             | A list item's value, of any type. The part is keyed by it, and the parts inside see the key.     |
+| Kind                                | Use it for                                                                                                                                                                                                                 |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"string"`, `"number"`, `"boolean"` | Values that can be read from attributes.                                                                                                                                                                                   |
+| `"list"`                            | A string or a list of strings. An attribute uses commas between values.                                                                                                                                                    |
+| `"value"`                           | Other values, such as objects, elements or functions. Set these as properties on web components.                                                                                                                           |
+| `"callback"`                        | A callback that reports something. Vue treats it as an emit; web components fire an event.                                                                                                                                 |
+| `"action"`                          | A function whose return value matters, such as a Promise. Vue keeps it as a function prop.                                                                                                                                 |
+| `"id"`                              | A string the adapter generates when it's omitted.                                                                                                                                                                          |
+| `"key"`                             | A list item's value, of any type. The part is keyed by it, and a part inside that inherits `value` gets the key. The key comes from `api.internal.keyOf`, or without one, the value itself or an object's `value` or `id`. |
 
 For a part nested inside another part, `{ kind: "string", from: "item" }` inherits the same prop from the enclosing `item` when it's omitted. Use `from: "group.id"` to inherit a different prop, and add `required: true` when the part only makes sense inside its parent, so using it anywhere else throws. A function `(attribute) => value` can parse a web component attribute when none of the built-in kinds fit.
 
@@ -106,14 +106,14 @@ For a part nested inside another part, `{ kind: "string", from: "item" }` inheri
 Attributes are enough for styling. To let the component's content read state too, add `state` to its slot:
 
 ```ts
-root: slot<{}, { copied: boolean }>({
+root: slot<object, { copied: boolean }>({
   state: (state) => ({ copied: state.copied }),
   attrs: () => ({ type: "button" }),
   press: ({ api }) => api.copy(),
 }),
 ```
 
-The first type argument describes the part's props; the second describes what its `state` returns. In React, the copy button's children can now read `copied`:
+The first type argument describes the part's props, or `object` when it takes none; the second describes what its `state` returns. In React, the copy button's children can now read `copied`:
 
 ```tsx
 <CopyButton text="npm add @ui-sdk/core">
@@ -157,7 +157,7 @@ Leave `present` out for parts that are always there. Framework adapters remove a
 
 ## Events
 
-Use `press` for button activation. For other DOM events, use `on`. Here's a search field that clears on Escape:
+Use `press` for button activation. A part with the `button` role, or with no role and a `press` on an element with `role="button"`, that renders as something else, like a `<div>` or an SVG `<g>`, presses on Enter and Space too, as a native button does. For other DOM events, use `on`. Here's a search field that clears on Escape:
 
 ```ts
 input: slot({
@@ -310,7 +310,8 @@ For state attributes, `openAttrs(open)` returns `data-open` or `data-closed`. `c
 - `live?` (`(keyof State)[]`): State keys that change often and never affect rendering, like a highlighted item. Example: [Live State](/docs/core/kernel/handle-changes#live-state).
 - `asleep?` (`((options: object) => boolean)`): Whether an instance with these options starts asleep: its parts render and run `asleep`, while its api and each part's `bind` wait for the first event a part handles or the first read of `instance.api`, or of `api` in a slot's render. Like a closed tooltip, which costs little until its trigger is hovered or focused.
 - `sync?` (`(options: Options) => Partial<State>`): Maps controlled options onto state. Runs whenever options change. Example: [State a User Controls](/docs/core/kernel/handle-changes#state-a-user-controls).
-- `controlled?` (`(keyof State)[]`): State keys a user can control with `<key>`, `default<Key>` and `on<Key>Change`. Development builds warn when one starts with both `<key>` and `default<Key>`, or was controlled and becomes undefined. Defaults to whichever of `open`, `value` and `checked` the state has. Example: [State a User Controls](/docs/core/kernel/handle-changes#state-a-user-controls).
+- `controlled?` (`(keyof State)[]`): State keys a user can control with `<key>`, `default<Key>` and `on<Key>Change`. Development builds warn when one starts with both `<key>` and `default<Key>`, or was controlled and becomes undefined. A primitive with a `form` option, or a `formField`, may take `value` or `checked` with its default, which a form reset returns to. Defaults to whichever of `open`, `value` and `checked` the state has. Example: [State a User Controls](/docs/core/kernel/handle-changes#state-a-user-controls).
+- `formField?` (`boolean`): Whether a part of it is a native form field, like an input's, which a form reset returns to its default, so `value` may come with `defaultValue`.
 - `commits?` (`(keyof State)[]`): State keys an interaction changes in steps and then commits, through `createCommit`, like a slider's `value` while it's dragged. `observe` reports each of them once per commit rather than per step. Example: [Commits](/docs/core/kernel/handle-changes#commits).
 - `api` (`(context: PrimitiveContext) => Api`): Runs once per instance and returns its api, which slots, adapters and a controller call. Example: [Define a Primitive](/docs/core/build-a-component#define-a-primitive).
 - `slots` (`(slot: SlotFactory) => Record<string, SlotDefinition>`): The parts, built with `slot`. `slot<Props, State>({ ... })` types a slot's props and the state its render functions get. Example: [Define a Primitive](/docs/core/build-a-component#define-a-primitive).
@@ -326,7 +327,7 @@ For state attributes, `openAttrs(open)` returns `data-open` or `data-closed`. `c
 - `live?` (`Live<State, Api, Props>`): Attributes written straight to the element on every change, built by `live()`. Example: [Live State](/docs/core/kernel/handle-changes#live-state).
 - `direct?` (`{ names: readonly string[]; attach: (part: Part, el: HTMLElement) => () => void; }`): Attributes of `attrs` core keeps current on a framework's element, built by `direct()`. Example: [Live State](/docs/core/kernel/handle-changes#live-state).
 - `selects?` (`Selects<State, Api, Props>`): Narrows which changes reach the slot's parts, built by `selects()`. Example: [Live State](/docs/core/kernel/handle-changes#live-state).
-- `press?` (`(context: { el, id, key, props, store, api }, event?: Event) => void`): Activation: a click, which keys and screen readers send too. `{ none: "why" }` for a role that activates when another handler does it, like the author's own click. Example: [Define a Primitive](/docs/core/build-a-component#define-a-primitive).
+- `press?` (`(context: { el, id, key, props, store, api }, event?: Event) => void`): Activation: a click, which keys and screen readers send too. A `button` role, or no role and an element with `role="button"`, presses on Enter and Space when the element isn't a native button, field or link, as a native button does. `{ none: "why" }` for a role that activates when another handler does it, like the author's own click. Example: [Define a Primitive](/docs/core/build-a-component#define-a-primitive).
 - `on?` (`Partial<Record<keyof HTMLElementEventMap, (event: Event, context: { el, id, key, props, store, api }) => void>>`): DOM events. Adapters attach these so user handlers run first and can call preventDefault() to skip them. Example: [Events](#events).
 - `bind?` (`((el: HTMLElement, part: Part<State, Api, Props>) => (() => void) | void)`): Client only, web only. Focus, positioning, observers. Gets the part, whose `props` are its newest render's. Return a cleanup. Follow state with `part.store.subscribe`, or write attributes that change often with `direct`. Example: [Working with the Element](#working-with-the-element).
 - `asleep?` (`((el: HTMLElement, part: Part<State, Api, Props>) => (() => void) | void)`): Client only, web only. Like `bind`, but runs at once while the instance is asleep, for what a part can't wait for, like naming its trigger. Its `part.api` is undefined until the instance wakes.

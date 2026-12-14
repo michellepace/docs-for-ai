@@ -69,7 +69,9 @@ So you don't route the model's output to Slack. You give the agent the board's c
 
 ### Sync the Slack channel with a board channel
 
-Follow [Set up sync](/docs/board/concepts/sync#set-up-sync) to create the Slack connector and map `#agent-requests` to a board channel, such as `intake`. Invite the Slack app to the channel.
+Follow [Set up sync in your deployment](/docs/board/concepts/sync#set-up-sync-in-your-deployment) to create the Slack connector and map `#agent-requests` to a board channel, such as `intake`. Invite the Slack app to the channel.
+
+To skip the connector, have Board [mirror the Slack channel](/docs/board/concepts/sync#mirror-a-slack-channel) with `intake` instead, and leave the `sync` option out of the route in the next step. The watcher runs the same way, because it follows the board channel.
 
 ### Wake an agent when a thread starts
 

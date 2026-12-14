@@ -308,6 +308,101 @@ export { Example }
 
 Press Search or use Cmd+K / Ctrl+K. Choose a command to run it and close the palette; the console logs what ran.
 
+## Popover
+
+Put Command inside a [Popover](/docs/react/components/popover) for a menu you can search, and close it when a command runs. The popover takes its name from the trigger, handles dismissal and returns focus to the trigger.
+
+```tsx title="popover.tsx"
+"use client"
+
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandGroupLabel,
+  CommandInput,
+  CommandItem,
+  CommandItemIcon,
+  CommandList,
+} from "@ui-sdk/react/command"
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover"
+import {
+  CalculatorIcon,
+  CalendarIcon,
+  CreditCardIcon,
+  SearchIcon,
+  SettingsIcon,
+  SmileIcon,
+  UserIcon,
+} from "lucide-react"
+import { useLog } from "./log"
+import * as React from "react"
+
+const commands = [
+  { value: "calendar", label: "Calendar", icon: CalendarIcon },
+  { value: "emoji", label: "Search Emoji", icon: SmileIcon },
+  {
+    value: "calculator",
+    label: "Calculator",
+    icon: CalculatorIcon,
+    disabled: true,
+  },
+  { value: "profile", label: "Profile", icon: UserIcon },
+  { value: "billing", label: "Billing", icon: CreditCardIcon },
+  { value: "settings", label: "Settings", icon: SettingsIcon },
+]
+
+function Example() {
+  const [open, setOpen] = React.useState(false)
+  const log = useLog()
+  return (
+    <div data-slot="stack">
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger>Actions</PopoverTrigger>
+        <PopoverContent>
+          <Command
+            onAction={(value) => {
+              log(`Ran ${value}`)
+              setOpen(false)
+            }}
+          >
+            <div data-slot="row">
+              <SearchIcon aria-hidden="true" />
+              <CommandInput
+                aria-label="Search actions"
+                placeholder="Search actions…"
+              />
+            </div>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandList>
+              <CommandGroup>
+                <CommandGroupLabel>Suggestions</CommandGroupLabel>
+                {commands.map((item) => (
+                  <CommandItem
+                    key={item.value}
+                    value={item.value}
+                    disabled={item.disabled}
+                  >
+                    <CommandItemIcon>
+                      <item.icon />
+                    </CommandItemIcon>
+                    {item.label}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
+    </div>
+  )
+}
+
+export { Example }
+```
+
+Press Actions and type to filter. Arrow keys move through the actions, and Enter runs one and closes the popover; the console logs what ran.
+
 ## Shortcuts
 
 An item’s `shortcut` can run it while the command list is mounted, even when the search or current page hides it. `CommandShortcut` displays the keys for the current platform, and the item gets `aria-keyshortcuts`. Shortcuts inside a dialog run while it is open.
@@ -1280,7 +1375,7 @@ Search for Installation and press Enter. The command follows the link to that se
 
 Each part has a `data-slot`, such as `command-item`, and shows its state through the attributes listed under [Data Attributes](#data-attributes).
 
-Use `data-highlighted` for the active command and `data-pending` for an action in progress. Give the list a height limit and `overflow-y: auto` for long lists; keyboard navigation scrolls the highlighted command into view. When mixing commands with and without icons, `data-has-icons` on the list and `data-has-icon` on each item let you reserve matching space with logical padding.
+Use `data-highlighted` for the active command and `data-pending` for an action in progress. `data-modality="keyboard"` on the root tells a keyboard highlight from a pointer one. Give the list a height limit and `overflow-y: auto` for long lists; keyboard navigation scrolls the highlighted command into view. When mixing commands with and without icons, `data-has-icons` on the list and `data-has-icon` on each item let you reserve matching space with logical padding.
 
 ## Data Attributes
 
@@ -1288,6 +1383,7 @@ Use `data-highlighted` for the active command and `data-pending` for an action i
 `[data-slot="command"]`
 
 - `data-loading`: Present while results load, with `status="loading"`.
+- `data-modality` (`keyboard`, `pointer`): Whether the keyboard or a pointer is in use, for focus styles.
 
 ### CommandInput
 ### CommandList

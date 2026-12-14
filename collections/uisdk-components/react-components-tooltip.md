@@ -683,7 +683,7 @@ Props and callbacks are the same as below, as React props.
 
 ### Tooltip
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the tooltip is open. Pass it to control the tooltip.
 - `defaultOpen?` (`boolean`): Whether the tooltip starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<TooltipOpenChangeReason>) => void)`): Runs when the tooltip wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
@@ -715,7 +715,7 @@ A trigger outside the tooltip also takes `controller`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 
 ### TooltipArrow
 
@@ -835,6 +835,10 @@ Every line below is an automated test.
 
 - Only one tooltip is open at a time.
 - Once the pointer has been away a while, the delay applies again.
+
+**Nested triggers**
+
+- The outer tooltip shows again when the pointer leaves the inner trigger for the outer one.
 
 **Positioning**
 

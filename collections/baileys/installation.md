@@ -12,9 +12,9 @@ agent:
 
 # Installation
 
-> Install the stable release or the edge build, plus optional peer dependencies.
+> Install Baileys from npm, test unreleased changes, and add optional peer dependencies.
 
-Baileys is published to npm under the `@whiskeysockets/baileys` scope. You can install it with npm, yarn, pnpm, or any other Node.js package manager. This page covers the stable release, the edge build straight from GitHub, and the optional peer dependencies that unlock additional features.
+Baileys is published to npm as `baileys`. You can install it with npm, yarn, pnpm, or any other Node.js package manager. This page covers the stable release, how to test changes that are not released yet, and the optional peer dependencies that unlock additional features.
 
 ## Requirements
 
@@ -31,37 +31,51 @@ node --version
 The stable release is the recommended starting point for new projects.
 
 ```bash npm theme={null}
-npm install @whiskeysockets/baileys
+npm install baileys
 ```
 
 ```bash yarn theme={null}
-yarn add @whiskeysockets/baileys
+yarn add baileys
 ```
 
-## Install the edge version
-
-The edge build is built directly from the `master` branch on GitHub. It includes the latest fixes and features but carries no stability guarantee.
-
-```bash theme={null}
-yarn add github:WhiskeySockets/Baileys
+```bash pnpm theme={null}
+pnpm add baileys
 ```
 
 > [!NOTE]
 >
-> The Baileys repository uses **Yarn 4** internally via Corepack. You are free to use npm, yarn, or any other package manager in your own project — only contributors to the Baileys repository itself need Yarn 4.
+> Every release is also published as `@whiskeysockets/baileys`, with the same code and version. Projects that already use that name can keep it. Install only one of the two.
+
+## Test unreleased changes
+
+Do not install Baileys from a GitHub URL. Since 7.1.0 the repository is a pnpm monorepo, and its root is not the `baileys` package. To try a fix before it is released, build it from source:
+
+```bash theme={null}
+git clone https://github.com/WhiskeySockets/Baileys
+cd Baileys
+corepack enable
+pnpm install
+pnpm build
+```
+
+Then run your script against `packages/baileys` in that checkout. The `master` branch carries no stability guarantee, so use a released version in production.
+
+> [!NOTE]
+>
+> Only contributors to the Baileys repository need pnpm. Use any package manager in your own project.
 
 ## Import Baileys in your project
 
 After installing, import the default export in your TypeScript or JavaScript file:
 
 ```typescript theme={null}
-import makeWASocket from '@whiskeysockets/baileys'
+import makeWASocket from 'baileys'
 ```
 
 You can also import named exports alongside the default:
 
 ```typescript theme={null}
-import makeWASocket, { useMultiFileAuthState, DisconnectReason } from '@whiskeysockets/baileys'
+import makeWASocket, { useMultiFileAuthState, DisconnectReason } from 'baileys'
 ```
 
 ## Optional peer dependencies
@@ -85,6 +99,16 @@ npm install sharp
 `sharp` is generally faster for production workloads. `jimp` is a pure JavaScript implementation with no native bindings, which makes it easier to install in restricted environments.
 
 The default `jimp` package does not decode WebP. Use `sharp` to generate thumbnails or update profile and newsletter pictures from WebP input.
+
+### SQLite sessions
+
+Install `better-sqlite3` to store sessions with `useSqliteAuthState`, the bundled alternative to `useMultiFileAuthState`:
+
+```bash theme={null}
+npm install better-sqlite3
+```
+
+See [Run Baileys in production](https://baileys.wiki/production.md#store-the-session-in-a-database) for when to use it.
 
 ### Link previews
 
@@ -124,13 +148,14 @@ npm install audio-decode
 | - | - | - |
 | `jimp` | Automatic image and sticker thumbnails and updates to profile and newsletter pictures | No |
 | `sharp` | Automatic image and sticker thumbnails and updates to profile and newsletter pictures, including WebP input | No |
+| `better-sqlite3` | Session storage with `useSqliteAuthState` | No |
 | `link-preview-js` | Rich link previews in text messages | No |
 | `ffmpeg` | Thumbnail generation for video messages | No |
 | `audio-decode` | Audio processing support | No |
 
 > [!TIP]
 >
-> For most projects, start without any peer dependencies. Add `jimp` or `sharp` when you need image thumbnails or profile-picture updates, and `link-preview-js` when you want URL previews.
+> For most projects, start without any peer dependencies. Add `jimp` or `sharp` when you need image thumbnails or profile-picture updates, `link-preview-js` when you want URL previews, and `better-sqlite3` when you store sessions in SQLite.
 
 ## Next steps
 

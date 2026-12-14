@@ -26,9 +26,9 @@ loop: () => false,
 
 Most options are functions, so a rule can depend on state or on the component's own options. They run each time the behavior needs an answer.
 
-Start here for any behavior: its options are listed with its guide, and [All Behaviors](/docs/core/behaviors) links to each one. For roving focus, [Focus and Keys](/docs/core/behaviors/focus#roving-focus) covers `orientation`, `loop`, `disabled`, `focusable`, `preferred` and `remember`.
+Start here for any behavior: its options are listed with its guide, and [All Behaviors](/docs/core/behaviors) links to each one. For roving focus, [`createRovingFocus`](/docs/core/behaviors/create-roving-focus) covers `orientation`, `loop`, `disabled`, `focusable`, `preferred` and `remember`.
 
-One option goes further. `move` replaces every built-in key, which fits a layout the built-in keys don't describe, such as a [keypad](/docs/core/behaviors/focus#any-layout). To add one key and keep the rest, wrap the call.
+One option goes further. `move` replaces every built-in key, which fits a layout the built-in keys don't describe, such as a [keypad](/docs/core/behaviors/create-roving-focus). To add one key and keep the rest, wrap the call.
 
 ## Add a Key
 
@@ -93,7 +93,7 @@ if (moved) {
 }
 ```
 
-A row of buttons can ignore the result, so focus moves and nothing else changes. A file list uses `shift` to extend a selection, as [Ranges and Select All](/docs/core/behaviors/selection#ranges-and-select-all) shows.
+A row of buttons can ignore the result, so focus moves and nothing else changes. A file list uses `shift` to extend a selection, as [`createSelection`](/docs/core/behaviors/create-selection) shows.
 
 ## Extend a Behavior
 
@@ -173,19 +173,19 @@ const selection = createSelection(context, {
 
 Here's where to look in the behaviors you'll use most. Each name links to its guide:
 
-| Behavior                                                                 | Rules You Can Change                                   | What It Hands You                                                      |
-| ------------------------------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| [`createRovingFocus`](/docs/core/behaviors/focus#roving-focus)                    | `orientation`, `loop`, `disabled`, `focusable`, `move` | Each move, returned from `keydown`                                     |
-| [`createGridFocus`](/docs/core/behaviors/focus#grids)                             | `disabled`, `pageSize`                                 | Each move, in `onMove`                                                 |
-| [`createSelection`](/docs/core/behaviors/selection#selecting-items)               | `multiple`, `selectable`                               | Each selection, in `set`                                               |
-| [`createListbox`](/docs/core/behaviors/lists#options-you-search)                  | `filter`, `loop`                                       | Each highlight, in `onHighlight`                                       |
-| [`createReorder`](/docs/core/behaviors/drag-and-drop#reordering)                  | `orientation`, `group`, `disabled`                     | Each order, in `set`, and each announcement, in `message`              |
-| [`createTransfer`](/docs/core/behaviors/drag-and-drop#moving-between-lists)       | `accepts`, `order`, `disabled`                         | Each move between lists, in `set`, and each announcement, in `message` |
-| [`createMove`](/docs/core/behaviors/direct-manipulation#moving-in-two-dimensions) | `bounds`, `step`, `disabled`                           | Each position, in `set`, and each announcement, in `message`           |
-| [`createResize`](/docs/core/behaviors/direct-manipulation#resizing-boxes)         | `min`, `max`, `aspect`, `bounds`                       | Each size, in `set`, and each announcement, in `message`               |
-| [`createPopup`](/docs/core/behaviors/popups#pick-its-behavior)                    | A preset, and `role`                                   | Each open and close, in `onOpenChange`                                 |
+| Behavior                                                    | Rules You Can Change                                   | What It Hands You                                                      |
+| ----------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- |
+| [`createRovingFocus`](/docs/core/behaviors/create-roving-focus)      | `orientation`, `loop`, `disabled`, `focusable`, `move` | Each move, returned from `keydown`                                     |
+| [`createGridFocus`](/docs/core/behaviors/create-grid-focus)          | `disabled`, `pageSize`                                 | Each move, in `onMove`                                                 |
+| [`createSelection`](/docs/core/behaviors/create-selection)           | `multiple`, `selectable`                               | Each selection, in `set`                                               |
+| [`createListbox`](/docs/core/behaviors/create-listbox)               | `filter`, `loop`                                       | Each highlight, in `onHighlight`                                       |
+| [`createReorder`](/docs/core/behaviors/create-reorder)               | `orientation`, `group`, `disabled`                     | Each order, in `set`, and each announcement, in `message`              |
+| [`createTransfer`](/docs/core/behaviors/create-transfer)             | `accepts`, `order`, `disabled`                         | Each move between lists, in `set`, and each announcement, in `message` |
+| [`createMove`](/docs/core/behaviors/create-move)                     | `bounds`, `step`, `disabled`                           | Each position, in `set`, and each announcement, in `message`           |
+| [`createResize`](/docs/core/behaviors/create-resize)                 | `min`, `max`, `aspect`, `bounds`                       | Each size, in `set`, and each announcement, in `message`               |
+| [`createPopup`](/docs/core/behaviors/create-popup#pick-its-behavior) | A preset, and `role`                                   | Each open and close, in `onOpenChange`                                 |
 
-A `message` can reword one announcement and keep the others, since each default is exported: `reorderMessage`, `transferMessage`, `moveMessage` and `resizeMessage`. [What's Read Out](/docs/core/behaviors/drag-and-drop#whats-read-out) shows one.
+A `message` can reword one announcement and keep the others, since each default is exported: `reorderMessage`, `transferMessage`, `moveMessage` and `resizeMessage`. [What's Read Out](/docs/core/behaviors/create-reorder#whats-read-out) shows one.
 
 ## Refuse a Change
 
@@ -390,6 +390,6 @@ Behaviors don't know about each other. The rating's `createChange` and `createRo
 
 ## Keep Building
 
-- [Focus and Keys](/docs/core/behaviors/focus) has every roving focus option, with a demo for each.
+- [`createRovingFocus`](/docs/core/behaviors/create-roving-focus) has every roving focus option, with a demo for each.
 - [Handle Changes](/docs/core/kernel/handle-changes) goes further into callbacks, reasons and controlled state.
 - [Testing](/docs/core/testing) checks that the keyboard still matches the pattern after you change it.

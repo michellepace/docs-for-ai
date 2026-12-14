@@ -673,6 +673,8 @@ export { Example }
 
 Choose Review Two Projects. Answer the Acme question, then the Globex question. The console shows both answers once the second one is in.
 
+Pass a signal to withdraw a question nobody needs answered anymore. `confirm(payload, { signal })` resolves `false` when the signal aborts, closing the dialog if it's open or taking the question out of the queue.
+
 ## Styling
 
 Each part has a `data-slot`, such as `alert-dialog-content`, and shows its state through the attributes listed under [Data Attributes](#data-attributes). [Styling and Animation](/docs/react/styling-and-animation) covers state attributes and entry and exit transitions.
@@ -708,7 +710,6 @@ Each part has a `data-slot`, such as `alert-dialog-content`, and shows its state
 - `data-open`: Present while the dialog is open. On a trigger, while it's open from that trigger.
 - `data-starting-style`: Present for the first frame. Style the state you animate from.
 - `data-ending-style`: Present while the dialog animates out. Style the state you animate to.
-- `data-keyboard`: Present while the on-screen keyboard covers part of the page.
 
 ### AlertDialogClose
 `[data-slot="alert-dialog-close"]`
@@ -722,7 +723,7 @@ Alert Dialog shares [Dialog's](/docs/react/components/dialog) options, except `m
 
 ### AlertDialog
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the dialog is open. Pass it to control the dialog.
 - `defaultOpen?` (`boolean`): Whether the dialog starts open, when uncontrolled. Focus moves into it once it's on the page.
 - `onOpenChangeComplete?` (`((open: boolean) => void)`): Runs once the dialog has finished opening or closing, after any animation.
@@ -749,7 +750,7 @@ Dims the page behind the dialog. Renders a `div` and accepts its props and `rend
 
 ### AlertDialogContent
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `initialFocus?` (`DialogInitialFocus`): Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the dialog closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the dialog stays in the page, hidden, while closed. Its content keeps its state between opens.

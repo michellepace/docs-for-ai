@@ -22,7 +22,7 @@ Use `data-slot` rather than generated ids, which can change.
 Give a part an attribute for each state you want to style. Here, the root's `attrs` adds `data-copied` while the text is copied:
 
 ```ts
-root: slot<{}, { copied: boolean }>({
+root: slot<object, { copied: boolean }>({
   state: (state) => ({ copied: state.copied }),
   attrs: (state) => ({ type: "button", "data-copied": state.copied ? "" : undefined }),
   press: ({ api }) => api.copy(),
@@ -112,7 +112,7 @@ The style is part of the server's HTML too, so the indicator has its width befor
 
 ## Parts That Come and Go
 
-A part with `present` leaves the page as soon as its state hides it. To animate it in and out, keep it present until its transition finishes, with the helpers in [Transitions and Gestures](/docs/core/behaviors/motion#entering-and-leaving). They add `data-starting-style` for the first frame and `data-ending-style` while the part leaves:
+A part with `present` leaves the page as soon as its state hides it. To animate it in and out, keep it present until its transition finishes, with [`bindPanel`](/docs/core/behaviors/bind-panel) or [`animateIn`](/docs/core/behaviors/animate-in). They add `data-starting-style` for the first frame and `data-ending-style` while the part leaves:
 
 ```css
 [data-slot="disclosure-panel"] {

@@ -34,7 +34,7 @@ A Project maintains context over months of work, delegates tasks to many agents 
 
    The Project opens as a chat with its coordinator. Describe what you want built, and the coordinator takes it from there.
 
-To create and manage Projects from code, use the [Projects endpoints](/build/agents-window/cloud-agent/api/endpoints#projects) of the Cloud Agents API.
+To create and manage Projects from code, use the [Projects endpoints](/build/agents-window/cloud-agent/api/endpoints#projects) of the Cloud Agents API. To let your team's automation work in a Project, open its invite menu and turn on **Service Accounts**; a [service account](/build/agents-window/account/enterprise/service-accounts) can then open its own chats there through [Project chats](/build/agents-window/cloud-agent/api/endpoints#project-chats). A service account can also create a Project of its own; see [Service Account Projects](/build/agents-window/cloud-agent/api/endpoints#service-account-projects).
 
 Projects work best on work that outlives a single chat: a feature with several PRs, a migration, or a job you want handled while you're away.
 

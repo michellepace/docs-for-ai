@@ -159,7 +159,7 @@ Drag the handle between Inbox and Quarterly report, or focus it and use ArrowUp 
 
 ## Handle
 
-Put anything inside a handle, like a grip that shows it can be dragged. The handle can stay a thin line: its hit area is at least 10 pixels across, centered on it, and 24 for touch, without any styles.
+Put anything inside a handle, like a grip that shows it can be dragged. The handle can stay a thin line: its hit area is at least 10 pixels across, centered on it, and 24 for touch, without any styles. A double-click on a handle puts it back where the layout started, unless a panel beside it is collapsible, which it collapses instead.
 
 ```tsx title="handle.tsx"
 "use client"
@@ -402,7 +402,7 @@ Resize Files to log the layout and its reason. Split Evenly and Reset set the la
 
 ## Saving on Complete
 
-`onLayoutChange` runs on every frame of a drag. `onLayoutCommit` runs once, when the interaction that changed the layout ends: the pointer lifts, the key comes up, or a panel collapses. Save there. Escape during a drag puts the panels back where they started, and nothing commits.
+`onLayoutChange` runs on every frame of a drag. `onLayoutCommit` runs once, when the interaction that changed the layout ends: the pointer lifts, the key comes up, a panel collapses, or a double-click resets a handle. Save there. Escape during a drag puts the panels back where they started, and nothing commits.
 
 ```tsx title="complete.tsx"
 "use client"
@@ -895,6 +895,7 @@ Handles:
 - `drag` (`PointerEvent`): A slider thumb or a resize handle was dragged, or an item was dragged to a new place in a list.
 - `step-key` (`KeyboardEvent`): Arrow, Page Up, Page Down, Home or End stepped a slider or a number input.
 - `collapse` (`MouseEvent | KeyboardEvent`): Enter or a double-click on a resize handle collapsed the panel beside it, or restored it.
+- `handle-reset` (`MouseEvent`): A double-click on a resize handle with no collapsible panel beside it put the handle back where the layout started.
 - `resize` (`none`): The group changed size, so panels with sizes in pixels moved to stay within their bounds.
 - `imperative` (`none`): A controller or `api` call.
 
@@ -966,6 +967,8 @@ Every line below is an automated test.
 - A drag stops at the panels' bounds.
 - Escape during a drag puts the panels back where they started.
 - A double-click on a handle collapses its panel, and another restores it.
+- A double-click on a handle with no collapsible panel beside it puts the handle back where it started.
+- A double-click on a later handle puts it back where it sat, after an earlier handle moved.
 - A press just beside the thin handle drags it.
 - A press farther from the handle doesn't drag.
 - Where two handles meet, one drag moves both.

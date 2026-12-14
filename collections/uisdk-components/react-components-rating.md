@@ -118,7 +118,7 @@ Choose the first half of a star. Its star fills halfway.
 
 ## Preview
 
-While a pointer moves over the stars, they show the score under it: `--rating-fill` follows the pointer, and `data-highlighted` marks the stars up to it. Leaving the stars shows the score again. Touch has no preview, since a tap picks the score at once.
+While a pointer moves over the stars, they show the score under it: `--rating-fill` follows the pointer, and `data-highlighted` marks the stars up to it. Leaving the stars shows the score again. Touch has no preview, since a tap picks the score at once. Pass `previewOnHover={false}` to keep showing the score while the pointer moves.
 
 ## Deselectable
 
@@ -360,6 +360,7 @@ Props and callbacks are the same as below, as React props.
 - `name?` (`string`): The name the score submits under. Without one, the rating submits nothing.
 - `form?` (`string`): The id of a form to belong to, when the rating isn't inside that form.
 - `loop?` (`boolean`): Whether arrow keys wrap from the last star to the first.
+- `previewOnHover?` (`boolean`): Whether a pointer over the stars previews the score it would pick.
 - `getValueLabel?` (`((value: number, max: number) => string)`): Names a score, for each star's radio and for a read-only rating.
 - `controller?` (`{ getValue: () => number | null; setValue: (value: number | null, details?: RatingChangeOptions) => boolean; focus: () => void; }`): Sets the score from anywhere. Create one with `createRatingController()`.
 - `debug?` (`boolean`): Logs every state change with its reason to the console, in development builds.
@@ -449,6 +450,10 @@ Every line below is an automated test.
 
 - A read-only rating is one image, named by its label, that shows any score.
 - A read-only rating holds nothing focusable, as an image must.
+
+**In a field**
+
+- A read-only rating in a field is named by the field's label.
 
 **Forms**
 

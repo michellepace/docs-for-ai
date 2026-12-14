@@ -10,10 +10,62 @@ For a complete app you can run, follow the [Guide](/docs/agents/connect-an-agent
 
 ## Create the Bridge
 
-Create the bridge once. These examples use React:
+Create the bridge once:
+
+**React**
 
 ```ts title="agent.ts"
 import { createAgent } from "@ui-sdk/react/agent"
+
+const agent = createAgent()
+
+export { agent }
+```
+
+**Vue**
+
+```ts title="agent.ts"
+import { createAgent } from "@ui-sdk/vue/agent"
+
+const agent = createAgent()
+
+export { agent }
+```
+
+**Svelte**
+
+```ts title="agent.ts"
+import { createAgent } from "@ui-sdk/svelte/agent"
+
+const agent = createAgent()
+
+export { agent }
+```
+
+**Solid**
+
+```ts title="agent.ts"
+import { createAgent } from "@ui-sdk/solid/agent"
+
+const agent = createAgent()
+
+export { agent }
+```
+
+**Web Components**
+
+```ts title="agent.ts"
+import { createAgent } from "@ui-sdk/web/agent"
+
+const agent = createAgent()
+
+export { agent }
+```
+
+**Angular**
+
+```ts title="agent.ts"
+import { createAgent } from "@ui-sdk/angular/agent"
 
 const agent = createAgent()
 
@@ -37,6 +89,8 @@ Use the agent entry from the same package as your components:
 
 Render a ui-sdk input with an accessible name:
 
+**React**
+
 ```tsx
 import { Input } from "@ui-sdk/react/input"
 import "./agent"
@@ -44,6 +98,71 @@ import "./agent"
 function ProjectName() {
   return <Input aria-label="Project name" defaultValue="Apollo" />
 }
+
+export { ProjectName }
+```
+
+**Vue**
+
+```vue
+<script setup lang="ts">
+import { Input } from "@ui-sdk/vue/input"
+import "./agent"
+</script>
+
+<template>
+  <Input aria-label="Project name" default-value="Apollo" />
+</template>
+```
+
+**Svelte**
+
+```svelte
+<script lang="ts">
+  import { Input } from "@ui-sdk/svelte/input"
+  import "./agent"
+</script>
+
+<Input aria-label="Project name" defaultValue="Apollo" />
+```
+
+**Solid**
+
+```tsx
+import { Input } from "@ui-sdk/solid/input"
+import "./agent"
+
+function ProjectName() {
+  return <Input aria-label="Project name" defaultValue="Apollo" />
+}
+
+export { ProjectName }
+```
+
+**Web Components**
+
+```html
+<script type="module">
+  import "@ui-sdk/web/input"
+  import "./agent"
+</script>
+
+<ui-input><input aria-label="Project name" value="Apollo" /></ui-input>
+```
+
+**Angular**
+
+```ts
+import { Component } from "@angular/core"
+import { Input } from "@ui-sdk/angular/input"
+import "./agent"
+
+@Component({
+  selector: "app-project-name",
+  imports: [Input],
+  template: `<input uiInput aria-label="Project name" defaultValue="Apollo" />`,
+})
+class ProjectName {}
 
 export { ProjectName }
 ```
@@ -88,7 +207,7 @@ const result = await agent.act({
 })
 ```
 
-The input now reads **Atlas**. Its `onValueChange` callback runs with `details.source === "agent"`, so your app can respond to the change or cancel it. [Permissions](/docs/agents/connect-an-agent/permissions) covers those checks.
+The input now reads **Atlas**. Its change callback receives `source: "agent"`, so your app can respond to the change or cancel it. [Permissions](/docs/agents/connect-an-agent/permissions) covers those checks.
 
 You can use the label or the `ref` from the snapshot. A label matches whole words regardless of case and accents, so `"project name"` works too. If a label is ambiguous, the bridge returns an error with the matches. Use a specific `ref` to choose one.
 
@@ -114,13 +233,13 @@ const [region] = found
 
 ## Connect the Tools
 
-`agentTools` describes `snapshot`, `act`, and `query` with names, descriptions, and JSON Schemas:
+`agentTools` describes `snapshot`, `act`, and `query` with names, descriptions, and JSON Schemas. Install `@ui-sdk/core` too, since the framework packages only list it as a peer:
 
 ```ts
-import { agentTools } from "@ui-sdk/react/agent"
+import { agentTools } from "@ui-sdk/core/agent"
 ```
 
-Use these definitions when setting up your agent's tools. Route each tool call to the matching method on `agent` and return its result to the model. Your model SDK determines how you register and handle those calls.
+You can import `agentTools` wherever your model runs, on a server or in the browser. Use these definitions when setting up your agent's tools. Route each tool call to the matching method on `agent` and return its result to the model. Your model SDK determines how you register and handle those calls.
 
 What the tools return comes from the page, so it can include text your users wrote, like a name in a table row. Their descriptions tell the model to treat it as data. Before an agent changes something that matters, have a person confirm it with [Permissions](/docs/agents/connect-an-agent/permissions).
 

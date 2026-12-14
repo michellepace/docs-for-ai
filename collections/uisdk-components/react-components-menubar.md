@@ -440,7 +440,7 @@ Every line below is an automated test.
 - While a menu is open, pointing at another trigger opens its menu instead.
 - Pressing the trigger whose menu pointing opened keeps focus in the menu.
 - Crossing another trigger on the way to the open menu keeps the menu.
-- Resting on another trigger on the way to the open menu switches to it.
+- Resting on another trigger on the way to the open menu switches to it after 100ms.
 - While a menu is open, pointing at a disabled trigger closes it and opens nothing.
 - After pointing at a disabled trigger, pointing at another trigger opens its menu.
 - Pointing at a trigger while every menu is closed opens nothing.

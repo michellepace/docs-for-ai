@@ -1660,6 +1660,19 @@ Use `side`, `align`, and offsets to place the popup. `SelectArrow` follows the s
 
 By default, pressing outside closes the list without activating the element behind it. `modal={true}` also locks scrolling and makes the page inert. `modal={false}` allows outside presses through. See [Control Dismissal](/docs/react/popups#control-dismissal).
 
+## Focus
+
+When the list opens, focus goes to the selected item, or to the search field when there is one. A tap focuses the list itself instead, so no on-screen keyboard appears. Set `initialFocus` on `SelectContent` to choose where focus starts, even for a tap, and `finalFocus` to choose where it goes when the list closes. Both take the same values as on a [popover](/docs/react/popups#focus).
+
+Here a tap focuses the search field, so typing filters right away, and closing the list moves focus to the field with the id `quantity`:
+
+```tsx
+<SelectContent initialFocus="input" finalFocus="#quantity">
+  <SelectInput aria-label="Search fruits" />
+  <SelectList />
+</SelectContent>
+```
+
 ## Container
 
 The popup uses the top layer without a portal. Use `container` when it must render in another DOM container. [Mounting and Containers](/docs/react/popups#mounting-and-containers) covers the shared setup.
@@ -1797,7 +1810,7 @@ Each part has a `data-slot`, such as `select-trigger`, and its state attributes 
 
 ### Select
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the list is open. Pass it to control it.
 - `defaultOpen?` (`boolean`): Whether the list starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<SelectOpenChangeReason>) => void)`): Runs when the list wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
@@ -1857,8 +1870,10 @@ A trigger outside the select also takes `controller`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `alignItemWithTrigger?` (`boolean`): Whether the list overlaps the trigger so the selected item sits on it, like a native select on macOS. Falls back to opening below when there isn't room, and for touch.
+- `initialFocus?` (`SelectInitialFocus`): Where focus goes when the list opens. Opening with touch focuses the list itself so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
+- `finalFocus?` (`PopupFocusTarget`): Where focus goes when the list closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the list stays in the page, hidden, while closed. Its content keeps its state between opens.
 
 ### SelectItem
@@ -2083,6 +2098,7 @@ Every line below is an automated test.
 **Keyboard in the list**
 
 - Arrow keys move focus through the items.
+- Focus stays in the list when its focused element is disabled.
 - Home and End move to the first and last items.
 - Arrow keys skip disabled items.
 - Typing focuses the next item that starts with the text.
@@ -2133,6 +2149,7 @@ Every line below is an automated test.
 - The form submits the value under the select's name.
 - Enter in the form's one text field submits it, with no submit button.
 - A required select blocks submission until a value is chosen.
+- The form input adds no overflow to the scroller around a scroll area.
 - A disabled select can't be opened.
 - A read-only select doesn't change its value.
 - A disabled fieldset disables the select and leaves it out of the form.

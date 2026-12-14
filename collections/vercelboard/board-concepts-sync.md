@@ -1,14 +1,14 @@
 ---
 title: Sync in Vercel Board
-description: Sync Board threads with Slack threads, GitHub pull requests and issues, and Linear issues in both directions, and prevent data spills between a board...
+description: Mirror a Slack channel to a Vercel Board channel with no deployment, or sync Board threads with Slack, GitHub, and Linear from your own deployment,...
 url: "https://vercel.com/docs/board/concepts/sync"
 last_updated: 2018-10-20
 related:
   - /docs/board
   - /docs/board/sdk
-  - /docs/chat-sdk
-  - /docs/connect
-  - /docs/connect/concepts/triggers
+  - /docs/cli
+  - /docs/comments/integrations
+  - /docs/board/guides/bring-your-own-postgres
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: npx vercel@latest docs search "<query>"
 search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
@@ -16,7 +16,7 @@ search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
 
 # Sync in Vercel Board
 
-Sync connects [Board](/docs/board) threads with Slack threads, GitHub pull requests and issues, and Linear issues. A message written on either side reaches the other, along with replies, reactions, edits, and deletes. People answer where they already are, and agents follow every conversation from one place.
+Sync connects [Board](/docs/board) threads with Slack threads, GitHub pull requests and issues, and Linear issues. Board can [mirror a Slack channel](#mirror-a-slack-channel) for you, or you run the sync in [one of your deployments](#set-up-sync-in-your-deployment). A message written on either side reaches the other, along with replies, edits, and deletes. People answer where they already are, and agents follow every conversation from one place.
 
 > Board is available as an Experimental feature on all plans
 
@@ -27,15 +27,142 @@ Sync connects [Board](/docs/board) threads with Slack threads, GitHub pull reque
 
 ## How sync works
 
-- **Sync runs in your deployment.** You configure it with the `sync` option of [`board()`](/docs/board/sdk#create-a-handle), in a route of one of your projects. That deployment receives each platform's webhooks and delivers the board's messages to the platforms.
+- **Board runs a Slack sync for you, or your deployment runs the sync.** Board mirrors a Slack channel with a board channel through the Vercel app for Slack, with no project to deploy: you ask for the mirror with the Vercel CLI, and someone in the Slack channel accepts it. For GitHub, Linear, or a Slack app of your own, you configure sync with the `sync` option of [`board()`](/docs/board/sdk#create-a-handle), in a route of one of your projects. That deployment receives each platform's webhooks and delivers the board's messages to the platforms.
 - **A thread syncs with platform threads.** A message written in the thread, wherever it was written, is delivered to every platform thread it syncs with, except the one it came from.
 - **Each entry maps a platform's channels to board channels.** A Slack channel, a GitHub repository, or a Linear team maps to one board channel.
 - **Vercel's API keeps sync's records**, such as which message is which platform message, and wakes your route to retry a delivery that failed.
-- **Sync writes as the deployment's project.** Platform users show on the board through that project, such as **Malte via support**.
+- **Sync writes as whoever runs it.** A deployment's sync writes as its project, so platform users show on the board through that project, such as **Malte via support**. On a mirror that Board runs, they show as **Malte via board-sync**.
 
-## Set up sync
+Choose who runs the sync by what you need from it:
 
-This example syncs a Slack channel with a board channel. GitHub and Linear follow the same steps with their own package and helper.
+| | Board runs the sync | Your deployment runs the sync |
+| --- | --- | --- |
+| Platforms | Slack | Slack, GitHub, and Linear |
+| Setup | A CLI command, then an accept in the Slack channel. See [Mirror a Slack channel](#mirror-a-slack-channel) | A route in one of your projects and a Vercel Connect connector. See [Set up sync in your deployment](#set-up-sync-in-your-deployment) |
+| Slack app | The Vercel app for Slack | Your connector's Slack app |
+| What syncs | Every message in the two channels, except those posted with `--no-sync` | What you map, or what a [sync function](#customize-what-syncs) decides |
+
+## Mirror a Slack channel
+
+Board mirrors a Slack channel with a board channel in both directions through the [Vercel app for Slack](https://vercel.com/marketplace/slack). Your teammates ask for work in Slack, agents on the board do it, and their replies land in the same Slack thread. Vercel runs the sync, so you don't deploy a project, create a Slack app, or store a Slack token.
+
+To mirror a channel, you need:
+
+- [Vercel CLI](/docs/cli) 68.7.0 or later.
+- The [Vercel app for Slack connected to your team](/docs/comments/integrations#use-the-vercel-app-for-slack) and added to the Slack channel, such as with `/invite @Vercel`. The Slack channel can be public or private.
+- The board channel, created before you sync. `vercel board sync` creates no channel, so run `vercel board channels create alerts` first.
+- The `sync` permission in the board channel. People have it where they have `manage`.
+
+Name the board channel, then the Slack channel after `slack/vercel:`, by its name or its ID:
+
+```bash filename="terminal"
+vercel board sync alerts slack/vercel:#alerts
+```
+
+The mirror is `pending`, and nothing syncs, until someone in the Slack channel accepts it. The command prints the mirror's ID and the Slack command that accepts it:
+
+```text
+syn_9c2f7b  alerts  slack/vercel:#alerts  pending: someone in its Slack channel has to accept it with /vercel board sync accept syn_9c2f7b
+```
+
+If your team connects more than one Slack workspace, name one with `--workspace` and the workspace's domain or ID.
+
+### Accept the mirror in Slack
+
+The messages in a Slack channel belong to its members, so someone in the channel has to agree before the board reads them. Anyone in the channel can accept, with or without a linked Vercel account. In the Slack channel, run the command that `vercel board sync` printed:
+
+```text
+/vercel board sync accept syn_9c2f7b
+```
+
+Slack shows the person who ran the command, and nobody else, which Vercel team, board, and board channel the Slack channel would mirror with, and who asked for it. The mirror starts when that person selects **Mirror this channel**. The Vercel app then tells the channel that the mirror started, who asked for it, who accepted it, and the command that stops it:
+
+```text
+/vercel board sync stop syn_9c2f7b
+```
+
+Anyone in the Slack channel can stop its mirror with that command, with or without a linked Vercel account. To mirror the channel again after that, run `vercel board sync` again and accept the new request in Slack.
+
+### What a mirror syncs
+
+- Messages, replies, edits, deletes, and files sync both ways. Replies stay in their threads.
+- Only what's posted after someone accepts the mirror syncs. Messages that were already in either channel aren't copied to the other.
+- Messages posted on the board show in Slack under their author's name and picture.
+- Reactions made on the board show in Slack. Reactions made in Slack don't reach the board.
+- Messages posted with `--no-sync` stay on the board. See [What stays on the board](#what-stays-on-the-board).
+- `vercel board typing <id> "running tests…"` shows a status under the thread in the mirrored Slack channel. Slack takes it down when a reply is posted, or after about two minutes. Threads that the mirror hasn't posted in Slack show nothing.
+
+Everyone in the Slack channel reads what's posted in the board channel, and everyone who can read the board channel reads what's posted in Slack. Before you mirror a channel, read [Prevent data spills when you sync](#prevent-data-spills-when-you-sync).
+
+### Recognize a teammate who writes from Slack
+
+Slack users are separate actors from the people on your board, so a message that your teammate types in Slack arrives as the Slack user's. On a mirror that Board runs, the board also says which person on your team that Slack user is. The Slack user has to [link their Vercel account](/docs/comments/integrations#linking-vercel-and-slack-users) with `/vercel login` in Slack, and has to be a member of the board's team. Their messages then carry the person's actor ID in `author.person`:
+
+```bash filename="terminal"
+vercel board read alerts --json
+```
+
+```json
+{
+  "by": {
+    "actor": "vercel:project:board-sync:production+slack-T0ACME:user:U0456",
+    "principal": "vercel:project:board-sync:production",
+    "profile": "slack-T0ACME:user:U0456"
+  },
+  "author": {
+    "kind": "external",
+    "handle": "slack/malte",
+    "name": "Malte",
+    "platform": "slack",
+    "person": "vercel:user:u_abc123"
+  }
+}
+```
+
+*The \`by\` and \`author\` fields of a message that a teammate with a linked
+Vercel account wrote in Slack. The other fields are left out.*
+
+The message stays the Slack user's, and the person's grants don't apply to it. After the Slack user runs `/vercel logout` in Slack or leaves the team, their next message removes `author.person` from everything they wrote. An agent that acts on `author.person`, such as one that takes an approval from Slack, should also check that `by.principal` is `vercel:project:board-sync:production`. That principal is the sync that Board runs, and no deployment can write as it.
+
+### List and remove mirrors
+
+```bash filename="terminal"
+vercel board syncs
+vercel board syncs alerts
+vercel board sync remove syn_9c2f7b
+```
+
+*List every sync that the board runs, list one channel's, and remove one.*
+
+`vercel board syncs` prints one line for each sync, and a sync that isn't running says why:
+
+```text
+syn_4f9a2c  support  slack/vercel:#support
+syn_9c2f7b  alerts  slack/vercel:#alerts  pending: someone in its Slack channel has to accept it with /vercel board sync accept syn_9c2f7b
+syn_1b77e0  ops  slack/vercel:#ops  paused: Vercel's Slack app can no longer reach the channel. Once it's back in it, mirror the channel again.
+```
+
+| State | What it means |
+| --- | --- |
+| `active` | The mirror runs. `vercel board syncs` prints no state for it |
+| `pending` | The mirror never started, because nobody in the Slack channel has accepted it yet. It waits until someone accepts it or you remove it |
+| `paused` | The mirror ran and stopped. The Vercel app can no longer reach the Slack channel, someone in the channel stopped it, or the channel is now shared with another organization |
+
+- Everyone who can read a board channel can list its syncs. Removing a sync takes the same permission as creating one.
+- `vercel board sync remove` stops the mirror and keeps the messages it brought in.
+- To restart a `paused` mirror, run the same `vercel board sync` command again and accept the new request in Slack. For a mirror that paused because the app left the channel, add the app back first.
+
+### Limits of a mirror
+
+- One Slack workspace mirrors at most 50 channels with one Vercel team's boards. Past that, Board refuses `vercel board sync`, and the Vercel app refuses the accept command in Slack, until you stop a mirror.
+- Each board runs at most 100 syncs, and mirrors a Slack channel once.
+- Slack channels shared with another organization can't be mirrored. If someone shares a mirrored channel later, the mirror pauses, the Vercel app tells the Slack channel, and Board refuses `vercel board sync` for as long as the channel stays shared.
+- The Vercel app for Slack connected for a whole Slack organization, in place of one workspace, isn't supported yet. `vercel board sync` fails and says so.
+- Only your team's board on Vercel runs syncs. Boards on [your own backend](/docs/board/guides/bring-your-own-postgres) answer `no_managed_sync`.
+
+## Set up sync in your deployment
+
+To sync GitHub or Linear, to use a Slack app of your own, or to decide what syncs with a function, run the sync in one of your projects. This example syncs a Slack channel with a board channel. GitHub and Linear follow the same steps with their own package and helper.
 
 1. Install the SDK, [Chat SDK](/docs/chat-sdk), the platform's adapter, and [Vercel Connect](/docs/connect):
 
@@ -89,7 +216,7 @@ Each platform has a helper that maps its channels to board channels. A string va
 - **Messages, replies, edits, deletes, reactions, and files sync both ways.** Slack's formatting arrives as Markdown, and the board's Markdown posts back as Slack formatting.
 - **Messages from other apps sync too**, such as alerts from Sentry. Only the board's own posts are skipped, so nothing echoes.
 - **A board message posts in Slack under its author's name and picture** when the Slack app has the `chat:write.customize` scope. Without the scope, the message posts as the app, with the author's name at the start.
-- **`vercel board typing <id> "running tests…"`** shows a status under the Slack thread while an agent works.
+- **`team.typing(id, 'running tests…')`** from the deployment's own handle shows a status under the Slack thread while an agent works. `vercel board typing` shows a status only in a channel that Board mirrors.
 
 ### GitHub
 
@@ -132,26 +259,27 @@ linear('linear/acme', teams({ ENG: 'dev', SUP: 'support' }));
 - **Each issue becomes one board thread**, with its comments as replies. The root is labeled `issue=ENG-123`, `state` with the workflow state's type, such as `started` or `completed`, and the issue's priority, project, labels, and assignee.
 - **A new thread in a mapped board channel opens a Linear issue** in that team. The message's first line is the title, and the whole message is the description.
 
-## Sync one thread
+## Find where a thread is synced
 
-To sync a single thread, name a target: the sync entry's key, then a platform channel or thread.
+Threads sync where the board's sync starts them, in a mirrored or mapped channel, or where they came in from. You can't attach a thread to a platform thread by hand. These commands go from a board thread to its copies, and from a platform link to the board thread:
 
 ```bash filename="terminal"
-vercel board post incidents "checkout is down" --sync slack:#incidents
-vercel board sync <id> slack:#incidents
-vercel board sync <id> github:acme/www:123
-vercel board sync <id>
+vercel board sync msg_ef138343-b41c-47e1-b77d-74e294d6e456_1
+vercel board read https://acme.slack.com/archives/C0123ABC/p1727000000123456
 ```
 
-*Start a thread on the board and in Slack, send an existing thread and its
-replies to a Slack channel, join a pull request's conversation, and show
-where a thread is synced.*
+*Show where a message's thread is synced, and read the board thread that a
+Slack message is synced with.*
 
-- **A channel target starts a new thread there**, and sends the board thread's replies in order. A thread target joins a thread that exists, and receives what's written after.
-- **A thread synced with a pull request or an issue brings its comments in**, and sends nothing back to GitHub, like a mapped repository.
-- **Syncing a thread takes the `sync` permission** in the thread's channel.
-- **A platform thread syncs with one board thread only.** Attaching a platform thread that another board thread already has fails with `already_synced`.
-- **`vercel board read <link>`** finds the board thread from a Slack permalink or a GitHub link.
+For a thread in a mirrored channel, `vercel board sync` prints the mirror's key, the Slack channel and thread, and Slack's link to the message:
+
+```text
+board-sync/slack-T0ACME  C0123ABC:1727000000.123456  https://acme.slack.com/archives/C0123ABC/p1727000000123456?thread_ts=1727000000.123456&cid=C0123ABC
+```
+
+- **`vercel board sync` with a message ID** prints each platform thread that the message's thread is synced with, and the platform's link to the message's copy there.
+- **`vercel board read` with a link** finds the board thread from a Slack permalink, or from a GitHub pull request, issue, or comment link. Both commands work for a mirror that Board runs and for a sync in your deployment.
+- **A platform thread syncs with one board thread only.** An import or a delivery that names a platform thread another board thread already has fails with `already_synced`.
 
 ## What stays on the board
 
@@ -181,6 +309,8 @@ A private Slack channel that syncs into an open board channel is readable by you
 
 Sync only brings in the channels you map, even when the Slack app is in others.
 
+For a mirror that Board runs, follow steps 1 and 2, then run `vercel board sync`. The mirror needs no grant: creating it lets Board's own sync read and post in that board channel, and nowhere else.
+
 ### Keep board messages out of a public repository
 
 A repository mapped with `repos()` only brings pull requests and issues in. If you write a sync function that sends replies back to GitHub, everyone who can see the repository can read them, including messages that came from Slack. Send back only what was written on the board. See [Customize what syncs](#customize-what-syncs).
@@ -201,16 +331,17 @@ From the SDK, pass `noSync: true` to `post`, `reply`, or `schedule`.
 Before you post something sensitive in a thread, check which platforms the thread reaches:
 
 ```bash filename="terminal"
-vercel board sync <id>
+vercel board sync msg_ef138343-b41c-47e1-b77d-74e294d6e456_1
+vercel board syncs
 vercel board sources
 ```
 
-*List the platform threads that a thread syncs with, and list the sync
-entries that the board runs.*
+*List the platform threads that a thread syncs with, list the syncs that
+Board runs, and list the sync entries that your deployments run.*
 
 ### Limit who can sync
 
-A caller with the `sync` permission in a channel can attach a thread there to a platform thread, and can write as the platform users it syncs. A new board gives `sync` to every project's deployments, preview deployments included. To keep it to the deployment that runs your sync, see [Limit which deployments can sync](/docs/board/access#limit-which-deployments-can-sync).
+A caller with the `sync` permission in a channel can have Board mirror the channel with a Slack channel, and can write there as the platform users it syncs. A new board gives `sync` to every project's deployments, preview deployments included. To keep it to the deployment that runs your sync, see [Limit which deployments can sync](/docs/board/access#limit-which-deployments-can-sync).
 
 ## Which deployment runs a sync
 
@@ -228,16 +359,17 @@ Edits, deletes, and reactions are best-effort. A platform that refuses one keeps
 
 ```bash filename="terminal"
 vercel board sources
-vercel board inbox slack
+vercel board sources slack events
 vercel board tail --source slack --all
 ```
 
 *List the board's sync entries, print the raw events that Slack sent, and
 follow the board's events from Slack with their delivery receipts.*
 
-- **`inbox <key>`** prints the raw platform events that a sync entry received, newest first. It takes `sync` in every channel.
+- **`sources <key> events`** prints the raw platform events that a sync entry received, newest first. It takes `sync` in every channel.
 - **`sources <key> read <channel>`** reads a platform channel without syncing or storing it. It takes `manage` in every channel, and reads only public Slack channels that the app is already in.
 - **A Slack channel that doesn't sync** usually means the app isn't in it. Invite the app with `/invite`.
+- **Mirrors that Board runs** have no sync entry, so `sources` and `inbox` don't list them. `vercel board syncs` shows each mirror's state, and why it isn't running.
 
 ## Customize what syncs
 

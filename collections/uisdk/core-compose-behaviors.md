@@ -45,7 +45,8 @@ const rating = definePrimitive({
   },
   slots: (slot) => ({
     root: slot({
-      attrs: () => ({ role: "radiogroup" }),
+      role: "radiogroup",
+      keys: { none: "The group itself never handles keys." },
     }),
   }),
 })
@@ -70,10 +71,11 @@ Add `star` beside `root` in `slots`:
 
 ```ts
 star: slot<{ value: string }>({
+  role: "radio",
+  focus: "native",
   props: { value: "string" },
   attrs: (state, part) => ({
     type: "button",
-    role: "radio",
     "aria-checked": String(Number(part.key) === state.value),
     "data-filled": Number(part.key) <= state.value ? "" : undefined,
   }),
@@ -82,7 +84,8 @@ star: slot<{ value: string }>({
 ```
 
 - `props` gives each star a `value`, such as `"3"`. That becomes its key. We use `Number(key)` to pass it to `rate` as a number. [Option Kinds](/docs/core/kernel/define-a-primitive#option-kinds) lists the kinds a prop can take.
-- `aria-checked` marks the selected star. The root and stars form a radio group: one choice from several.
+- `role` goes on the slot, never in `attrs`, and core writes it. The root and stars form a radio group: one choice from several. A role asks the slot what it needs: a star says how it takes focus, here as a native button, and the root says it never handles keys itself.
+- `aria-checked` marks the selected star.
 - `data-filled` marks every star up to the selection, so choosing three can fill the first three stars.
 
 Press the star. The rating becomes 1 and the star fills in.
@@ -344,14 +347,15 @@ api: (context) => {
 - `preferred` chooses the selected star. `remember: false` returns to that selection when focus comes back.
 - `claims` chooses the tab stop before elements mount, including on the server. It picks the selected star, or the first if there isn't a selection.
 
-Now connect the star slot to the behavior. Add `tabindex` to `attrs` and `bind` beside `press`:
+Now connect the star slot to the behavior. Set `focus` to `"roving"`, add `tabindex` to `attrs`, and add `bind` beside `press`:
 
-```ts {7,11}
+```ts {3,8,12}
 star: slot<{ value: string }>({
+  role: "radio",
+  focus: "roving",
   props: { value: "string" },
   attrs: (state, part) => ({
     type: "button",
-    role: "radio",
     "aria-checked": String(Number(part.key) === state.value),
     tabindex: part.api.roving.tabIndex(state, part),
     "data-filled": Number(part.key) <= state.value ? "" : undefined,
@@ -491,13 +495,15 @@ const rating = definePrimitive({
   },
   slots: (slot) => ({
     root: slot({
-      attrs: () => ({ role: "radiogroup" }),
+      role: "radiogroup",
+      keys: { none: "The group itself never handles keys." },
     }),
     star: slot<{ value: string }>({
+      role: "radio",
+      focus: "roving",
       props: { value: "string" },
       attrs: (state, part) => ({
         type: "button",
-        role: "radio",
         "aria-checked": String(Number(part.key) === state.value),
         tabindex: part.api.roving.tabIndex(state, part),
         "data-filled": Number(part.key) <= state.value ? "" : undefined,
@@ -523,5 +529,5 @@ export { rating, type RatingOptions }
 Next, [Handle Changes](/docs/core/kernel/handle-changes) goes further into the change pattern the rating uses: callbacks, controlled state, commits and undo.
 
 - [Customize a Behavior](/docs/core/customize-a-behavior) adds keys to this rating and changes its rules.
-- [Focus](/docs/core/behaviors/focus) covers grids and other ways to move through a group.
+- [`createGridFocus`](/docs/core/behaviors/create-grid-focus) and [`spatialMove`](/docs/core/behaviors/spatial-move) cover grids and other ways to move through a group.
 - [Testing](/docs/core/testing) checks the component's keyboard behavior and accessibility.

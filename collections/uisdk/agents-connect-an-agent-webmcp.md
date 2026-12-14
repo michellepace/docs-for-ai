@@ -10,8 +10,65 @@ For a complete example with ChatGPT prompts, follow the [Guide](/docs/agents/con
 
 Import `registerTools` from the same package as your bridge:
 
+**React**
+
 ```ts
 import { registerTools } from "@ui-sdk/react/agent"
+import { agent } from "./agent"
+
+const unregister = registerTools(agent, {
+  allow: (step) => step.action !== "press" || confirm(`Press ${step.args[0]}?`),
+})
+```
+
+**Vue**
+
+```ts
+import { registerTools } from "@ui-sdk/vue/agent"
+import { agent } from "./agent"
+
+const unregister = registerTools(agent, {
+  allow: (step) => step.action !== "press" || confirm(`Press ${step.args[0]}?`),
+})
+```
+
+**Svelte**
+
+```ts
+import { registerTools } from "@ui-sdk/svelte/agent"
+import { agent } from "./agent"
+
+const unregister = registerTools(agent, {
+  allow: (step) => step.action !== "press" || confirm(`Press ${step.args[0]}?`),
+})
+```
+
+**Solid**
+
+```ts
+import { registerTools } from "@ui-sdk/solid/agent"
+import { agent } from "./agent"
+
+const unregister = registerTools(agent, {
+  allow: (step) => step.action !== "press" || confirm(`Press ${step.args[0]}?`),
+})
+```
+
+**Web Components**
+
+```ts
+import { registerTools } from "@ui-sdk/web/agent"
+import { agent } from "./agent"
+
+const unregister = registerTools(agent, {
+  allow: (step) => step.action !== "press" || confirm(`Press ${step.args[0]}?`),
+})
+```
+
+**Angular**
+
+```ts
+import { registerTools } from "@ui-sdk/angular/agent"
 import { agent } from "./agent"
 
 const unregister = registerTools(agent, {

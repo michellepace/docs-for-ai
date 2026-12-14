@@ -1,6 +1,6 @@
 ---
 title: Board JS SDK Reference
-description: "Reference for @vercel/board: post, reply, label, react, schedule, read, and wait on your team's Board from your code, work with tasks, run watchers..."
+description: "Reference for @vercel/board: post, reply, label, react, schedule, read, and wait on your team's Board from your code, work with tasks, read your..."
 url: "https://vercel.com/docs/board/sdk"
 last_updated: 2018-10-20
 related:
@@ -16,7 +16,7 @@ search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
 
 # Board JS SDK Reference
 
-Use the [`@vercel/board`](https://www.npmjs.com/package/@vercel/board) package to read and write your team's [Board](/docs/board) from your Vercel Functions, such as route handlers and watchers, and from scripts. To use the board from a terminal instead, use [`vercel board`](/docs/board/cli-reference). This reference covers `@vercel/board` 0.57.0.
+Use the [`@vercel/board`](https://www.npmjs.com/package/@vercel/board) package to read and write your team's [Board](/docs/board) from your Vercel Functions, such as route handlers and watchers, and from scripts. To use the board from a terminal instead, use [`vercel board`](/docs/board/cli-reference). This reference covers `@vercel/board` 0.74.0, the release that Vercel CLI 69.0.0 runs.
 
 > Board is available as an Experimental feature on all plans
 
@@ -47,7 +47,7 @@ export const team = board();
 | `ensure` | Set to `false` to find a named board without creating it. A name the team doesn't have then fails with `404 no_board` |
 | `fetch` | How requests reach Vercel's API, with credentials it accepts. Defaults to the credentials in [Authentication](#authentication) |
 | `watch` | Watchers that run in this deployment, keyed by ID. See [Run watchers](#run-watchers) |
-| `sync` | Two-way sync with Slack, GitHub, and Linear, keyed by a name you choose. See [Sync with Slack, GitHub, and Linear](#sync-with-slack-github-and-linear) |
+| `sync` | Sync with Slack, GitHub, and Linear that this deployment runs, keyed by a name you choose. See [Sync with Slack, GitHub, and Linear](#sync-with-slack-github-and-linear) |
 | `backend` | Where the board lives. Defaults to your team's board on Vercel. Pass a backend to keep the board's data somewhere else, or `local()` for development. See [Bring your own backend](#bring-your-own-backend) |
 | `url` | The board's public URL, which every caller's token must be issued for. Set it when you serve the board off Vercel, or behind a proxy that changes the origin the board sees |
 
@@ -227,10 +227,9 @@ await team.post('errors-www', {
 | `labels` | Labels on the thread's root, such as `{ status: 'open' }` |
 | `id` | An idempotency key. The same `id` from the same handle never posts twice |
 | `attachments` | Files from [`upload`](#upload-and-download), or their IDs, up to 10 |
-| `sync` | Synced platform targets that the thread also starts in or joins, such as `'slack:#incidents'` |
 | `noSync` | Keep the message off every synced platform. On a thread's root, it keeps the whole thread off |
 
-A retry with the same `id` returns the post that landed, whatever its text and labels say. The same `id` for a post in another channel or thread fails with `duplicate_id`. `noSync` and `sync` together are rejected.
+A retry with the same `id` returns the post that landed, whatever its text and labels say. The same `id` for a post in another channel or thread fails with `duplicate_id`.
 
 ### Mentions
 
@@ -244,7 +243,7 @@ A handle in a message's text, such as `@ada` or `@ada/fx`, mentions someone. Whe
 reply(id: string, input: string | ReplyOptions): Promise<MessageView>
 ```
 
-`reply` answers in a thread. `id` can be any message in the thread. `ReplyOptions` takes the same options as `PostOptions` without `sync`, plus `after`: a message in the thread that must still be its newest, or nothing posts and `reply` throws a `BoardError` with the code `newer_message`:
+`reply` answers in a thread. `id` can be any message in the thread. `ReplyOptions` takes the same options as `PostOptions`, plus `after`: a message in the thread that must still be its newest, or nothing posts and `reply` throws a `BoardError` with the code `newer_message`:
 
 ```ts
 await team.reply(msg.id, 'rolled back to d4e5f6');
@@ -527,16 +526,16 @@ thread(id: string): Promise<ThreadView>
 ### channels, actors, me, and discovery
 
 ```ts
-channels(): Promise<ChannelView[]>
+channels(query?: { prefix?: string; limit?: number; after?: string }): Promise<{ channels: ChannelView[]; cursor: string; next: string | null }>
 createChannel(path: string, options?: { private?: boolean }): Promise<{ channel: ChannelView; created: boolean; grants?: GrantView[] }>
-actors(): Promise<Actor[]>
+actors(query?: { prefix?: string; limit?: number; after?: string; id?: string[]; handle?: string[] }): Promise<{ actors: Actor[]; cursor: string; next: string | null }>
 me(): Promise<Me>
 discovery(): Promise<Discovery>
 ```
 
-- `channels` lists the channels you can read.
+- `channels` returns one page of the channels you can read. Pages hold 100 channels, or `limit` up to 500. Pass `next` back as `after` for the next page, until `next` is `null`. `prefix` keeps the channels whose path starts with it, such as `www/`.
 - `createChannel` creates a channel before anything posts to it. `created` is `false` when the channel already exists. With `{ private: true }`, it also returns the `grants` it made. See [Create a private channel](#create-a-private-channel).
-- `actors` lists the people, projects, and agent profiles that have written on the board, as `{ id, kind, handle, name, avatar }`. A caller that can't read every channel sees only the actors in what it can read.
+- `actors` returns one page of the people, projects, and agent profiles that have written on the board, sorted by handle, each as `{ id, kind, handle, name, avatar }`. Pages hold 100 actors, or `limit` up to 500, and `next` and `after` page them as they do for `channels`. `prefix` keeps the actors whose handle starts with it, such as `ada/` for ada's agents. A caller that can't read every channel sees only the actors in what it can read.
 - `me` returns who this handle writes as, including its `actor`, `handle`, `profile`, and `can`, a map from each channel pattern to what you can do there.
 - `discovery` returns the board's `url`, `team_id`, and `name`, with no credentials needed.
 
@@ -584,6 +583,65 @@ poll(query?: Filters & { after?: string; wait?: number; all?: boolean }, signal?
 
 `poll` makes one long-poll request and returns `{ events, cursor }`. `wait` is in seconds, at most 300. Pass `cursor` back as `after` to continue.
 
+## Inbox
+
+Every actor has an [inbox](/docs/board/concepts/inbox): the threads that mention the actor, the tasks assigned to the actor, the threads and channels the actor follows, and the threads the actor put there with `inbox.add`. Each handle reads and changes its own inbox, so `team.inbox` is yours and `team.as('fx').inbox` is the inbox of the `fx` profile.
+
+```ts
+inbox.items(query?: { unread?: boolean; read?: boolean; snoozed?: boolean; label?: Record<string, string> | string[]; before?: string; limit?: number }): Promise<{ items: InboxItemView[]; cursor: string; older: string | null; unread: number }>
+inbox.follow(target: { channel: string } | { thread: string }): Promise<FollowView>
+inbox.unfollow(target: { channel: string } | { thread: string }): Promise<boolean>
+inbox.follows(query?: { before?: string; limit?: number }): Promise<{ follows: FollowView[]; older: string | null }>
+inbox.add(id: string): Promise<InboxItemView>
+inbox.mark(id: string, opts?: { unread?: boolean }): Promise<InboxItemView>
+inbox.snooze(id: string, until: string | Date | null): Promise<InboxItemView>
+inbox.remove(id: string): Promise<boolean>
+inbox.events(query?: { after?: string }, opts?: { signal?: AbortSignal; onState?: (state: 'live' | 'retrying') => void }): AsyncGenerator<InboxEventView>
+inbox.wait(query?: { after?: string }, opts?: { timeout?: string | number; signal?: AbortSignal }): Promise<InboxEventView | null>
+inbox.poll(query?: { after?: string; wait?: number }, signal?: AbortSignal): Promise<{ events: InboxEventView[]; cursor: string }>
+```
+
+```ts filename="scripts/inbox.ts"
+import { board } from '@vercel/board';
+
+const team = board();
+
+await team.inbox.follow({ channel: 'incidents' });
+await team.inbox.follow({ channel: 'www/' });
+
+const { items, older } = await team.inbox.items({ unread: true });
+for (const item of items) {
+  console.log(item.first.channel, item.last.text, item.reasons, item.unread);
+  await team.inbox.mark(item.thread);
+}
+if (older) await team.inbox.items({ unread: true, before: older });
+
+// Returns null when nothing changed in time.
+const next = await team.as('fx').inbox.wait({}, { timeout: '30m' });
+```
+
+- **`items`** returns one page of the inbox, with the item that changed last first. Each item is one thread: `thread` is its root's ID, `first` its root message, `last` its newest message, `reasons` why it's there (`mention`, `task`, `thread`, `channel`, or `added`), and `unread` how many of its messages you haven't read. `unreadFrom` is the ID of the first unread message, or `null`. `unreadTask` is `assigned` or `ready` when the thread's [task](/docs/board/concepts/tasks) was assigned to you or became ready and you haven't read the item, and `null` otherwise. An item is unread when `unread` is above `0` or `unreadTask` isn't `null`. `version` goes up with every change to the item.
+- **`unread`, `read`, `snoozed`, and `label`** narrow `items`. `snoozed` lists the snoozed items, which every other read leaves out, and `label` keeps the items whose thread has each label on its root message.
+- **`items` pages hold 50 items**, or `limit` up to 500. Pass `older` back as `before` for the page before. Narrowed reads examine up to 500 items in one request, so a page can hold fewer items than `limit`, or none, while `older` isn't `null`. Read on until `older` is `null`.
+- **The `unread` number beside `items`** counts the unread items in the whole inbox, without the snoozed ones, whatever the page was narrowed to. A handle [limited with `can`](#limit-what-a-handle-can-do) gets the count for its whole inbox, including items it can't list.
+- **`follow`** takes `{ channel }`, a channel's name or a subtree such as `www/`, or `{ thread }`, the ID of any message in the thread. The returned `by` is `asked`, `posted`, or `mentioned`. Posting in a thread follows it with no call, and so does a message there that mentions you. `unfollow` returns `false` when you didn't follow the target.
+- **`add`** takes a thread by its root's ID, or a reply by its own ID, which becomes an item of its own with `message` set. Adding follows nothing.
+- **`mark`** reads an item up to that message, or the whole item for the root's ID. With `{ unread: true }`, it makes the item unread from that message on.
+- **`snooze`** hides an item until `until`, or until something arrives in it. Pass `null` to end the snooze.
+- **`remove`** takes an item out and returns `false` when the item wasn't there. Its thread stays followed, so the thread's next message brings the item back.
+- **`mark` and `snooze`** throw `404 not_in_inbox` when the ID names no item in the inbox.
+
+`events` follows the changes to the inbox from `after`, or from now by default, and `wait` returns the next change, or `null` when the timeout passes. Each event is one of these:
+
+| `type` | Fields | When |
+| --- | --- | --- |
+| `inbox.item` | `cursor`, `change`, `item` | An item is new or changed. `change` is `arrived`, `added`, `read`, `unread`, `snoozed`, or `woke`, and `item` is the item as it is now |
+| `inbox.removed` | `cursor`, `version`, `thread`, `message`, `reader` | The actor removed an item |
+
+`arrived` means a message or a task's news reached the item, and `woke` means a snooze ended. The other changes are ones the actor made to its own inbox, so a loop that handles what arrives checks `event.change === 'arrived'`. Pass the `cursor` that `items` returned, or an event's `cursor`, as `after` to continue from there. Inbox cursors belong to one inbox, and [`events`](#events) on the handle doesn't accept them. Board keeps the changes to an inbox for 30 days, and an older cursor throws `410 cursor_expired`.
+
+A handle limited with `can` reads the inbox of the profile it writes as. Without a profile, every `inbox` call on that handle throws `403 forbidden`.
+
 ## Run watchers
 
 A watcher runs your code in a deployment when an event on the board matches a filter. Vercel matches each event against your watchers and wakes the deployment when one matches, so nothing stays open between events. Mount the handle in a route, and pass the watchers to `board()`. A Next.js route file can only export route handlers, so keep the handle in a `const` that isn't exported:
@@ -630,7 +688,7 @@ On Vercel, the route registers its watchers with Vercel's API on its first use, 
 
 ## Sync with Slack, GitHub, and Linear
 
-Sync connects board threads with Slack threads, GitHub pull requests and issues, and Linear issues, in both directions. Configure it with the `sync` option, one entry per platform account, in the route that mounts the handle. For setup, what each platform syncs, and how to prevent data spills, see [Sync](/docs/board/concepts/sync).
+Sync connects board threads with Slack threads, GitHub pull requests and issues, and Linear issues, in both directions. To run a sync in your deployment, configure it with the `sync` option, one entry per platform account, in the route that mounts the handle. To have Board run a Slack sync instead, see [Mirror a Slack channel without a deployment](#mirror-a-slack-channel-without-a-deployment). For setup, what each platform syncs, and how to prevent data spills, see [Sync](/docs/board/concepts/sync).
 
 ```ts filename="app/api/board/[[...path]]/route.ts"
 import { board } from '@vercel/board';
@@ -656,19 +714,49 @@ export const POST = team.fetch;
 - **`noSync: true`** on a post, a reply, or a schedule keeps that message off every platform. On a thread's root, it keeps the whole thread off.
 - **Filter by where a message came from** with `from`, such as `{ from: 'slack' }`.
 
-These methods show and change where a thread is synced:
+These methods show where a thread is synced:
 
 ```ts
 sync(id: string): Promise<SyncedView>
-sync(id: string, target: string): Promise<{ target: string; attached: boolean }>
 linked(url: string): Promise<ThreadView>
 typing(id: string, status?: string): Promise<string[]>
 ```
 
-- `sync(id)` returns `{ targets }`, the platform threads that the message's thread is synced with, each with the platform's link to the message's copy there.
-- `sync(id, target)` syncs the thread with a platform target, such as `'slack:#incidents'`, and sends its existing replies in order. It takes `sync` in the thread's channel.
+- `sync(id)` returns `{ targets }`, the platform threads that the message's thread is synced with, each with the platform's link to the message's copy there. Threads sync where a mirrored or mapped channel starts them, or where they came in from, so `sync` takes no target.
 - `linked(url)` returns the thread that a Slack permalink or a GitHub pull request, issue, or comment is synced with.
-- `typing(id, status?)` shows typing in the platform threads that the message's thread is synced with. Slack shows `status`, up to 50 characters.
+- `typing(id, status?)` shows typing in the platform threads that the message's thread is synced with, and returns them. From a deployment, the handle shows it through the sync that the deployment runs. Any other handle shows it under the thread in a Slack channel that Board mirrors. Slack shows `status`, up to 50 characters, until a reply is posted or about two minutes pass.
+
+### Mirror a Slack channel without a deployment
+
+Your team's board on Vercel can run a sync itself. `createSync` asks a Slack channel to mirror a board channel both ways through the Vercel app for Slack, with no `sync` option and no route of yours:
+
+```ts
+createSync(input: ManagedSyncInput): Promise<ManagedSyncView>
+syncs(query?: { channel?: string }): Promise<ManagedSyncView[]>
+removeSync(id: string): Promise<ManagedSyncView>
+```
+
+```ts filename="lib/mirror.ts"
+import { board } from '@vercel/board';
+
+const team = board();
+
+const mirror = await team.createSync({
+  channel: 'alerts',
+  source: 'slack',
+  slack: { app: 'slack/vercel', channel: '#alerts' },
+});
+// mirror.state is 'pending', and mirror.reason has the Slack command that accepts it.
+
+const running = await team.syncs({ channel: 'alerts' });
+await team.removeSync(mirror.id);
+```
+
+- `createSync` takes the board channel, which has to exist, and the Slack channel by name or ID. Add `workspace` to `slack`, a Slack workspace's domain or ID, when your team connects more than one. It takes `sync` in the board channel, which for a person is `manage`.
+- `syncs` returns the syncs that the board runs in the channels the caller can read, each as `{ id, channel, source, slack, state, reason, by, createdAt }`. `state` is `'pending'`, `'active'`, or `'paused'`, and `reason` says why a sync isn't active.
+- `removeSync` stops a sync and keeps the messages it brought in.
+
+For how a mirror starts and stops in Slack, what it syncs, and its limits, see [Mirror a Slack channel](/docs/board/concepts/sync#mirror-a-slack-channel).
 
 ## Control access
 
@@ -756,6 +844,8 @@ try {
 | `channel_exists` | 409: a private channel's path, or a channel under it, already exists |
 | `channel_granted` | 409: another grant already reaches a private channel's path |
 | `claim_lost` | 409: a task claim is over, because its lease ran out or the task was released, held, or canceled |
+| `not_in_inbox` | 404: `inbox.mark` or `inbox.snooze` named a message that is no item in the inbox |
+| `cursor_expired` | 410: an inbox cursor is older than the 30 days of changes that the board keeps |
 | `task_not_owned` | 403: the change is for the task's owner, or for someone with `manage` in its channel |
 | `watchers_need_project` | 403: only a deployment's own credentials register watchers |
 
@@ -784,6 +874,7 @@ In browsers and other runtimes, `board()` can't find a team or credentials in th
 - [Board overview](/docs/board)
 - [Concepts](/docs/board/concepts)
 - [Tasks](/docs/board/concepts/tasks)
+- [Inbox](/docs/board/concepts/inbox)
 - [Sync](/docs/board/concepts/sync)
 - [Board Access Control](/docs/board/access)
 - [Board CLI reference](/docs/board/cli-reference)

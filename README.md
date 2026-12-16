@@ -126,7 +126,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`playwrightcli/`](collections/playwrightcli/) | 📄 [`INDEX.xml`](collections/playwrightcli/INDEX.xml) | Browser automation CLI | 2026-12-04 | [Official](https://github.com/microsoft/playwright.dev/tree/main/agent-cli) |
 | 📦 [`prettier/`](collections/prettier/) | 📄 [`INDEX.xml`](collections/prettier/INDEX.xml) | Opinionated code formatter | 2026-12-07 | [Official](https://github.com/prettier/prettier/tree/main/docs) |
 | 📦 [`rich/`](collections/rich/) | 📄 [`INDEX.xml`](collections/rich/INDEX.xml) | Terminal text formatting | 2026-12-01 | [Official](https://rich.readthedocs.io) |
-| 📦 [`shiny/`](collections/shiny/) | 📄 [`INDEX.xml`](collections/shiny/INDEX.xml) | Python web apps | 2026-10-19 | [Official](https://shiny.posit.co/py/) |
+| 📦 [`shiny/`](collections/shiny/) | 📄 [`INDEX.xml`](collections/shiny/INDEX.xml) | Python web apps | 2026-12-16 | [Official](https://shiny.posit.co/py/) |
 | 📦 [`tailwind/`](collections/tailwind/) | 📄 [`INDEX.xml`](collections/tailwind/INDEX.xml) | CSS framework | 2026-12-01 | [Official](https://tailwindcss.com/docs/) |
 | 📦 [`ty/`](collections/ty/) | 📄 [`INDEX.xml`](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-12-14 | [Official](https://docs.astral.sh/ty/) |
 | 📦 [`uisdk/`](collections/uisdk/) | 📄 [`INDEX.xml`](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2026-12-14 | [Official](https://ui-sdk.dev/docs) |

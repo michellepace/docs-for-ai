@@ -8,7 +8,7 @@ and set it to repeat that task on a schedule.
 
 ## 1. Install the desktop app
 
-Download Grok Bot from [x.ai/bot](https://x.ai/bot) and open it.
+Download Grok Bot from [grok.com/product/bot](https://grok.com/product/bot) and open it.
 
 **Other downloads and supported systems**
 
@@ -69,15 +69,15 @@ opens a chat with it.
 
 You can also start from a Bot that's already set up for a job.
 
-* [Overheard](https://x.ai/bot/marketplace/bots/overheard) — Watches Reddit, Hacker News, news sites, and X for third-party mentions of your name, brand, and URLs, then sends a short weekday digest when something clears the bar. Stays quiet on dead days and never posts on your behalf.
+* [Overheard](https://grok.com/marketplace/bots/overheard) — Watches Reddit, Hacker News, news sites, and X for third-party mentions of your name, brand, and URLs, then sends a short weekday digest when something clears the bar. Stays quiet on dead days and never posts on your behalf.
 
-* [Tradbot](https://x.ai/bot/marketplace/bots/tradbot-2) — Watches your personal email and calendar so school forms, bills, and RSVPs don't slip. Drafts the reply, catches the pickup clash, and never sends without you.
+* [Tradbot](https://grok.com/marketplace/bots/tradbot-2) — Watches your personal email and calendar so school forms, bills, and RSVPs don't slip. Drafts the reply, catches the pickup clash, and never sends without you.
 
-* [Meeting Recap Deck](https://x.ai/bot/marketplace/bots/echo) — Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote.
+* [Meeting Recap Deck](https://grok.com/marketplace/bots/echo) — Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote.
 
-* [Pitch Deck Coach](https://x.ai/bot/marketplace/bots/pitch-deck-coach) — Reviews a pitch deck and reports what an investor is likely to understand, believe, question, and remember, then helps strengthen the story, evidence, and slides.
+* [Pitch Deck Coach](https://grok.com/marketplace/bots/pitch-deck-coach) — Reviews a pitch deck and reports what an investor is likely to understand, believe, question, and remember, then helps strengthen the story, evidence, and slides.
 
-[Browse the marketplace](https://x.ai/bot/marketplace)
+[Browse the marketplace](https://grok.com/marketplace)
 
 **Set up more Bots**
 

@@ -24,7 +24,7 @@ You need:
 * A Grok account with your X account connected. On grok.com, open
   **Settings → Account** and choose **Connect** next to **𝕏 Account**.
 * Grok Bot access on that same Grok account. Download the app from
-  [x.ai/bot](https://x.ai/bot); if your access comes from a SuperGrok
+  [grok.com/product/bot](https://grok.com/product/bot); if your access comes from a SuperGrok
   subscription, link it as described in
   [Get started](/grok-bot/get-started#2-sign-in).
 * At least one Bot of your own. Bots that someone shares with you can't take

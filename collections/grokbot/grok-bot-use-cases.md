@@ -176,7 +176,7 @@ Ask your primary Bot to set up a few Bots that each own one part. They pass the
 work along, and you check the result. To get help splitting the work into jobs,
 start from dr eggbot.
 
-* [dr eggbot](https://x.ai/bot/marketplace/bots/dr-eggbot-v2) — Asks you a few questions, then sets up the Bots for you, one job each.
+* [dr eggbot](https://grok.com/marketplace/bots/dr-eggbot-v2) — Asks you a few questions, then sets up the Bots for you, one job each.
 
 ### Campaign team
 

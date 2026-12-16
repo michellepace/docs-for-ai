@@ -46,13 +46,13 @@ Bots work best when you connect them with the tools you use every day: Slack, No
 
 Bots that are already set up for a job. Open one in the marketplace to see what it does.
 
-* [Overheard](https://x.ai/bot/marketplace/bots/overheard) — Watches Reddit, Hacker News and X for your brand and sends a weekday digest.
-* [Tradbot](https://x.ai/bot/marketplace/bots/tradbot-2) — Watches your personal email and calendar so forms, bills and RSVPs don’t slip.
-* [Clip Bot](https://x.ai/bot/marketplace/bots/clip-bot) — Finds the best moments in a long recording and cuts them into captioned clips.
+* [Overheard](https://grok.com/marketplace/bots/overheard) — Watches Reddit, Hacker News and X for your brand and sends a weekday digest.
+* [Tradbot](https://grok.com/marketplace/bots/tradbot-2) — Watches your personal email and calendar so forms, bills and RSVPs don’t slip.
+* [Clip Bot](https://grok.com/marketplace/bots/clip-bot) — Finds the best moments in a long recording and cuts them into captioned clips.
 
-In depth: [Pitch Deck Coach](https://x.ai/bot/marketplace/bots/pitch-deck-coach) · [Copy Humanizer](https://x.ai/bot/marketplace/bots/human-copywriter) · [Event Producer](https://x.ai/bot/marketplace/bots/event-producer) · [Sales Call Coach](https://x.ai/bot/marketplace/bots/sales-call-coach)
+In depth: [Pitch Deck Coach](https://grok.com/marketplace/bots/pitch-deck-coach) · [Copy Humanizer](https://grok.com/marketplace/bots/human-copywriter) · [Event Producer](https://grok.com/marketplace/bots/event-producer) · [Sales Call Coach](https://grok.com/marketplace/bots/sales-call-coach)
 
-[Browse the marketplace](https://x.ai/bot/marketplace)
+[Browse the marketplace](https://grok.com/marketplace)
 
 ## Popular guides
 
@@ -80,6 +80,7 @@ In depth: [Pitch Deck Coach](https://x.ai/bot/marketplace/bots/pitch-deck-coach)
 * [Files and results](/grok-bot/files-and-results)
 * [Pages](/grok-bot/pages)
 * [Make and share a page](/grok-bot/make-and-share-a-page)
+* [Apps](/grok-bot/apps)
 * [Use the computer and apps](/grok-bot/computer-and-apps)
 * [Skills and routines](/grok-bot/skills-routines-and-automations)
 * [When your Bot takes initiative](/grok-bot/initiative)

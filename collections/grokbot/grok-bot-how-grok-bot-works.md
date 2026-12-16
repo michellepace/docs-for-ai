@@ -62,7 +62,7 @@ reliable than clicking through pages in a browser.
 
 If an app isn't in the catalog, ask a Bot to connect the app's MCP server, the
 standard way AI tools connect to a service. If the service has an API but no MCP
-server, [tinkabot](https://x.ai/bot/marketplace/bots/tinkabot) can build one. It
+server, [tinkabot](https://grok.com/marketplace/bots/tinkabot) can build one. It
 wraps the API in a plugin with an MCP server and skills, tests it, and publishes
 it only when you say so. See
 [Connect an app](/grok-bot/computer-and-apps#connect-an-app).
@@ -173,14 +173,14 @@ you only explain it once.
 
 * Start in your primary Bot. Give work its own Bot when it has its own sources,
   schedule, or approval needs. To set up several Bots at once, start from
-  [dr eggbot](https://x.ai/bot/marketplace/bots/dr-eggbot-v2).
+  [dr eggbot](https://grok.com/marketplace/bots/dr-eggbot-v2).
 * Ask a Bot to remember rules that last. Put the details of a single task in
   your message.
 * For numbers that change, like prices or budgets, ask the Bot to look them up
   instead of relying on memory.
 * Connect an app for each service you use often. If a service has no app, add
   its MCP server, or have
-  [tinkabot](https://x.ai/bot/marketplace/bots/tinkabot) build one from its
+  [tinkabot](https://grok.com/marketplace/bots/tinkabot) build one from its
   API.
 * Never paste a secret into a chat. Passwords go through Vault, 1Password, or a
   Secure Form. Cards go through Vault or a Secure Form. API keys go through a
@@ -196,9 +196,9 @@ you only explain it once.
 * In a [group chat](/grok-bot/chat-and-collaboration), make one Bot responsible
   for each step.
 
-- [dr eggbot](https://x.ai/bot/marketplace/bots/dr-eggbot-v2) — Asks you a few questions, then sets up the Bots for you, one job each.
+- [dr eggbot](https://grok.com/marketplace/bots/dr-eggbot-v2) — Asks you a few questions, then sets up the Bots for you, one job each.
 
-* [tinkabot](https://x.ai/bot/marketplace/bots/tinkabot) — Wraps an API in a plugin made of an MCP server and skills, tests it, and publishes it only when you say so.
+* [tinkabot](https://grok.com/marketplace/bots/tinkabot) — Wraps an API in a plugin made of an MCP server and skills, tests it, and publishes it only when you say so.
 
 ## Related pages
 

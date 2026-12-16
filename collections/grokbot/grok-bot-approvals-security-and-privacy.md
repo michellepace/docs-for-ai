@@ -232,7 +232,7 @@ controls there.
 A public share link lets others copy the Bot's configuration. It does not share
 your computer or logins. Still, do not put secrets, customer data, or internal
 URLs in a Bot you share. See [Share a Bot](/grok-bot/bots#share-a-bot) and the
-[third-party bot terms](https://x.ai/legal/bot-sharing-terms).
+[third-party bot terms](https://spacexsi.com/legal/bot-sharing-terms).
 
 A [Team Bot](/grok-bot/team-bots) is different: teammates chat with the same
 Bot, and the apps, secrets, skills, and files its owner adds work in every

@@ -27,7 +27,7 @@ If you are stuck in a sign-in loop or see a persistent authentication error:
    in.
 2. Clear browser cache and cookies for `cursor.com` and `x.ai`, then sign in again
    in a private or incognito window.
-3. On desktop, also try signing in at [x.ai/bot](https://x.ai/bot) with the
+3. On desktop, also try signing in at [grok.com/product/bot](https://grok.com/product/bot) with the
    same Grok Build account. If the phone loops, sign in on desktop first.
 4. If the error started recently, wait 30 to 60 minutes and retry. Some
    authentication errors clear on their own as your session refreshes.

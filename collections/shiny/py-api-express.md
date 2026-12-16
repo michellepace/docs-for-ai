@@ -154,10 +154,11 @@ Create reactive functions and dependencies.
 | [reactive.isolate](https://shiny.posit.co/py/api/express/reactive.isolate.html#shiny.reactive.isolate) | Create a non-reactive scope within a reactive scope. |
 | [reactive.invalidate\_later](https://shiny.posit.co/py/api/express/reactive.invalidate_later.html#shiny.reactive.invalidate_later) | Scheduled Invalidation |
 | [reactive.extended\_task](https://shiny.posit.co/py/api/express/reactive.extended_task.html#shiny.reactive.extended_task) | Decorator to mark an async function as a slow computation. This will cause the function to be run in a background asyncio task, and the results will be available via the [`ExtendedTask`](https://shiny.posit.co/py/api/core/ExtendedTask.html#shiny.reactive.ExtendedTask) object returned by the decorator. |
-| [reactive.flush](https://shiny.posit.co/py/api/express/reactive.flush.html#shiny.reactive.flush) | Run any pending invalidations (i.e., flush the reactive environment). |
+| [reactive.flush](https://shiny.posit.co/py/api/express/reactive.flush.html#shiny.reactive.flush) | Run pending reactive work until the reactive environment is idle. |
 | [reactive.poll](https://shiny.posit.co/py/api/express/reactive.poll.html#shiny.reactive.poll) | Create a reactive polling object. |
 | [reactive.file\_reader](https://shiny.posit.co/py/api/express/reactive.file_reader.html#shiny.reactive.file_reader) | Create a reactive file reader. |
-| [reactive.lock](https://shiny.posit.co/py/api/express/reactive.lock.html#shiny.reactive.lock) | A lock that should be held whenever manipulating the reactive graph. |
+| [reactive.debounce](https://shiny.posit.co/py/api/express/reactive.debounce.html#shiny.reactive.debounce) | Wait for a reactive function to stop changing before invalidating its readers. |
+| [reactive.throttle](https://shiny.posit.co/py/api/express/reactive.throttle.html#shiny.reactive.throttle) | Invalidate the readers of a reactive function at most once per time window. |
 | [req](https://shiny.posit.co/py/api/express/req.html#shiny.req) | Throw a silent exception for falsy values. |
 
 ## Reusable Express code [Anchor](https://shiny.posit.co/py/api/express/\#reusable-express-code)
@@ -317,3 +318,4 @@ Tools for creating HTML/CSS/JS
 |     |     |
 | --- | --- |
 | [express.render.download](https://shiny.posit.co/py/api/express/express.render.download.html#shiny.express.render.download) | Deprecated. Use [`download_button`](https://shiny.posit.co/py/api/core/render.download_button.html#shiny.render.download_button) (or [`download_link`](https://shiny.posit.co/py/api/core/render.download_link.html#shiny.render.download_link)) instead. |
+| [reactive.lock](https://shiny.posit.co/py/api/express/reactive.lock.html#shiny.reactive.lock) | Deprecated. Set a reactive value directly instead. |

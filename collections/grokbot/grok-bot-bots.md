@@ -141,7 +141,7 @@ to chat with instead of a copy each, [share the Bot
 itself](/grok-bot/team-bots).
 
 Shared templates are created by other users, not by Grok Bot. Adding one
-accepts the [third-party bot terms](https://x.ai/legal/bot-sharing-terms) shown
+accepts the [third-party bot terms](https://spacexsi.com/legal/bot-sharing-terms) shown
 at that point.
 
 On the Teams plan and the Enterprise plan, admins control whether members can

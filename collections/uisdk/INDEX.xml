@@ -4,482 +4,482 @@
     <description>Install UI SDK in your framework by pasting a setup prompt into your coding agent, with minimum framework versions.</description>
     <source_url>https://ui-sdk.dev/docs</source_url>
     <local_file>index.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Build a Component</title>
     <description>Start here to build your first component: a toggle button, from its behavior through framework rendering to styling.</description>
     <source_url>https://ui-sdk.dev/docs/core/build-a-component</source_url>
     <local_file>core-build-a-component.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Changelog</title>
     <description>Links to release announcements, currently only the 2026-11-12 launch; holds no version-by-version changes.</description>
     <source_url>https://ui-sdk.dev/docs/core/changelog</source_url>
     <local_file>core-changelog.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Define a Primitive</title>
     <description>Reference for every `definePrimitive` and slot field, explained by building a copy button.</description>
     <source_url>https://ui-sdk.dev/docs/core/kernel/define-a-primitive</source_url>
     <local_file>core-kernel-define-a-primitive.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Render a Primitive</title>
     <description>Turn a primitive into React, Vue, Svelte or other framework components with `createParts` (`usePrimitive` in Angular).</description>
     <source_url>https://ui-sdk.dev/docs/core/kernel/render-a-primitive</source_url>
     <local_file>core-kernel-render-a-primitive.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Style a Component</title>
     <description>Style a part with CSS or Tailwind using its `data-slot` and attributes you add for each state.</description>
     <source_url>https://ui-sdk.dev/docs/core/kernel/style-a-component</source_url>
     <local_file>core-kernel-style-a-component.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Compose Behaviors</title>
     <description>Worked example of using several behaviors in one component: a star rating with arrow keys and one Tab stop.</description>
     <source_url>https://ui-sdk.dev/docs/core/compose-behaviors</source_url>
     <local_file>core-compose-behaviors.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Handle Changes</title>
     <description>Let an app control a primitive's state, cancel or undo changes, and avoid re-rendering on frequent updates.</description>
     <source_url>https://ui-sdk.dev/docs/core/kernel/handle-changes</source_url>
     <local_file>core-kernel-handle-changes.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Customize a Behavior</title>
     <description>Change an existing behavior's rules or keys without rewriting it, or extend it into your own version.</description>
     <source_url>https://ui-sdk.dev/docs/core/customize-a-behavior</source_url>
     <local_file>core-customize-a-behavior.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Text</title>
     <description>Rank and highlight fuzzy search results, recall sent messages with ArrowUp, and stop Enter sending half-typed Japanese or Chinese.</description>
     <source_url>https://ui-sdk.dev/docs/core/text</source_url>
     <local_file>core-text.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Numbers</title>
     <description>Step, snap and format values in a custom slider or number field, and parse numbers typed in any locale.</description>
     <source_url>https://ui-sdk.dev/docs/core/number</source_url>
     <local_file>core-number.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Dates</title>
     <description>Do date math, build a calendar's month grid, and format or parse dates in any language.</description>
     <source_url>https://ui-sdk.dev/docs/core/date</source_url>
     <local_file>core-date.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Colors</title>
     <description>Convert and mix CSS colors, check text contrast, and fit vivid colors to what a screen can show.</description>
     <source_url>https://ui-sdk.dev/docs/core/color</source_url>
     <local_file>core-color.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Images</title>
     <description>Crop, rotate or resize a photo into a new file ready to upload, such as a round avatar.</description>
     <source_url>https://ui-sdk.dev/docs/core/image</source_url>
     <local_file>core-image.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Storage</title>
     <description>Save a value in localStorage, sessionStorage or a server-readable cookie; for user settings like sidebar state, start with `createPreference`.</description>
     <source_url>https://ui-sdk.dev/docs/core/storage</source_url>
     <local_file>core-storage.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Platform</title>
     <description>Announce messages to screen readers, detect right-to-left text, and match Command or Ctrl shortcuts in your own key handler.</description>
     <source_url>https://ui-sdk.dev/docs/core/platform</source_url>
     <local_file>core-platform.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Mobile</title>
     <description>Keep a toolbar above the phone's keyboard, avoid the notch, and tell whether people use touch or a mouse.</description>
     <source_url>https://ui-sdk.dev/docs/core/mobile</source_url>
     <local_file>core-mobile.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>All Behaviors</title>
     <description>Lookup table of helpers by topic: start here when you know the job but not which helper does it.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors</source_url>
     <local_file>core-behaviors.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createRovingFocus</title>
     <description>Make a toolbar or radio group one Tab stop, with arrow keys moving through its items in order.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-roving-focus</source_url>
     <local_file>core-behaviors-create-roving-focus.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>spatialMove</title>
     <description>Arrow keys move focus to the nearest item on screen, for freeform, wrapping or mixed-size layouts.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/spatial-move</source_url>
     <local_file>core-behaviors-spatial-move.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createGridFocus</title>
     <description>Arrow keys move focus cell by cell through rows and columns, as in a spreadsheet or calendar.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-grid-focus</source_url>
     <local_file>core-behaviors-create-grid-focus.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createTypeahead</title>
     <description>Jump to a list item by typing its first letters; `createListbox` already does this by default.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-typeahead</source_url>
     <local_file>core-behaviors-create-typeahead.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createFocusRecovery</title>
     <description>Choose where focus goes next when the focused item is deleted, dismissed or hidden.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-focus-recovery</source_url>
     <local_file>core-behaviors-create-focus-recovery.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>keepFocus</title>
     <description>Stop focus being lost when an item moves to another list or position, or its button becomes disabled.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/keep-focus</source_url>
     <local_file>core-behaviors-keep-focus.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>inputHints</title>
     <description>Give a form field the right phone keyboard, Return key label and autofill, including texted sign-in codes.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/input-hints</source_url>
     <local_file>core-behaviors-input-hints.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Shortcuts</title>
     <description>Add page-wide hotkeys that don't clash with typing or open dialogs, and display their key hints.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/shortcuts</source_url>
     <local_file>core-behaviors-shortcuts.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createSelection</title>
     <description>Select one or many items in a list or table, including Shift-click ranges and select all.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-selection</source_url>
     <local_file>core-behaviors-create-selection.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createLasso</title>
     <description>Select several items at once by dragging a rectangle across them, like files on a desktop.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-lasso</source_url>
     <local_file>core-behaviors-create-lasso.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createCellRange</title>
     <description>Select a block of cells, rows or columns as in a spreadsheet, including copy and paste.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-cell-range</source_url>
     <local_file>core-behaviors-create-cell-range.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>bindDrag</title>
     <description>Build a custom drag that no ready-made behavior covers, like a pane splitter or a dial.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/bind-drag</source_url>
     <local_file>core-behaviors-bind-drag.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createReorder</title>
     <description>Rearrange the items of one flat list, row or grid by drag or keyboard.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-reorder</source_url>
     <local_file>core-behaviors-create-reorder.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createTreeReorder</title>
     <description>Rearrange and nest rows by drag or keyboard, as in a folder tree, with children moving along.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-tree-reorder</source_url>
     <local_file>core-behaviors-create-tree-reorder.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createTransfer</title>
     <description>Move items between lists by drag or keyboard, like cards across the columns of a kanban board.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-transfer</source_url>
     <local_file>core-behaviors-create-transfer.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>bindDragPreview</title>
     <description>Show a copy of the dragged element that follows the pointer and isn't clipped by a scrolling list.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/bind-drag-preview</source_url>
     <local_file>core-behaviors-bind-drag-preview.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createAutoScroll</title>
     <description>Scroll a list, board or page when a drag nears its edge; several drag behaviors already do this.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-auto-scroll</source_url>
     <local_file>core-behaviors-create-auto-scroll.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createMove</title>
     <description>Drag or nudge items to any position on a surface, like tables on a floor plan.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-move</source_url>
     <local_file>core-behaviors-create-move.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createResize</title>
     <description>Resize boxes by dragging their edges and corners, like dashboard widgets or a crop area.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-resize</source_url>
     <local_file>core-behaviors-create-resize.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createSpans</title>
     <description>Draw, move and resize events on a calendar or clips on a timeline, with or without overlaps.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-spans</source_url>
     <local_file>core-behaviors-create-spans.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createSwipeActions</title>
     <description>Swipe a list row aside to reveal buttons like Archive; also covers dragging a toast away with `bindDrag`.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-swipe-actions</source_url>
     <local_file>core-behaviors-create-swipe-actions.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>bindHold</title>
     <description>Run an action on long press, such as hold-to-delete, or keep repeating it while a button stays pressed.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/bind-hold</source_url>
     <local_file>core-behaviors-bind-hold.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createArea</title>
     <description>Pick two values at once by dragging one thumb across a surface, as in a color picker.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-area</source_url>
     <local_file>core-behaviors-create-area.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createPreview</title>
     <description>Try out an option like a font or theme by hover or arrow keys before choosing it.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-preview</source_url>
     <local_file>core-behaviors-create-preview.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createListbox</title>
     <description>Filter options by typing and move through them with arrow keys, as in a command palette or combobox.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-listbox</source_url>
     <local_file>core-behaviors-create-listbox.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createVirtualizer</title>
     <description>Keep very long or endlessly loading lists fast by rendering only the rows in view.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-virtualizer</source_url>
     <local_file>core-behaviors-create-virtualizer.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createStickToBottom</title>
     <description>Keep a chat or log scrolled to the newest message, but let go when the reader scrolls up.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-stick-to-bottom</source_url>
     <local_file>core-behaviors-create-stick-to-bottom.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>bindScrollPicker</title>
     <description>Pick a value by scrolling it to the center of a wheel, as in a time picker.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/bind-scroll-picker</source_url>
     <local_file>core-behaviors-bind-scroll-picker.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createInlineEdit</title>
     <description>Rename or edit text right where it's shown, as in a file list or table cell.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-inline-edit</source_url>
     <local_file>core-behaviors-create-inline-edit.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createTreeCollection</title>
     <description>Work out parents, levels and visible rows for a tree that opens and closes, like a file explorer.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-tree-collection</source_url>
     <local_file>core-behaviors-create-tree-collection.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>treeCheckedStates</title>
     <description>Nested checkboxes where checking a parent checks everything inside, and a partly checked parent shows as mixed.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/tree-checked-states</source_url>
     <local_file>core-behaviors-tree-checked-states.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>bindPanel</title>
     <description>Animate an accordion or collapsible section opening and closing, and let the browser's find in page open it.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/bind-panel</source_url>
     <local_file>core-behaviors-bind-panel.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>animateIn</title>
     <description>Animate toasts or list rows in and out, removing them only once the exit animation finishes.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/animate-in</source_url>
     <local_file>core-behaviors-animate-in.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Gestures</title>
     <description>Add flicks, springs and edge resistance to your own drag, as in a bottom sheet or pull to refresh.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/gestures</source_url>
     <local_file>core-behaviors-gestures.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createPopup</title>
     <description>Build a custom popover, dialog, tooltip or hover card, with opening, closing, placement and focus handled for you.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-popup</source_url>
     <local_file>core-behaviors-create-popup.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>position</title>
     <description>Keep a floating element next to a button, point or text selection; it doesn't handle opening, closing or focus.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/position</source_url>
     <local_file>core-behaviors-position.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>bindLayer</title>
     <description>Close your own floating element on Escape or an outside press, or keep toasts usable above dialogs.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/bind-layer</source_url>
     <local_file>core-behaviors-bind-layer.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createPreference</title>
     <description>Remember a user's choice between visits, like a collapsed sidebar, and apply it from the first paint.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-preference</source_url>
     <local_file>core-behaviors-create-preference.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createColorScheme</title>
     <description>Add a light, dark and system theme switcher, without a flash of the wrong theme on load.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-color-scheme</source_url>
     <local_file>core-behaviors-create-color-scheme.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createViewport</title>
     <description>Pan and zoom a canvas, map or photo, and place things where someone clicks at any zoom.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-viewport</source_url>
     <local_file>core-behaviors-create-viewport.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>createConnect</title>
     <description>Draw connections between nodes by drag or keyboard, like wires in a flow editor.</description>
     <source_url>https://ui-sdk.dev/docs/core/behaviors/create-connect</source_url>
     <local_file>core-behaviors-create-connect.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Observe</title>
     <description>Log component changes across a page or panel, and whether a person, code or an agent made them.</description>
     <source_url>https://ui-sdk.dev/docs/core/observe</source_url>
     <local_file>core-observe.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Testing</title>
     <description>Simulate clicks and typing in component tests, and check accessibility patterns and server-rendered HTML.</description>
     <source_url>https://ui-sdk.dev/docs/core/testing</source_url>
     <local_file>core-testing.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Build with an Agent</title>
     <description>Prompt a coding agent to write a custom component, from giving it the docs to testing the result.</description>
     <source_url>https://ui-sdk.dev/docs/agents/build-with-an-agent</source_url>
     <local_file>agents-build-with-an-agent.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Get Started</title>
     <description>Let an AI assistant inside your app read and operate its UI components; start here for `createAgent`.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent</source_url>
     <local_file>agents-connect-an-agent.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Permissions</title>
     <description>Restrict which actions an agent may run, make risky controls wait for the person, and hide or redact sensitive fields.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/permissions</source_url>
     <local_file>agents-connect-an-agent-permissions.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Observe Changes</title>
     <description>Tell the agent what the person or your app changed since its last turn.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/observe-changes</source_url>
     <local_file>agents-connect-an-agent-observe-changes.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>History and Undo</title>
     <description>Undo an agent's changes, step back through edits across the page, or try suggested values and revert them.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/history-and-undo</source_url>
     <local_file>agents-connect-an-agent-history-and-undo.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Run the Model on Your Server</title>
     <description>Build an AI SDK chat that keeps API keys server-side and runs the agent's tool calls in the browser.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/run-on-your-server</source_url>
     <local_file>agents-connect-an-agent-run-on-your-server.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>WebMCP</title>
     <description>Let a browser's built-in agent use your components, with its own `allow` check on every step.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/webmcp</source_url>
     <local_file>agents-connect-an-agent-webmcp.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
   <source>
     <title>Reference</title>
     <description>Large reference to search, not read whole: exact bridge options and results, and why an agent's step fails.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/reference</source_url>
     <local_file>agents-connect-an-agent-reference.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-16</curated_at>
   </source>
 </docs_index>

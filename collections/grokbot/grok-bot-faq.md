@@ -348,7 +348,7 @@ limits template sharing, the app doesn't offer **Create a copy**.
 
 The link exposes the Bot's configuration. Strip secrets and anything
 confidential before you share. Adding a Team Bot accepts the
-[third-party bot terms](https://x.ai/legal/bot-sharing-terms). See
+[third-party bot terms](https://spacexsi.com/legal/bot-sharing-terms). See
 [Share a Bot](/grok-bot/bots#share-a-bot).
 
 To give the team one Bot they all talk to, rather than a copy each person

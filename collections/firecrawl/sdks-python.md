@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.firecrawl.dev/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.firecrawl.dev/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -65,6 +73,20 @@ print(scrape_result)
 > [!NOTE]
 >
 > The Python SDK converts all response field names from camelCase to snake\_case. For example, metadata fields like `ogImage`, `ogTitle`, and `sourceURL` from the API become `og_image`, `og_title`, and `source_url` in the SDK response.
+
+### Capping video resolution
+
+Pass a `VideoFormat` with `max_resolution` to get a smaller file; the SDK sends it as `maxResolution`. Presets: `144p`, `240p`, `360p`, `480p`, `720p`, `1080p`, `1440p`, `2160p`. Leave it out for best quality. See [Video extraction](https://docs.firecrawl.dev/features/scrape.md#capping-the-resolution) for the fallback rules and credit cost.
+
+```python Python theme={null}
+from firecrawl.v2.types import VideoFormat
+
+doc = firecrawl.scrape(
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    formats=[VideoFormat(max_resolution="480p")],
+)
+print(doc.video)
+```
 
 ### Parsing uploaded files
 
@@ -222,7 +244,7 @@ for item in result.alexandria:
         print(item.data)
 ```
 
-`alexandria` also accepts a list of up to 10 calls. `scrape_alexandria(calls)` does the same as `scrape(alexandria=calls)`. Each item in `result.alexandria` has `data` or an `error`, and `result.credits_cost` shows the total cost. To retry after an uncertain result, pass the same `request_id` with the same request. `search` with `sources=["alexandria"]` also returns matching tools in `result.tools`.
+`alexandria` also accepts a list of up to 20 calls. `scrape_alexandria(calls)` does the same as `scrape(alexandria=calls)`. Each item in `result.alexandria` has `data` or an `error`, and `result.credits_cost` shows the total cost. To retry after an uncertain result, pass the same `request_id` with the same request. `search` with `sources=["alexandria"]` also returns matching tools in `result.tools`.
 
 ### Crawling a Website with WebSockets
 

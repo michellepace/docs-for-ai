@@ -154,6 +154,13 @@
     <curated_at>2026-12-16</curated_at>
   </source>
   <source>
+    <title>Share session output as artifacts</title>
+    <description>Artifacts turn Claude Code's work into live, interactive pages on claude.ai that you can keep private, share with your organization, or publish to a public link.</description>
+    <source_url>https://code.claude.com/docs/en/artifacts</source_url>
+    <local_file>en-artifacts.md</local_file>
+    <curated_at>2026-12-16</curated_at>
+  </source>
+  <source>
     <title>Automate actions with hooks</title>
     <description>Run shell commands automatically when Claude Code edits files, finishes tasks, or needs input. Format code, send notifications, validate commands, and enforce project rules.</description>
     <source_url>https://code.claude.com/docs/en/hooks-guide</source_url>

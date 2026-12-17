@@ -1,0 +1,219 @@
+<docs_index>
+  <source>
+    <title>Getting Started with ESLint</title>
+    <description>ESLint: Install via `npm init @eslint/config` or by hand and write a first `eslint.config.js`, including Node version and pnpm `.npmrc` requirements.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/getting-started.md</source_url>
+    <local_file>src-use-getting-started.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Core Concepts</title>
+    <description>ESLint: Plain definitions of the pieces a config combines, and how `--fix` fixes differ from editor-only suggestions.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/core-concepts/index.md</source_url>
+    <local_file>src-use-core-concepts-index.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Configuration Files</title>
+    <description>ESLint: Large flat-config reference on how config objects match and merge per file, global vs local `ignores`, and `eslint.config.ts` setup.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/configuration-files.md</source_url>
+    <local_file>src-use-configure-configuration-files.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Configure Language Options</title>
+    <description>ESLint: Declare runtime globals like browser or Jest, switch to CommonJS or older ECMAScript, and enable JSX in the default parser.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/language-options.md</source_url>
+    <local_file>src-use-configure-language-options.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Configure Rules</title>
+    <description>ESLint: Set rule severity and options, silence rules with `eslint-disable` comments or per-glob overrides, and flag unused disable directives.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/rules.md</source_url>
+    <local_file>src-use-configure-rules.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Configure Plugins</title>
+    <description>ESLint: Register npm, local or inline plugins under a namespace, and use their processors or languages to lint Markdown code blocks or JSON.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/plugins.md</source_url>
+    <local_file>src-use-configure-plugins.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Configure a Parser</title>
+    <description>ESLint: Replace the default Espree parser, for example with Babel, via `languageOptions.parser`, and pass parser-specific `parserOptions`.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/parser.md</source_url>
+    <local_file>src-use-configure-parser.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Combine Configs</title>
+    <description>ESLint: Short page on scoping an imported config object or array to some files with `files` plus `extends`, then overriding its rules.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/combine-configs.md</source_url>
+    <local_file>src-use-configure-combine-configs.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Ignore Files</title>
+    <description>ESLint: Exclude files and directories with `globalIgnores()`, unignore inside ignored folders, reuse `.gitignore`, and why directly passed ignored files warn.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/ignore.md</source_url>
+    <local_file>src-use-configure-ignore.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Debug Your Configuration</title>
+    <description>ESLint: Diagnose rules or options that aren't applying: which config file loaded, a file's computed config, and which config objects match it.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/debug.md</source_url>
+    <local_file>src-use-configure-debug.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Command Line Interface Reference</title>
+    <description>ESLint: Large reference to search for any `eslint` flag with examples, including bulk suppression of existing violations and exit codes.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/command-line-interface.md</source_url>
+    <local_file>src-use-command-line-interface.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Rules Reference - ESLint - Pluggable JavaScript Linter</title>
+    <description>ESLint: Large list to search of core rules marked recommended, fixable or frozen, with replacements for deprecated and removed rules.</description>
+    <source_url>https://eslint.org/docs/latest/rules</source_url>
+    <local_file>latest-rules.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>eqeqeq</title>
+    <description>ESLint: Require `===`, optionally allowing `== null`, `typeof` and literal comparisons; autofix skips cases where coercion could change behaviour.</description>
+    <source_url>https://github.com/eslint/eslint/blob/main/docs/src/rules/eqeqeq.md</source_url>
+    <local_file>src-rules-eqeqeq.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Getting Started</title>
+    <description>typescript-eslint: Setting up ESLint with recommended rules on TypeScript code, using flat config and no type information.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/getting-started/Quickstart.mdx</source_url>
+    <local_file>getting-started-quickstart.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Linting with Type Information</title>
+    <description>typescript-eslint: Turn on type-aware rules by setting `projectService` and extending a `TypeChecked` preset, and what that costs in lint speed.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/getting-started/Typed_Linting.mdx</source_url>
+    <local_file>getting-started-typed-linting.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>General</title>
+    <description>typescript-eslint: FAQs on stale cross-file `no-unsafe-*` errors in the editor, slow linting, and linting JSON alongside TS.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/troubleshooting/faqs/General.mdx</source_url>
+    <local_file>troubleshooting-faqs-general.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>ESLint FAQs</title>
+    <description>typescript-eslint: FAQs on ESLint core rules that misfire on TypeScript, like `no-undef` on globals, and their replacements.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/troubleshooting/faqs/ESLint.mdx</source_url>
+    <local_file>troubleshooting-faqs-eslint.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>TypeScript FAQs</title>
+    <description>typescript-eslint: FAQs on why type errors don't appear in lint output and `@ts-ignore` doesn't silence lint reports.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/troubleshooting/faqs/TypeScript.mdx</source_url>
+    <local_file>troubleshooting-faqs-typescript.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Typed Linting</title>
+    <description>typescript-eslint: Fix files the project service can't find, stale editor reports, and turn type-aware rules off for some files.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/troubleshooting/typed-linting/index.mdx</source_url>
+    <local_file>troubleshooting-typed-linting-index.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Performance</title>
+    <description>typescript-eslint: Why typed linting is slower than `tsc` or runs out of memory: heavy types, wide globs, and costly plugins.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/troubleshooting/typed-linting/Performance.mdx</source_url>
+    <local_file>troubleshooting-typed-linting-performance.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Shared Configs</title>
+    <description>typescript-eslint: Choosing which preset configs to extend, how they nest, which aren't semver-stable, and overriding their rules.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/users/Shared_Configurations.mdx</source_url>
+    <local_file>users-shared-configurations.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>What About Formatting?</title>
+    <description>typescript-eslint: Why to format with Prettier rather than lint rules, turning formatting rules off with `eslint-config-prettier`, and the `eslint-stylistic` alternative.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/users/What_About_Formatting.mdx</source_url>
+    <local_file>users-what-about-formatting.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>`@typescript-eslint/parser`</title>
+    <description>typescript-eslint: Large reference to search for every `parserOptions` setting and default, from `projectService` to JSX and experimental TypeScript 7 backends.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/packages/Parser.mdx</source_url>
+    <local_file>packages-parser.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>`typescript-eslint`</title>
+    <description>typescript-eslint: Exports like `globs`, and moving from deprecated `tseslint.config()` to `defineConfig`, which intersects `files` instead of overriding them.</description>
+    <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/packages/TypeScript_ESLint.mdx</source_url>
+    <local_file>packages-typescript-eslint.mdx</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Overview | typescript-eslint</title>
+    <description>typescript-eslint: Large table to search of plugin rules marked by preset, fixable, type-checked or deprecated, and why extension rules need their core rule off.</description>
+    <source_url>https://typescript-eslint.io/rules</source_url>
+    <local_file>rules.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>consistent-type-imports | typescript-eslint</title>
+    <description>typescript-eslint: Autofixes type-only imports to `import type`, as separate or inline imports, and goes silent in files using legacy decorator metadata.</description>
+    <source_url>https://typescript-eslint.io/rules/consistent-type-imports</source_url>
+    <local_file>rules-consistent-type-imports.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>no-confusing-void-expression | typescript-eslint</title>
+    <description>typescript-eslint: Flags using a `void` call's result as a value, common in shorthand arrows; in `strict-type-checked`, with options to relax it.</description>
+    <source_url>https://typescript-eslint.io/rules/no-confusing-void-expression</source_url>
+    <local_file>rules-no-confusing-void-expression.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>no-unsafe-type-assertion | typescript-eslint</title>
+    <description>typescript-eslint: Bans `as` casts that narrow a type, urging type guards instead; not configurable and noisy where tests stub objects.</description>
+    <source_url>https://typescript-eslint.io/rules/no-unsafe-type-assertion</source_url>
+    <local_file>rules-no-unsafe-type-assertion.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>require-array-sort-compare | typescript-eslint</title>
+    <description>typescript-eslint: Catches `sort()` without a comparator, which orders numbers as strings (`10` before `2`); string arrays are exempt by default.</description>
+    <source_url>https://typescript-eslint.io/rules/require-array-sort-compare</source_url>
+    <local_file>rules-require-array-sort-compare.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>restrict-template-expressions | typescript-eslint</title>
+    <description>typescript-eslint: Flags template literal values that stringify badly, like `[object Object]`; `recommended-type-checked` permits numbers, booleans and nullish, `strict` presets don't.</description>
+    <source_url>https://typescript-eslint.io/rules/restrict-template-expressions</source_url>
+    <local_file>rules-restrict-template-expressions.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>switch-exhaustiveness-check | typescript-eslint</title>
+    <description>typescript-eslint: Catches unhandled `switch` cases after a union or enum grows; options govern when a `default` clause counts, is required or redundant.</description>
+    <source_url>https://typescript-eslint.io/rules/switch-exhaustiveness-check</source_url>
+    <local_file>rules-switch-exhaustiveness-check.md</local_file>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+</docs_index>

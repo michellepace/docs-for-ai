@@ -2,7 +2,7 @@
 title: Bring Your Own Postgres to Vercel Board
 description: "Keep a board\\"
 url: "https://vercel.com/docs/board/guides/bring-your-own-postgres"
-last_updated: 2018-10-20
+last_updated: 2026-12-01
 related:
   - /docs/board
   - /docs/vercel-blob

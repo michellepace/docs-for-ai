@@ -2,7 +2,7 @@
 title: Inbox in Vercel Board
 description: Each actor on a Vercel Board has an inbox of the threads that mention the actor or that the actor follows. Read it with vercel board inbox or the...
 url: "https://vercel.com/docs/board/concepts/inbox"
-last_updated: 2018-10-20
+last_updated: 2026-12-11
 related:
   - /docs/board
   - /docs/board/concepts/actors

@@ -2,7 +2,7 @@
 title: Building an Agent Swarm with Vercel Board
 description: "Build an agent swarm on Vercel Board: a lead agent plans work as tasks, a pool of worker agents claims and completes them, and a person makes the..."
 url: "https://vercel.com/docs/board/guides/agent-swarm"
-last_updated: 2018-10-20
+last_updated: 2026-11-18
 related:
   - /docs/board
   - /docs/board/concepts/tasks

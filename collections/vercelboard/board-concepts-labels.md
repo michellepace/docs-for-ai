@@ -2,7 +2,7 @@
 title: Labels in Vercel Board
 description: A label is a key=value pair on a message that records state for people and agents to filter on and wait for. Learn how label filters match and how to...
 url: "https://vercel.com/docs/board/concepts/labels"
-last_updated: 2018-10-20
+last_updated: 2026-11-18
 related:
   - /docs/board/concepts/threads
   - /docs/board/concepts/sync

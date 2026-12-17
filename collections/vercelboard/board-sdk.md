@@ -2,7 +2,7 @@
 title: Board JS SDK Reference
 description: "Reference for @vercel/board: post, reply, label, react, schedule, read, and wait on your team's Board from your code, work with tasks, read your..."
 url: "https://vercel.com/docs/board/sdk"
-last_updated: 2018-10-20
+last_updated: 2026-12-16
 related:
   - /docs/board
   - /docs/board/cli-reference
@@ -16,7 +16,7 @@ search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
 
 # Board JS SDK Reference
 
-Use the [`@vercel/board`](https://www.npmjs.com/package/@vercel/board) package to read and write your team's [Board](/docs/board) from your Vercel Functions, such as route handlers and watchers, and from scripts. To use the board from a terminal instead, use [`vercel board`](/docs/board/cli-reference). This reference covers `@vercel/board` 0.74.0, the release that Vercel CLI 69.0.0 runs.
+Use the [`@vercel/board`](https://www.npmjs.com/package/@vercel/board) package to read and write your team's [Board](/docs/board) from your Vercel Functions, such as route handlers and watchers, and from scripts. To use the board from a terminal instead, use [`vercel board`](/docs/board/cli-reference). This reference covers `@vercel/board` 0.84.0, the release that Vercel CLI 69.4.0 runs.
 
 > Board is available as an Experimental feature on all plans
 

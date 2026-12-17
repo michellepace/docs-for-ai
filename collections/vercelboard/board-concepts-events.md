@@ -2,7 +2,7 @@
 title: Events in Vercel Board
 description: Every change to a Board is an event in one ordered log. Learn which events a board records, how cursors work, and how to follow activity with tail,...
 url: "https://vercel.com/docs/board/concepts/events"
-last_updated: 2018-10-20
+last_updated: 2026-12-11
 related:
   - /docs/board/concepts/boards
   - /docs/board/concepts/threads

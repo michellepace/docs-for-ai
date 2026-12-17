@@ -146,7 +146,7 @@ Claude Code runs your script with [JSON session data](#available-data) on stdin 
 
 ### When the status line updates
 
-Your script runs once when a session starts, including when you resume one. After that, it runs again when:
+Your script runs once when a session starts, including when you resume one. After that, Claude Code runs it again on update triggers such as these:
 
 * A new assistant message arrives
 * `/compact` finishes
@@ -601,7 +601,7 @@ process.stdin.on('end', () => {
 
 ### Cost and duration tracking
 
-Track your session's API costs and elapsed time. The `cost.total_cost_usd` field accumulates the estimated cost of all API calls in the current session. The `cost.total_duration_ms` field measures the total time the session has been running, while `cost.total_api_duration_ms` tracks only the time spent waiting for API responses.
+Track your session's estimated cost and elapsed time with the `cost.total_cost_usd` and `cost.total_duration_ms` [fields](#available-data).
 
 Each script formats cost as currency and converts milliseconds to minutes and seconds:
 
@@ -1185,6 +1185,7 @@ Claude Code displays your script's output only after the script exits with code 
 
 Outside [fullscreen rendering](https://code.claude.com/docs/en/fullscreen.md), Claude Code shows notifications on the same row as your status line. In fullscreen rendering, Claude Code gives notifications a row of their own.
 
-* System notifications like MCP server errors and auto-updates display on the right side of the row. Transient notifications such as the context-low warning also cycle through this area.
+* If you can run the [`/notifications`](https://code.claude.com/docs/en/commands#all-commands) command, new notifications appear below your status line
+* System notifications like auto-updates display on the right side of the row. Transient notifications such as the context-low warning also cycle through this area.
 * Enabling verbose mode adds a token counter to this area, showing the size of your context as the last API response reported it, not the [per-turn count beside the spinner](https://code.claude.com/docs/en/costs.md#read-the-token-count-beside-the-spinner)
 * When a notification doesn't fit beside your status line, the notification moves to a row below

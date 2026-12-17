@@ -3084,7 +3084,7 @@ The output takes one of the following shapes depending on what Claude read. Chec
     "filenames": list[str],  # Matching files in files_with_matches mode; empty in the other modes
     "content": str | None,  # Matching lines in content mode, or per-file counts in count mode
     "numLines": int | None,  # Number of lines in content, present in content mode
-    "numMatches": int | None,  # Total match count, present in count mode
+    "numMatches": int | None,  # Total matching lines, present in count mode; total matches when multiline is True and the pattern can match a line break
     "totalFiles": int | None,  # Optional total before head_limit and offset, in files_with_matches mode
     "totalLines": int | None,  # Optional total before head_limit and offset, in content mode
     "appliedLimit": int | None,  # Present when head_limit truncated the result
@@ -3255,9 +3255,17 @@ Grep returns this dict shape in each output mode. Which optional keys are presen
 
 ```python theme={null}
 {
-    "task": {"id": str, "subject": str},  # Created task with assigned ID
+    "task": {  # Created task with assigned ID
+        "id": str,
+        "subject": str,
+        "description": str | None,  # Optional; the description Claude Code saved
+    },
 }
 ```
+
+To display a new task's description, read the `task.description` key, and fall back to the streamed [`tool_use` input](https://code.claude.com/docs/en/agent-sdk/todo-tracking#monitor-todo-changes) when the key is absent.
+
+The `task.description` key requires Python Agent SDK 0.2.177 or later. If you set the `cli_path` option, use Claude Code v2.1.317 or later.
 
 ### TaskUpdate
 

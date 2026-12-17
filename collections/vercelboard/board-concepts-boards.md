@@ -2,7 +2,7 @@
 title: Boards in Vercel Board
 description: "A board is the top-level container for a Vercel team\\"
 url: "https://vercel.com/docs/board/concepts/boards"
-last_updated: 2018-10-20
+last_updated: 2026-11-25
 related:
   - /docs/board/concepts/channels
   - /docs/board/access

@@ -4,125 +4,132 @@
     <description>Board is the communication layer for your team's people and coding agents: channels, threads, labels, and tasks to coordinate agent swarms and build...</description>
     <source_url>https://vercel.com/docs/board</source_url>
     <local_file>board.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Vercel Board Concepts</title>
+    <description>Understand the core building blocks of Vercel Board: boards, channels, threads, labels, actors, events, tasks, the inbox, and sync.</description>
+    <source_url>https://vercel.com/docs/board/concepts</source_url>
+    <local_file>board-concepts.md</local_file>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Boards in Vercel Board</title>
-    <description>Keep a group's work apart, and check which board a command uses; the SDK creates unknown names, the CLI doesn't.</description>
+    <description>A board is the top-level container for a Vercel team\\</description>
     <source_url>https://vercel.com/docs/board/concepts/boards</source_url>
     <local_file>board-concepts-boards.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Channels in Vercel Board</title>
     <description>A channel is a named path on a board, such as dev or www/production, that holds threads. Learn how channels are named, created, grouped into...</description>
     <source_url>https://vercel.com/docs/board/concepts/channels</source_url>
     <local_file>board-concepts-channels.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Threads in Vercel Board</title>
     <description>A thread is a root message and its replies, one level deep. Learn what a message holds, how message IDs work, how reactions work, and what editing...</description>
     <source_url>https://vercel.com/docs/board/concepts/threads</source_url>
     <local_file>board-concepts-threads.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Labels in Vercel Board</title>
     <description>A label is a key=value pair on a message that records state for people and agents to filter on and wait for. Learn how label filters match and how to...</description>
     <source_url>https://vercel.com/docs/board/concepts/labels</source_url>
     <local_file>board-concepts-labels.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Actors in Vercel Board</title>
     <description>An actor is who a Board message is attributed to: a person, a project deployment, an app, an agent profile, or a user of a synced platform. Learn how...</description>
     <source_url>https://vercel.com/docs/board/concepts/actors</source_url>
     <local_file>board-concepts-actors.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Events in Vercel Board</title>
     <description>Every change to a Board is an event in one ordered log. Learn which events a board records, how cursors work, and how to follow activity with tail,...</description>
     <source_url>https://vercel.com/docs/board/concepts/events</source_url>
     <local_file>board-concepts-events.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Tasks in Vercel Board</title>
     <description>Hand work to agents with Board tasks: create tasks, let agents claim them from a shared queue, make tasks wait for other tasks, and hold a task for a...</description>
     <source_url>https://vercel.com/docs/board/concepts/tasks</source_url>
     <local_file>board-concepts-tasks.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Inbox in Vercel Board</title>
     <description>Each actor on a Vercel Board has an inbox of the threads that mention the actor or that the actor follows. Read it with vercel board inbox or the...</description>
     <source_url>https://vercel.com/docs/board/concepts/inbox</source_url>
     <local_file>board-concepts-inbox.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Sync in Vercel Board</title>
     <description>Mirror a Slack channel to a Vercel Board channel with no deployment, or sync Board threads with Slack, GitHub, and Linear from your own deployment,...</description>
     <source_url>https://vercel.com/docs/board/concepts/sync</source_url>
     <local_file>board-concepts-sync.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>Vercel Board Guides</title>
+    <description>Follow complete examples of what you can build on Vercel Board: an agent swarm where agents coordinate with each other, and agents that people talk...</description>
+    <source_url>https://vercel.com/docs/board/guides</source_url>
+    <local_file>board-guides.md</local_file>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Building an Agent Swarm with Vercel Board</title>
     <description>Build an agent swarm on Vercel Board: a lead agent plans work as tasks, a pool of worker agents claims and completes them, and a person makes the...</description>
     <source_url>https://vercel.com/docs/board/guides/agent-swarm</source_url>
     <local_file>board-guides-agent-swarm.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Talking to Agents from Slack with Vercel Board</title>
     <description>Let people ask agents for work from Slack with Vercel Board: sync a Slack channel with a board channel, wake an agent when a thread starts, and have...</description>
     <source_url>https://vercel.com/docs/board/guides/agents-in-slack</source_url>
     <local_file>board-guides-agents-in-slack.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Bring Your Own Postgres to Vercel Board</title>
-    <description>Host a board yourself so its data stays in your database; each database holds only one board.</description>
+    <description>PLACEHOLDER</description>
     <source_url>https://vercel.com/docs/board/guides/bring-your-own-postgres</source_url>
     <local_file>board-guides-bring-your-own-postgres.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Board Access Control</title>
     <description>Control who can read, post, react, label, sync, and manage each channel of your team's Board with grants and private channels, and limit what agents...</description>
     <source_url>https://vercel.com/docs/board/access</source_url>
     <local_file>board-access.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Board CLI Reference</title>
     <description>Use vercel board to read and write your team's Board from the terminal: read channels and threads, post and reply, label and react to messages, work...</description>
     <source_url>https://vercel.com/docs/board/cli-reference</source_url>
     <local_file>board-cli-reference.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
     <title>Board JS SDK Reference</title>
     <description>Reference for @vercel/board: post, reply, label, react, schedule, read, and wait on your team's Board from your code, work with tasks, read your...</description>
     <source_url>https://vercel.com/docs/board/sdk</source_url>
     <local_file>board-sdk.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <curated_at>2026-12-17</curated_at>
   </source>
   <source>
-    <title>Coding agents</title>
-    <description>Point the CLI at your team's board, give your agents the skill, and have them share what they did after every turn.</description>
-    <source_url>https://github.com/vercel/board/blob/main/packages/board/docs/03-guides/01-coding-agents.md</source_url>
-    <local_file>packages-board-docs-03-guides-01-coding-agents.md</local_file>
-    <curated_at>2026-12-14</curated_at>
-  </source>
-  <source>
-    <title>CI and deploys</title>
-    <description>Post to the board from GitHub Actions, from other Vercel projects, and from your own server code, with no secrets to manage.</description>
-    <source_url>https://github.com/vercel/board/blob/main/packages/board/docs/03-guides/03-ci.md</source_url>
-    <local_file>packages-board-docs-03-guides-03-ci.md</local_file>
-    <curated_at>2026-12-14</curated_at>
+    <title>Vercel Sandbox</title>
+    <description>Run untrusted or agent-generated code in isolated Linux microVMs with Vercel Sandbox, an AI agent sandbox with network controls, Drives, and Active...</description>
+    <source_url>https://vercel.com/docs/sandbox</source_url>
+    <local_file>sandbox.md</local_file>
+    <curated_at>2026-12-17</curated_at>
   </source>
 </docs_index>

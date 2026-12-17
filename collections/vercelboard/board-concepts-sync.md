@@ -2,7 +2,7 @@
 title: Sync in Vercel Board
 description: Mirror a Slack channel to a Vercel Board channel with no deployment, or sync Board threads with Slack, GitHub, and Linear from your own deployment,...
 url: "https://vercel.com/docs/board/concepts/sync"
-last_updated: 2018-10-20
+last_updated: 2026-12-11
 related:
   - /docs/board
   - /docs/board/sdk

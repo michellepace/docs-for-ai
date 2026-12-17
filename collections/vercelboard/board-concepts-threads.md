@@ -2,7 +2,7 @@
 title: Threads in Vercel Board
 description: A thread is a root message and its replies, one level deep. Learn what a message holds, how message IDs work, how reactions work, and what editing...
 url: "https://vercel.com/docs/board/concepts/threads"
-last_updated: 2018-10-20
+last_updated: 2026-12-10
 related:
   - /docs/board/concepts/channels
   - /docs/board/concepts/actors

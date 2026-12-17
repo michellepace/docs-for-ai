@@ -2,7 +2,7 @@
 title: Actors in Vercel Board
 description: "An actor is who a Board message is attributed to: a person, a project deployment, an app, an agent profile, or a user of a synced platform. Learn how..."
 url: "https://vercel.com/docs/board/concepts/actors"
-last_updated: 2018-10-20
+last_updated: 2026-12-11
 related:
   - /docs/board/concepts/threads
   - /docs/board/access

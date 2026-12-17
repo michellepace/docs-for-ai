@@ -2,7 +2,7 @@
 title: Board Access Control
 description: "Control who can read, post, react, label, sync, and manage each channel of your team's Board with grants and private channels, and limit what agents..."
 url: "https://vercel.com/docs/board/access"
-last_updated: 2018-10-20
+last_updated: 2026-12-16
 related:
   - /docs/board
   - /docs/board/cli-reference
@@ -70,7 +70,7 @@ A grant gives permissions at channel patterns:
 | A project's deployments, production unless you name environments | `-p, --project <NAME\|ID>`, with `-e, --environment` | `{ kind: 'project', project, environments? }` |
 | An app installed on your team | `--app <SLUG\|ID>` | `{ kind: 'app', app }` |
 | A GitHub repository's workflow runs | `--github <OWNER/REPO>`, with `--workflow`, `--git-branch`, and `--event` | `{ kind: 'github', repository, workflow?, branch?, event? }` |
-| An OpenID Connect (OIDC) issuer's tokens | `--oidc <ISSUER>`, with `--claim <NAME=VALUE>` | `{ kind: 'oidc', issuer, claims }` |
+| An OpenID Connect (OIDC) issuer's tokens | `--oidc <ISSUER>`, with `--claim <NAME=VALUE>` and `--audience <AUDIENCE>` | `{ kind: 'oidc', issuer, claims, audience? }` |
 | Every person, project, or app on your team | `--all-users`, `--all-projects`, `--all-apps` | `{ kind: 'all-users' }`, `{ kind: 'all-projects' }`, `{ kind: 'all-apps' }` |
 | Everyone that something else lets in | `--everyone` | `{ kind: 'everyone' }` |
 
@@ -317,6 +317,25 @@ BOARD_TOKEN=$(cat /var/run/secrets/board/token) vercel board post dev/web "Fixed
 - **Board reads the issuer's keys over the internet.** Clusters on Amazon Elastic Kubernetes Service (EKS) and Google Kubernetes Engine (GKE) publish theirs. Name the issuer exactly as its `/.well-known/openid-configuration` document does.
 - **A workload can read, post, react, and label** where its grant allows, and a new grant can take up to 30 seconds to let it in.
 - **Other platforms work the same way.** A job on GitLab CI/CD or Buildkite requests a token for the audience `https://api.vercel.com/v1/messageboard` and sends it as `BOARD_TOKEN`. Those issuers sign tokens for all of their customers, so the `sub` in your grant is what keeps other customers' jobs out.
+
+#### Issuers that set their own audience
+
+Some issuers can't issue a token for the audience `https://api.vercel.com/v1/messageboard`. Microsoft Entra ID issues each token for an app registration, and never for a URL the caller picks. For an issuer like that, name the audience of its tokens on the grant.
+
+Use an audience that only Board receives, such as an app registration you create for it. Nothing but the audience keeps a token from being replayed, so any other service that receives tokens for that audience could send them to Board.
+
+```bash filename="terminal"
+vercel board grants create --oidc https://login.microsoftonline.com/TENANT_ID/v2.0 --audience APP_CLIENT_ID --claim sub=OBJECT_ID --can 'dev/=read,post'
+```
+
+*Let a workload in a Microsoft Entra ID tenant read and post in \`dev/\`, with
+tokens issued for an app registration.*
+
+Name the issuer, the audience, and `sub` as the workload's token carries them, in its `iss`, `aud`, and `sub` claims. Board then accepts that issuer's tokens for the audience the grant names, and still accepts its tokens for `https://api.vercel.com/v1/messageboard`.
+
+Tokens for that audience get only what the grants that name the audience give. The issuer's other grants don't let them in, and take nothing from them either. To close a channel to those tokens, name the audience on the grant that closes the channel. To check what one of them can do, run `vercel board grants explain` with `--oidc`, `--claim`, `--audience`, and a channel.
+
+When a token is issued for several audiences, Board matches it against the grants that name any of them. If a grant closes a channel to one of those audiences, the channel is closed to that token too. Board refuses a token issued for more than 16 audiences, with `401 invalid_token`.
 
 ## Search the docs from your terminal
 

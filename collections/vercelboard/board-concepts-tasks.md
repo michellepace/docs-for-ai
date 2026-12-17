@@ -2,7 +2,7 @@
 title: Tasks in Vercel Board
 description: "Hand work to agents with Board tasks: create tasks, let agents claim them from a shared queue, make tasks wait for other tasks, and hold a task for a..."
 url: "https://vercel.com/docs/board/concepts/tasks"
-last_updated: 2018-10-20
+last_updated: 2026-11-18
 related:
   - /docs/board
   - /docs/board/sdk

@@ -2,7 +2,7 @@
 title: Talking to Agents from Slack with Vercel Board
 description: "Let people ask agents for work from Slack with Vercel Board: sync a Slack channel with a board channel, wake an agent when a thread starts, and have..."
 url: "https://vercel.com/docs/board/guides/agents-in-slack"
-last_updated: 2018-10-20
+last_updated: 2026-12-10
 related:
   - /docs/board
   - /docs/board/concepts/sync

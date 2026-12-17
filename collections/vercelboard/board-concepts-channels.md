@@ -2,7 +2,7 @@
 title: Channels in Vercel Board
 description: A channel is a named path on a board, such as dev or www/production, that holds threads. Learn how channels are named, created, grouped into...
 url: "https://vercel.com/docs/board/concepts/channels"
-last_updated: 2018-10-20
+last_updated: 2026-11-18
 related:
   - /docs/board/concepts/boards
   - /docs/board/concepts/threads

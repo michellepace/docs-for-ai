@@ -39,7 +39,7 @@ Each of these surfaces can also route to a [self-hosted environment](https://cod
 
 If you don't have an environment yet, onboarding sets up the **Default** environment, unless your organization has [turned off personal environments](#if-your-organization-turned-off-personal-environments). How depends on where you onboard:
 
-* **CLI flows such as `/web-setup`**: create **Default** for you
+* **CLI flows**: Claude Code tries to create **Default** for you, for example after `/web-setup` sends your token
 * **Web onboarding on Pro, Max, and Ultra**: you get **Default** automatically
 * **Web onboarding on Team and Enterprise**: in some organizations, claude.ai/code creates **Default** for you. If you see a **Create your first cloud environment** form instead, keep the form's defaults and click the **Create & finish** button to create the same **Default** environment
 
@@ -67,10 +67,31 @@ On the new-session screen, select the first control in the row under the message
 
 **2. Add or edit an environment**
 
-* **Add an environment**: select **New environment** at the bottom of the menu to open the **New environment** dialog. Fill in the form and select **Add environment**. Your new session then uses the environment you added.
-* **Edit an environment**: find its row under **Cloud**. If **Cloud** is a single row, select it to open the list. If your environment isn't listed under **Cloud**, select the **More** row under that heading. Hover over the environment's row and select the settings icon that appears on its right to open its dialog.
+Where the menu lists your environments depends on where the message box is on your screen:
+
+* **In the middle of the window**: open the **Environments** submenu. To find the **Default** environment, type its name in the search field at the top of the first menu
+* **Anywhere else**: look under the **Cloud** heading. To see the rest of a long list, select the **More** row
+
+Then add or edit an environment:
+
+* **Add an environment**: select **New environment** to open the **New environment** dialog. Fill in the form and select **Add environment**. Your new session then uses the environment you added.
+* **Edit an environment**: hover over the environment's row and select the settings icon that appears on its right to open its dialog.
 
 When you add an environment or edit one of your own, select the dialog's [**Network access**](#network-access), [**Setup script**](#add-a-setup-script), or [**Environment variables**](#set-environment-variables) row to open that setting. After your last change, save with **Add environment** for a new environment or **Save changes** for an existing one. To store an API key outside the session, see [Add network secrets](#add-network-secrets).
+
+### Set up an environment with Claude
+
+To have Claude propose an environment's settings, select the **Set up with Claude** button in the **New environment** dialog and send the prefilled message. To change a personal environment, ask Claude in a cloud session that uses the environment.
+
+For example, this prompt asks for access to a package registry:
+
+```text theme={null}
+The build can't reach our package registry. Update this environment so it can.
+```
+
+Claude shows its proposal on a card. When you accept the card, you save its settings to the environment, so check them first. [Setup scripts](#setup-scripts) run as root. Decline the card if it contains a key, token, or password you don't want [Claude's commands to read](#set-environment-variables).
+
+If Claude asks for a key, enter it at claude.ai/code in the form Claude shows, which saves it as a [network secret](#add-network-secrets). Don't paste it into a message.
 
 ### Set environment variables
 
@@ -84,7 +105,10 @@ LOG_LEVEL=debug
 DATABASE_URL=postgres://localhost:5432/myapp
 ```
 
-A session reads the environment's values into ordinary environment variables that any command Claude runs can read, except `OTEL_*` variables. Claude Code uses those for its own [telemetry export](https://code.claude.com/docs/en/monitoring-usage.md#telemetry-from-cloud-sessions-and-claude-tag) and doesn't pass them to the commands it runs.
+A session reads the environment's values into ordinary environment variables that commands Claude runs can read, with exceptions:
+
+* **`OTEL_*` variables**: Claude Code keeps these for its own [telemetry export](https://code.claude.com/docs/en/monitoring-usage.md#telemetry-from-cloud-sessions-and-claude-tag)
+* **Model provider credentials**: an Anthropic-hosted environment keeps variables such as `ANTHROPIC_API_KEY` from commands
 
 In an Anthropic-hosted environment, a session reads the environment's values when you create it and again each time Claude Code starts in the session's VM afterward, which happens in two cases:
 
@@ -116,7 +140,7 @@ These requirements decide whether you can add a secret and whether the agent pro
 
 #### Add a secret
 
-You add secrets one at a time. To change a secret's hosts or value, delete it and add it again.
+You add secrets one at a time. To change a secret's hosts, delete it and add it again.
 
 To add a secret to a [shared environment](#organization-shared-environments), open it for editing from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings), select its **Network secrets** row, then continue from step 2. If you have the [Admin or User role](#requirements) on a Team or Enterprise plan, follow step 1 on your own environment, then [fill in the shorter form](#add-a-secret-without-the-role).
 
@@ -154,13 +178,16 @@ The agent proxy attaches a secret to a request when the request's host matches o
 
 With the [unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration) applied, an Owner has to allow the host first.
 
+> [!NOTE]
+>
+> To send a secret with a setup script's request, [put `with-network-secrets` before the command](#use-an-api-key-in-a-setup-script).
+
 #### Requests that never get the secret
 
 The agent proxy never attaches a secret you add to these requests:
 
 * **GitHub**: the [GitHub proxy](#github-proxy) authenticates requests to GitHub instead, so you don't need a network secret for it
 * **The Anthropic API and public package registries**: `api.anthropic.com`, `registry.npmjs.org`, `jsr.io`, `npm.jsr.io`, `pypi.org`, `files.pythonhosted.org`, `index.crates.io`, and `proxy.golang.org`. If your program calls the Claude API with a Console API key, see [Fix blocked Claude API calls](#call-the-claude-api)
-* **Setup script requests**: Claude Code connects to the agent proxy when it launches, after the [setup script](#setup-scripts) has run
 * **Claude Code's telemetry export**: Claude Code sends its [telemetry export](https://code.claude.com/docs/en/monitoring-usage.md#telemetry-from-cloud-sessions-and-claude-tag) itself rather than through a command it runs, and that request doesn't go through the agent proxy
 
 ### Select an environment from the CLI
@@ -187,7 +214,7 @@ The environment dialog and the **Cloud environments** page have no option to del
 
 On Team and Enterprise plans, an Owner can create cloud environments that are shared with every member of the organization. The same role manages everything else on the **Cloud environments** admin page, including [self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments); the Admin role can't open the page. The full list of roles that can open it is the one for [managing server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md#access-control).
 
-Shared environments appear in each member's [environment selector](#configure-your-environment) under an **Organization** heading, after the member's own environments under **Personal**, so a team can standardize on one configuration instead of each member recreating it. Selecting a shared environment's settings icon there opens a read-only summary of its configuration for every member, Owners included.
+Shared environments can appear in each member's [environment selector](#configure-your-environment), so a team can standardize on one configuration. Select a shared environment's settings icon there to see a summary of its configuration. The summary is read-only for every member, Owners included.
 
 An Owner makes an environment available to the organization in one of two ways:
 
@@ -196,7 +223,7 @@ An Owner makes an environment available to the organization in one of two ways:
 
 Owners choose the organization's [default environment](#the-default-environment) separately, at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code).
 
-To let a shared environment's sessions use an API key, add a [network secret](#add-network-secrets) when you edit the environment on the **Cloud environments** page. Don't include secrets in its variables, because every member's sessions read them.
+To let a shared environment's sessions use an API key, add a [network secret](#add-network-secrets) when you edit the environment on the **Cloud environments** page. Don't include secrets in its variables, because members' sessions read them.
 
 ### Turn off personal environments
 
@@ -342,7 +369,7 @@ After the Owner saves, the developer starts a new session in the shared environm
 
 ### Fix blocked Claude API calls
 
-Starting December 14, 2026, some Claude API calls your code makes with another organization's credential fail in Anthropic-hosted sessions with **None** or **Limited** [network access](#access-levels). Your Claude Console API keys count as another organization's, because sessions run in your claude.ai organization. Blocked calls include Messages, Files, and [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) requests, and [scheduled task triggers](https://code.claude.com/docs/en/routines.md#trigger-a-scheduled-task).
+Starting the week of December 14, 2026, some Claude API calls your code makes with another organization's credential fail in Anthropic-hosted sessions with **None** or **Limited** [network access](#access-levels). Your Claude Console API keys count as another organization's, because sessions run in your claude.ai organization. Blocked calls include Messages, Files, and [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) requests, and [scheduled task triggers](https://code.claude.com/docs/en/routines.md#trigger-a-scheduled-task).
 
 With an API key, most blocked calls return HTTP 403 with this message:
 
@@ -352,11 +379,35 @@ Access restricted by network policy. Contact IT Administrator.
 
 File uploads and downloads return HTTP 404. Some Managed Agents errors start with `Requests sent from a sandbox with restricted network access` or `The organization that sent this request is not allowed from this sandbox`.
 
-To keep using a Console API key, run your program on your machine, in CI, or on your servers. Then remove the key from these places so sessions stop using it:
+If your program has to run in the session, see [Allow API keys from other organizations](#allow-keys-from-other-organizations). Otherwise, to keep using a Console API key, run your program on your machine, in CI, or on your servers. Then remove the key from these places so sessions stop using it:
 
 * The environment's [variables](#set-environment-variables) and [setup script](#setup-scripts). For a [shared environment](#organization-shared-environments), ask an Owner.
 * The prompts of your [cloud scheduled tasks](https://code.claude.com/docs/en/routines.md)
 * The `.env` files and repositories that sessions use
+
+#### Allow API keys from other organizations
+
+If your program must run in cloud sessions, you can turn on the **Allow API keys and sign-ins from any organization** setting for the claude.ai organization that runs your sessions. The setting isn't available to every organization or product.
+
+If your program creates or changes Managed Agents resources, skip this setting and run the program outside the session. Many of those requests fail even with the setting on, such as requests that send session events or run a deployment.
+
+> [!WARNING]
+>
+> Turning on this setting isn't recommended, because everyone in the organization loses the security protection that blocks other organizations' credentials. Affected products include:
+>
+> * Claude Code cloud sessions and cloud scheduled tasks
+> * [Cowork](https://claude.com/docs/cowork/overview) cloud sessions that a person, a schedule, or a trigger starts
+> * [Claude Tag](https://claude.com/docs/claude-tag/overview) in Slack
+> * Code execution in Claude chats
+
+Turn on the setting from your plan's **Capabilities** page:
+
+* **Free, Pro, Max, and Ultra**: go to [**Settings > Capabilities**](https://claude.ai/settings/capabilities)
+* **Team and Enterprise**: ask an Owner to turn it on at [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities)
+
+Wait about 15 minutes for the setting to take effect, then start a new session. Turning the setting off takes about as long, and sessions that start or resume before then can keep using other organizations' keys until they [stop](https://code.claude.com/docs/en/claude-code-on-the-web.md#environment-expired).
+
+If you can't turn on the setting, or the calls still fail, run the program outside the session.
 
 ### GitHub proxy
 
@@ -395,7 +446,9 @@ In Anthropic-hosted environments, each session gets a fresh virtual machine (VM)
 >
 > [PR Steward](https://code.claude.com/docs/en/pr-steward-pull-requests.md#save-pr-steward-instructions-for-everyone-in-a-repository) sessions and [Approvals classifier runs](https://code.claude.com/docs/en/approvals-classifiers.md#what-a-classifier-run-can-read-and-change) load less of it too.
 
-Cloud sessions start from a fresh clone of your repository. Your organization's policy arrives separately through [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md).
+Cloud sessions start from a fresh clone of your repository.
+
+This table shows which parts of your setup are available in a cloud session:
 
 | | Available in cloud sessions | Why |
 | :- | :- | :- |
@@ -411,7 +464,7 @@ Cloud sessions start from a fresh clone of your repository. Your organization's 
 | Your user `~/.claude/skills/`, `~/.claude/agents/`, `~/.claude/commands/` | No | Live on your machine, not in the repo. Commit them to the repo's `.claude/` directory instead. Cloud sessions automatically load [skills you enable on claude.ai](https://code.claude.com/docs/en/skills.md#skills-in-cowork-and-cloud-sessions) |
 | Plugins enabled only in your user settings | No | User-scoped `enabledPlugins` lives in `~/.claude/settings.json` on your machine. To use one, see the **Cloud session** tab under [Install a plugin](https://code.claude.com/docs/en/plugins/install.md#install-a-plugin) |
 | MCP servers you added with `claude mcp add` at the default local scope or the user scope | No | At those scopes, the command writes to `~/.claude.json` on your machine. Run `claude mcp add --scope project` from the repository root to write the repo's [`.mcp.json`](https://code.claude.com/docs/en/mcp#project-scope), and commit that file. A session with one repository loads it |
-| Transport variables in your repo's `.claude/settings.json` `env` block, such as `NODE_EXTRA_CA_CERTS` and the [mTLS client certificate variables](https://code.claude.com/docs/en/network-config.md#mtls-authentication) | No | The hosting environment manages the session's API connection, so Claude Code ignores these keys and notes each ignored key in the session's debug log |
+| Proxy and TLS variables in your repo's `.claude/settings.json` `env` block, such as `NODE_EXTRA_CA_CERTS` and the [mTLS client certificate variables](https://code.claude.com/docs/en/network-config.md#mtls-authentication) | No, in an Anthropic-hosted environment | The hosting environment manages the session's API connection, so Claude Code ignores these keys |
 | API keys and tokens for services Claude calls | In an Anthropic-hosted environment, as [network secrets](#add-network-secrets) | You add the key once on the environment and the agent proxy attaches it to requests for the hosts you list. A key the agent proxy [can't attach](#requests-that-never-get-the-credential) stays in an environment variable |
 | Interactive auth like AWS SSO | No | Not supported. SSO requires browser-based login that can't run in a cloud session |
 
@@ -513,7 +566,7 @@ If your images are large or slow to pull, add `docker compose pull` or `docker c
 
 #### Add packages
 
-To add packages that aren't pre-installed, use a [setup script](#setup-scripts). The [environment cache](#environment-caching) keeps what the script installs, so packages you install there are available at the start of every session without reinstalling each time. You can also ask Claude to install packages mid-session, but those installs don't carry over to other sessions.
+To add packages that aren't pre-installed, use a [setup script](#setup-scripts). The [environment cache](#environment-caching) keeps what the script installs. You can also ask Claude to install packages mid-session, but those installs don't carry over to other sessions.
 
 ### Resource limits
 
@@ -561,12 +614,37 @@ A setup script has four constraints to write around:
 
 * **Exit zero**: if the script exits non-zero, the session [fails to start](https://code.claude.com/docs/en/web-quickstart.md#setup-script-failed) or starts without whatever the script failed to install. Append `|| true` to non-critical commands so an intermittent install failure doesn't fail the script.
 * **Finish within five minutes**: keep the script's total runtime under roughly five minutes so the [environment cache](#environment-caching) can build. When setup takes longer than that, the environment isn't cached. Run independent installs in parallel with `&` and `wait`, and move any single download that won't fit into a [SessionStart hook](#setup-scripts-vs-sessionstart-hooks) that launches it in the background. If new sessions stall or fail during setup, see [New sessions hang or time out during setup](https://code.claude.com/docs/en/web-quickstart.md#new-sessions-hang-or-time-out-during-setup).
-* **Network access for installs**: package installs need to reach registries. The default **Limited** level with **Allow package managers** checked covers [common package registries](#default-allowed-domains) including npm, PyPI, RubyGems, and crates.io. With **None** network access, installs fail.
-* **The environment's variables aren't set yet**: the script runs before the session sets the environment's [environment variables](#set-environment-variables). Set any value the script needs in the script itself.
+* **Network access for installs**: package installs need to reach registries. The default **Limited** level with **Allow package managers** checked covers [common package registries](#default-allowed-domains) including npm, PyPI, RubyGems, and crates.io. With **None** network access, registry installs that don't [use a network secret](#use-an-api-key-in-a-setup-script) fail.
+* **The environment's variables aren't set yet**: the script runs before the session sets the environment's [environment variables](#set-environment-variables). Set any value the script needs in the script itself. For an API key or token, first check whether you can [use a network secret](#use-an-api-key-in-a-setup-script).
+
+### Use an API key in a setup script
+
+If a setup script command needs an API key or token, [add a network secret](#add-network-secrets) for the host it calls and put `with-network-secrets` before the command. If the command honors `HTTPS_PROXY`, as `npm` and `curl` do, its HTTPS requests to that host get the secret. Some hosts, such as `registry.npmjs.org`, [don't get a secret](#requests-that-never-get-the-credential).
+
+> [!WARNING]
+>
+> The command and the programs it starts, such as a package's install scripts, can make requests with any of the environment's network secrets and with the session's [GitHub access](#github-proxy).
+
+This script installs a tool from a company's own registry, using the secret saved for `npm.example.com`. Some sessions start without `with-network-secrets`, so the script checks for it first:
+
+```bash theme={null}
+#!/bin/bash
+if command -v with-network-secrets; then
+  with-network-secrets npm install -g @example/cli --registry https://npm.example.com
+fi
+```
+
+If the script skipped the install, ask Claude to try the install command in the session, without `with-network-secrets`.
+
+When your script contains `with-network-secrets`, new sessions can start more slowly, because they can [run the script again](#environment-caching).
 
 ### Environment caching
 
 The setup script runs the first time you start a session in an environment. When setup completes within [roughly five minutes](#script-requirements), Anthropic snapshots the filesystem and reuses that snapshot as the starting point for later sessions. New sessions start with your dependencies, tools, and Docker images already on disk, and skip the setup script step. This keeps startup fast even when the script installs large toolchains or pulls container images. If setup takes longer than roughly five minutes, the environment isn't cached.
+
+> [!NOTE]
+>
+> If your script contains [`with-network-secrets`](#use-an-api-key-in-a-setup-script), the script can run again in each new session.
 
 The cache is a filesystem snapshot, so it keeps what the setup script writes to disk and loses anything that was only running. Packages you install, Docker images you pull, and files you write all carry over. A database the script started, a `docker compose up` stack, or any other background process doesn't; start those per session by asking Claude or with a [SessionStart hook](#setup-scripts-vs-sessionstart-hooks).
 

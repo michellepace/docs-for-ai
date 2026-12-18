@@ -45,8 +45,8 @@ The `curate-doc` and `recurate-docs` skills call these `uv run` CLIs.
 
 Elegant, pragmatic code that is a pleasure to maintain.
 
-- **Names reveal intent:** functions, tests, variables, classes; consistent across the codebase
-- **Focused functions and classes:** one responsibility each; compose, don't grow
+- **All names reveal intent**, consistent across the codebase
+- **One responsibility per function or class:** compose, don't grow
 - **Types and structure over prose:** encode meaning in signatures and data shapes
 
 ### Testing

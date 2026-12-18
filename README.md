@@ -115,10 +115,10 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`clerk/`](collections/clerk/) | 📄 [`INDEX.xml`](collections/clerk/INDEX.xml) | Authentication | 2026-12-01 | [Official](https://clerk.com) |
 | 📦 [`coderabbit/`](collections/coderabbit/) | 📄 [`INDEX.xml`](collections/coderabbit/INDEX.xml) | AI code review | 2026-12-01 | [Official](https://docs.coderabbit.ai) |
 | 📦 [`convex/`](collections/convex/) | 📄 [`INDEX.xml`](collections/convex/INDEX.xml) | Reactive backend | 2026-12-01 | [Official](https://docs.convex.dev) |
-| 📦 [`eslint/`](collections/eslint/) | 📄 [`INDEX.xml`](collections/eslint/INDEX.xml) | TypeScript linter (with typescript-eslint) | 2026-12-17 | [ESLint](https://eslint.org/docs/latest/) + [typescript-eslint](https://typescript-eslint.io) |
+| 📦 [`eslint/`](collections/eslint/) | 📄 [`INDEX.xml`](collections/eslint/INDEX.xml) | Linter (JS/TS) | 2026-12-17 | [2 sources](collections/eslint/README.md) |
 | 📦 [`firecrawl/`](collections/firecrawl/) | 📄 [`INDEX.xml`](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-16 | [Official](https://docs.firecrawl.dev) |
 | 📦 [`grokbot/`](collections/grokbot/) | 📄 [`INDEX.xml`](collections/grokbot/INDEX.xml) | AI agent teammate | 2026-12-16 | [Official](https://docs.grok.com/grok-bot/overview) |
-| 📦 [`grokbuild-app/`](collections/grokbuild-app/) | 📄 [`INDEX.xml`](collections/grokbuild-app/INDEX.xml) | AI coding desktop app (was Cursor) | 2026-12-16 | [Official](https://docs.grok.com/build) |
+| 📦 [`grokbuild-app/`](collections/grokbuild-app/) | 📄 [`INDEX.xml`](collections/grokbuild-app/INDEX.xml) | AI coding IDE (was Cursor) | 2026-12-16 | [Official](https://docs.grok.com/build) |
 | 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | 📄 [`INDEX.xml`](collections/grokbuild-tui/INDEX.xml) | AI coding TUI | 2026-12-16 | [Official](https://docs.grok.com/build/overview) |
 | 📦 [`lefthook/`](collections/lefthook/) | 📄 [`INDEX.xml`](collections/lefthook/INDEX.xml) | Git hooks manager | 2026-12-17 | [Official](https://github.com/evilmartians/lefthook/tree/master/docs) |
 | 📦 [`marimo/`](collections/marimo/) | 📄 [`INDEX.xml`](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 | [Official](https://docs.marimo.io) |

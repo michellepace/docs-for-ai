@@ -389,7 +389,7 @@ def test_curate_same_url_again_updates_the_existing_source(
 
     # Every spelling reaches FireCrawl as the slash-trimmed canonical URL.
     assert scraped_urls == [url, url, url]
-    assert "chars, firecrawl" in out
+    assert "fetch:  firecrawl\n" in out
     index = (collection / "INDEX.xml").read_text()
     assert index.count("<source>") == 1
     assert f"<source_url>{url}</source_url>" in index
@@ -700,7 +700,7 @@ def test_cli_report_shows_created_doc_and_constant_success_gate(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     collection = tmp_path / "coll"
-    content = "word " * 250  # >999 chars pins the thousands separator
+    content = "word —\n" * 200  # 7 chars but 9 UTF-8 bytes per line
     stub_direct_fetch(monkeypatch, content)
 
     out = run_curate(collection, DOC_URL, monkeypatch, capsys)
@@ -710,7 +710,8 @@ def test_cli_report_shows_created_doc_and_constant_success_gate(
     assert "hello.md (created)" in out
     assert "INDEX.xml (indexed)" in out
     assert "url:    https://example.com/docs/hello.md\n" in out
-    assert "fetch:  1,250 chars, direct" in out
+    assert "size:   200 lines, 1800 bytes\n" in out
+    assert "fetch:  direct\n" in out
     assert "title:  Hello\n" in out
     assert "description: PLACEHOLDER (pending)" in out
     assert out.endswith("\n\n🏁 Success! curated doc\n")
@@ -813,7 +814,7 @@ def test_cli_curates_via_firecrawl_scrape(tmp_path: Path) -> None:
     exit_code, output = run_script(str(new_dir), URL_FIRECRAWL)
 
     assert exit_code == 0
-    assert "chars, firecrawl" in output
+    assert "fetch:  firecrawl\n" in output
     assert "🏁 Success! curated doc" in output
 
     index = (new_dir / "INDEX.xml").read_text()

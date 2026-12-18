@@ -177,6 +177,26 @@ convex/convex.config.ts
 app.use(myComponent, { env: { LOG_SEVERITY: "debug" } });
 ```
 
+If the component declares an environment variable with `v.function()`, pass a reference to one of your functions or to a function that another component exports:
+
+convex/convex.config.ts
+
+```
+// One of the app's own functions, including internal ones:
+
+app.use(jobs, { env: { ON_EVENT: internal.jobs.onEvent } });
+
+// A function that another installed component exports:
+
+app.use(jobs, {
+
+  name: "notifiedJobs",
+
+  env: { ON_EVENT: components.notify.lib.onJobEvent },
+
+});
+```
+
 See [Authoring Components: Environment Variables](/components/authoring.md#environment-variables) for how to declare environment variables in a component.
 
 ## Accessing environment variables via `process.env`[​](#accessing-via-process-env "Direct link to accessing-via-process-env")

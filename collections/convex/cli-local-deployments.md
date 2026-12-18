@@ -28,6 +28,8 @@ State for local backends is stored in a `.convex` directory in your project.
 
 You can use local deployments to develop with Convex without having to create an account. Whenever you want to create an account to deploy your app to production or to use more Convex features, you can use `npx convex login` to link your local deployments with your account.
 
+Local deployments only run on your machine. Agents deploying to the cloud for a user with no Convex account should follow [auth.md](https://convex.dev/auth.md).
+
 ### Local deployments for an existing project[​](#local-deployments-for-an-existing-project "Direct link to Local deployments for an existing project")
 
 To use a local deployment for an existing project, run:

@@ -44,7 +44,7 @@ Alternatively see the [Pages Router](/client/nextjs/pages-router/quickstart.md) 
 
    Next, run `npx convex dev` and choose **Start without an account** to run Convex [locally](/cli/local-deployments.md), or log in to create a deployment in the cloud.
 
-   Coding agents get a local deployment automatically ([Agent Mode](/cli/agent-mode.md)). You can link it to an account later with<!-- --> <!-- -->`npx convex login`.
+   Coding agents get a local deployment automatically ([Agent Mode](/cli/agent-mode.md)). You can link it to an account later with<!-- --> <!-- -->`npx convex login`. To put the app online for a user with no Convex account, agents should follow [auth.md](https://convex.dev/auth.md).
 
    `npx convex dev` creates a<!-- --> <!-- -->`convex/` folder for your backend functions and keeps running to sync them.
 

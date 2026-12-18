@@ -175,6 +175,13 @@
     <curated_at>2026-12-18</curated_at>
   </source>
   <source>
+    <title>Debug your configuration</title>
+    <description>Diagnose why CLAUDE.md, settings, hooks, MCP servers, or skills aren't taking effect. Use /context, /doctor, /hooks, and /mcp to see what actually loaded.</description>
+    <source_url>https://code.claude.com/docs/en/debug-your-config</source_url>
+    <local_file>en-debug-your-config.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
     <title>Plugins overview</title>
     <description>Understand what a Claude Code plugin is, when you need one instead of a standalone skill or MCP server, and which page to read to install or create one.</description>
     <source_url>https://code.claude.com/docs/en/plugins/overview</source_url>

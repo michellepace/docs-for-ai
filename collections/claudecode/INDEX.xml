@@ -217,20 +217,6 @@
     <curated_at>2026-12-18</curated_at>
   </source>
   <source>
-    <title>Troubleshoot plugins</title>
-    <description>Fix plugin errors in Claude Code. Find the exact message you saw, grouped by stage from where /plugin runs through install and org policy.</description>
-    <source_url>https://code.claude.com/docs/en/plugins/troubleshooting</source_url>
-    <local_file>en-plugins-troubleshooting.md</local_file>
-    <curated_at>2026-12-18</curated_at>
-  </source>
-  <source>
-    <title>Plugin loading reference</title>
-    <description>Trace where Claude Code loads each plugin from, which settings file decides whether it loads, and why an update changed nothing.</description>
-    <source_url>https://code.claude.com/docs/en/plugins/loading</source_url>
-    <local_file>en-plugins-loading.md</local_file>
-    <curated_at>2026-12-18</curated_at>
-  </source>
-  <source>
     <title>Plugin manifest reference</title>
     <description>Reference for plugin.json: fields with types and defaults, accepted path forms, and the userConfig and environment variable schemas.</description>
     <source_url>https://code.claude.com/docs/en/plugins/manifest-reference</source_url>
@@ -294,6 +280,13 @@
     <curated_at>2026-12-18</curated_at>
   </source>
   <source>
+    <title>Customize your status line</title>
+    <description>Configure a custom status bar to monitor context window usage, costs, and git status in Claude Code</description>
+    <source_url>https://code.claude.com/docs/en/statusline</source_url>
+    <local_file>en-statusline.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
     <title>CLI reference</title>
     <description>Reference for the Claude Code command-line interface, including commands and flags.</description>
     <source_url>https://code.claude.com/docs/en/cli-reference</source_url>
@@ -305,6 +298,13 @@
     <description>Reference for commands available in Claude Code, including built-in commands and bundled skills.</description>
     <source_url>https://code.claude.com/docs/en/commands</source_url>
     <local_file>en-commands.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Environment variables</title>
+    <description>Reference for environment variables that control Claude Code behavior.</description>
+    <source_url>https://code.claude.com/docs/en/env-vars</source_url>
+    <local_file>en-env-vars.md</local_file>
     <curated_at>2026-12-18</curated_at>
   </source>
   <source>
@@ -340,13 +340,6 @@
     <description>Complete API reference for the Python Agent SDK, including all functions, types, and classes.</description>
     <source_url>https://code.claude.com/docs/en/agent-sdk/python</source_url>
     <local_file>en-agent-sdk-python.md</local_file>
-    <curated_at>2026-12-18</curated_at>
-  </source>
-  <source>
-    <title>Customize your status line</title>
-    <description>Configure a custom status bar to monitor context window usage, costs, and git status in Claude Code</description>
-    <source_url>https://code.claude.com/docs/en/statusline</source_url>
-    <local_file>en-statusline.md</local_file>
     <curated_at>2026-12-18</curated_at>
   </source>
 </docs_index>

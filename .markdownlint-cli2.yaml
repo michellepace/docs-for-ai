@@ -10,6 +10,7 @@ config:
   # false == RULE OFF
   MD013: false      # enforce a maximum line length
   MD024: false      # forbid duplicate heading content
+  MD032: false      # require blank lines around lists
   MD033: false      # forbid inline HTML
   MD034: false      # forbid bare URLs
   MD036: false      # forbid emphasis instead of a heading

@@ -120,6 +120,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`grokbot/`](collections/grokbot/) | 📄 [`INDEX.xml`](collections/grokbot/INDEX.xml) | AI agent teammate | 2026-12-16 | [Official](https://docs.grok.com/grok-bot/overview) |
 | 📦 [`grokbuild-app/`](collections/grokbuild-app/) | 📄 [`INDEX.xml`](collections/grokbuild-app/INDEX.xml) | AI coding IDE (was Cursor) | 2026-12-16 | [Official](https://docs.grok.com/build) |
 | 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | 📄 [`INDEX.xml`](collections/grokbuild-tui/INDEX.xml) | AI coding TUI | 2026-12-16 | [Official](https://docs.grok.com/build/overview) |
+| 📦 [`knip/`](collections/knip/) | 📄 [`INDEX.xml`](collections/knip/INDEX.xml) | Unused code finder (JS/TS) | 2026-12-18 | [Official](https://github.com/webpro-nl/knip/tree/main/packages/docs/src/content/docs) |
 | 📦 [`lefthook/`](collections/lefthook/) | 📄 [`INDEX.xml`](collections/lefthook/INDEX.xml) | Git hooks manager | 2026-12-17 | [Official](https://github.com/evilmartians/lefthook/tree/master/docs) |
 | 📦 [`marimo/`](collections/marimo/) | 📄 [`INDEX.xml`](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 | [Official](https://docs.marimo.io) |
 | 📦 [`mcp/`](collections/mcp/) | 📄 [`INDEX.xml`](collections/mcp/INDEX.xml) | AI integration standard | 2026-12-01 | [Official](https://modelcontextprotocol.io) |

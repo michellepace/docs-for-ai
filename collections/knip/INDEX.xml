@@ -1,0 +1,282 @@
+<docs_index>
+  <source>
+    <title>Getting Started</title>
+    <description>Install and run Knip with npm, pnpm, bun or yarn to lint your project for unused files, exports and dependencies.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/overview/getting-started.mdx</source_url>
+    <local_file>packages-docs-src-content-docs-overview-getting-started.mdx</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>How Knip works</title>
+    <description>The mental model behind Knip. How entry files, the module graph and reachability decide what counts as unused, and why surprising results trace back to them.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/explanations/how-knip-works.md</source_url>
+    <local_file>packages-docs-src-content-docs-explanations-how-knip-works.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Your First Cleanup</title>
+    <description>A guided first pass with Knip. Read the report from the top, then fix one unused file, export, and dependency.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/overview/first-cleanup.mdx</source_url>
+    <local_file>packages-docs-src-content-docs-overview-first-cleanup.mdx</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Configuration</title>
+    <description>Knip's zero-config defaults, the config file names it looks for, and custom `entry` and `project` patterns that replace the defaults.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/overview/configuration.md</source_url>
+    <local_file>packages-docs-src-content-docs-overview-configuration.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Why use Knip?</title>
+    <description>Why remove unused files, exports and dependencies, and how Knip finds them comprehensively across greenfield and legacy (mono)repos.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/explanations/why-use-knip.md</source_url>
+    <local_file>packages-docs-src-content-docs-explanations-why-use-knip.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Entry Files</title>
+    <description>What entry files are and how Knip and its plugins find them automatically from defaults, `package.json`, plugins and dynamic imports.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/explanations/entry-files.md</source_url>
+    <local_file>packages-docs-src-content-docs-explanations-entry-files.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Plugins</title>
+    <description>How Knip plugins work and the difference between `config` files (parsed for dependencies) and `entry` files (added to the module graph).</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/explanations/plugins.md</source_url>
+    <local_file>packages-docs-src-content-docs-explanations-plugins.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Configuring Project Files</title>
+    <description>How to set Knip's `entry` and `project` file patterns, use negations and production mode, and when to reach for `ignore`.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/guides/configuring-project-files.md</source_url>
+    <local_file>packages-docs-src-content-docs-guides-configuring-project-files.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Production Mode</title>
+    <description>Use `--production` and `--strict` with `!` entry patterns to lint only shipped code, ignoring tests, stories and config files.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/production-mode.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-production-mode.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Configuration Hints</title>
+    <description>The configuration hints Knip emits to keep your config tidy, what each one means, and how to resolve it.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/configuration-hints.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-configuration-hints.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Bulk Suppressions</title>
+    <description>Baseline existing issues with `--suppress-all` in `.knip-suppressions.json`, then burn them down, prune stale entries and fail CI on new ones.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/bulk-suppressions.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-bulk-suppressions.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Compilers</title>
+    <description>Built-in and custom compilers let Knip analyze non-standard files like `.astro`, `.mdx`, `.svelte` and `.vue` for imports and exports.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/compilers.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-compilers.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Script Parser</title>
+    <description>How Knip statically parses shell scripts and CLI arguments in `package.json`, plugins and source code to find entry files and dependencies.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/script-parser.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-script-parser.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Source Mapping</title>
+    <description>How Knip maps build artifacts in `dist`/`outDir` back to their original source files using `tsconfig.json` to avoid false positives.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/source-mapping.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-source-mapping.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Custom Elements</title>
+    <description>How Knip credits custom element classes registered via `customElements.define()` or Lit, FAST, Stencil and Catalyst decorators.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/custom-elements.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-custom-elements.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Namespace Imports</title>
+    <description>How Knip handles exports used through `import * as NS` namespace imports, its usage heuristic, and the `nsExports` and `nsTypes` issue types.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/guides/namespace-imports.md</source_url>
+    <local_file>packages-docs-src-content-docs-guides-namespace-imports.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Working with CommonJS</title>
+    <description>Conventions for `module.exports` and `require()` so Knip detects CommonJS named and default exports correctly and avoids false positives.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/guides/working-with-commonjs.md</source_url>
+    <local_file>packages-docs-src-content-docs-guides-working-with-commonjs.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Monorepos &amp; Workspaces</title>
+    <description>How Knip discovers and configures workspaces in package-based monorepos, with per-workspace options and the `--workspace` filter.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/monorepos-and-workspaces.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-monorepos-and-workspaces.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Integrated Monorepos</title>
+    <description>Configure Knip for repositories with a single `package.json` and many projects, like the Nx integrated monorepo style.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/integrated-monorepos.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-integrated-monorepos.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Catalogs</title>
+    <description>How Knip finds unused pnpm, Yarn and Bun catalog entries referenced through the `catalog:` protocol, and removes them with auto-fix.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/catalogs.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-catalogs.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Troubleshooting</title>
+    <description>Troubleshoot Knip lint issues and exceptions using exit codes, `--debug`, and `--trace` to see where exports and dependencies are used.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/guides/troubleshooting.md</source_url>
+    <local_file>packages-docs-src-content-docs-guides-troubleshooting.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Resolve reported issues</title>
+    <description>Fix Knip findings by issue type, covering unused files, dependencies, unresolved imports, and unused exports, with common causes and solutions.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/guides/handling-issues.mdx</source_url>
+    <local_file>packages-docs-src-content-docs-guides-handling-issues.mdx</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Known Issues</title>
+    <description>Known limitations and workarounds for caching, config file errors, path aliases in config files, and the Nx daemon.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/known-issues.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-known-issues.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Auto-fix</title>
+    <description>Use `knip --fix` to remove unused exports, dependencies, files and catalog entries, with `--fix-type` and `--format` flags.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/auto-fix.mdx</source_url>
+    <local_file>packages-docs-src-content-docs-features-auto-fix.mdx</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>FAQ</title>
+    <description>Design decisions behind Knip, common pitfalls, how it compares to ESLint and tree-shaking, and how the module graph works.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/faq.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-faq.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Related Tooling</title>
+    <description>Tools that complement Knip for things it does not cover, like unused imports and variables, and unused properties of objects and types.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/related-tooling.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-related-tooling.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Adopt Knip gradually</title>
+    <description>Roll Knip out on a large or legacy codebase without trying to reach zero on day one. Baseline, focus one issue type at a time, then ratchet with rules.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/guides/adopt-gradually.md</source_url>
+    <local_file>packages-docs-src-content-docs-guides-adopt-gradually.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Using Knip in CI</title>
+    <description>Run Knip in continuous integration to catch regressions, with a GitHub Actions workflow example, exit codes, caching, and reporters.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/guides/using-knip-in-ci.md</source_url>
+    <local_file>packages-docs-src-content-docs-guides-using-knip-in-ci.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Performance</title>
+    <description>How to profile and speed up Knip using the `--cache`, `--performance`, and `--debug` flags, file patterns, and per-workspace linting.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/guides/performance.md</source_url>
+    <local_file>packages-docs-src-content-docs-guides-performance.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Integrations</title>
+    <description>Knip's VS Code extension, JetBrains plugin, MCP server and language server for editor diagnostics and coding agents.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/integrations.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-integrations.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>CLI Arguments</title>
+    <description>Every Knip command-line flag, grouped by mode, scope, fix, output and troubleshooting, with shortcuts and exit codes.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/cli.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-cli.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Configuration</title>
+    <description>Every knip.json option, including entry, project, paths, workspaces, plugins, rules, tags, ignores and compilers.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/configuration.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-configuration.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Dynamic Configuration</title>
+    <description>Write a typed Knip config in JavaScript or TypeScript, including an async function that returns the config object.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/dynamic-configuration.mdx</source_url>
+    <local_file>packages-docs-src-content-docs-reference-dynamic-configuration.mdx</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Issue Types</title>
+    <description>Every issue type Knip reports, from unused files and dependencies to unused exports, enum and namespace members, with their filter keys.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/issue-types.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-issue-types.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Rules &amp; Filters</title>
+    <description>Customize Knip's output with `--include`/`--exclude` filters, shorthand flags and `rules` to set issue types to error, warn or off.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/rules-and-filters.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-rules-and-filters.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>JSDoc &amp; TSDoc Tags</title>
+    <description>Use JSDoc and TSDoc tags like `@public`, `@internal`, `@alias` and custom tags to include or exclude exports from Knip's report.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/jsdoc-tsdoc-tags.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-jsdoc-tsdoc-tags.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Reporters &amp; Preprocessors</title>
+    <description>Knip's built-in reporters (including the shape of `knip --reporter json` for scripts, CI and coding agents), plus custom reporters and preprocessors.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/features/reporters.md</source_url>
+    <local_file>packages-docs-src-content-docs-features-reporters.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Plugins (223)</title>
+    <description>Names of Knip's 220+ plugins only, no details. For a plugin's enablers, config and entry files, read node_modules/knip/dist/plugins/*/index.js.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/reference/plugins.md</source_url>
+    <local_file>packages-docs-src-content-docs-reference-plugins.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Features</title>
+    <description>Table of Knip capabilities including auto-fix, cache, compilers, monorepos, plugins, reporters, production mode, trace and watch mode.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/overview/features.md</source_url>
+    <local_file>packages-docs-src-content-docs-overview-features.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+  <source>
+    <title>Comparison &amp; Migration</title>
+    <description>How Knip compares to depcheck, unimported, ts-prune, ts-unused-exports and tsr, and how to migrate from them.</description>
+    <source_url>https://github.com/webpro-nl/knip/blob/main/packages/docs/src/content/docs/explanations/comparison-and-migration.md</source_url>
+    <local_file>packages-docs-src-content-docs-explanations-comparison-and-migration.md</local_file>
+    <curated_at>2026-12-18</curated_at>
+  </source>
+</docs_index>

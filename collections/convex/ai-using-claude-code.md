@@ -70,6 +70,8 @@ npx convex dev --once
 
 In non-interactive shells (the typical case for an agent's setup script), `npx convex` won't prompt the agent to log in. It provisions a local deployment automatically. See [Agent Mode → Local backend](/cli/agent-mode.md#local-backend) for details.
 
+That deployment only runs on the agent's machine. Agents deploying to the cloud for a user with no Convex account should follow [auth.md](https://convex.dev/auth.md). See [Which deployment an agent should use](/cli/agent-mode.md#which-deployment).
+
 This command requires "full" internet access to download the Convex binary.
 
 For per-agent cloud dev deployments scoped to a single throwaway deploy key, see [Cloud dev deployments per agent](/ai/overview.md#cloud-dev-deployments-per-agent).

@@ -114,6 +114,8 @@ bun x convex dev --once
 
 This command requires "full" internet access to download the binary.
 
+Without a login or deploy key, this runs an anonymous local deployment that only runs on the agent's machine. Agents deploying to the cloud for a user with no Convex account should follow [auth.md](https://convex.dev/auth.md). See [Which deployment an agent should use](/cli/agent-mode.md#which-deployment).
+
 ### Cloud dev deployments per agent[​](#cloud-dev-deployments-per-agent "Direct link to Cloud dev deployments per agent")
 
 If you'd rather give each agent (or each worktree) its own throwaway *cloud* dev deployment instead of an anonymous local one, a setup script can provision one and hand the agent a deploy key scoped only to it:

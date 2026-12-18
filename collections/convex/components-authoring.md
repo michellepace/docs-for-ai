@@ -330,6 +330,70 @@ See below for other strategies for static configuration.
 
 A component's declared environment variables are bound to the installed component instance and only exist at runtime. Read them inside function handlers rather than at module scope: module-scope code also runs during deployment analysis, where these values are not yet defined.
 
+#### Function environment variables[​](#function-environment-variables "Direct link to Function environment variables")
+
+A component can declare an environment variable with [`v.function()`](/functions/validation.md#function-handles) to receive a function handle:
+
+jobs/convex.config.ts
+
+```
+const component = defineComponent("jobs", {
+
+  env: {
+
+    ON_EVENT: v.function({
+
+      fnType: "mutation",
+
+      args: { jobId: v.string() },
+
+      returns: v.null(),
+
+    }),
+
+  },
+
+});
+```
+
+The parent of the component passes a function reference into a `v.function()` environment variable:
+
+convex/convex.config.ts
+
+```
+// One of the app's own functions, including internal ones:
+
+app.use(jobs, { env: { ON_EVENT: internal.jobs.onEvent } });
+
+// A function that another installed component exports:
+
+app.use(jobs, {
+
+  name: "notifiedJobs",
+
+  env: { ON_EVENT: components.notify.lib.onJobEvent },
+
+});
+```
+
+Inside the component, the environment variable is a type-safe [function handle](#function-handles):
+
+jobs/lib.ts
+
+```
+export const complete = mutation({
+
+  args: { jobId: v.string() },
+
+  handler: async (ctx, { jobId }) => {
+
+    await ctx.runMutation(env.ON_EVENT, { jobId });
+
+  },
+
+});
+```
+
 ### HTTP Actions[​](#http-actions "Direct link to HTTP Actions")
 
 Components can define their own `http.ts` file with HTTP routes, just like the main app. The app that installs the component chooses where these routes are accessible by specifying an `httpPrefix` (see [Using Components: HTTP Routes](/components/using.md#http-routes)).
@@ -632,7 +696,7 @@ Find out more information about function validation [here](/functions/validation
 
 ### Static configuration[​](#static-configuration "Direct link to Static configuration")
 
-If your configuration can be expressed as strings or unions of string literals, consider using the environment variables support covered above.
+If your configuration can be expressed as strings, unions of string literals, or functions, consider using the environment variables support covered above.
 
 For other types of configuration values, a common pattern is to have a "globals" table with a single document that contains the configuration. You can then define functions to update this document from the CLI or from the app. To read the values, you can query them with `ctx.db.query("globals").first();`.
 

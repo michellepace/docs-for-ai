@@ -52,7 +52,8 @@ class CurationResult(NamedTuple):
     doc_action: Literal["created", "overwrote"]
     index_action: Literal["indexed", "reindexed"]
     canonical_url: str
-    chars: int
+    line_count: int
+    byte_count: int
     route: Literal["direct", "firecrawl"]
     title: str
     description: str
@@ -370,7 +371,8 @@ def curate(collection_dir: Path, source_url: str) -> CurationResult:
         doc_action=doc_action,
         index_action=index_action,
         canonical_url=doc.source_url,
-        chars=len(doc.content),
+        line_count=doc.content.count("\n"),
+        byte_count=len(doc.content.encode("utf-8")),
         route="firecrawl" if fetch_route.doc_format is None else "direct",
         title=doc.title,
         description=description,
@@ -389,9 +391,10 @@ def _format_curate_report(collection_dir: Path, result: CurationResult) -> str:
     lines.extend(
         [
             f"  doc:    {doc_path} ({result.doc_action})",
+            f"  size:   {result.line_count} lines, {result.byte_count} bytes",
             f"  index:  {index_path} ({result.index_action})",
             f"  url:    {result.canonical_url}",
-            f"  fetch:  {result.chars:,} chars, {result.route}",
+            f"  fetch:  {result.route}",
             f"  title:  {result.title}",
             f"  description: {_description_note(result)}",
         ]

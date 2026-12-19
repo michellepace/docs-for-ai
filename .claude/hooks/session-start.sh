@@ -20,7 +20,7 @@ fi
 
 { uv sync && uv run pre-commit install; } || warn "uv sync or pre-commit install failed"
 
-# Cloud doesn't add or install plugins
+# Cloud ignores settings.json plugins: install them here
 settings=.claude/settings.json
 jq -r '.extraKnownMarketplaces // {} | .[].source.repo' "$settings" \
   | while read -r repo; do

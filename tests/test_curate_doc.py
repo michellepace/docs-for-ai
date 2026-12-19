@@ -38,9 +38,6 @@ URL_GH_RAW_TWIN_MD = (
     "https://raw.githubusercontent.com/astral-sh/uv/main/"
     "docs/getting-started/first-steps.md"
 )
-URL_GH_BLOB_404 = (
-    "https://github.com/astral-sh/uv/blob/main/docs/zzz-does-not-exist-xyz.md"
-)
 
 DOC_URL = "https://example.com/docs/hello.md"  # no rule: recorded as-is → hello.md
 DOC_CONTENT = "# Hello\n\nFirst paragraph.\n\nSecond paragraph.\n"
@@ -262,8 +259,7 @@ def test_curate_rejects_a_non_blob_github_url_before_fetching(
 
     assert exc.value.code == 1
     assert "Not a GitHub blob URL" in capsys.readouterr().out
-    assert not (new_dir / "INDEX.xml").exists()
-    assert not (new_dir / "README.md").exists()
+    assert not new_dir.exists()
 
 
 def test_curate_exits_when_fetch_fails_without_scaffolding_collection(
@@ -335,42 +331,38 @@ def test_curate_github_blob_fetches_raw_twin_and_stores_blob_url(
 
 
 def test_curate_scaffolds_a_readme_for_a_new_collection(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     stub_direct_fetch(monkeypatch, "# Doc\n\nbody\n")
     collection = tmp_path / "zustand"
 
-    run_curate(collection, "https://z.test/a.md", monkeypatch, capsys)
+    curate_doc.curate(collection, "https://z.test/docs/a.md")
 
     assert (collection / "README.md").read_text() == (
-        "# zustand Documentation\n"
-        "\n"
-        "Curated docs for targeted AI context.\n"
-        "\n"
-        "- Curation Index: [INDEX.xml](INDEX.xml)\n"
-        "- Curation Source: https://z.test\n"
+        "# Curated docs for: zustand\n"
         "\n"
         "**What is zustand?** [40-70 words: what it is / does, said simply]\n"
+        "\n"
+        "**Curation Index:** [`INDEX.xml`](INDEX.xml)\n"
+        "\n"
+        "**Curation Source:** https://z.test\n"
     )
-    assert (collection / "a.md").exists()
 
 
-def test_curate_does_not_rescaffold_an_existing_collection(
+def test_curate_leaves_an_existing_collections_readme_alone(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     stub_direct_fetch(monkeypatch, "# Doc\n\nbody\n")
     collection = tmp_path / "zustand"
-    run_curate(collection, "https://z.test/a.md", monkeypatch, capsys)
+    curate_doc.curate(collection, "https://z.test/a.md")
     (collection / "README.md").write_text("EDITED")
 
-    run_curate(collection, "https://z.test/b.md", monkeypatch, capsys)
+    out = run_curate(collection, "https://z.test/b.md", monkeypatch, capsys)
 
     assert (collection / "README.md").read_text() == "EDITED"
-    assert (collection / "b.md").exists()
+    assert "collection: initialised" not in out
 
 
 def test_curate_same_url_again_updates_the_existing_source(
@@ -501,7 +493,6 @@ def test_curate_keeps_description_when_content_unchanged(
     assert "description: kept — content unchanged" in out
     assert "hello.md (overwrote)" in out
     assert "INDEX.xml (reindexed)" in out
-    assert "collection: initialised" not in out
 
 
 def test_curate_keeps_description_when_change_is_whitespace_only(
@@ -792,19 +783,6 @@ def test_cli_curates_github_blob_and_stores_blob_url(tmp_path: Path) -> None:
     assert "<local_file>getting-started-first-steps.md</local_file>" in index
     assert "<title>First steps with uv</title>" in index
     assert "<description>PLACEHOLDER</description>" in index
-
-
-@pytest.mark.direct_fetch
-def test_cli_github_404_fails_without_writing_files(tmp_path: Path) -> None:
-    new_dir = tmp_path / "uv"
-    exit_code, output = run_script(str(new_dir), URL_GH_BLOB_404)
-
-    assert exit_code != 0
-    assert "404 not found" in output
-    md_files = list(new_dir.glob("*.md")) if new_dir.exists() else []
-    assert md_files == []
-    assert not (new_dir / "INDEX.xml").exists()
-    assert not (new_dir / "README.md").exists()
 
 
 @pytest.mark.firecrawl

@@ -1,0 +1,354 @@
+# fast-check Documentation
+
+> Complete documentation for fast-check - Property-based testing framework for JavaScript/TypeScript
+
+This file contains links to documentation sections following the llmstxt.org standard.
+
+## Table of Contents
+
+- [Abstract Class: Arbitrary\\<T\\>](https://fast-check.dev/docs/api/classes/Arbitrary/index.md): Defined in: packages/fast-check/src/check/arbitrary/definition/Arbitrary.ts:13
+- [Class: PreconditionFailure](https://fast-check.dev/docs/api/classes/PreconditionFailure/index.md): Defined in: packages/fast-check/src/check/precondition/PreconditionFailure.ts:7
+- [Class: Random](https://fast-check.dev/docs/api/classes/Random/index.md): Defined in: packages/fast-check/src/random/generator/Random.ts:11
+- [Class: Value\\<T\\>](https://fast-check.dev/docs/api/classes/Value/index.md): Defined in: packages/fast-check/src/check/arbitrary/definition/Value.ts:10
+- [Enumeration: ExecutionStatus](https://fast-check.dev/docs/api/enumerations/ExecutionStatus/index.md): Defined in: packages/fast-check/src/check/runner/reporter/ExecutionStatus.ts:5
+- [Enumeration: VerbosityLevel](https://fast-check.dev/docs/api/enumerations/VerbosityLevel/index.md): Defined in: packages/fast-check/src/check/runner/configuration/VerbosityLevel.ts:5
+- [Function: afterEach()](https://fast-check.dev/docs/api/functions/afterEach/index.md): > **afterEach**(`fn`): `UniversalPlugin`
+- [Function: anything()](https://fast-check.dev/docs/api/functions/anything/index.md): > **anything**(`constraints?`): `Arbitrary`\<`unknown`\>
+- [Function: array()](https://fast-check.dev/docs/api/functions/array/index.md): > **array**\<`T`\>(`arb`, `constraints?`): `Arbitrary`\<`T`[]\>
+- [Function: assert()](https://fast-check.dev/docs/api/functions/assert/index.md): > **assert**\<`Ts`\>(`property`, `params?`): `Promise`\<`void`\>
+- [Function: asyncModelRun()](https://fast-check.dev/docs/api/functions/asyncModelRun/index.md): > **asyncModelRun**\<`Model`, `Real`, `CheckAsync`, `InitialModel`\>(`s`, `cmds`): `Promise`\<`void`\>
+- [Function: asyncStringify()](https://fast-check.dev/docs/api/functions/asyncStringify/index.md): > **asyncStringify**\<`Ts`\>(`value`): `Promise`\<`string`\>
+- [Function: base64String()](https://fast-check.dev/docs/api/functions/base64String/index.md): > **base64String**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: beforeEach()](https://fast-check.dev/docs/api/functions/beforeEach/index.md): > **beforeEach**(`fn`): `UniversalPlugin`
+- [Function: bigInt()](https://fast-check.dev/docs/api/functions/bigInt/index.md): > **bigInt**(): `Arbitrary`\<`bigint`\>
+- [Function: bigInt64Array()](https://fast-check.dev/docs/api/functions/bigInt64Array/index.md): > **bigInt64Array**(`constraints?`): `Arbitrary`\<`BigInt64Array`\<`ArrayBuffer`\>\>
+- [Function: bigUint64Array()](https://fast-check.dev/docs/api/functions/bigUint64Array/index.md): > **bigUint64Array**(`constraints?`): `Arbitrary`\<`BigUint64Array`\<`ArrayBuffer`\>\>
+- [Function: boolean()](https://fast-check.dev/docs/api/functions/boolean/index.md): > **boolean**(): `Arbitrary`\<`boolean`\>
+- [Function: chainUntil()](https://fast-check.dev/docs/api/functions/chainUntil/index.md): > **chainUntil**\<`T`\>(`startArb`, `chainer`): `Arbitrary`\<`T`\>
+- [Function: clone()](https://fast-check.dev/docs/api/functions/clone/index.md): > **clone**\<`T`, `N`\>(`arb`, `numValues`): `Arbitrary`\<`CloneValue`\<`T`, `N`, \[\]\>\>
+- [Function: cloneIfNeeded()](https://fast-check.dev/docs/api/functions/cloneIfNeeded/index.md): > **cloneIfNeeded**\<`T`\>(`instance`): `T`
+- [Function: commands()](https://fast-check.dev/docs/api/functions/commands/index.md): > **commands**\<`Model`, `Real`, `CheckAsync`\>(`commandArbs`, `constraints?`): `Arbitrary`\<`Iterable`\<`AsyncCommand`\<`Model`, `Real`,...
+- [Function: compareBooleanFunc()](https://fast-check.dev/docs/api/functions/compareBooleanFunc/index.md): > **compareBooleanFunc**\<`T`\>(): `Arbitrary`\<(`a`, `b`) => `boolean`\>
+- [Function: compareFunc()](https://fast-check.dev/docs/api/functions/compareFunc/index.md): > **compareFunc**\<`T`\>(): `Arbitrary`\<(`a`, `b`) => `number`\>
+- [Function: configureGlobal()](https://fast-check.dev/docs/api/functions/configureGlobal/index.md): > **configureGlobal**(`parameters`): `void`
+- [Function: constant()](https://fast-check.dev/docs/api/functions/constant/index.md): > **constant**\<`T`\>(`value`): `Arbitrary`\<`T`\>
+- [Function: constantFrom()](https://fast-check.dev/docs/api/functions/constantFrom/index.md): > **constantFrom**\<`T`\>(...`values`): `Arbitrary`\<`T`\>
+- [Function: context()](https://fast-check.dev/docs/api/functions/context/index.md): > **context**(): `Arbitrary`\<`ContextValue`\>
+- [Function: createDepthIdentifier()](https://fast-check.dev/docs/api/functions/createDepthIdentifier/index.md): > **createDepthIdentifier**(): `DepthIdentifier`
+- [Function: date()](https://fast-check.dev/docs/api/functions/date/index.md): > **date**(`constraints?`): `Arbitrary`\<`Date`\>
+- [Function: defaultReporter()](https://fast-check.dev/docs/api/functions/defaultReporter/index.md): > **defaultReporter**(`options?`): `UniversalPlugin`
+- [Function: dictionary()](https://fast-check.dev/docs/api/functions/dictionary/index.md): > **dictionary**\<`K`, `V`\>(`keyArb`, `valueArb`, `constraints?`): `Arbitrary`\<`Record`\<`K`, `V`\>\>
+- [Function: domain()](https://fast-check.dev/docs/api/functions/domain/index.md): > **domain**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: double()](https://fast-check.dev/docs/api/functions/double/index.md): > **double**(`constraints?`): `Arbitrary`\<`number`\>
+- [Function: emailAddress()](https://fast-check.dev/docs/api/functions/emailAddress/index.md): > **emailAddress**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: entityGraph()](https://fast-check.dev/docs/api/functions/entityGraph/index.md): > **entityGraph**\<`TEntityFields`, `TEntityRelations`\>(`arbitraries`, `relations`, `constraints?`): `Arbitrary`\<`EntityGraphValue`\<...
+- [Function: falsy()](https://fast-check.dev/docs/api/functions/falsy/index.md): > **falsy**(): `Arbitrary`\<`FalsyValue`\>
+- [Function: float()](https://fast-check.dev/docs/api/functions/float/index.md): > **float**(`constraints?`): `Arbitrary`\<`number`\>
+- [Function: float32Array()](https://fast-check.dev/docs/api/functions/float32Array/index.md): > **float32Array**(`constraints?`): `Arbitrary`\<`Float32Array`\<`ArrayBuffer`\>\>
+- [Function: float64Array()](https://fast-check.dev/docs/api/functions/float64Array/index.md): > **float64Array**(`constraints?`): `Arbitrary`\<`Float64Array`\<`ArrayBuffer`\>\>
+- [Function: func()](https://fast-check.dev/docs/api/functions/func/index.md): > **func**\<`TArgs`, `TOut`\>(`arb`): `Arbitrary`\<(...`args`) => `TOut`\>
+- [Function: gen()](https://fast-check.dev/docs/api/functions/gen/index.md): > **gen**(): `Arbitrary`\<`GeneratorValue`\>
+- [Function: getDepthContextFor()](https://fast-check.dev/docs/api/functions/getDepthContextFor/index.md): > **getDepthContextFor**(`contextMeta`): `DepthContext`
+- [Function: hasAsyncToStringMethod()](https://fast-check.dev/docs/api/functions/hasAsyncToStringMethod/index.md): > **hasAsyncToStringMethod**\<`T`\>(`instance`): `instance is T & WithAsyncToStringMethod`
+- [Function: hasCloneMethod()](https://fast-check.dev/docs/api/functions/hasCloneMethod/index.md): > **hasCloneMethod**\<`T`\>(`instance`): `instance is WithCloneMethod<T>`
+- [Function: hasToStringMethod()](https://fast-check.dev/docs/api/functions/hasToStringMethod/index.md): > **hasToStringMethod**\<`T`\>(`instance`): `instance is T & WithToStringMethod`
+- [Function: hash()](https://fast-check.dev/docs/api/functions/hash/index.md): > **hash**(`repr`): `number`
+- [Function: ignoreEqualValues()](https://fast-check.dev/docs/api/functions/ignoreEqualValues/index.md): > **ignoreEqualValues**(): `UniversalPlugin`
+- [Function: installGlobalPlugin()](https://fast-check.dev/docs/api/functions/installGlobalPlugin/index.md): > **installGlobalPlugin**(`plugin`, `position?`): `void`
+- [Function: int16Array()](https://fast-check.dev/docs/api/functions/int16Array/index.md): > **int16Array**(`constraints?`): `Arbitrary`\<`Int16Array`\<`ArrayBuffer`\>\>
+- [Function: int32Array()](https://fast-check.dev/docs/api/functions/int32Array/index.md): > **int32Array**(`constraints?`): `Arbitrary`\<`Int32Array`\<`ArrayBuffer`\>\>
+- [Function: int8Array()](https://fast-check.dev/docs/api/functions/int8Array/index.md): > **int8Array**(`constraints?`): `Arbitrary`\<`Int8Array`\<`ArrayBuffer`\>\>
+- [Function: integer()](https://fast-check.dev/docs/api/functions/integer/index.md): > **integer**(`constraints?`): `Arbitrary`\<`number`\>
+- [Function: interruptAfterTimeLimit()](https://fast-check.dev/docs/api/functions/interruptAfterTimeLimit/index.md): > **interruptAfterTimeLimit**(`timeLimitMs`, `options?`): `UniversalPlugin`
+- [Function: ipV4()](https://fast-check.dev/docs/api/functions/ipV4/index.md): > **ipV4**(): `Arbitrary`\<`string`\>
+- [Function: ipV4Extended()](https://fast-check.dev/docs/api/functions/ipV4Extended/index.md): > **ipV4Extended**(): `Arbitrary`\<`string`\>
+- [Function: ipV6()](https://fast-check.dev/docs/api/functions/ipV6/index.md): > **ipV6**(): `Arbitrary`\<`string`\>
+- [Function: iterator()](https://fast-check.dev/docs/api/functions/iterator/index.md): > **iterator**\<`T`\>(`arb`, `constraints?`): `Arbitrary`\<`IteratorObject`\<`T`, `undefined`, `unknown`\>\>
+- [Function: json()](https://fast-check.dev/docs/api/functions/json/index.md): > **json**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: jsonValue()](https://fast-check.dev/docs/api/functions/jsonValue/index.md): > **jsonValue**(`constraints?`): `Arbitrary`\<`JsonValue`\>
+- [Function: letrec()](https://fast-check.dev/docs/api/functions/letrec/index.md): > **letrec**\<`T`\>(`builder`): `LetrecValue`\<`T`\>
+- [Function: limitShrink()](https://fast-check.dev/docs/api/functions/limitShrink/index.md): > **limitShrink**\<`T`\>(`arbitrary`, `maxShrinks`): `Arbitrary`\<`T`\>
+- [Function: logStatistics()](https://fast-check.dev/docs/api/functions/logStatistics/index.md): > **logStatistics**(`stats`, `logger?`): `void`
+- [Function: lorem()](https://fast-check.dev/docs/api/functions/lorem/index.md): > **lorem**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: map()](https://fast-check.dev/docs/api/functions/map/index.md): > **map**\<`K`, `V`\>(`keyArb`, `valueArb`, `constraints?`): `Arbitrary`\<`Map`\<`K`, `V`\>\>
+- [Function: mapToConstant()](https://fast-check.dev/docs/api/functions/mapToConstant/index.md): > **mapToConstant**\<`T`\>(...`entries`): `Arbitrary`\<`T`\>
+- [Function: maxSafeInteger()](https://fast-check.dev/docs/api/functions/maxSafeInteger/index.md): > **maxSafeInteger**(): `Arbitrary`\<`number`\>
+- [Function: maxSafeNat()](https://fast-check.dev/docs/api/functions/maxSafeNat/index.md): > **maxSafeNat**(): `Arbitrary`\<`number`\>
+- [Function: memo()](https://fast-check.dev/docs/api/functions/memo/index.md): > **memo**\<`T`\>(`builder`): `Memo`\<`T`\>
+- [Function: mixedCase()](https://fast-check.dev/docs/api/functions/mixedCase/index.md): > **mixedCase**(`stringArb`, `constraints?`): `Arbitrary`\<`string`\>
+- [Function: modelRun()](https://fast-check.dev/docs/api/functions/modelRun/index.md): > **modelRun**\<`Model`, `Real`, `InitialModel`\>(`s`, `cmds`): `void`
+- [Function: nat()](https://fast-check.dev/docs/api/functions/nat/index.md): > **nat**(): `Arbitrary`\<`number`\>
+- [Function: noBias()](https://fast-check.dev/docs/api/functions/noBias/index.md): > **noBias**\<`T`\>(`arb`): `Arbitrary`\<`T`\>
+- [Function: noShrink()](https://fast-check.dev/docs/api/functions/noShrink/index.md): > **noShrink**\<`T`\>(`arb`): `Arbitrary`\<`T`\>
+- [Function: object()](https://fast-check.dev/docs/api/functions/object/index.md): > **object**(`constraints?`): `Arbitrary`\<`Record`\<`string`, `unknown`\>\>
+- [Function: oneof()](https://fast-check.dev/docs/api/functions/oneof/index.md): > **oneof**\<`Ts`\>(...`arbs`): `Arbitrary`\<`OneOfValue`\<`Ts`\>\>
+- [Function: option()](https://fast-check.dev/docs/api/functions/option/index.md): > **option**\<`T`, `TNil`\>(`arb`, `constraints?`): `Arbitrary`\<`T` \| `TNil`\>
+- [Function: pre()](https://fast-check.dev/docs/api/functions/pre/index.md): > **pre**(`expectTruthy`): `asserts expectTruthy`
+- [Function: property()](https://fast-check.dev/docs/api/functions/property/index.md): > **property**\<`Ts`\>(...`args`): `Property`\<`Ts`\>
+- [Function: readConfigureGlobal()](https://fast-check.dev/docs/api/functions/readConfigureGlobal/index.md): > **readConfigureGlobal**(): `GlobalParameters`
+- [Function: record()](https://fast-check.dev/docs/api/functions/record/index.md): > **record**\<`T`, `K`\>(`model`, `constraints?`): `Arbitrary`\<\{ \[K in string \| number \| symbol\]: (Partial\<T\> & Pick\<T, K & keyof T\>)\...
+- [Function: resetConfigureGlobal()](https://fast-check.dev/docs/api/functions/resetConfigureGlobal/index.md): > **resetConfigureGlobal**(): `void`
+- [Function: sample()](https://fast-check.dev/docs/api/functions/sample/index.md): > **sample**\<`Ts`\>(`arbitrary`, `params?`): `Promise`\<`Ts`[]\>
+- [Function: scheduledModelRun()](https://fast-check.dev/docs/api/functions/scheduledModelRun/index.md): > **scheduledModelRun**\<`Model`, `Real`, `CheckAsync`, `InitialModel`\>(`scheduler`, `s`, `cmds`): `Promise`\<`void`\>
+- [Function: scheduler()](https://fast-check.dev/docs/api/functions/scheduler/index.md): > **scheduler**\<`TMetaData`\>(`constraints?`): `Arbitrary`\<`Scheduler`\<`TMetaData`\>\>
+- [Function: schedulerFor()](https://fast-check.dev/docs/api/functions/schedulerFor/index.md): > **schedulerFor**\<`TMetaData`\>(`constraints?`): (`_strs`, ...`ordering`) => `Scheduler`\<`TMetaData`\>
+- [Function: set()](https://fast-check.dev/docs/api/functions/set/index.md): > **set**\<`T`\>(`arb`, `constraints?`): `Arbitrary`\<`Set`\<`T`\>\>
+- [Function: shuffledSubarray()](https://fast-check.dev/docs/api/functions/shuffledSubarray/index.md): > **shuffledSubarray**\<`T`\>(`originalArray`, `constraints?`): `Arbitrary`\<`T`[]\>
+- [Function: skipEqualValues()](https://fast-check.dev/docs/api/functions/skipEqualValues/index.md): > **skipEqualValues**(): `UniversalPlugin`
+- [Function: sparseArray()](https://fast-check.dev/docs/api/functions/sparseArray/index.md): > **sparseArray**\<`T`\>(`arb`, `constraints?`): `Arbitrary`\<`T`[]\>
+- [Function: statistics()](https://fast-check.dev/docs/api/functions/statistics/index.md): > **statistics**\<`Ts`\>(...`args`): `Promise`\<`StatisticsResult`\>
+- [Function: string()](https://fast-check.dev/docs/api/functions/string/index.md): > **string**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: stringMatching()](https://fast-check.dev/docs/api/functions/stringMatching/index.md): > **stringMatching**(`regex`, `constraints?`): `Arbitrary`\<`string`\>
+- [Function: stringify()](https://fast-check.dev/docs/api/functions/stringify/index.md): > **stringify**\<`Ts`\>(`value`): `string`
+- [Function: subarray()](https://fast-check.dev/docs/api/functions/subarray/index.md): > **subarray**\<`T`\>(`originalArray`, `constraints?`): `Arbitrary`\<`T`[]\>
+- [Function: timeout()](https://fast-check.dev/docs/api/functions/timeout/index.md): > **timeout**(`timeMs`): `UniversalPlugin`
+- [Function: tuple()](https://fast-check.dev/docs/api/functions/tuple/index.md): > **tuple**\<`Ts`\>(...`arbs`): `Arbitrary`\<`Ts`\>
+- [Function: uint16Array()](https://fast-check.dev/docs/api/functions/uint16Array/index.md): > **uint16Array**(`constraints?`): `Arbitrary`\<`Uint16Array`\<`ArrayBuffer`\>\>
+- [Function: uint32Array()](https://fast-check.dev/docs/api/functions/uint32Array/index.md): > **uint32Array**(`constraints?`): `Arbitrary`\<`Uint32Array`\<`ArrayBuffer`\>\>
+- [Function: uint8Array()](https://fast-check.dev/docs/api/functions/uint8Array/index.md): > **uint8Array**(`constraints?`): `Arbitrary`\<`Uint8Array`\<`ArrayBuffer`\>\>
+- [Function: uint8ClampedArray()](https://fast-check.dev/docs/api/functions/uint8ClampedArray/index.md): > **uint8ClampedArray**(`constraints?`): `Arbitrary`\<`Uint8ClampedArray`\<`ArrayBuffer`\>\>
+- [Function: ulid()](https://fast-check.dev/docs/api/functions/ulid/index.md): > **ulid**(): `Arbitrary`\<`string`\>
+- [Function: unbiased()](https://fast-check.dev/docs/api/functions/unbiased/index.md): > **unbiased**(): `UniversalPlugin`
+- [Function: uniqueArray()](https://fast-check.dev/docs/api/functions/uniqueArray/index.md): > **uniqueArray**\<`T`, `U`\>(`arb`, `constraints?`): `Arbitrary`\<`T`[]\>
+- [Function: uuid()](https://fast-check.dev/docs/api/functions/uuid/index.md): > **uuid**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: webAuthority()](https://fast-check.dev/docs/api/functions/webAuthority/index.md): > **webAuthority**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: webFragments()](https://fast-check.dev/docs/api/functions/webFragments/index.md): > **webFragments**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: webPath()](https://fast-check.dev/docs/api/functions/webPath/index.md): > **webPath**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: webQueryParameters()](https://fast-check.dev/docs/api/functions/webQueryParameters/index.md): > **webQueryParameters**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: webSegment()](https://fast-check.dev/docs/api/functions/webSegment/index.md): > **webSegment**(`constraints?`): `Arbitrary`\<`string`\>
+- [Function: webUrl()](https://fast-check.dev/docs/api/functions/webUrl/index.md): > **webUrl**(`constraints?`): `Arbitrary`\<`string`\>
+- [API Reference](https://fast-check.dev/docs/api/index.md): API Reference
+- [Interface: ArrayConstraints](https://fast-check.dev/docs/api/interfaces/ArrayConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/array.ts:15
+- [Interface: AsyncCommand\\<Model, Real, CheckAsync\\>](https://fast-check.dev/docs/api/interfaces/AsyncCommand/index.md): Defined in: packages/fast-check/src/check/model/command/AsyncCommand.ts:9
+- [Interface: BigIntConstraints](https://fast-check.dev/docs/api/interfaces/BigIntConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/bigInt.ts:8
+- [Interface: Command\\<Model, Real\\>](https://fast-check.dev/docs/api/interfaces/Command/index.md): Defined in: packages/fast-check/src/check/model/command/Command.ts:9
+- [Interface: CommandsContraints](https://fast-check.dev/docs/api/interfaces/CommandsContraints/index.md): Defined in: packages/fast-check/src/check/model/commands/CommandsContraints.ts:7
+- [Interface: ContextValue](https://fast-check.dev/docs/api/interfaces/ContextValue/index.md): Defined in: packages/fast-check/src/arbitrary/context.ts:9
+- [Interface: DateConstraints](https://fast-check.dev/docs/api/interfaces/DateConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/date.ts:14
+- [Interface: DictionaryConstraints](https://fast-check.dev/docs/api/interfaces/DictionaryConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/dictionary.ts:21
+- [Interface: DomainConstraints](https://fast-check.dev/docs/api/interfaces/DomainConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/domain.ts:82
+- [Interface: DoubleConstraints](https://fast-check.dev/docs/api/interfaces/DoubleConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/double.ts:15
+- [Interface: EmailAddressConstraints](https://fast-check.dev/docs/api/interfaces/EmailAddressConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/emailAddress.ts:43
+- [Interface: ExecutionTree\\<Ts\\>](https://fast-check.dev/docs/api/interfaces/ExecutionTree/index.md): Defined in: packages/fast-check/src/check/runner/reporter/ExecutionTree.ts:7
+- [Interface: FloatConstraints](https://fast-check.dev/docs/api/interfaces/FloatConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/float.ts:15
+- [Interface: ICommand\\<Model, Real, RunResult, CheckAsync\\>](https://fast-check.dev/docs/api/interfaces/ICommand/index.md): Defined in: packages/fast-check/src/check/model/command/ICommand.ts:10
+- [Interface: IntegerConstraints](https://fast-check.dev/docs/api/interfaces/IntegerConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/integer.ts:8
+- [Interface: IteratorConstraints](https://fast-check.dev/docs/api/interfaces/IteratorConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/iterator.ts:10
+- [Interface: JsonSharedConstraints](https://fast-check.dev/docs/api/interfaces/JsonSharedConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/\_internals/helpers/JsonConstraintsBuilder.ts:16
+- [Interface: LetrecTypedTie()\\<T\\>](https://fast-check.dev/docs/api/interfaces/LetrecTypedTie/index.md): Defined in: packages/fast-check/src/arbitrary/letrec.ts:18
+- [Interface: LoremConstraints](https://fast-check.dev/docs/api/interfaces/LoremConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/lorem.ts:20
+- [Interface: MapConstraints](https://fast-check.dev/docs/api/interfaces/MapConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/map.ts:16
+- [Interface: MixedCaseConstraints](https://fast-check.dev/docs/api/interfaces/MixedCaseConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/mixedCase.ts:8
+- [Interface: NatConstraints](https://fast-check.dev/docs/api/interfaces/NatConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/nat.ts:8
+- [Interface: ObjectConstraints](https://fast-check.dev/docs/api/interfaces/ObjectConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/\_internals/helpers/QualifiedObjectConstraints.ts:16
+- [Interface: OptionConstraints\\<TNil\\>](https://fast-check.dev/docs/api/interfaces/OptionConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/option.ts:12
+- [Interface: Parameters\\<T\\>](https://fast-check.dev/docs/api/interfaces/Parameters/index.md): Defined in: packages/fast-check/src/check/runner/configuration/Parameters.ts:9
+- [Interface: PredicateExecutionContext](https://fast-check.dev/docs/api/interfaces/PredicateExecutionContext/index.md): Defined in: packages/fast-check/src/check/property/types/PredicateExecutionContext.ts:20
+- [Interface: Property\\<Ts\\>](https://fast-check.dev/docs/api/interfaces/Property/index.md): Defined in: packages/fast-check/src/check/property/types/Property.ts:16
+- [Interface: RunDetailsCommon\\<Ts\\>](https://fast-check.dev/docs/api/interfaces/RunDetailsCommon/index.md): Defined in: packages/fast-check/src/check/runner/reporter/RunDetails.ts:90
+- [Interface: RunDetailsFailurePluginSetup\\<Ts\\>](https://fast-check.dev/docs/api/interfaces/RunDetailsFailurePluginSetup/index.md): Defined in: packages/fast-check/src/check/runner/reporter/RunDetails.ts:28
+- [Interface: RunDetailsFailureProperty\\<Ts\\>](https://fast-check.dev/docs/api/interfaces/RunDetailsFailureProperty/index.md): Defined in: packages/fast-check/src/check/runner/reporter/RunDetails.ts:47
+- [Interface: RunDetailsFailureTooManySkips\\<Ts\\>](https://fast-check.dev/docs/api/interfaces/RunDetailsFailureTooManySkips/index.md): Defined in: packages/fast-check/src/check/runner/reporter/RunDetails.ts:63
+- [Interface: RunDetailsSuccess\\<Ts\\>](https://fast-check.dev/docs/api/interfaces/RunDetailsSuccess/index.md): Defined in: packages/fast-check/src/check/runner/reporter/RunDetails.ts:78
+- [Interface: Scheduler\\<TMetaData\\>](https://fast-check.dev/docs/api/interfaces/Scheduler/index.md): Defined in: packages/fast-check/src/arbitrary/\_internals/interfaces/Scheduler.ts:21
+- [Interface: SchedulerReportItem\\<TMetaData\\>](https://fast-check.dev/docs/api/interfaces/SchedulerReportItem/index.md): Defined in: packages/fast-check/src/arbitrary/\_internals/interfaces/Scheduler.ts:160
+- [Interface: ShuffledSubarrayConstraints](https://fast-check.dev/docs/api/interfaces/ShuffledSubarrayConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/shuffledSubarray.ts:8
+- [Interface: SparseArrayConstraints](https://fast-check.dev/docs/api/interfaces/SparseArrayConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/sparseArray.ts:17
+- [Interface: StringSharedConstraints](https://fast-check.dev/docs/api/interfaces/StringSharedConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/\_shared/StringSharedConstraints.ts:7
+- [Interface: SubarrayConstraints](https://fast-check.dev/docs/api/interfaces/SubarrayConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/subarray.ts:8
+- [Interface: UuidConstraints](https://fast-check.dev/docs/api/interfaces/UuidConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/uuid.ts:11
+- [Interface: WebAuthorityConstraints](https://fast-check.dev/docs/api/interfaces/WebAuthorityConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/webAuthority.ts:46
+- [Interface: WebFragmentsConstraints](https://fast-check.dev/docs/api/interfaces/WebFragmentsConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/webFragments.ts:9
+- [Interface: WebPathConstraints](https://fast-check.dev/docs/api/interfaces/WebPathConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/webPath.ts:10
+- [Interface: WebQueryParametersConstraints](https://fast-check.dev/docs/api/interfaces/WebQueryParametersConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/webQueryParameters.ts:9
+- [Interface: WebSegmentConstraints](https://fast-check.dev/docs/api/interfaces/WebSegmentConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/webSegment.ts:10
+- [Interface: WebUrlConstraints](https://fast-check.dev/docs/api/interfaces/WebUrlConstraints/index.md): Defined in: packages/fast-check/src/arbitrary/webUrl.ts:19
+- [Interface: WeightedArbitrary\\<T\\>](https://fast-check.dev/docs/api/interfaces/WeightedArbitrary/index.md): Defined in: packages/fast-check/src/arbitrary/oneof.ts:13
+- [Interface: WithCloneMethod\\<T\\>](https://fast-check.dev/docs/api/interfaces/WithCloneMethod/index.md): Defined in: packages/fast-check/src/check/symbols.ts:19
+- [Type Alias: BigIntArrayConstraints](https://fast-check.dev/docs/api/type-aliases/BigIntArrayConstraints/index.md): > **BigIntArrayConstraints** = `object`
+- [Type Alias: CloneValue\\<T, N, Rest\\>](https://fast-check.dev/docs/api/type-aliases/CloneValue/index.md): > **CloneValue**\<`T`, `N`, `Rest`\> = \[`number`\] *extends* \[`N`\] ? `T`[] : `Rest`\[`"length"`\] *extends* `N` ? `Rest` : `CloneValue`\<`T`,...
+- [Type Alias: DefaultReporterOptions](https://fast-check.dev/docs/api/type-aliases/DefaultReporterOptions/index.md): > **DefaultReporterOptions** = `object`
+- [Type Alias: DepthContext](https://fast-check.dev/docs/api/type-aliases/DepthContext/index.md): > **DepthContext** = `object`
+- [Type Alias: DepthIdentifier](https://fast-check.dev/docs/api/type-aliases/DepthIdentifier/index.md): > **DepthIdentifier** = `object` & `DepthContext`
+- [Type Alias: DepthSize](https://fast-check.dev/docs/api/type-aliases/DepthSize/index.md): > **DepthSize** = `RelativeSize` \| `Size` \| `"max"` \| `number` \| `undefined`
+- [Type Alias: EntityGraphArbitraries\\<TEntityFields\\>](https://fast-check.dev/docs/api/type-aliases/EntityGraphArbitraries/index.md): > **EntityGraphArbitraries**\<`TEntityFields`\> = `{ [TEntityName in keyof TEntityFields]: ArbitraryStructure<TEntityFields[TEntityName]> }`
+- [Type Alias: EntityGraphConstraints\\<TEntityFields\\>](https://fast-check.dev/docs/api/type-aliases/EntityGraphConstraints/index.md): > **EntityGraphConstraints**\<`TEntityFields`\> = `object`
+- [~~Type Alias: EntityGraphContraints\\<TEntityFields\\>~~](https://fast-check.dev/docs/api/type-aliases/EntityGraphContraints/index.md): > **EntityGraphContraints**\<`TEntityFields`\> = `EntityGraphConstraints`\<`TEntityFields`\>
+- [Type Alias: EntityGraphRelations\\<TEntityFields\\>](https://fast-check.dev/docs/api/type-aliases/EntityGraphRelations/index.md): > **EntityGraphRelations**\<`TEntityFields`\> = `{ [TEntityName in keyof TEntityFields]: { [TField in string]: Relationship<keyof TEntityFields> } }`
+- [Type Alias: EntityGraphValue\\<TEntityFields, TEntityRelations\\>](https://fast-check.dev/docs/api/type-aliases/EntityGraphValue/index.md): > **EntityGraphValue**\<`TEntityFields`, `TEntityRelations`\> =...
+- [Type Alias: FalsyValue](https://fast-check.dev/docs/api/type-aliases/FalsyValue/index.md): > **FalsyValue** = `false` \| `null` \| `0` \| `""` \| *typeof* `NaN` \| `undefined` \| `0n`
+- [Type Alias: Float32ArrayConstraints](https://fast-check.dev/docs/api/type-aliases/Float32ArrayConstraints/index.md): > **Float32ArrayConstraints** = `object` & `FloatConstraints`
+- [Type Alias: Float64ArrayConstraints](https://fast-check.dev/docs/api/type-aliases/Float64ArrayConstraints/index.md): > **Float64ArrayConstraints** = `object` & `DoubleConstraints`
+- [Type Alias: GeneratorValue](https://fast-check.dev/docs/api/type-aliases/GeneratorValue/index.md): > **GeneratorValue** = `GeneratorValueFunction` & `GeneratorValueMethods`
+- [Type Alias: GlobalParameters](https://fast-check.dev/docs/api/type-aliases/GlobalParameters/index.md): > **GlobalParameters** = `Pick`\<`Parameters`\<`unknown`\>, `Exclude`\<keyof `Parameters`\<`unknown`\>, `"path"` \| `"examples"` \| `"plugins"`\>\>...
+- [Type Alias: IntArrayConstraints](https://fast-check.dev/docs/api/type-aliases/IntArrayConstraints/index.md): > **IntArrayConstraints** = `object`
+- [Type Alias: InterruptAfterTimeLimitOptions](https://fast-check.dev/docs/api/type-aliases/InterruptAfterTimeLimitOptions/index.md): > **InterruptAfterTimeLimitOptions** = `object`
+- [Type Alias: JsonValue](https://fast-check.dev/docs/api/type-aliases/JsonValue/index.md): > **JsonValue** = `boolean` \| `number` \| `string` \| `null` \| `JsonArray` \| `JsonObject`
+- [Type Alias: LetrecLooselyTypedBuilder\\<T\\>](https://fast-check.dev/docs/api/type-aliases/LetrecLooselyTypedBuilder/index.md): > **LetrecLooselyTypedBuilder**\<`T`\> = (`tie`) => `LetrecValue`\<`T`\>
+- [Type Alias: LetrecLooselyTypedTie](https://fast-check.dev/docs/api/type-aliases/LetrecLooselyTypedTie/index.md): > **LetrecLooselyTypedTie** = (`key`) => `Arbitrary`\<`unknown`\>
+- [Type Alias: LetrecTypedBuilder\\<T\\>](https://fast-check.dev/docs/api/type-aliases/LetrecTypedBuilder/index.md): > **LetrecTypedBuilder**\<`T`\> = (`tie`) => `LetrecValue`\<`T`\>
+- [Type Alias: LetrecValue\\<T\\>](https://fast-check.dev/docs/api/type-aliases/LetrecValue/index.md): > **LetrecValue**\<`T`\> = `{ [K in keyof T]: Arbitrary<T[K]> }`
+- [Type Alias: MaybeWeightedArbitrary\\<T\\>](https://fast-check.dev/docs/api/type-aliases/MaybeWeightedArbitrary/index.md): > **MaybeWeightedArbitrary**\<`T`\> = `Arbitrary`\<`T`\> \| `WeightedArbitrary`\<`T`\>
+- [Type Alias: Memo\\<T\\>](https://fast-check.dev/docs/api/type-aliases/Memo/index.md): > **Memo**\<`T`\> = (`maxDepth?`) => `Arbitrary`\<`T`\>
+- [Type Alias: ModelRunAsyncSetup\\<Model, Real\\>](https://fast-check.dev/docs/api/type-aliases/ModelRunAsyncSetup/index.md): > **ModelRunAsyncSetup**\<`Model`, `Real`\> = () => `Promise`\<\{ `model`: `Model`; `real`: `Real`; \}\>
+- [Type Alias: ModelRunSetup\\<Model, Real\\>](https://fast-check.dev/docs/api/type-aliases/ModelRunSetup/index.md): > **ModelRunSetup**\<`Model`, `Real`\> = () => `object`
+- [Type Alias: OneOfConstraints](https://fast-check.dev/docs/api/type-aliases/OneOfConstraints/index.md): > **OneOfConstraints** = `object`
+- [Type Alias: OneOfValue\\<Ts\\>](https://fast-check.dev/docs/api/type-aliases/OneOfValue/index.md): > **OneOfValue**\<`Ts`\> = `{ [K in keyof Ts]: Ts[K] extends MaybeWeightedArbitrary<infer U> ? U : never }`\[`number`\]
+- [Type Alias: Plugin\\<Ts\\>](https://fast-check.dev/docs/api/type-aliases/Plugin/index.md): > **Plugin**\<`Ts`\> = (`pluginIndex`, `pluginStore`) => `PluginInstance`\<`Ts`\>
+- [Type Alias: PluginInstance\\<Ts\\>](https://fast-check.dev/docs/api/type-aliases/PluginInstance/index.md): > **PluginInstance**\<`Ts`\> = `object`
+- [Type Alias: PluginStore](https://fast-check.dev/docs/api/type-aliases/PluginStore/index.md): > **PluginStore** = `object`
+- [Type Alias: PropertyFailure](https://fast-check.dev/docs/api/type-aliases/PropertyFailure/index.md): > **PropertyFailure** = `object`
+- [Type Alias: RecordConstraints\\<T\\>](https://fast-check.dev/docs/api/type-aliases/RecordConstraints/index.md): > **RecordConstraints**\<`T`\> = `object`
+- [Type Alias: RecordValue\\<T, K\\>](https://fast-check.dev/docs/api/type-aliases/RecordValue/index.md): > **RecordValue**\<`T`, `K`\> = `Prettify`\<`Partial`\<`T`\> & `Pick`\<`T`, `K` & keyof `T`\>\>
+- [Type Alias: RunDetails\\<Ts\\>](https://fast-check.dev/docs/api/type-aliases/RunDetails/index.md): > **RunDetails**\<`Ts`\> = `RunDetailsFailureProperty`\<`Ts`\> \| `RunDetailsFailureTooManySkips`\<`Ts`\> \| `RunDetailsFailurePluginSetup`\<`Ts`\>...
+- [Type Alias: SampleParameters\\<T, TKind\\>](https://fast-check.dev/docs/api/type-aliases/SampleParameters/index.md): > **SampleParameters**\<`T`, `TKind`\> = `TKind` *extends* `"arbitrary"` ? `Parameters`\<`T`\> : `Parameters`\<`T`\> & `object`
+- [Type Alias: SchedulerAct](https://fast-check.dev/docs/api/type-aliases/SchedulerAct/index.md): > **SchedulerAct** = (`f`) => `Promise`\<`void`\>
+- [Type Alias: SchedulerConstraints](https://fast-check.dev/docs/api/type-aliases/SchedulerConstraints/index.md): > **SchedulerConstraints** = `object`
+- [Type Alias: SchedulerSequenceItem\\<TMetaData\\>](https://fast-check.dev/docs/api/type-aliases/SchedulerSequenceItem/index.md): > **SchedulerSequenceItem**\<`TMetaData`\> = \{ `builder`: () => `Promise`\<`any`\>; `label`: `string`; `metadata?`: `TMetaData`; \} \| (() =>...
+- [Type Alias: SetConstraints](https://fast-check.dev/docs/api/type-aliases/SetConstraints/index.md): > **SetConstraints** = `object`
+- [Type Alias: Size](https://fast-check.dev/docs/api/type-aliases/Size/index.md): > **Size** = `"xsmall"` \| `"small"` \| `"medium"` \| `"large"` \| `"xlarge"`
+- [Type Alias: SizeForArbitrary](https://fast-check.dev/docs/api/type-aliases/SizeForArbitrary/index.md): > **SizeForArbitrary** = `RelativeSize` \| `Size` \| `"max"` \| `undefined`
+- [Type Alias: StatisticsParameters\\<T, TKind\\>](https://fast-check.dev/docs/api/type-aliases/StatisticsParameters/index.md): > **StatisticsParameters**\<`T`, `TKind`\> = `TKind` *extends* `"arbitrary"` ? `Parameters`\<`T`\> : `Parameters`\<`T`\> & `object`
+- [Type Alias: StatisticsResult](https://fast-check.dev/docs/api/type-aliases/StatisticsResult/index.md): > **StatisticsResult** = `object`
+- [Type Alias: StringConstraints](https://fast-check.dev/docs/api/type-aliases/StringConstraints/index.md): > **StringConstraints** = `StringSharedConstraints` & `object`
+- [Type Alias: StringMatchingConstraints](https://fast-check.dev/docs/api/type-aliases/StringMatchingConstraints/index.md): > **StringMatchingConstraints** = `object`
+- [Type Alias: UniqueArrayConstraints\\<T, U\\>](https://fast-check.dev/docs/api/type-aliases/UniqueArrayConstraints/index.md): > **UniqueArrayConstraints**\<`T`, `U`\> = `UniqueArrayConstraintsRecommended`\<`T`, `U`\> \| `UniqueArrayConstraintsCustomCompare`\<`T`\> \|...
+- [Type Alias: UniqueArrayConstraintsCustomCompare\\<T\\>](https://fast-check.dev/docs/api/type-aliases/UniqueArrayConstraintsCustomCompare/index.md): > **UniqueArrayConstraintsCustomCompare**\<`T`\> = `UniqueArraySharedConstraints` & `object`
+- [Type Alias: UniqueArrayConstraintsCustomCompareSelect\\<T, U\\>](https://fast-check.dev/docs/api/type-aliases/UniqueArrayConstraintsCustomCompareSelect/index.md): > **UniqueArrayConstraintsCustomCompareSelect**\<`T`, `U`\> = `UniqueArraySharedConstraints` & `object`
+- [Type Alias: UniqueArrayConstraintsRecommended\\<T, U\\>](https://fast-check.dev/docs/api/type-aliases/UniqueArrayConstraintsRecommended/index.md): > **UniqueArrayConstraintsRecommended**\<`T`, `U`\> = `UniqueArraySharedConstraints` & `object`
+- [Type Alias: UniqueArraySharedConstraints](https://fast-check.dev/docs/api/type-aliases/UniqueArraySharedConstraints/index.md): > **UniqueArraySharedConstraints** = `object`
+- [Type Alias: UniversalPlugin](https://fast-check.dev/docs/api/type-aliases/UniversalPlugin/index.md): > **UniversalPlugin** = \<`Ts`\>(`pluginIndex`, `pluginStore`) => `PluginInstance`\<`Ts`\>
+- [Type Alias: WithAsyncToStringMethod](https://fast-check.dev/docs/api/type-aliases/WithAsyncToStringMethod/index.md): > **WithAsyncToStringMethod** = `object`
+- [Type Alias: WithToStringMethod](https://fast-check.dev/docs/api/type-aliases/WithToStringMethod/index.md): > **WithToStringMethod** = `object`
+- [~~Variable: asyncProperty~~](https://fast-check.dev/docs/api/variables/asyncProperty/index.md): > `const` **asyncProperty**: \<`Ts`\>(...`args`) => `Property`\<`Ts`\> = `property`
+- [Variable: asyncToStringMethod](https://fast-check.dev/docs/api/variables/asyncToStringMethod/index.md): > `const` **asyncToStringMethod**: unique `symbol`
+- [Variable: cloneMethod](https://fast-check.dev/docs/api/variables/cloneMethod/index.md): > `const` **cloneMethod**: unique `symbol`
+- [Variable: \\_\\_commitHash](https://fast-check.dev/docs/api/variables/commitHash/index.md): > `const` **\_\_commitHash**: `string`
+- [Variable: toStringMethod](https://fast-check.dev/docs/api/variables/toStringMethod/index.md): > `const` **toStringMethod**: unique `symbol`
+- [Variable: \\_\\_type](https://fast-check.dev/docs/api/variables/type/index.md): > `const` **\_\_type**: `string`
+- [Variable: \\_\\_version](https://fast-check.dev/docs/api/variables/version/index.md): > `const` **\_\_version**: `string`
+- [🌱 Ecosystem](https://fast-check.dev/docs/ecosystem/index.md): Bring additional capabilities to fast-check by leveraging its rich ecosystem of extensions and plugins
+- [Custom reports](https://fast-check.dev/docs/extending/custom-reports/index.md): Customize how to report failures.
+- [Getting Started](https://fast-check.dev/docs/get-started/index.md): Get started with fast-check in an existing project.
+- [Basic Setup](https://fast-check.dev/docs/get-started/quick-start/basic-setup/index.md): Setup your environment
+- [Quick Start](https://fast-check.dev/docs/get-started/quick-start/index.md): A three-step linear walkthrough — set up a project, write your first property and learn how to read the report fast-check prints on failure.
+- [Our first Property-Based Test](https://fast-check.dev/docs/get-started/quick-start/our-first-property-based-test/index.md): Write your first test
+- [Read test reports](https://fast-check.dev/docs/get-started/quick-start/read-test-reports/index.md): Read and troubleshoot test report
+- [Setting up your Test Environment](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/index.md): Discover step-by-step guides to configure your test environment for Property-Based Testing in JavaScript and TypeScript. Learn best practices
+- [Property Based Testing — Manual setup](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-manual-setup/index.md): Set up fast-check with any JavaScript or TypeScript test runner. Learn the runner-agnostic patterns for writing synchronous and asynchronous proper...
+- [Property Based Testing with Bun test runner](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-bun-test-runner/index.md): Enrich Bun test runner with Property-Based Testing capabilities. Discover best practices to setup fast-check for it
+- [Property Based Testing with Deno test runner](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-deno-test-runner/index.md): Bring Property-Based Testing capabilities into Deno with fast-check
+- [Property Based Testing with Jest](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-jest/index.md): Discover how to configure the integration of Property-Based Testing capabilities within Jest. Learn best practices to setup fast-check for it
+- [Property Based Testing with Node.js test runner](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-nodejs-test-runner/index.md): Extend the Node.js test runner with Property-Based Testing capabilities. Discover best practices to setup fast-check for it
+- [Property Based Testing with Vitest](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-vitest/index.md): Discover how to configure the integration of Property-Based Testing capabilities within Vitest. Learn best practices to set up fast-check for it
+- [Detect race conditions](https://fast-check.dev/docs/guides/detect-race-conditions/index.md): What's the plan for this tutorial?
+- [Multiple batches of calls](https://fast-check.dev/docs/guides/detect-race-conditions/multiple-batches-of-calls/index.md): Third iteration, not only one batch firing all queries but multiple batches
+- [One step closer to real usages](https://fast-check.dev/docs/guides/detect-race-conditions/one-step-closer-to-real-usages/index.md): Second iteration, make the test closer and detect even more race conditions
+- [The missing part](https://fast-check.dev/docs/guides/detect-race-conditions/the-missing-part/index.md): Fourth iteration, check all the points of the specification
+- [Wrapping up](https://fast-check.dev/docs/guides/detect-race-conditions/wrapping-up/index.md): Key learnings and summary of all our steps
+- [Your first race condition test](https://fast-check.dev/docs/guides/detect-race-conditions/your-first-race-condition-test/index.md): First iteration, build your first test able to detect race conditions
+- [Fake data](https://fast-check.dev/docs/guides/fake-data/index.md): Replace random fake data by fake data backed by property based
+- [Fuzzing](https://fast-check.dev/docs/guides/fuzzing/index.md): Turn fast-check into a fuzzer
+- [Guides](https://fast-check.dev/docs/guides/index.md): Techniques that go beyond a single property — fake data libraries, model-based testing, race conditions and fuzzing loops.
+- [Model based testing](https://fast-check.dev/docs/guides/model-based-testing/index.md): Turn fast-check into a crazy QA
+- [Race conditions](https://fast-check.dev/docs/guides/race-conditions/index.md): Easily detect race conditions in your JavaScript code
+- [Introduction](https://fast-check.dev/docs/introduction/index.md): Start here — what property-based testing is, why fast-check exists, who already trusts it and how to install it in your project.
+- [Track Record](https://fast-check.dev/docs/introduction/track-record/index.md): Some examples of key projects with bugs detected by fast-check
+- [What is Property-Based Testing?](https://fast-check.dev/docs/introduction/what-is-property-based-testing/index.md): Learn the basic concepts behind the approach.
+- [Why Property-Based Testing?](https://fast-check.dev/docs/introduction/why-property-based/index.md): Learn about the benefits and advantages of property-based testing. If you have never encountered property-based testing before, it is best to start...
+- [From 3.x to 4.x](https://fast-check.dev/docs/migration-guide/from-3.x-to-4.x/index.md): Simple migration guide to fast-check v4 starting from fast-check v3
+- [From 4.x to 5.x](https://fast-check.dev/docs/migration-guide/from-4.x-to-5.x/index.md): Simple migration guide to fast-check v5 starting from fast-check v4
+- [Any](https://fast-check.dev/docs/reference/arbitraries/combiners/any/index.md): Combine and enhance any existing arbitraries.
+- [Constant](https://fast-check.dev/docs/reference/arbitraries/combiners/constant/index.md): Promote any set of constant values to arbitraries.
+- [Combiners](https://fast-check.dev/docs/reference/arbitraries/combiners/index.md): Transform and compose existing arbitraries — pick among them, constrain them, tie them together recursively or promote plain values into generators.
+- [Recursive Structure](https://fast-check.dev/docs/reference/arbitraries/combiners/recursive-structure/index.md): Define arbitraries able to generate recursive structures.
+- [String](https://fast-check.dev/docs/reference/arbitraries/combiners/string/index.md): Combine and enhance existing string arbitraries.
+- [Array](https://fast-check.dev/docs/reference/arbitraries/composites/array/index.md): Generate array values.
+- [Function](https://fast-check.dev/docs/reference/arbitraries/composites/function/index.md): Generate functions.
+- [Composites](https://fast-check.dev/docs/reference/arbitraries/composites/index.md): Combine smaller arbitraries into arrays, objects, iterables, functions and typed arrays — with size control and two-dimensional shrinking.
+- [Iterable](https://fast-check.dev/docs/reference/arbitraries/composites/iterable/index.md): Generate iterable values.
+- [Object](https://fast-check.dev/docs/reference/arbitraries/composites/object/index.md): Generate object values.
+- [Typed Array](https://fast-check.dev/docs/reference/arbitraries/composites/typed-array/index.md): Generate typed array values.
+- [File](https://fast-check.dev/docs/reference/arbitraries/fake-data/file/index.md): Generate file content values.
+- [Identifier](https://fast-check.dev/docs/reference/arbitraries/fake-data/identifier/index.md): Generate identifier values.
+- [Fake Data](https://fast-check.dev/docs/reference/arbitraries/fake-data/index.md): Ready-made generators for realistic-shape values — UUIDs, emails, URLs, IPs, filenames — when your code branches on the shape of its inputs.
+- [Internet](https://fast-check.dev/docs/reference/arbitraries/fake-data/internet/index.md): Generate internet related values.
+- [Arbitraries](https://fast-check.dev/docs/reference/arbitraries/index.md): Every arbitrary in fast-check is a generator paired with a shrinker. This page explains that contract and helps you pick the right family for your ...
+- [Others](https://fast-check.dev/docs/reference/arbitraries/others/index.md): Several other arbitraries.
+- [BigInt](https://fast-check.dev/docs/reference/arbitraries/primitives/bigint/index.md): Generate bigint values.
+- [Boolean](https://fast-check.dev/docs/reference/arbitraries/primitives/boolean/index.md): Generate boolean values.
+- [Date](https://fast-check.dev/docs/reference/arbitraries/primitives/date/index.md): Generate date values.
+- [Primitives](https://fast-check.dev/docs/reference/arbitraries/primitives/index.md): The base arbitraries fast-check builds every other generator on — strings, numbers, booleans, dates and bigints, with their canonical shrink targets.
+- [Number](https://fast-check.dev/docs/reference/arbitraries/primitives/number/index.md): Generate numeric values.
+- [String](https://fast-check.dev/docs/reference/arbitraries/primitives/string/index.md): Generate string values.
+- [Global settings](https://fast-check.dev/docs/reference/configuration/global-settings/index.md): Share settings cross runners.
+- [Configuration](https://fast-check.dev/docs/reference/configuration/index.md): Tune fast-check — seeds, number of runs, entry sizes, timeouts, reports — per assertion or globally, with clear precedence rules.
+- [Larger entries by default](https://fast-check.dev/docs/reference/configuration/larger-entries-by-default/index.md): Customize the default "good enough" size for your tests.
+- [Plugins](https://fast-check.dev/docs/reference/configuration/plugins/index.md): Extend the default execution flow provided by runners to meet your needs.
+- [Life-cycle](https://fast-check.dev/docs/reference/configuration/plugins/life-cycle/index.md): Life-cycle plugins provide hooks to prepare or clean up things for your predicates. They wrap every execution of the predicate including the ones l...
+- [Reporting](https://fast-check.dev/docs/reference/configuration/plugins/reporting/index.md): Reporting plugins customize how property results are reported.
+- [Time limits](https://fast-check.dev/docs/reference/configuration/plugins/time-limits/index.md): Time-limit plugins bound the time spent assessing your properties. They can come into play at various levels, from an isolated execution of a predi...
+- [Values](https://fast-check.dev/docs/reference/configuration/plugins/values/index.md): Value plugins customize which values get forwarded to your predicates. Bias plugins customize how generation targets values, while equal-values plu...
+- [User definable values](https://fast-check.dev/docs/reference/configuration/user-definable-values/index.md): Snapshot errors previously encountered and ask for help to reduce cases.
+- [Reference](https://fast-check.dev/docs/reference/index.md): The reference for the building blocks of fast-check — arbitraries, properties, runners and their configuration — and how they fit together into a s...
+- [Properties](https://fast-check.dev/docs/reference/properties/index.md): Define your properties.
+- [Runners](https://fast-check.dev/docs/reference/runners/index.md): Execute your properties.
+- [Support us](https://fast-check.dev/docs/support-us/index.md): There are many ways you can contribute to fast-check:
+- [fast-check ❤️ docusaurus](https://fast-check.dev/blog/2023/05/16/fast-check-loves-docusaurus/index.md): The story of fast-check's documentation: from markdown files accessible in the repository to a proper website available at fast-check.dev.
+- [What's new in fast-check 3.9.0?](https://fast-check.dev/blog/2023/05/21/whats-new-in-fast-check-3-9-0/index.md): In this release, our primary focus has been to enhance the race condition detection mechanisms, making them stronger and more effective. Additional...
+- [What's new in fast-check 3.10.0?](https://fast-check.dev/blog/2023/05/30/whats-new-in-fast-check-3-10-0/index.md): This release comes with a new arbitrary called `stringMatching`. This arbitrary is responsible to generate strings matching the provided regex. It ...
+- [What's new in fast-check 3.11.0?](https://fast-check.dev/blog/2023/06/07/whats-new-in-fast-check-3-11-0/index.md): This release comes with a new arbitrary called `ulid`. This arbitrary is responsible to generate ULID strings
+- [What's new in fast-check 3.12.0?](https://fast-check.dev/blog/2023/07/24/whats-new-in-fast-check-3-12-0/index.md): This release introduces performance optimizations for `float`, `double` and `ulid`, along with the ability to define ranges with excluded boundarie...
+- [Dual packages or supporting both CJS and ESM](https://fast-check.dev/blog/2023/09/04/dual-packages-or-supporting-both-cjs-and-esm/index.md): As library authors and maintainers of fast-check, hiding the complexity of the build systems and making it as easy as possible for users to utilize...
+- [What's new in fast-check 3.13.0?](https://fast-check.dev/blog/2023/09/17/whats-new-in-fast-check-3-13-0/index.md): This release introduces some new opt-in options on `date`, `dictionary` and `record`. They open ways to detect new classes of bugs.
+- [Detect prototype pollution automatically](https://fast-check.dev/blog/2023/09/21/detect-prototype-pollution-automatically/index.md): Prototype pollution is among the most frequent sources of Common Vulnerabilities and Exposures - aka CVE - in the JavaScript ecosystem. As a result...
+- [Finding back a ReDoS vulnerability in Zod](https://fast-check.dev/blog/2023/10/05/finding-back-a-redos-vulnerability-in-zod/index.md): On the 28<sup>th</sup> of September 2023, a critical security vulnerability affecting all versions of Zod was reported under the identifier CVE-202...
+- [What's new in fast-check 3.14.0?](https://fast-check.dev/blog/2023/11/22/whats-new-in-fast-check-3-14-0/index.md): This release changes the way we import type-only files internally in fast-check. While it should not have any visible impact on our clients we pref...
+- [What's new in fast-check 3.15.0?](https://fast-check.dev/blog/2024/03/01/whats-new-in-fast-check-3-15-0/index.md): This release added support for the parameter `depthIdentifier` on `dictionary`.
+- [What's new in fast-check 3.16.0?](https://fast-check.dev/blog/2024/03/04/whats-new-in-fast-check-3-16-0/index.md): This release makes `fc.pre` safer in terms of typings. It leverages the "assertion function" capability offered by TypeScript. This version has als...
+- [What's new in fast-check 3.17.0?](https://fast-check.dev/blog/2024/03/26/whats-new-in-fast-check-3-17-0/index.md): This release exposes additional details regarding the random generator passed to the property. It unlocks the ability to delegate random value gene...
+- [What's new in fast-check 3.18.0?](https://fast-check.dev/blog/2024/04/28/whats-new-in-fast-check-3-18-0/index.md): This release introduces some new opt-in options on floating point number arbitraries such as `float` and `double`. They offer simpler ways to only ...
+- [What's new in fast-check 3.19.0?](https://fast-check.dev/blog/2024/05/23/whats-new-in-fast-check-3-19-0/index.md): This release introduces new opt-in options for objects arbitraries such as `anything`, `object`, `json` and `jsonValue`. These options provide more...
+- [What's new in fast-check 3.20.0?](https://fast-check.dev/blog/2024/07/12/whats-new-in-fast-check-3-20-0/index.md): This release introduces new arbitraries to enhance shrinking capabilities and deprecates the `noShrink` and `noBias` methods in favor of these new ...
+- [Integrating Faker with fast-check](https://fast-check.dev/blog/2024/07/18/integrating-faker-with-fast-check/index.md): Faker is a well-known and powerful library for generating fake data. It provides a wide range of random but realistic-looking data generators. Howe...
+- [What's new in fast-check 3.21.0?](https://fast-check.dev/blog/2024/08/10/whats-new-in-fast-check-3-21-0/index.md): This release introduces support for UUIDs version 6 to 15. It also extends `uuid` to allow specifying a single version or a set of versions.
+- [What's new in fast-check 3.22.0?](https://fast-check.dev/blog/2024/08/29/whats-new-in-fast-check-3-22-0/index.md): This release extends `string` capabilities to generate not only printable ASCII characters but also a wider range of values, finely definable by th...
+- [What's new in fast-check 3.23.0?](https://fast-check.dev/blog/2024/11/05/whats-new-in-fast-check-3-23-0/index.md): The previous release introduced the `unit` concept to the string arbitraries, enhancing control over string generation. In version 3.23.0, we’ve ex...
+- [Advent of PBT 2024 · Day 1](https://fast-check.dev/blog/2024/12/01/advent-of-pbt-day-1/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 2](https://fast-check.dev/blog/2024/12/02/advent-of-pbt-day-2/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 3](https://fast-check.dev/blog/2024/12/03/advent-of-pbt-day-3/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 4](https://fast-check.dev/blog/2024/12/04/advent-of-pbt-day-4/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 5](https://fast-check.dev/blog/2024/12/05/advent-of-pbt-day-5/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 6](https://fast-check.dev/blog/2024/12/06/advent-of-pbt-day-6/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 7](https://fast-check.dev/blog/2024/12/07/advent-of-pbt-day-7/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 8](https://fast-check.dev/blog/2024/12/08/advent-of-pbt-day-8/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 9](https://fast-check.dev/blog/2024/12/09/advent-of-pbt-day-9/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 10](https://fast-check.dev/blog/2024/12/10/advent-of-pbt-day-10/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 11](https://fast-check.dev/blog/2024/12/11/advent-of-pbt-day-11/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 12](https://fast-check.dev/blog/2024/12/12/advent-of-pbt-day-12/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 13](https://fast-check.dev/blog/2024/12/13/advent-of-pbt-day-13/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 14](https://fast-check.dev/blog/2024/12/14/advent-of-pbt-day-14/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 15](https://fast-check.dev/blog/2024/12/15/advent-of-pbt-day-15/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 16](https://fast-check.dev/blog/2024/12/16/advent-of-pbt-day-16/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 17](https://fast-check.dev/blog/2024/12/17/advent-of-pbt-day-17/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 18](https://fast-check.dev/blog/2024/12/18/advent-of-pbt-day-18/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 19](https://fast-check.dev/blog/2024/12/19/advent-of-pbt-day-19/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 20](https://fast-check.dev/blog/2024/12/20/advent-of-pbt-day-20/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 21](https://fast-check.dev/blog/2024/12/21/advent-of-pbt-day-21/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 22](https://fast-check.dev/blog/2024/12/22/advent-of-pbt-day-22/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 23](https://fast-check.dev/blog/2024/12/23/advent-of-pbt-day-23/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [Advent of PBT 2024 · Day 24](https://fast-check.dev/blog/2024/12/24/advent-of-pbt-day-24/index.md): Christmas is at risk! In their rush to meet tight deadlines, Santa’s elves accidentally introduced bugs into critical algorithms. If these issues a...
+- [What's new in fast-check 4.0.0?](https://fast-check.dev/blog/2025/03/10/whats-new-in-fast-check-4-0-0/index.md): The release of fast-check 4.0.0 marks the end of the 3.x series. With this new version, we've streamlined and refined our APIs, embraced modern sta...
+- [Beyond flaky tests — Bringing Controlled Randomness to Vitest](https://fast-check.dev/blog/2025/03/28/beyond-flaky-tests-bringing-controlled-randomness-to-vitest/index.md): Random failures in tests are frustrating and time-consuming to debug. What if your test runner could help eliminate flaky tests by safely handling ...
+- [What's new in fast-check 4.1.0?](https://fast-check.dev/blog/2025/04/06/whats-new-in-fast-check-4-1-0/index.md): With fast-check, reliability has always been at the heart of our mission. We strive to detect bugs that are not only rare but also extremely comple...
+- [What's new in fast-check 4.2.0?](https://fast-check.dev/blog/2025/07/18/whats-new-in-fast-check-4-2-0/index.md): With version 4.2.0, we are re-affirming our will to provide our users with efficient and easy to use primitives around race condition detection. Be...
+- [What's new in fast-check 4.3.0?](https://fast-check.dev/blog/2025/09/05/whats-new-in-fast-check-4-3-0/index.md): Dealing with potentially infinite data structures can quickly lead to memory issues. Up until now, the arbitrary responsible for generating infinit...
+- [What's new in fast-check 4.4.0?](https://fast-check.dev/blog/2025/12/15/whats-new-in-fast-check-4-4-0/index.md): We expand fast-check's collection of arbitraries with two data structures: `Map` and `Set`. These native collections are now first-class citizens i...
+- [What's new in fast-check 4.5.0?](https://fast-check.dev/blog/2026/01/15/whats-new-in-fast-check-4-5-0/index.md): Relational structures are among the hardest kinds of data to generate. Not only do entities need to be well-defined, but their links must also poin...
+- [What's new in fast-check 4.6.0?](https://fast-check.dev/blog/2026/03/09/whats-new-in-fast-check-4-6-0/index.md): Until now, `stringMatching` had no built-in way to cap the length of the produced strings except applying a manual post-filter on the generated val...
+- [What's new in fast-check 4.7.0?](https://fast-check.dev/blog/2026/04/18/whats-new-in-fast-check-4-7-0/index.md): Until now, Unicode property escapes of the form `\p{...}` or `\P{...}` were not implemented in `stringMatching`. This release adds support for them...
+- [What's new in fast-check 4.8.0?](https://fast-check.dev/blog/2026/06/25/whats-new-in-fast-check-4-8-0/index.md): Nesting an arbitrary number of `.chain` calls has never been simple with fast-check. This release introduces `chainUntil`, a new combiner dedicated...
+- [What's new in fast-check 4.9.0?](https://fast-check.dev/blog/2026/07/24/whats-new-in-fast-check-4-9-0/index.md): Supporting shrink is crucial for the built-in arbitraries in fast-check. For this release, we deeply reworked `entityGraph` to give it built-in shr...
+- [What's new in fast-check 4.10.0?](https://fast-check.dev/blog/2026/09/13/whats-new-in-fast-check-4-10-0/index.md): Let's pave the way for the upcoming v5. fast-check 4.10.0 comes with the idea of easing the migration path to v5. As such, it should be seen as an ...
+- [What's new in fast-check 4.11.0?](https://fast-check.dev/blog/2026/12/09/whats-new-in-fast-check-4-11-0/index.md): The 4.11.x series comes with everything needed to ease the migration path towards v5. Several v5 features have been backported to 4.11.x in order t...
+- [What's new in fast-check 5.0.0?](https://fast-check.dev/blog/2026/12/18/whats-new-in-fast-check-5-0-0/index.md): The release of fast-check 5.0.0 marks the end of the 4.x series. With this new version, synchronous and asynchronous properties merge into a single...

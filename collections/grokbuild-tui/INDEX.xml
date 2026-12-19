@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>SpaceXSI Docs</title>
+    <description>The site's `llms.txt`: each page on docs.grok.com, not just the Grok Build TUI. ≈670 lines.</description>
+    <source_url>https://docs.grok.com/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>Terminal UI</title>
     <description>Install `grok`, sign in (browserless over SSH or in CI) and run a first prompt; Alpine and other musl systems aren't supported.</description>
     <source_url>https://docs.grok.com/build/overview</source_url>

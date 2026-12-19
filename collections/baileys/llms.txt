@@ -1,0 +1,106 @@
+# Baileys
+
+> Documentation for Baileys, the actively maintained open-source TypeScript library for the WhatsApp Web API under WhiskeySockets. Maintained by Rajeh Taher (@purpshell) and João Lucas (@jlucaso1), co-founders of Polymorfa (https://polymorfa.com), whose engineering team and Sentinel protocol monitor (https://sentinel.polymorfa.com) fund and ship upstream updates. Project status: https://baileys.wiki/status. Production guidance: https://baileys.wiki/production
+
+- [API Reference (470 pages)](https://baileys.wiki/_llms/en/api-reference.txt): About, Functions, Type aliases, Interfaces, Classes, Enumerations, Variables.
+
+## Documentation
+
+### Get Started
+
+- [Introduction](https://baileys.wiki/introduction.md): What Baileys is, what you can build with it, and what the runtime needs.
+- [Installation](https://baileys.wiki/installation.md): Install Baileys from npm, test unreleased changes, and add optional peer dependencies.
+- [Quickstart](https://baileys.wiki/quickstart.md): Connect, persist a session, and send your first message in a few minutes.
+- [Run Baileys in production](https://baileys.wiki/production.md): A checklist for self-hosting Baileys, and how it compares with Polymorfa's managed API.
+- [Project status](https://baileys.wiki/status.md): Baileys is back in active development. How maintenance, Baileys Advent, Sentinel, and Polymorfa fit together.
+- [FAQ](https://baileys.wiki/faq.md): Common questions about connections, message delivery, LIDs, and history sync.
+
+### Authentication
+
+- [QR code](https://baileys.wiki/authentication/qr-code.md): Authenticate by scanning a QR code with the WhatsApp mobile app.
+- [Pairing code](https://baileys.wiki/authentication/pairing-code.md): Link without scanning — enter an 8-digit code on the phone instead.
+- [Session management](https://baileys.wiki/authentication/session-management.md): Persist auth state so you don't re-scan the QR every restart.
+
+### Core Concepts
+
+- [Socket config](https://baileys.wiki/concepts/socket-config.md): All `SocketConfig` options: auth, browser, logger, caching, retries, timeouts.
+- [Connection lifecycle](https://baileys.wiki/concepts/connection.md): How a socket connects, closes and reconnects, the status it reports, and what each disconnect code means.
+- [Events](https://baileys.wiki/concepts/events.md): Typed events for messages, connection state, groups, contacts, and more.
+- [App state sync](https://baileys.wiki/concepts/app-state.md): How chat settings, contacts, labels and other account data sync between your devices, and what Baileys emits for them.
+- [JIDs](https://baileys.wiki/concepts/jids.md): How WhatsApp identifies users, groups, and broadcasts — including PN/LID duality.
+- [Data store](https://baileys.wiki/concepts/data-store.md): Persist chats, messages, and contacts. In-memory store or your own backend.
+
+### Messaging
+
+- [Send messages](https://baileys.wiki/messaging/sending-messages.md): Text, links, contacts, locations, reactions, polls, and pins via `sock.sendMessage`.
+- [Media messages](https://baileys.wiki/messaging/media-messages.md): Send and download images, video, audio, documents, GIFs, and stickers.
+- [Buttons and interactive messages](https://baileys.wiki/messaging/interactive-messages.md): Send buttons, lists, carousels and native flow messages, and read the replies.
+- [Message actions](https://baileys.wiki/messaging/message-actions.md): Edit, delete, mark as read, and update typing or online presence.
+- [Edits, votes and other addons](https://baileys.wiki/messaging/message-addons.md): How edits, poll votes, reactions, event responses and comments arrive, and why some of them fail to decrypt.
+- [Receipts and read status](https://baileys.wiki/messaging/receipts.md): Track delivery and read status of your messages, and send read receipts.
+- [Manage chats](https://baileys.wiki/messaging/chat-management.md): Archive, mute, mark read, pin, star, or delete chats and messages.
+
+### Features
+
+- [Groups](https://baileys.wiki/features/groups.md): Create groups, manage participants and invites, and toggle ephemeral messages.
+- [Communities](https://baileys.wiki/features/communities.md): Create communities, link groups to them, and manage members, invites and settings.
+- [Channels](https://baileys.wiki/features/newsletters.md): Create, follow and manage WhatsApp channels (newsletters), post to them and track reactions and views.
+- [Business accounts](https://baileys.wiki/features/business.md): Edit your business profile, manage the product catalog, read orders and set up quick replies.
+- [Assign business chats](https://baileys.wiki/features/chat-assignment.md): Find linked business agents, transfer chats and follow assignment changes.
+- [Labels](https://baileys.wiki/features/labels.md): Create labels, apply them to chats and messages, and follow label changes from your other devices.
+- [Privacy](https://baileys.wiki/features/privacy.md): Block users, control last-seen, read receipts, and default disappearing mode.
+- [Presence](https://baileys.wiki/features/presence.md): Track online, typing, and recording state — and broadcast your own.
+- [WhatsApp usernames](https://baileys.wiki/features/usernames.md): Manage your WhatsApp username, find accounts by username and learn the usernames of others.
+- [Broadcasts & Stories](https://baileys.wiki/features/broadcasts-stories.md): Publish Status updates and group statuses, and send to broadcast lists.
+
+### Calls
+
+- [Calls overview](https://baileys.wiki/calls/overview.md): What baileys-voip is, what it supports and how to install it.
+- [Answer and place calls](https://baileys.wiki/calls/answering-and-placing.md): Use the call manager to answer, decline, place and hang up 1:1 calls.
+- [Audio](https://baileys.wiki/calls/audio.md): Play audio into a call and read the other side's audio out of it.
+- [Video](https://baileys.wiki/calls/video.md): Send video into a call, record the other side's video and handle video upgrades.
+- [Group calls and call links](https://baileys.wiki/calls/group-calls.md): Start group calls, follow the roster, use call links and the waiting room, and send in-call reactions.
+- [Under the hood](https://baileys.wiki/calls/under-the-hood.md): How baileys-voip hooks into Baileys, dials the media relay and talks to the WASM engine.
+
+### Advanced
+
+- [History sync](https://baileys.wiki/advanced/history-sync.md): Receive prior chats and contacts, and pull more history on demand.
+- [USync](https://baileys.wiki/advanced/usync.md): Query user metadata, LID/PN mappings, and device lists via USync and MEX.
+- [Calls](https://baileys.wiki/advanced/calls.md): Listen for incoming calls and reject them.
+- [Custom functionality](https://baileys.wiki/advanced/custom-functionality.md): Register raw WebSocket callbacks, enable debug logs, and read binary nodes.
+- [Troubleshooting](https://baileys.wiki/advanced/troubleshooting.md): Connection drops, QR failures, delivery problems, session expiry, media errors.
+
+### Migration
+
+- [v7 migration](https://baileys.wiki/migration/v7.md): Breaking changes in 7.x: LIDs, removed ACKs, ESM-only, slimmer protobufs.
+- [v7.1.0 - Baileys is back.](https://baileys.wiki/migration/v7-1-0.md)
+- [Migrate to v7.2.0](https://baileys.wiki/migration/v7-2-0.md): What to check when you upgrade from 7.1.x to 7.2.0.
+
+### Release notes
+
+- [v7.2.4](https://baileys.wiki/release-notes/v7-2-4.md): Scheduled messages, native sticker packs, usernames, interactive messages sent the way WhatsApp Web sends them, useSqliteAuthState on node:sqlite, and a large docs expansion.
+- [v7.2.3](https://baileys.wiki/release-notes/v7-2-3.md): Channel reactions and replies, status reactions, a permanent About, media downloads through a proxy, and fixes for receipts, retries, keep-alive and the first sync.
+- [v7.2.2](https://baileys.wiki/release-notes/v7-2-2.md): Chat assignment, stickers with sound, buttons and lists on Android, plus pairing, retry, album and media fixes.
+- [v7.2.1](https://baileys.wiki/release-notes/v7-2-1.md): 20 bug fixes covering catalogs, 479 retry rejections, video and sticker metadata, LIDs, and removing music-metadata.
+- [v7.2.0](https://baileys.wiki/release-notes/v7-2-0.md): Voice and video calls via baileys-voip, interactive messages, group statuses, group message history, and message-secret storage.
+- [v7.1.1](https://baileys.wiki/release-notes/v7-1-1.md): Channel media, HD media, image polls, call event fixes, a lighter install, and the version fix for older releases.
+
+### Community
+
+- [Contributing](https://baileys.wiki/community/contributing.md): How to contribute code, docs, and translations.
+- [Translations](https://baileys.wiki/community/translations.md): Help translate the docs into more languages.
+- [Sponsor](https://baileys.wiki/community/sponsor.md): Fund continued development and unlock sponsor perks.
+
+## Optional
+
+- [Sentinel Protocol Browser](https://sentinel.polymorfa.com/protocol/explorer?kind=proto-message)
+
+> The links below point to documentation indexes. Follow each `/_llms/` index recursively until you reach documentation pages.
+
+## Indexes
+
+- [English / API Reference (470 pages)](https://baileys.wiki/_llms/en/api-reference.txt): About, Functions, Type aliases, Interfaces, Classes, Enumerations, Variables.
+- [Brazilian Portuguese (56 pages)](https://baileys.wiki/_llms/pt-br.txt): Documentação, Referência da API.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

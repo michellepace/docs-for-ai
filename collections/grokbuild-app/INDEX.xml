@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>SpaceXSI Docs</title>
+    <description>The site's `llms.txt`: each page on docs.grok.com, not just the Grok Build app. ≈670 lines.</description>
+    <source_url>https://docs.grok.com/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>Agents Window</title>
     <description>Links only, no answers: open when no other file here fits, to find links on pricing, Enterprise admin, troubleshooting or Tab completion.</description>
     <source_url>https://docs.grok.com/build</source_url>

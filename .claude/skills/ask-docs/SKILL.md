@@ -12,10 +12,9 @@ allowed-tools:
   - Grep
   - Read
   - WebFetch
-  - WebSearch
 ---
 
-Your task is to provide a grounded answer to a user's question against the applicable curated documentation collection.
+# Grounded answer from curated docs
 
 <collection>$collection</collection>
 
@@ -30,27 +29,27 @@ Your task is to provide a grounded answer to a user's question against the appli
 - If `<collection>` obviously doesn't belong to `<available_collections>`, stop and say so.
 - If `<question>` clearly belongs to another collection (or only the web can answer it), stop and suggest the alternative with "🤔 ...".
 
-## Step 2. Research a grounded answer
+## Step 2. Research the docs
 
-1. List the collection's docs from its `INDEX.xml` (the authoritative manifest):
+Read the collection's index:
 
-   ```shell
-   uvx --from yq xq -r --xml-force-list source '
-     "local_file | title | description",
-     (.docs_index.source[] | "\(.local_file) | \(.title) | \(.description)")
-   ' ~/.claude/docs-for-ai/collections/$collection/INDEX.xml
-   ```
+```shell
+uvx --from yq xq -r --xml-force-list source '
+  "local_file | title | description",
+  (.docs_index.source[] | "\(.local_file) | \(.title) | \(.description)")
+' ~/.claude/docs-for-ai/collections/$collection/INDEX.xml
+```
 
-2. Answer from the relevant docs. If they fall short, re-check the index for other files. If still short, **ask before** searching the web, preferring the official source domain(s) in `INDEX.xml`'s `<source_url>`.
+Answer from the relevant local files. To follow a link, grep `local_file` for the last part of its path. The collection is a curated subset, so WebFetch any key doc that's missing.
 
 ## Step 3. Craft the answer
 
-Grounded answer, easy to scan in a TUI like Claude Code. Include key quotation(s) when directly relevant; use emojis where they help scanning.
+Grounded answer. Easy to scan in a TUI. Quote key lines when they're directly relevant. Use emojis where they help scanning.
 
 <response_format>
 
 ```markdown
-# Question tersely framed
+# [Question, tersely]
 
 [grounded answer]
 

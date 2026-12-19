@@ -21,6 +21,15 @@ Each `collections/{collection}/INDEX.xml` routes a reader to the right doc, with
 </docs_index>
 ```
 
+To read `INDEX.xml` without the XML noise:
+
+```shell
+uvx --from yq xq -r --xml-force-list source '
+  "local_file | title | description",
+  (.docs_index.source[] | "\(.local_file) | \(.title) | \(.description)")
+' collections/{collection}/INDEX.xml
+```
+
 ## CLIs
 
 ```shell

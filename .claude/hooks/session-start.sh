@@ -20,9 +20,6 @@ fi
 
 { uv sync && uv run pre-commit install; } || warn "uv sync or pre-commit install failed"
 
-# For /ask-docs
-uvx --from yq xq --version >/dev/null || warn "yq not cached for /ask-docs"
-
 # Cloud doesn't add or install plugins
 settings=.claude/settings.json
 jq -r '.extraKnownMarketplaces // {} | .[].source.repo' "$settings" \

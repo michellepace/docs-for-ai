@@ -98,10 +98,80 @@
     <curated_at>2026-12-20</curated_at>
   </source>
   <source>
+    <title>Recipes</title>
+    <description>MCP Inspector how-tos: connect stdio or HTTP servers, import client configs, review an MCP App without Claude, run in Docker or on a network, and turn checks into CI tests.</description>
+    <source_url>https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/recipes</source_url>
+    <local_file>2026-07-28-tools-inspector-recipes.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>Example Servers</title>
     <description>Official reference servers, the registry for community ones, and launching them with `npx` or `uvx` pinned to an exact version.</description>
     <source_url>https://modelcontextprotocol.io/examples</source_url>
     <local_file>examples.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Extensions Overview</title>
+    <description>Which official extensions exist at what stage, how one becomes Stable or core, and negotiating support via `initialize` before `2026-07-28`.</description>
+    <source_url>https://modelcontextprotocol.io/extensions/overview</source_url>
+    <local_file>extensions-overview.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Extension Support Matrix</title>
+    <description>Community-maintained grid of which hosts, SDKs and gateways support each extension, fully or partially, and which Events delivery modes.</description>
+    <source_url>https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/extensions/client-matrix.mdx</source_url>
+    <local_file>extensions-client-matrix.mdx</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>MCP Apps</title>
+    <description>Interactive UI rendered inside MCP hosts: when it beats text or a web app, and how sandboxed `ui://` resources call tools.</description>
+    <source_url>https://modelcontextprotocol.io/extensions/apps/overview</source_url>
+    <local_file>extensions-apps-overview.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Build an MCP App</title>
+    <description>Scaffold an app via the `create-mcp-app` skill or by hand; the iframe's deny-by-default CSP means bundling UI into one HTML file.</description>
+    <source_url>https://modelcontextprotocol.io/extensions/apps/build</source_url>
+    <local_file>extensions-apps-build.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Authorization Extensions</title>
+    <description>Choose machine-to-machine client credentials or enterprise IdP-managed access when core interactive OAuth doesn't fit; each needs explicit client support.</description>
+    <source_url>https://modelcontextprotocol.io/extensions/auth/overview</source_url>
+    <local_file>extensions-auth-overview.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>OAuth Client Credentials</title>
+    <description>Connect a background service or CI job with no user, by client secret or signed JWT, pinning the issuer.</description>
+    <source_url>https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials</source_url>
+    <local_file>extensions-auth-oauth-client-credentials.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Tasks</title>
+    <description>Have servers return a pollable, durable handle for slow requests so clients survive disconnects and answer mid-flight input; cancellation is only cooperative.</description>
+    <source_url>https://modelcontextprotocol.io/extensions/tasks/overview</source_url>
+    <local_file>extensions-tasks-overview.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Skills</title>
+    <description>Discover and read Agent Skills from MCP servers via hashed manifests; hosts verify digests, bind approval to them, and never prefetch.</description>
+    <source_url>https://modelcontextprotocol.io/extensions/skills/overview</source_url>
+    <local_file>extensions-skills-overview.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Events</title>
+    <description>Subscribe so an agent wakes on upstream activity even with no user connected, and resumes after downtime without missing events.</description>
+    <source_url>https://modelcontextprotocol.io/extensions/events/overview</source_url>
+    <local_file>extensions-events-overview.md</local_file>
     <curated_at>2026-12-20</curated_at>
   </source>
 </docs_index>

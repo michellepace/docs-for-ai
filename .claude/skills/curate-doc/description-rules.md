@@ -2,7 +2,7 @@
 
 `INDEX.xml` lists every doc in a collection with its title and a short description, so Claude can see what each doc holds without reading it. Claude scans them all at once to decide which docs to open for a user's question.
 
-A description is an accurate, specific view of what the doc holds.
+A description is an accurate, specific view of what the doc holds. For an `llms.txt`, use the format in "`llms.txt` files" instead.
 
 Do:
 
@@ -52,6 +52,18 @@ Good descriptions from other collections. Borrow the approach, not the wording.
 <!-- uv collection -->
 <title>Caching</title>
 <description>Why a local package's changed version or dependencies aren't picked up, and fixing it with `cache-keys` or `--refresh`.</description>
+```
+
+## `llms.txt` files
+
+Write only "The site's `llms.txt`: {what it links}. ≈{N} lines." Name the site only if it covers more than the collection.
+
+```xml
+<!-- fastcheck collection -->
+<description>The site's `llms.txt`: each doc page and API symbol. ≈350 lines.</description>
+
+<!-- grokbot collection: covers the whole site -->
+<description>The site's `llms.txt`: each page on docs.grok.com, not just Grok Bot. ≈670 lines.</description>
 ```
 
 ## Final review

@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>Model Context Protocol</title>
+    <description>The site's `llms.txt`: each doc and spec page, repeated per protocol version and draft, plus SEPs and community pages. ≈370 lines.</description>
+    <source_url>https://modelcontextprotocol.io/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>What is the Model Context Protocol (MCP)?</title>
     <description>Brief non-technical pitch with example use cases and supporting clients; links onward rather than explaining how anything works.</description>
     <source_url>https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro</source_url>

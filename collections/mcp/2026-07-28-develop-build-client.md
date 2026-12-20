@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://modelcontextprotocol.io/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://modelcontextprotocol.io/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -21,7 +29,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > * macOS, Windows, or Linux computer
 > * Latest Python version installed
 > * Latest version of `uv` installed
-> * You must use the Python MCP SDK 2.0.0 or higher
+> * You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/))
 >
 > ## Setting Up Your Environment
 >

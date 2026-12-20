@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>Next.js Documentation</title>
+    <description>The site's `llms.txt`: each App Router doc page, linking out to a separate Pages Router `llms.txt`. ≈350 lines.</description>
+    <source_url>https://nextjs.org/docs/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>How Next.js supports AI coding agents</title>
     <description>Stop agents coding from stale training data, let them verify changes, and hand migrations to Skills; why `next dev` keeps re-adding its `AGENTS.md` block.</description>
     <source_url>https://nextjs.org/docs/app/guides/ai-agents</source_url>

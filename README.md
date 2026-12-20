@@ -105,40 +105,40 @@ printf "\n 🌸 Use for step 7:\t" && readlink -f ~/.claude/docs-for-ai
 
 My curations — a starting point. Keep what's useful, delete the rest, re-curate anytime to refresh.
 
-| Collection | Collection Index | Description | Curated | Source |
-| :--------- | :--------------- | :---------- | :------ | :----- |
-| 📦 [`baileys/`](collections/baileys/) | 📄 [`INDEX.xml`](collections/baileys/INDEX.xml) | Unofficial WhatsApp Web client | 2026-12-14 | [Official](https://baileys.wiki) |
-| 📦 [`biome/`](collections/biome/) | 📄 [`INDEX.xml`](collections/biome/INDEX.xml) | Fast linter/formatter | 2026-12-01 | [Official](https://biomejs.dev) |
-| 📦 [`claudeai/`](collections/claudeai/) | 📄 [`INDEX.xml`](collections/claudeai/INDEX.xml) | Chat apps & connectors | 2026-12-18 | [Official](https://claude.com/docs/) |
-| 📦 [`claudecode/`](collections/claudecode/) | 📄 [`INDEX.xml`](collections/claudecode/INDEX.xml) | Agentic coding tool | 2026-12-18 | [Official](https://code.claude.com/docs/) |
-| 📦 [`claudeplat/`](collections/claudeplat/) | 📄 [`INDEX.xml`](collections/claudeplat/INDEX.xml) | Developer platform | 2026-12-18 | [Official](https://platform.claude.com/docs/) |
-| 📦 [`clerk/`](collections/clerk/) | 📄 [`INDEX.xml`](collections/clerk/INDEX.xml) | Authentication | 2026-12-01 | [Official](https://clerk.com) |
-| 📦 [`coderabbit/`](collections/coderabbit/) | 📄 [`INDEX.xml`](collections/coderabbit/INDEX.xml) | AI code review | 2026-12-01 | [Official](https://docs.coderabbit.ai) |
-| 📦 [`convex/`](collections/convex/) | 📄 [`INDEX.xml`](collections/convex/INDEX.xml) | Reactive backend | 2026-12-19 | [Official](https://docs.convex.dev) |
-| 📦 [`eslint/`](collections/eslint/) | 📄 [`INDEX.xml`](collections/eslint/INDEX.xml) | Linter (JS/TS) | 2026-12-17 | [2 sources](collections/eslint/README.md) |
-| 📦 [`fastcheck/`](collections/fastcheck/) | 📄 [`INDEX.xml`](collections/fastcheck/INDEX.xml) | Property-based testing (JS/TS) | 2026-12-20 | [Official](https://fast-check.dev) |
-| 📦 [`firecrawl/`](collections/firecrawl/) | 📄 [`INDEX.xml`](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-16 | [Official](https://docs.firecrawl.dev) |
-| 📦 [`grokbot/`](collections/grokbot/) | 📄 [`INDEX.xml`](collections/grokbot/INDEX.xml) | AI agent teammate | 2026-12-16 | [Official](https://docs.grok.com/grok-bot/overview) |
-| 📦 [`grokbuild-app/`](collections/grokbuild-app/) | 📄 [`INDEX.xml`](collections/grokbuild-app/INDEX.xml) | AI coding IDE (was Cursor) | 2026-12-16 | [Official](https://docs.grok.com/build) |
-| 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | 📄 [`INDEX.xml`](collections/grokbuild-tui/INDEX.xml) | AI coding TUI | 2026-12-16 | [Official](https://docs.grok.com/build/overview) |
-| 📦 [`knip/`](collections/knip/) | 📄 [`INDEX.xml`](collections/knip/INDEX.xml) | Unused code finder (JS/TS) | 2026-12-18 | [Official](https://github.com/webpro-nl/knip/tree/main/packages/docs/src/content/docs) |
-| 📦 [`lefthook/`](collections/lefthook/) | 📄 [`INDEX.xml`](collections/lefthook/INDEX.xml) | Git hooks manager | 2026-12-17 | [Official](https://github.com/evilmartians/lefthook/tree/master/docs) |
-| 📦 [`marimo/`](collections/marimo/) | 📄 [`INDEX.xml`](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 | [Official](https://docs.marimo.io) |
-| 📦 [`mcp/`](collections/mcp/) | 📄 [`INDEX.xml`](collections/mcp/INDEX.xml) | AI integration standard | 2026-12-01 | [Official](https://modelcontextprotocol.io) |
-| 📦 [`nextjs/`](collections/nextjs/) | 📄 [`INDEX.xml`](collections/nextjs/INDEX.xml) | React framework | 2026-12-01 | [Official](https://nextjs.org) |
-| 📦 [`playwrightcli/`](collections/playwrightcli/) | 📄 [`INDEX.xml`](collections/playwrightcli/INDEX.xml) | Browser automation CLI | 2026-12-18 | [Official](https://github.com/microsoft/playwright.dev/tree/main/agent-cli) |
-| 📦 [`prettier/`](collections/prettier/) | 📄 [`INDEX.xml`](collections/prettier/INDEX.xml) | Opinionated code formatter | 2026-12-17 | [Official](https://github.com/prettier/prettier/tree/main/docs) |
-| 📦 [`rich/`](collections/rich/) | 📄 [`INDEX.xml`](collections/rich/INDEX.xml) | Terminal text formatting | 2026-12-01 | [Official](https://rich.readthedocs.io) |
-| 📦 [`shiny/`](collections/shiny/) | 📄 [`INDEX.xml`](collections/shiny/INDEX.xml) | Python web apps | 2026-12-16 | [Official](https://shiny.posit.co/py/) |
-| 📦 [`tailwind/`](collections/tailwind/) | 📄 [`INDEX.xml`](collections/tailwind/INDEX.xml) | CSS framework | 2026-12-01 | [Official](https://tailwindcss.com/docs/) |
-| 📦 [`ty/`](collections/ty/) | 📄 [`INDEX.xml`](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-12-14 | [Official](https://docs.astral.sh/ty/) |
-| 📦 [`uisdk/`](collections/uisdk/) | 📄 [`INDEX.xml`](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2026-12-16 | [Official](https://ui-sdk.dev/docs) |
-| 📦 [`uisdk-components/`](collections/uisdk-components/) | 📄 [`INDEX.xml`](collections/uisdk-components/INDEX.xml) | UI SDK React components (Vercel) | 2026-12-16 | [Official](https://ui-sdk.dev/docs/react/components) |
-| 📦 [`uv/`](collections/uv/) | 📄 [`INDEX.xml`](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-12-18 | [Official](https://github.com/astral-sh/uv/tree/main/docs) |
-| 📦 [`vercel/`](collections/vercel/) | 📄 [`INDEX.xml`](collections/vercel/INDEX.xml) | Deployment platform | 2026-12-01 | [Official](https://vercel.com) |
-| 📦 [`vercelboard/`](collections/vercelboard/) | 📄 [`INDEX.xml`](collections/vercelboard/INDEX.xml) | Message board for agents | 2026-12-17 | [Official](https://vercel.com/docs/board) |
-| 📦 [`vitest/`](collections/vitest/) | 📄 [`INDEX.xml`](collections/vitest/INDEX.xml) | Testing framework | 2026-12-19 | [Official](https://vitest.dev) |
-| 📦 [`zustand/`](collections/zustand/) | 📄 [`INDEX.xml`](collections/zustand/INDEX.xml) | React state management | 2026-12-01 | [Official](https://zustand.docs.pmnd.rs) |
+| Collection | Index | Description | Curated |
+| :--------- | :---: | :---------- | :------ |
+| 📦 [`baileys/`](collections/baileys/) | [📄](collections/baileys/INDEX.xml) | Unofficial WhatsApp library (TS) | 2026-12-14 |
+| 📦 [`biome/`](collections/biome/) | [📄](collections/biome/INDEX.xml) | Linter & formatter (JS/TS) | 2026-12-01 |
+| 📦 [`claudeai/`](collections/claudeai/) | [📄](collections/claudeai/INDEX.xml) | Claude apps, connectors & plugins | 2026-12-18 |
+| 📦 [`claudecode/`](collections/claudecode/) | [📄](collections/claudecode/INDEX.xml) | Agentic coding tool | 2026-12-18 |
+| 📦 [`claudeplat/`](collections/claudeplat/) | [📄](collections/claudeplat/INDEX.xml) | Claude API & Managed Agents | 2026-12-18 |
+| 📦 [`clerk/`](collections/clerk/) | [📄](collections/clerk/INDEX.xml) | User auth & management | 2026-12-01 |
+| 📦 [`coderabbit/`](collections/coderabbit/) | [📄](collections/coderabbit/INDEX.xml) | AI code review | 2026-12-01 |
+| 📦 [`convex/`](collections/convex/) | [📄](collections/convex/INDEX.xml) | All-in-one TypeScript backend | 2026-12-19 |
+| 📦 [`eslint/`](collections/eslint/) | [📄](collections/eslint/INDEX.xml) | Linter (JS/TS) | 2026-12-17 |
+| 📦 [`fastcheck/`](collections/fastcheck/) | [📄](collections/fastcheck/INDEX.xml) | Property-based testing (JS/TS) | 2026-12-20 |
+| 📦 [`firecrawl/`](collections/firecrawl/) | [📄](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-16 |
+| 📦 [`grokbot/`](collections/grokbot/) | [📄](collections/grokbot/INDEX.xml) | AI agents as teammates | 2026-12-16 |
+| 📦 [`grokbuild-app/`](collections/grokbuild-app/) | [📄](collections/grokbuild-app/INDEX.xml) | AI coding desktop app (was Cursor) | 2026-12-16 |
+| 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | [📄](collections/grokbuild-tui/INDEX.xml) | AI coding terminal app | 2026-12-16 |
+| 📦 [`knip/`](collections/knip/) | [📄](collections/knip/INDEX.xml) | Unused code finder (JS/TS) | 2026-12-18 |
+| 📦 [`lefthook/`](collections/lefthook/) | [📄](collections/lefthook/INDEX.xml) | Git hooks manager | 2026-12-17 |
+| 📦 [`marimo/`](collections/marimo/) | [📄](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 |
+| 📦 [`mcp/`](collections/mcp/) | [📄](collections/mcp/INDEX.xml) | Protocol connecting AI to tools | 2026-12-01 |
+| 📦 [`nextjs/`](collections/nextjs/) | [📄](collections/nextjs/INDEX.xml) | React framework | 2026-12-01 |
+| 📦 [`playwrightcli/`](collections/playwrightcli/) | [📄](collections/playwrightcli/INDEX.xml) | Browser automation CLI for agents | 2026-12-18 |
+| 📦 [`prettier/`](collections/prettier/) | [📄](collections/prettier/INDEX.xml) | Opinionated code formatter | 2026-12-17 |
+| 📦 [`rich/`](collections/rich/) | [📄](collections/rich/INDEX.xml) | Terminal formatting (Python) | 2026-12-01 |
+| 📦 [`shiny/`](collections/shiny/) | [📄](collections/shiny/INDEX.xml) | Python dashboards & web apps | 2026-12-16 |
+| 📦 [`tailwind/`](collections/tailwind/) | [📄](collections/tailwind/INDEX.xml) | Utility-first CSS framework | 2026-12-01 |
+| 📦 [`ty/`](collections/ty/) | [📄](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-12-14 |
+| 📦 [`uisdk/`](collections/uisdk/) | [📄](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2026-12-16 |
+| 📦 [`uisdk-components/`](collections/uisdk-components/) | [📄](collections/uisdk-components/INDEX.xml) | UI SDK React components (Vercel) | 2026-12-16 |
+| 📦 [`uv/`](collections/uv/) | [📄](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-12-18 |
+| 📦 [`vercel/`](collections/vercel/) | [📄](collections/vercel/INDEX.xml) | Deployment platform | 2026-12-01 |
+| 📦 [`vercelboard/`](collections/vercelboard/) | [📄](collections/vercelboard/INDEX.xml) | Team board for people & agents | 2026-12-17 |
+| 📦 [`vitest/`](collections/vitest/) | [📄](collections/vitest/INDEX.xml) | Testing framework (JS/TS) | 2026-12-19 |
+| 📦 [`zustand/`](collections/zustand/) | [📄](collections/zustand/INDEX.xml) | React state management | 2026-12-01 |
 
 ---
 
@@ -173,23 +173,3 @@ The `/curate-doc` skill always regenerates the description, whereas `/recurate-d
   <!-- One <source> entry per curated doc file -->
 </docs_index>
 ```
-
----
-
-## 📝 TODO
-
-Regenerate "Descriptions":
-
-- Get status `uv run scripts/collection_status.py`
-- Framing shifted from "semantic search" to **LLM routing**, re-curate all.
-
-`scripts/run-claude-prompts.sh`
-
-- Bulk-curates from a prompt file (`/curate-doc <collection> <url>` per line), one `claude -p` session each; use `jobs=1` for one collection to avoid `INDEX.xml` edit races.
-- One day to replace `/recurate-docs` and `sync-index`... maybe (look deeply).
-
-direct-fetch-rules.toml
-
-- need a new one for `collections/uv/README.md` case
-- has to read the page, 404 doesn't always work
-- test on https://www.mintlify.com/docs/quickstart

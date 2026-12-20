@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>Convex Documentation</title>
+    <description>The site's `llms.txt`: each doc page, plus the client, CLI and HTTP/platform API references. ≈620 lines.</description>
+    <source_url>https://docs.convex.dev/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>Next.js Quickstart</title>
     <description>From a fresh App Router app to rendering live query data, including a no-account local deployment and the `"use client"` wrapper `ConvexProvider` needs.</description>
     <source_url>https://docs.convex.dev/quickstart/nextjs</source_url>

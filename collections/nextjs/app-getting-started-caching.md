@@ -3,7 +3,7 @@ title: Caching
 description: Learn how to cache data and UI in Next.js
 url: "https://nextjs.org/docs/app/getting-started/caching"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-18
+lastUpdated: 2026-12-15
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
@@ -339,14 +339,14 @@ Operations like `Math.random()`, `Date.now()`, or `crypto.randomUUID()` produce 
 >
 > `performance.now()` is meant for telemetry, so Next.js doesn't treat it as a value to guard. Use it for timing and pass the result to your logger or metrics rather than rendering it.
 
-**To generate unique values per request**, defer to request time by calling [`connection()`](/docs/app/api-reference/functions/connection) before these operations, and wrap the component in `<Suspense>`:
+**To generate unique values per request**, defer to request time by calling [`await io()`](/docs/app/api-reference/functions/io) before these operations, and wrap the component in `<Suspense>`:
 
 ```tsx highlight={1,4-6} title="page.tsx"
-import { connection } from 'next/server'
+import { io } from 'next/cache'
 import { Suspense } from 'react'
 
 async function UniqueContent() {
-  await connection()
+  await io()
   const uuid = crypto.randomUUID()
   return <p>Request ID: {uuid}</p>
 }
@@ -359,6 +359,8 @@ export default function Page() {
   )
 }
 ```
+
+If the code must wait for a real user request, use [`connection()`](/docs/app/api-reference/functions/connection) instead. See [how `io()` differs from `connection()`](/docs/app/api-reference/functions/io#how-io-differs-from-connection).
 
 Alternatively, you can **cache the result** so all users see the same value until revalidation:
 
@@ -375,7 +377,7 @@ You don't need to memorize which operations behave this way. The dev overlay sur
 Dynamic: [Generate on every request](/docs/messages/blocking-prerender-random#generate-on-every-request)
 
 ```
-await connection()
+await io()
 const id = Math.random()
 return <Item id={id} />
 ```
@@ -415,7 +417,7 @@ export default async function Page() {
 
 > **Good to know:**
 >
-> This includes queries to embedded databases with synchronous APIs, such as `better-sqlite3` or Node.js's built-in [`node:sqlite`](https://nodejs.org/api/sqlite.html). If you need per-request data from a synchronous source, call [`connection()`](/docs/app/api-reference/functions/connection) before the query.
+> This includes queries to embedded databases with synchronous APIs, such as `better-sqlite3` or Node.js's built-in [`node:sqlite`](https://nodejs.org/api/sqlite.html). If you need per-request data from a synchronous source, call [`await io()`](/docs/app/api-reference/functions/io) before the query, or [`connection()`](/docs/app/api-reference/functions/connection) if the query must wait for a real user request.
 
 Some asynchronous APIs read local resources that don't depend on the incoming request, such as fonts or configuration files. When those resources are expected to be the same for every request, read them once at module scope instead of during rendering
 
@@ -447,7 +449,7 @@ At build time, Next.js renders your route's component tree. How each component i
 - [`use cache`](#usage): the result is cached and included in the static shell, as long as its lifetime [isn't too short](/docs/app/api-reference/functions/cacheLife#prerendering-behavior)
 - [`<Suspense>`](#streaming-uncached-data): fallback UI is included in the static shell while the content streams at request time
 - [Predictable values](#predictable-values): module imports, `fs.readFileSync`, and pure computations complete during prerender and are included in the static shell automatically
-- [Random values and timestamps](#random-values-and-timestamps): use `connection()` + `<Suspense>` to get a unique value per request, or `use cache` to share one across users
+- [Random values and timestamps](#random-values-and-timestamps): use `io()` + `<Suspense>` to get a unique value per request, or `use cache` to share one across users
 
 This generates a static shell consisting of HTML for initial page loads and a serialized [RSC Payload](/docs/app/getting-started/server-and-client-components#on-the-server) for client-side navigation, ensuring the browser receives fully rendered content instantly whether users navigate directly to the URL or transition from another page. This rendering approach is called **Partial Prerendering (PPR)**, the default behavior with Cache Components.
 
@@ -456,6 +458,10 @@ This generates a static shell consisting of HTML for initial page loads and a se
 Every produced static shell can be served directly from a CDN, without going through to the upstream server. This makes direct navigations [instant](#instant-navigation).
 
 What ends up in a route's static shell depends on what's known at build time. When a route's [dynamic params](/docs/app/api-reference/functions/generate-static-params) are known, the shell contains that concrete content, and any remaining uncached or runtime data still streams behind its `<Suspense>` fallback. When the params aren't known, the reusable, URL-independent version is the [**App Shell**](/docs/app/glossary#app-shell): the same static shell with the param-specific parts left behind their fallbacks. [Incremental Static Regeneration](#incremental-static-regeneration) fills in the concrete versions after the first visit.
+
+> **Good to know:**
+>
+> Prerendered content inside `<Suspense>` is normally part of the first paint. On a page with a lot of HTML, a boundary's fallback may still show briefly on a direct visit. See the [streaming guide](/docs/app/guides/streaming#when-a-fallback-shows-around-static-content) to learn why.
 
 Next.js requires you to explicitly handle components that can't complete during prerendering. It surfaces a validation insight in the dev overlay and dev server console that names the route and points at fixes (cache the access, move it into a `<Suspense>` boundary, or opt the route out). This validation keeps every route producing a static shell, so direct navigations stay instant.
 
@@ -596,7 +602,11 @@ A cached function's output is serialized into an **RSC payload**, at build time 
 >
 > An [App Shell](/docs/app/glossary#app-shell) that reads `cookies()` or `headers()` is session-specific, cached per session on the client rather than in the shared server cache.
 
-All of these stores are scoped to a single deployment. A new deploy starts fresh, new prerenders are built, and `use cache` entries don't carry over, even durable [`remote`](/docs/app/api-reference/directives/use-cache-remote) ones, because the [cache key](/docs/app/api-reference/directives/use-cache#cache-keys) includes the build id. See [Runtime caching considerations](/docs/app/api-reference/directives/use-cache#runtime-caching-considerations) for per-environment behavior and [Self-hosting](/docs/app/guides/self-hosting#caching-and-isr) for configuring the server cache.
+Prerendered output and the in-memory store are scoped to a single deployment. A new deploy builds new prerenders and starts with an empty in-memory store. Entries in a durable [cache handler](/docs/app/api-reference/config/next-config-js/cacheHandlers), such as the one behind [`use cache: remote`](/docs/app/api-reference/directives/use-cache-remote), can carry over while the cached function's code is unchanged, because the [cache key](/docs/app/api-reference/directives/use-cache#cache-keys) is derived from that code. See [Runtime caching considerations](/docs/app/api-reference/directives/use-cache#runtime-caching-considerations) for per-environment behavior and [Self-hosting](/docs/app/guides/self-hosting#caching-and-isr) for configuring the server cache.
+
+> **Good to know:**
+>
+> Entries carry over to a new deploy in production builds with Turbopack. With webpack, they are scoped to a single deployment. See [Persistence across deploys](/docs/app/api-reference/directives/use-cache-remote#persistence-across-deploys).
 
 ## Incremental Static Regeneration
 

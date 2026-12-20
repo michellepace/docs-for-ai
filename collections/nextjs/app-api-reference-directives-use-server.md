@@ -3,7 +3,7 @@ title: use server
 description: Learn how to use the use server directive to execute code on the server.
 url: "https://nextjs.org/docs/app/api-reference/directives/use-server"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-06
+lastUpdated: 2026-11-23
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Directives: /docs/app/api-reference/directives"
@@ -58,6 +58,10 @@ export async function createUser(data) {
   return { id: user.id, name: user.name }
 }
 ```
+
+> **Good to know:**
+>
+> A file with top-level `use server` can only export async functions at runtime. Exporting other values causes an [Invalid "use server" Value](/docs/messages/invalid-use-server-value) error. TypeScript `export type` exports and re-exports, such as `export type { ActionResult } from './types'`, are erased during compilation and are allowed.
 
 ### Using Server Functions in a Client Component
 

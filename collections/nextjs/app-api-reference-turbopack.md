@@ -3,7 +3,7 @@ title: Turbopack
 description: Turbopack is an incremental bundler optimized for JavaScript and TypeScript, written in Rust, and built into Next.js.
 url: "https://nextjs.org/docs/app/api-reference/turbopack"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-06
+lastUpdated: 2026-11-25
 prerequisites:
   - "API Reference: /docs/app/api-reference"
 ---
@@ -133,7 +133,7 @@ Turbopack in Next.js has **zero-configuration** for the common use cases. Below 
 
 ### Magic Comments
 
-Turbopack supports webpack-compatible magic comments for controlling import behavior. These comments work with dynamic `import()`, `require()`, `require.resolve()`, and `new Worker()` expressions (not static `import` statements).
+Turbopack supports webpack-compatible magic comments for controlling import behavior. These comments work with dynamic `import()`, `require()`, `require.resolve()`, `new Worker()`, and `new URL()` expressions (not static `import` statements).
 
 | Comment                   | Webpack | Turbopack | Description                    |
 | ------------------------- | ------- | --------- | ------------------------------ |
@@ -469,7 +469,7 @@ Additionally, the following experimental options are available under `experiment
 | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------------------- |
 | [`turbopackFileSystemCacheForDev`](/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache)       | Enable filesystem cache for the dev server.                                                                                                                                                                                      | `true`             | N/A                           |
 | [`turbopackFileSystemCacheForBuild`](/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache)     | Enable filesystem cache for builds.                                                                                                                                                                                              | N/A                | `true`<sup>1</sup>            |
-| [`turbopackGc`](/docs/app/api-reference/config/next-config-js/turbopackGc)                                       | Remove unreachable work from memory and the persistent cache.                                                                                                                                                                    | `false`            | `false`                       |
+| [`turbopackGc`](/docs/app/api-reference/config/next-config-js/turbopackGc)                                       | Remove unreachable work from memory and the persistent cache.                                                                                                                                                                    | `true`             | `true`                        |
 | [`turbopackLazyDynamicImports`](/docs/app/api-reference/config/next-config-js/turbopackLazyDynamicImports)       | Compile client-side dynamic import targets when the browser first requests them.                                                                                                                                                 | `false`            | N/A                           |
 | [`turbopackLazyDynamicImportsSSR`](/docs/app/api-reference/config/next-config-js/turbopackLazyDynamicImportsSSR) | Compile dynamic import targets when server rendering first reaches them.                                                                                                                                                         | `false`            | N/A                           |
 | [`turbopackPluginRuntimeStrategy`](/docs/app/api-reference/config/next-config-js/turbopackPluginRuntimeStrategy) | Choose whether Node.js evaluation runs in child processes or worker threads.                                                                                                                                                     | `'childProcesses'` | `'childProcesses'`            |

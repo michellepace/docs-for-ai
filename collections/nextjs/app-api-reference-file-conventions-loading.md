@@ -3,7 +3,7 @@ title: loading.js
 description: API reference for the loading.js file.
 url: "https://nextjs.org/docs/app/api-reference/file-conventions/loading"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-06
+lastUpdated: 2026-10-30
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "File-system conventions: /docs/app/api-reference/file-conventions"

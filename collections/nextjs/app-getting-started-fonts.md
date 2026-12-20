@@ -3,7 +3,7 @@ title: Font Optimization
 description: Learn how to optimize fonts in Next.js
 url: "https://nextjs.org/docs/app/getting-started/fonts"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-05-27
+lastUpdated: 2026-12-15
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
@@ -47,7 +47,7 @@ const geist = Geist({
 
 export default function Layout({ children }) {
   return (
-    <html className={geist.className}>
+    <html lang="en" className={geist.className}>
       <body>{children}</body>
     </html>
   )
@@ -55,6 +55,8 @@ export default function Layout({ children }) {
 ```
 
 Fonts are scoped to the component they're used in. To apply a font to your entire application, add it to the [Root Layout](/docs/app/api-reference/file-conventions/layout#root-layout).
+
+To learn how `next/font` reduces the flash of unstyled text (FOUT) while a font loads, see [Preventing flash before hydration](/docs/app/guides/preventing-flash-before-hydration#fonts).
 
 ## Google fonts
 

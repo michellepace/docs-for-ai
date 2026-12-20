@@ -3,7 +3,7 @@ title: Metadata Files API Reference
 description: API documentation for the metadata file conventions.
 url: "https://nextjs.org/docs/app/api-reference/file-conventions/metadata"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-07
 navTitle: "Metadata Files"
 prerequisites:
   - "API Reference: /docs/app/api-reference"

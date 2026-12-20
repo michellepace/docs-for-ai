@@ -3,7 +3,7 @@ title: use cache
 description: "Learn how to use the \"use cache\" directive to cache data in your Next.js application."
 url: "https://nextjs.org/docs/app/api-reference/directives/use-cache"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-18
+lastUpdated: 2026-12-04
 prerequisites:
   - "API Reference: /docs/app/api-reference"
   - "Directives: /docs/app/api-reference/directives"
@@ -89,10 +89,13 @@ export default async function Page() {
 
 A cache entry's key is generated using a serialized version of its inputs, which includes:
 
-1. **Build ID** - Unique per build, changing this invalidates all cache entries. If [`deploymentId`](/docs/app/api-reference/config/next-config-js/deploymentId) is configured, it overrides the build ID for cache key purposes.
-2. **Function ID** - A secure hash of the function's location and signature in the codebase
-3. **Serializable arguments** - Props (for components) or function arguments
-4. **HMR refresh hash** (development only) - Invalidates cache on hot module replacement
+1. **Function ID** - A secure hash of the function's location and signature in the codebase
+2. **Serializable arguments** - Props (for components) or function arguments
+3. **Implementation** - A hash of the cached function's module and the modules it imports, together with the Next.js version. Editing that code or upgrading Next.js invalidates the function's cache entries.
+4. **Runtime environment variables** - A hash of the values of the environment variables the cached code reads at runtime
+5. **HMR refresh hash** (development only) - Invalidates cache on hot module replacement
+
+Next.js computes the implementation hash in production builds with Turbopack. In development, with webpack, or when the cached code reads `process.env` in a way that can't be analyzed statically (for example, `process.env[key]`), the key includes the build ID in place of the implementation hash and environment variables, so a new build invalidates all cache entries. If [`deploymentId`](/docs/app/api-reference/config/next-config-js/deploymentId) is configured, it overrides the build ID for cache key purposes.
 
 When a cached function references variables from outer scopes, those variables are automatically captured and bound as arguments, making them part of the cache key.
 
@@ -245,6 +248,14 @@ async function CachedForm({ action }: { action: () => Promise<void> }) {
 }
 ```
 
+### Thrown errors
+
+Errors thrown inside a cached function cross a serialization boundary, even when caught by another function on the server. The caller receives a reconstructed error. Custom error classes and properties, such as `code` or `status`, are not preserved, so checks like `error instanceof CustomError` fail.
+
+In development, the error retains its original `name`, `message`, and stack for debugging. In production, the original name and message are replaced with a generic error, and a `digest` is included to correlate it with the original error in server logs.
+
+For [expected failures](/docs/app/getting-started/error-handling#handling-expected-errors), return a serializable value, such as `{ ok: false, code: 'NOT_FOUND' }`, and branch on the returned value in the caller.
+
 ## Constraints
 
 Cached functions execute in an isolated environment. The following constraints ensure cache behavior remains predictable and secure.
@@ -274,9 +285,7 @@ If the default in-memory cache isn't enough, or your provider does not store run
 
 > **Note:**
 >
-> With the default in-memory handler, serverless instances are ephemeral, so entries may not be reused between requests, unlike with `use cache: remote`. Neither caching directive carries over to a new deploy, because the [cache key](#cache-keys) includes the build (or `deploymentId`) ID.
->
-> For data that needs to persist across deploys, use [`unstable_cache`](/docs/app/api-reference/functions/unstable_cache) for non-`fetch` functions or the [`fetch`](/docs/app/api-reference/functions/fetch) cache.
+> With the default in-memory handler, serverless instances are ephemeral, so entries may not be reused between requests, unlike with `use cache: remote`. In-memory entries are also lost on a new deploy, while entries in a durable cache handler can be reused. See [Persistence across deploys](/docs/app/api-reference/directives/use-cache-remote#persistence-across-deploys).
 
 Very rarely, for compliance requirements or when you can't refactor your code to pass runtime data as arguments to a `use cache` scope, you might need [`use cache: private`](/docs/app/api-reference/directives/use-cache-private).
 
@@ -737,11 +746,11 @@ In development, console logs from cached functions appear with a `Cache` prefix.
 
 ### Build Hangs (Cache Timeout)
 
-If your build hangs, you're accessing Promises that resolve to uncached or runtime data, created outside a `use cache` boundary. The cached function waits for data that can't resolve during the build, causing a timeout after 50 seconds.
+If your build hangs, you're accessing Promises that resolve to uncached or runtime data, created outside a `use cache` boundary. The cached function waits for data that can't resolve during the build, causing a timeout after 54 seconds by default.
 
 When the build timeouts you'll see this error message:
 
-> Error: Filling a cache during prerender timed out, likely because request-specific arguments such as params, searchParams, cookies() or uncached data were used inside "use cache".
+> Error: Route "/blog/\[slug]": A `"use cache"` function took too long during prerendering. The most common cause is passing unresolved request-specific arguments, such as `params` or `searchParams`, into the cached function. Resolve the data before calling the function and pass only the values you need.
 
 Common ways this happens: passing such Promises as props, accessing them via closure, or retrieving them from shared storage (Maps).
 

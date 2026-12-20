@@ -3,7 +3,7 @@ title: redirects
 description: Add redirects to your Next.js app.
 url: "https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-06-30
+lastUpdated: 2026-12-04
 prerequisites:
   - "Configuration: /docs/app/api-reference/config"
   - "next.config.js: /docs/app/api-reference/config/next-config-js"
@@ -31,7 +31,7 @@ module.exports = {
 
 `redirects` can be defined as a synchronous or async function. It should return, or resolve to, an array of objects with `source`, `destination`, and `permanent` properties:
 
-- `source` is the incoming request path pattern.
+- `source` is the [path pattern](#path-matching) to match against the incoming request.
 - `destination` is the path you want to route to.
 - `permanent` `true` or `false` - if `true` will use the 308 status code which instructs clients/search engines to cache the redirect forever, if `false` will use the 307 status code which is temporary and is not cached.
 
@@ -63,6 +63,10 @@ When a redirect is applied, any query values provided in the request will be pas
 When `/old-blog/post-1?hello=world` is requested, the client will be redirected to `/blog/post-1?hello=world`.
 
 ## Path Matching
+
+Redirects match the `source` path case-insensitively, and `next.config.js` has no stable option to make them case-sensitive. For example, a redirect from `/About` to `/about` also matches `/about`, so the destination redirects to itself. [Rewrites](/docs/app/api-reference/config/next-config-js/rewrites#path-matching) and [headers](/docs/app/api-reference/config/next-config-js/headers#path-matching) match their `source` the same way.
+
+To match one exact spelling, for example a redirect that only changes letter case, replace the `next.config.js` rule with a [redirect in Proxy](/docs/app/guides/redirecting#nextresponseredirect-in-proxy). Check `request.nextUrl.pathname === '/About'` before redirecting so the lowercase path continues to the page.
 
 Path matches are allowed, for example `/old-blog/:slug` will match `/old-blog/first-post` (no nested paths):
 

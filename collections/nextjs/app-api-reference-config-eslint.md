@@ -3,7 +3,7 @@ title: ESLint Plugin
 description: Learn how to use and configure the ESLint plugin to catch common issues and problems in a Next.js application.
 url: "https://nextjs.org/docs/app/api-reference/config/eslint"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-18
+lastUpdated: 2026-11-06
 navTitle: "ESLint"
 prerequisites:
   - "API Reference: /docs/app/api-reference"

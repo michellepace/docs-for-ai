@@ -3,7 +3,7 @@ title: Linking and Navigating
 description: Learn how the built-in navigation optimizations work, including prefetching, prerendering, and client-side navigation, and how to optimize navigation for dynamic routes and slow networks.
 url: "https://nextjs.org/docs/app/getting-started/linking-and-navigating"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-06
+lastUpdated: 2026-11-17
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
@@ -370,6 +370,10 @@ React mitigates this with Selective Hydration and you can further improve this b
 Next.js allows you to use the native [`window.history.pushState`](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState) and [`window.history.replaceState`](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState) methods to update the browser's history stack without reloading the page.
 
 Next.js integrates `pushState` and `replaceState` calls into the router, so components that render with [`usePathname`](/docs/app/api-reference/functions/use-pathname) or [`useSearchParams`](/docs/app/api-reference/functions/use-search-params) update when the URL changes. When an event handler is the only place a component needs the URL, read `window.location` in the handler instead of calling `usePathname` or `useSearchParams`. Both hooks affect [prerendering](/docs/app/api-reference/functions/use-search-params#prerendering).
+
+> **Good to know:**
+>
+> `pushState` and `replaceState` update `window.location` synchronously, while Next.js schedules updates to `usePathname` and `useSearchParams` in a [React Transition](https://react.dev/reference/react/startTransition). Local state updates in the same event handler can appear on screen before these hooks reflect the new URL.
 
 #### `window.history.pushState`
 

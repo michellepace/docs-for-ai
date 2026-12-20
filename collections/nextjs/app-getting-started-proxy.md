@@ -3,7 +3,7 @@ title: Proxy
 description: Use Next.js Proxy to rewrite, redirect, modify headers, or respond directly before a request completes.
 url: "https://nextjs.org/docs/app/getting-started/proxy"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-06
+lastUpdated: 2026-10-29
 navTitle: "Proxy"
 prerequisites:
   - "Getting Started: /docs/app/getting-started"

@@ -3,7 +3,7 @@ title: Server and Client Components
 description: Learn how you can use React Server and Client Components to render parts of your application on the server or the client.
 url: "https://nextjs.org/docs/app/getting-started/server-and-client-components"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-10-05
+lastUpdated: 2026-11-25
 prerequisites:
   - "Getting Started: /docs/app/getting-started"
 related:
@@ -314,6 +314,8 @@ export default function LikeButton({ likes }) {
   // ...
 }
 ```
+
+Props are serialized into the [RSC Payload](/docs/app/glossary#rsc-payload), which is inlined in the page's HTML on the initial load and fetched on client-side navigations. Pass Client Components only the fields they use, like `post.likes` in this example, instead of the whole `post` object.
 
 Alternatively, you can stream data from a Server Component to a Client Component with the [`use` API](https://react.dev/reference/react/use). See an [example](/docs/app/getting-started/fetching-data#streaming-data-with-the-use-api).
 

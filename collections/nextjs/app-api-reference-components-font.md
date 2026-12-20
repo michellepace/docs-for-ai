@@ -3,7 +3,7 @@ title: Font Module
 description: "Optimizing loading web fonts with the built-in `next/font` loaders."
 url: "https://nextjs.org/docs/app/api-reference/components/font"
 docs_index: /docs/llms.txt
-lastUpdated: 2026-11-18
+lastUpdated: 2026-12-15
 navTitle: "Font"
 prerequisites:
   - "API Reference: /docs/app/api-reference"
@@ -159,6 +159,8 @@ Examples:
 ### `display`
 
 The font [`display`](https://developer.mozilla.org/docs/Web/CSS/@font-face/font-display) with possible string [values](https://developer.mozilla.org/docs/Web/CSS/@font-face/font-display#values) of `'auto'`, `'block'`, `'swap'`, `'fallback'` or `'optional'` with default value of `'swap'`.
+
+See [Preventing flash before hydration](/docs/app/guides/preventing-flash-before-hydration#fonts) for how `next/font` reduces a flash of unstyled text (FOUT).
 
 Used in `next/font/google` and `next/font/local`
 
@@ -472,7 +474,6 @@ Alternatively, you can create a [CSS variable](/docs/app/api-reference/component
 
 ```tsx title="app/layout.tsx" 
 import { Inter, Roboto_Mono } from 'next/font/google'
-import styles from './global.css'
 
 const inter = Inter({
   subsets: ['latin'],

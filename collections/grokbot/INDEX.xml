@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>SpaceXSI Docs</title>
+    <description>The site's `llms.txt`: each page on docs.grok.com, not just Grok Bot. ≈670 lines.</description>
+    <source_url>https://docs.grok.com/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>Grok Bot</title>
     <description>Short product introduction with example app workflows and prebuilt marketplace Bots; links to other guides for the how-to.</description>
     <source_url>https://docs.grok.com/grok-bot/overview</source_url>

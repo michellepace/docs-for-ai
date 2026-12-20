@@ -1,0 +1,366 @@
+<docs_index>
+  <source>
+    <title>fast-check Documentation</title>
+    <description>The site's `llms.txt`: each doc page and API symbol. ≈350 lines.</description>
+    <source_url>https://fast-check.dev/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Introduction</title>
+    <description>Landing page with one-line pointers to the three introduction pages; nothing beyond them.</description>
+    <source_url>https://fast-check.dev/docs/introduction/index.md</source_url>
+    <local_file>introduction-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>What is Property-Based Testing?</title>
+    <description>How properties differ from example-based tests, and how seeded generation, repeated runs and shrinking yield small, reproducible counterexamples.</description>
+    <source_url>https://fast-check.dev/docs/introduction/what-is-property-based-testing/index.md</source_url>
+    <local_file>introduction-what-is-property-based-testing-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Why Property-Based Testing?</title>
+    <description>Benefits over example-based tests, why a fixed `seed` answers the flakiness worry, and where fake data and fuzzing fall short.</description>
+    <source_url>https://fast-check.dev/docs/introduction/why-property-based/index.md</source_url>
+    <local_file>introduction-why-property-based-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Track Record</title>
+    <description>Bugs found in Jest, lodash and other popular libraries, each with its failing input: a gallery of edge cases properties catch.</description>
+    <source_url>https://fast-check.dev/docs/introduction/track-record/index.md</source_url>
+    <local_file>introduction-track-record-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Property Based Testing with Vitest</title>
+    <description>Import `test` from `@fast-check/vitest` to write `.prop` properties, or use `g` for seeded one-off random values without a full property.</description>
+    <source_url>https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-vitest/index.md</source_url>
+    <local_file>get-started-setting-up-your-test-environment-property-based-testing-with-vitest-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Guides</title>
+    <description>Landing page saying which problem each guide solves; the race-conditions reference and tutorial cover the same ground.</description>
+    <source_url>https://fast-check.dev/docs/guides/index.md</source_url>
+    <local_file>guides-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Fake data</title>
+    <description>Wrap seedable libraries like Faker as arbitraries so values replay, or use `gen` inline; wrapped values won't shrink.</description>
+    <source_url>https://fast-check.dev/docs/guides/fake-data/index.md</source_url>
+    <local_file>guides-fake-data-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Model based testing</title>
+    <description>Test stateful systems with random command sequences checked against a simplified model; replaying a failure also needs `replayPath`.</description>
+    <source_url>https://fast-check.dev/docs/guides/model-based-testing/index.md</source_url>
+    <local_file>guides-model-based-testing-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Race conditions</title>
+    <description>Reference for the `scheduler` that decides when promises resolve, with gotchas like `scheduleFunction` delaying only resolution, never the call itself.</description>
+    <source_url>https://fast-check.dev/docs/guides/race-conditions/index.md</source_url>
+    <local_file>guides-race-conditions-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Detect race conditions</title>
+    <description>Tutorial plan: each page is a puzzle to make a passing test fail, plus an autocomplete example of out-of-order API responses.</description>
+    <source_url>https://fast-check.dev/docs/guides/detect-race-conditions/index.md</source_url>
+    <local_file>guides-detect-race-conditions-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Your first race condition test</title>
+    <description>Step 1, testing a `queue` helper: instantly resolving mocks only test the event loop, so let `fc.scheduler()` reorder resolutions.</description>
+    <source_url>https://fast-check.dev/docs/guides/detect-race-conditions/your-first-race-condition-test/index.md</source_url>
+    <local_file>guides-detect-race-conditions-your-first-race-condition-test-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>One step closer to real usages</title>
+    <description>Step 2: step 1's solution and why `waitFor` beats `waitAll` when calls fire late; then vary the number of calls.</description>
+    <source_url>https://fast-check.dev/docs/guides/detect-race-conditions/one-step-closer-to-real-usages/index.md</source_url>
+    <local_file>guides-detect-race-conditions-one-step-closer-to-real-usages-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Multiple batches of calls</title>
+    <description>Step 3: firing all calls synchronously misses bugs, so issue ordered batches of calls with `scheduleSequence`.</description>
+    <source_url>https://fast-check.dev/docs/guides/detect-race-conditions/multiple-batches-of-calls/index.md</source_url>
+    <local_file>guides-detect-race-conditions-multiple-batches-of-calls-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>The missing part</title>
+    <description>Step 4: a non-batched alternative firing calls via `schedule`, then testing the overlooked spec point that calls never run concurrently.</description>
+    <source_url>https://fast-check.dev/docs/guides/detect-race-conditions/the-missing-part/index.md</source_url>
+    <local_file>guides-detect-race-conditions-the-missing-part-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Wrapping up</title>
+    <description>Recap with the concurrent-call check's solution, ideas for synchronous firing and error handling, and UI races in React and Vue.</description>
+    <source_url>https://fast-check.dev/docs/guides/detect-race-conditions/wrapping-up/index.md</source_url>
+    <local_file>guides-detect-race-conditions-wrapping-up-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Fuzzing</title>
+    <description>Run properties endlessly and log failures instead of stopping; give each infinite property its own process; replay logs to shrink.</description>
+    <source_url>https://fast-check.dev/docs/guides/fuzzing/index.md</source_url>
+    <local_file>guides-fuzzing-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Reference</title>
+    <description>How the four pieces of a test fit together: arbitraries generate and shrink, properties assert, runners execute, plugins extend.</description>
+    <source_url>https://fast-check.dev/docs/reference/index.md</source_url>
+    <local_file>reference-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Arbitraries</title>
+    <description>An arbitrary is a generator paired with a shrinker; how to choose between primitives, composites, combiners and fake data.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/index.md</source_url>
+    <local_file>reference-arbitraries-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Primitives</title>
+    <description>Constraints on a primitive carry into everything built on it; the values each primitive shrinks toward, such as `0`, `''` and the epoch.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/primitives/index.md</source_url>
+    <local_file>reference-arbitraries-primitives-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>BigInt</title>
+    <description>`fc.bigInt` with inclusive bounds; leave out a bound and values can be very large.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/primitives/bigint/index.md</source_url>
+    <local_file>reference-arbitraries-primitives-bigint-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Boolean</title>
+    <description>`fc.boolean()` takes no options and generates `true` or `false`.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/primitives/boolean/index.md</source_url>
+    <local_file>reference-arbitraries-primitives-boolean-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Date</title>
+    <description>`fc.date` with inclusive bounds; defaults span the whole JS `Date` range and include "Invalid Date" unless you set `noInvalidDate`.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/primitives/date/index.md</source_url>
+    <local_file>reference-arbitraries-primitives-date-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Number</title>
+    <description>Integers, 32-bit floats and doubles. Floats include NaN, ±∞ and `-0` by default and aren't spread evenly across the range.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/primitives/number/index.md</source_url>
+    <local_file>reference-arbitraries-primitives-number-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>String</title>
+    <description>`fc.string` and how its `unit` choice, from ASCII and graphemes to binary or a custom arbitrary, changes what `minLength`/`maxLength` count.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/primitives/string/index.md</source_url>
+    <local_file>reference-arbitraries-primitives-string-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Composites</title>
+    <description>Composites fill a shape you describe from child arbitraries, share `minLength`/`maxLength`/`size` bounds, and shrink both structure and contents.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/composites/index.md</source_url>
+    <local_file>reference-arbitraries-composites-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Array</title>
+    <description>Tuples and plain, unique or sparse arrays. Dedupe with `selector`, since a custom `comparator` is slow.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/composites/array/index.md</source_url>
+    <local_file>reference-arbitraries-composites-array-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Function</title>
+    <description>Deterministic random functions and comparators: each output is a hash of the stringified arguments, so equal inputs always return the same value.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/composites/function/index.md</source_url>
+    <local_file>reference-arbitraries-composites-function-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Iterable</title>
+    <description>Iterators that by default are sometimes never-ending; use a finite `maxLength` or `noDefaultInfinity` to prevent that, and `noHistory` to save memory.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/composites/iterable/index.md</source_url>
+    <local_file>reference-arbitraries-composites-iterable-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Object</title>
+    <description>Dictionaries, `Set`s, `Map`s, records with optional keys, and random nested objects or values. Dictionaries and records may have a null prototype unless `noNullPrototype` is set.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/composites/object/index.md</source_url>
+    <local_file>reference-arbitraries-composites-object-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Typed Array</title>
+    <description>Integer, float and bigint typed arrays with element bounds; float arrays include `NaN` and infinities unless `noNaN` or `noDefaultInfinity` is set.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/composites/typed-array/index.md</source_url>
+    <local_file>reference-arbitraries-composites-typed-array-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Combiners</title>
+    <description>Combiners generate nothing alone: they wrap other arbitraries to pick, transform or recurse, and shrinking still composes through them.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/combiners/index.md</source_url>
+    <local_file>reference-arbitraries-combiners-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Any</title>
+    <description>Wrap arbitraries to pick between, make optional, transform, or tune bias and shrinking; `oneof` favours its first arbitrary and `.chain` shrinks poorly.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/combiners/any/index.md</source_url>
+    <local_file>reference-arbitraries-combiners-any-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Constant</title>
+    <description>Generate from fixed values: a single value, a pick from a list that shrinks to the first, or ordered or shuffled sub-arrays.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/combiners/constant/index.md</source_url>
+    <local_file>reference-arbitraries-combiners-constant-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Recursive Structure</title>
+    <description>Trees via `letrec` (preferred over `memo`), capping depth with `maxDepth` and a shared `depthIdentifier`; `entityGraph` builds linked entities with cycles or shared references.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/combiners/recursive-structure/index.md</source_url>
+    <local_file>reference-arbitraries-combiners-recursive-structure-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>String</title>
+    <description>Strings matching a regex or with mixed case; constraints a regex can't express, like length, need `filter` or regex intersection.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/combiners/string/index.md</source_url>
+    <local_file>reference-arbitraries-combiners-string-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Fake Data</title>
+    <description>Realistic-format values for code that branches on input shape. Shrunk values keep the format, so use primitives when the format doesn't matter.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/fake-data/index.md</source_url>
+    <local_file>reference-arbitraries-fake-data-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>File</title>
+    <description>Base64 strings, JSON text and values, and lorem ipsum. Base64 lengths are always multiples of 4, and `jsonValue` can yield `-0`.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/fake-data/file/index.md</source_url>
+    <local_file>reference-arbitraries-fake-data-file-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Identifier</title>
+    <description>ULIDs and UUIDs. `fc.uuid` defaults to versions 1–8, and you can ask for up to 15.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/fake-data/identifier/index.md</source_url>
+    <local_file>reference-arbitraries-fake-data-identifier-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Internet</title>
+    <description>Spec-compliant IPs, domains, emails and URLs; URL extras like ports, query strings and fragments stay off until enabled.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/fake-data/internet/index.md</source_url>
+    <local_file>reference-arbitraries-fake-data-internet-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Others</title>
+    <description>Misc arbitraries: `falsy`, a per-run `context` logger, model-based `commands`, in-test `gen` and async `scheduler`; replaying a `gen` failure needs its path dropped.</description>
+    <source_url>https://fast-check.dev/docs/reference/arbitraries/others/index.md</source_url>
+    <local_file>reference-arbitraries-others-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Configuration</title>
+    <description>Local settings override global ones key by key, but plugins stack: a local plugin can't widen a global time limit, so opt out with `noGlobalPlugins`.</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/index.md</source_url>
+    <local_file>reference-configuration-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Plugins</title>
+    <description>Pass plugins per assertion or install them globally; declaration order decides which wraps which, and `plugins: []` doesn't disable global or default ones.</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/plugins/index.md</source_url>
+    <local_file>reference-configuration-plugins-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Life-cycle</title>
+    <description>Setup and teardown hooks around every predicate run, shrinking included; after-tasks run in reverse declaration order.</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/plugins/life-cycle/index.md</source_url>
+    <local_file>reference-configuration-plugins-life-cycle-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Reporting</title>
+    <description>The default plugin that throws on failed runs, with the original error as `cause` unless `includeErrorInReport` puts it in the message.</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/plugins/reporting/index.md</source_url>
+    <local_file>reference-configuration-plugins-reporting-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Time limits</title>
+    <description>Fail slow predicate runs or cut the whole run short; neither stops running code (use `@fast-check/worker`), and an interrupted run passes unless `failOnInterrupt` is set.</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/plugins/time-limits/index.md</source_url>
+    <local_file>reference-configuration-plugins-time-limits-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Values</title>
+    <description>Turn off the default bias toward small or extreme values, or avoid rerunning the predicate on repeated values; skipping them can fail the run.</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/plugins/values/index.md</source_url>
+    <local_file>reference-configuration-plugins-values-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Global settings</title>
+    <description>Share settings like `numRuns` across tests from a Jest, Mocha or Vitest setup file; each `configureGlobal` call replaces all earlier global settings.</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/global-settings/index.md</source_url>
+    <local_file>reference-configuration-global-settings-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Larger entries by default</title>
+    <description>Why `maxLength` alone doesn't make values bigger: `size` and global `baseSize` set lengths and recursion depth (arrays default to 0–10 items).</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/larger-entries-by-default/index.md</source_url>
+    <local_file>reference-configuration-larger-entries-by-default-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>User definable values</title>
+    <description>Run hand-picked `examples` in place of some generated runs and shrink a failing one; `.map` needs an unmapper to shrink it, and `.chain` can't.</description>
+    <source_url>https://fast-check.dev/docs/reference/configuration/user-definable-values/index.md</source_url>
+    <local_file>reference-configuration-user-definable-values-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Properties</title>
+    <description>Write predicates that fail by throwing or returning `false`; prefer arbitrary constraints over `fc.pre` or `.filter`, and don't mutate inputs.</description>
+    <source_url>https://fast-check.dev/docs/reference/properties/index.md</source_url>
+    <local_file>reference-properties-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
+    <title>Runners</title>
+    <description>Run properties with `assert`, replace its reporting via `RunDetails`, and check an arbitrary's output and spread with `sample` and `statistics`.</description>
+    <source_url>https://fast-check.dev/docs/reference/runners/index.md</source_url>
+    <local_file>reference-runners-index.md</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+</docs_index>

@@ -115,14 +115,13 @@ def _validate_collection_dir(collection_dir: Path, index_path: Path) -> None:
 def _initialise_collection(collection_dir: Path, source_url: str) -> None:
     """Scaffold a new collection."""
     site = urlparse(source_url)
-    readme = f"""# {collection_dir.name} Documentation
-
-Curated docs for targeted AI context.
-
-- Curation Index: [INDEX.xml](INDEX.xml)
-- Curation Source: {site.scheme}://{site.netloc}
+    readme = f"""# Curated docs for: {collection_dir.name}
 
 **What is {collection_dir.name}?** [40-70 words: what it is / does, said simply]
+
+**Curation Index:** [`INDEX.xml`](INDEX.xml)
+
+**Curation Source:** {site.scheme}://{site.netloc}
 """
     (collection_dir / "README.md").write_text(readme, encoding="utf-8")
     write_index(ET.Element("docs_index"), collection_dir / "INDEX.xml")

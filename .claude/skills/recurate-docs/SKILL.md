@@ -46,7 +46,7 @@ Be friendly and brief, and include the corrected `/recurate-docs …` — in the
 
 ## Step 2. Run the script
 
-```shell
+```bash
 uv run --directory ~/.claude/docs-for-ai sync-index "collections/$collection"
 ```
 
@@ -61,7 +61,7 @@ Each row's `title` is the `<title>` the description must complement. Two reads f
 
 Then pipe one `file|description` line per entry — all in **one** command; the quoted `<<'EOF'` keeps apostrophes and backticks shell-safe:
 
-```shell
+```bash
 uv run --directory ~/.claude/docs-for-ai update-descriptions "collections/$collection" <<'EOF'
 getting-started.md|Description for this file here
 en-hooks.md|Description for the hooks doc here

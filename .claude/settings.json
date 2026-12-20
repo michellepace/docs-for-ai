@@ -3,17 +3,9 @@
   "permissions": {
     "allow": [
       "Bash(claude mcp get *)",
-      "Bash(claude mcp list)",
-      "Bash(echo *)",
-      "Bash(gh repo view *)",
-      "Bash(git diff *)",
-      "Bash(git log *)",
-      "Bash(git status *)",
       "Bash(npx markdownlint-cli2 *)",
       "Bash(pre-commit run *)",
-      "Bash(pwd)",
-      "Bash(uv *)",
-      "Bash(xmlstarlet sel *)"
+      "Bash(uv *)"
     ],
     "deny": [
       "Read(**/.env)",

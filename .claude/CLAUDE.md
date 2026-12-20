@@ -1,6 +1,12 @@
 # Docs for AI
 
-Curated documentation collections. Each `collections/<name>/INDEX.xml` routes a reader to the right doc, with this schema:
+Curated documentation collections.
+
+Ignore `xdocs/` unless I reference it (stale notes).
+
+## Collections
+
+Each `collections/{collection}/INDEX.xml` routes a reader to the right doc, with this schema:
 
 ```xml
 <docs_index>
@@ -8,14 +14,21 @@ Curated documentation collections. Each `collections/<name>/INDEX.xml` routes a 
     <title>…</title>
     <description>…</description>
     <source_url>…</source_url>
-    <local_file>…</local_file>
+    <local_file>{slug}.{md|mdx|qmd|txt|rst.txt}</local_file>
     <curated_at>YYYY-MM-DD</curated_at>
   </source>
   <!-- One <source> entry per curated doc file -->
 </docs_index>
 ```
 
-Ignore `xdocs/` unless I reference it — personal notes, often stale.
+To read `INDEX.xml` without the XML noise:
+
+```shell
+uvx --from yq xq -r --xml-force-list source '
+  "local_file | title | description",
+  (.docs_index.source[] | "\(.local_file) | \(.title) | \(.description)")
+' collections/{collection}/INDEX.xml
+```
 
 ## CLIs
 
@@ -25,12 +38,14 @@ uv run sync-index --help # re-curate a collection
 uv run update-descriptions --help
 ```
 
-## Code Design
+## Development
+
+### Code Design
 
 - **One responsibility per function or class:** compose, don't grow
 - **Types and structure over prose:** encode meaning in signatures and data shapes
 
-## Testing
+### Testing
 
 Write sociable tests, so I can refactor with confidence.
 
@@ -39,7 +54,7 @@ Write sociable tests, so I can refactor with confidence.
 - **See each test fail for the right reason:** for a bug, before fixing it
 - **One behaviour per test**, named so it needs no docstring; don't repeat coverage
 
-## Development Commands
+### Commands
 
 ```shell
 uv run pytest -m "not firecrawl" # free

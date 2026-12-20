@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>Claude Code Docs</title>
+    <description>The site's `llms.txt`: each doc page. ≈470 lines.</description>
+    <source_url>https://code.claude.com/docs/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>How Claude remembers your project</title>
     <description>Give Claude persistent instructions with CLAUDE.md or AGENTS.md files, and let Claude accumulate learnings automatically with auto memory.</description>
     <source_url>https://code.claude.com/docs/en/memory</source_url>

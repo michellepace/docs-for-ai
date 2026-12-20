@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>Anthropic Developer Documentation</title>
+    <description>The site's `llms.txt`: each guide page and API endpoint. ≈1340 lines.</description>
+    <source_url>https://platform.claude.com/docs/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>Prompt engineering overview</title>
     <description>Learn when prompt engineering is the right solution, and find Claude prompting techniques and interactive tutorials.</description>
     <source_url>https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview</source_url>

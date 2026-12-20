@@ -1,5 +1,12 @@
 <docs_index>
   <source>
+    <title>Claude.ai Documentation</title>
+    <description>The site's `llms.txt`: each doc page. ≈360 lines.</description>
+    <source_url>https://claude.com/docs/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-20</curated_at>
+  </source>
+  <source>
     <title>Claude Cowork and chat in one conversation</title>
     <description>Use chat and Cowork in one conversation: give Claude multi-step tasks, create files, connect apps, and choose how much Claude checks with you.</description>
     <source_url>https://claude.com/docs/cowork/overview</source_url>

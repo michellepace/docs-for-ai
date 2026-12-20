@@ -2,8 +2,11 @@
 name: ask-docs
 description: Get a grounded answer against a doc collection
 disable-model-invocation: false
-argument-hint: "[collection] \"your question\""
+argument-hint: '[collection] "your question"'
+arguments: [collection, question]
 allowed-tools:
+  - Bash(curl -fsSL https://* -o /tmp/ask-docs/*)
+  - Bash(mkdir -p /tmp/ask-docs)
   - Bash(grep *)
   - Bash(ls *)
   - Bash(uvx --from yq xq *)
@@ -11,44 +14,53 @@ allowed-tools:
   - Grep
   - Read
   - WebFetch
-  - WebSearch
 ---
 
-Your task is to provide a grounded answer to a user's question against the applicable curated documentation collection.
+# Grounded answer from curated docs
 
-Available collections:
+<collection>$collection</collection>
+
+<question>$question</question>
 
 <available_collections>
 !`ls -1 ~/.claude/docs-for-ai/collections`
 </available_collections>
 
-## Step 1. Parse Arguments
+## Step 1. Check the collection
 
-Parse `$ARGUMENTS`: **collection** = first word, **question** = everything after.
+- If `<collection>` obviously doesn't belong to `<available_collections>`, stop and say so.
+- If `<question>` clearly belongs to another collection (or only the web can answer it), stop and suggest the alternative with "🤔 ...".
 
-If the question clearly belongs to another collection from `<available_collections>` (or only the web can answer it), halt to confirm a sensible alternative — use "🤔 ..." for visibility.
+## Step 2. Research the docs
 
-## Step 2. Research a grounded answer
+Read the collection's index:
 
-1. List the collection's docs from its `INDEX.xml` (the authoritative manifest):
+```bash
+uvx --from yq xq -r --xml-force-list source '
+  "local_file | title | description",
+  (.docs_index.source[] | "\(.local_file) | \(.title) | \(.description)")
+' ~/.claude/docs-for-ai/collections/$collection/INDEX.xml
+```
 
-   ```shell
-   uvx --from yq xq -r --xml-force-list source '
-     "local_file | title | description",
-     (.docs_index.source[] | "\(.local_file) | \(.title) | \(.description)")
-   ' ~/.claude/docs-for-ai/collections/{collection}/INDEX.xml
-   ```
+Answer from the relevant local files. To follow a link, grep `local_file` for the last part of its path.
 
-2. Answer from the relevant docs. If they fall short, re-check the index for other files. If still short, **ask before** searching the web, preferring the official source domain(s) in `INDEX.xml`'s `<source_url>`.
+The collection is a curated subset, so a key doc may be missing. If its link, or the index's `llms.txt`, gives a raw `.md` URL, fetch it outside the collection:
+
+```bash
+mkdir -p /tmp/ask-docs
+curl -fsSL <url> -o /tmp/ask-docs/<name>.md
+```
+
+Otherwise, WebFetch it.
 
 ## Step 3. Craft the answer
 
-Grounded answer, easy to scan in a TUI like Claude Code. Include key quotation(s) when directly relevant; use emojis where they help scanning.
+Grounded answer. Easy to scan in a TUI. Quote key lines when they're directly relevant. Use emojis where they help scanning.
 
 <response_format>
 
 ```markdown
-# Question tersely framed
+# [Question, tersely]
 
 [grounded answer]
 

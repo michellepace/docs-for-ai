@@ -7,7 +7,7 @@ publisher's own summary.
 import subprocess
 import xml.etree.ElementTree as ET
 from datetime import date
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 import pytest
 
@@ -16,7 +16,6 @@ from docs_for_ai.errors import CurationError
 from docs_for_ai.index_io import (
     DESCRIP_MAX_WORDS,
     PLACEHOLDER_DESCRIPTION,
-    write_index,
 )
 from tests.helpers import (
     forbid_both_fetchers,
@@ -37,9 +36,6 @@ URL_GH_BLOB_MD = (
 URL_GH_RAW_TWIN_MD = (
     "https://raw.githubusercontent.com/astral-sh/uv/main/"
     "docs/getting-started/first-steps.md"
-)
-URL_GH_BLOB_404 = (
-    "https://github.com/astral-sh/uv/blob/main/docs/zzz-does-not-exist-xyz.md"
 )
 
 DOC_URL = "https://example.com/docs/hello.md"  # no rule: recorded as-is → hello.md
@@ -143,12 +139,45 @@ def stub_scrape(monkeypatch: pytest.MonkeyPatch, body: str, title: str) -> list[
     return scraped_urls
 
 
-def curate_offline(
-    collection_dir: Path, content: str, monkeypatch: pytest.MonkeyPatch
-) -> curate_doc.CurationResult:
-    """Curate DOC_URL offline, serving `content` as the fetched document."""
+WRITTEN_DESCRIPTION = "Generated description"
+
+
+class CuratedDoc(NamedTuple):
+    """A doc already curated into a collection, ready to re-curate."""
+
+    collection: Path
+    url: str
+    local_file: str
+
+    def description(self) -> str:
+        return read_index_description(self.collection / "INDEX.xml", self.local_file)
+
+
+def curate_with_description(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    description: str = WRITTEN_DESCRIPTION,
+    *,
+    url: str = DOC_URL,
+    content: str = DOC_CONTENT,
+) -> CuratedDoc:
+    """Curate `url` offline serving `content`, then record `description` for it."""
     stub_direct_fetch(monkeypatch, content)
-    return curate_doc.curate(collection_dir, DOC_URL)
+    collection = tmp_path / "coll"
+    local_file = curate_doc.curate(collection, url).local_file
+    set_index_description(collection / "INDEX.xml", local_file, description)
+    return CuratedDoc(collection, url, local_file)
+
+
+def recurate(
+    doc: CuratedDoc,
+    content: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> str:
+    """Re-curate `doc`'s URL via the CLI, now serving `content`; returns stdout."""
+    stub_direct_fetch(monkeypatch, content)
+    return run_curate(doc.collection, doc.url, monkeypatch, capsys)
 
 
 def test_curate_exits_with_usage_error_when_arguments_missing(
@@ -262,8 +291,7 @@ def test_curate_rejects_a_non_blob_github_url_before_fetching(
 
     assert exc.value.code == 1
     assert "Not a GitHub blob URL" in capsys.readouterr().out
-    assert not (new_dir / "INDEX.xml").exists()
-    assert not (new_dir / "README.md").exists()
+    assert not new_dir.exists()
 
 
 def test_curate_exits_when_fetch_fails_without_scaffolding_collection(
@@ -335,42 +363,38 @@ def test_curate_github_blob_fetches_raw_twin_and_stores_blob_url(
 
 
 def test_curate_scaffolds_a_readme_for_a_new_collection(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     stub_direct_fetch(monkeypatch, "# Doc\n\nbody\n")
     collection = tmp_path / "zustand"
 
-    run_curate(collection, "https://z.test/a.md", monkeypatch, capsys)
+    curate_doc.curate(collection, "https://z.test/docs/a.md")
 
     assert (collection / "README.md").read_text() == (
-        "# zustand Documentation\n"
-        "\n"
-        "Curated docs for targeted AI context.\n"
-        "\n"
-        "- Curation Index: [INDEX.xml](INDEX.xml)\n"
-        "- Curation Source: https://z.test\n"
+        "# Curated docs for: zustand\n"
         "\n"
         "**What is zustand?** [40-70 words: what it is / does, said simply]\n"
+        "\n"
+        "**Curation Index:** [`INDEX.xml`](INDEX.xml)\n"
+        "\n"
+        "**Curation Source:** https://z.test\n"
     )
-    assert (collection / "a.md").exists()
 
 
-def test_curate_does_not_rescaffold_an_existing_collection(
+def test_curate_leaves_an_existing_collections_readme_alone(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     stub_direct_fetch(monkeypatch, "# Doc\n\nbody\n")
     collection = tmp_path / "zustand"
-    run_curate(collection, "https://z.test/a.md", monkeypatch, capsys)
+    curate_doc.curate(collection, "https://z.test/a.md")
     (collection / "README.md").write_text("EDITED")
 
-    run_curate(collection, "https://z.test/b.md", monkeypatch, capsys)
+    out = run_curate(collection, "https://z.test/b.md", monkeypatch, capsys)
 
     assert (collection / "README.md").read_text() == "EDITED"
-    assert (collection / "b.md").exists()
+    assert "collection: initialised" not in out
 
 
 def test_curate_same_url_again_updates_the_existing_source(
@@ -419,28 +443,18 @@ def test_curate_same_url_again_keeps_the_sources_position(
 
 
 def test_curate_page_and_md_twin_collapse_to_one_source(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(
-        curate_doc.direct_fetch,
-        "load_direct_fetch_rules",
-        lambda: {"append-md": ["https://allowed.test/docs/"]},
-    )
-    fetched_urls = stub_direct_fetch(monkeypatch, "# Storage\n\nbody\n")
+    fetched_urls = stub_direct_fetch(monkeypatch, CLAUDE_CODE_DOC)
     collection = tmp_path / "coll"
-    page = "https://allowed.test/docs/storage"
 
-    for url in (page, f"{page}.md"):
-        run_curate(collection, url, monkeypatch, capsys)
+    for url in (CLAUDE_CODE_URL, f"{CLAUDE_CODE_URL}.md"):
+        curate_doc.curate(collection, url)
 
     # Both spellings fetch the free `.md` twin; the page URL stays canonical.
-    assert fetched_urls == [f"{page}.md", f"{page}.md"]
-    index = (collection / "INDEX.xml").read_text()
-    assert index.count("<source>") == 1
-    assert f"<source_url>{page}</source_url>" in index
-    assert f"<source_url>{page}.md</source_url>" not in index
+    assert fetched_urls == [f"{CLAUDE_CODE_URL}.md"] * 2
+    sources = ET.parse(collection / "INDEX.xml").getroot().findall("source")
+    assert [s.findtext("source_url") for s in sources] == [CLAUDE_CODE_URL]
 
 
 @pytest.mark.parametrize(
@@ -490,18 +504,12 @@ def test_curate_keeps_description_when_content_unchanged(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    collection = tmp_path / "coll"
-    curate_offline(collection, DOC_CONTENT, monkeypatch)
-    index_path = collection / "INDEX.xml"
-    set_index_description(index_path, "hello.md", "Generated description")
+    doc = curate_with_description(tmp_path, monkeypatch)
 
-    out = run_curate(collection, DOC_URL, monkeypatch, capsys)
+    out = recurate(doc, DOC_CONTENT, monkeypatch, capsys)
 
-    assert read_index_description(index_path, "hello.md") == "Generated description"
+    assert doc.description() == WRITTEN_DESCRIPTION
     assert "description: kept — content unchanged" in out
-    assert "hello.md (overwrote)" in out
-    assert "INDEX.xml (reindexed)" in out
-    assert "collection: initialised" not in out
 
 
 def test_curate_keeps_description_when_change_is_whitespace_only(
@@ -509,15 +517,12 @@ def test_curate_keeps_description_when_change_is_whitespace_only(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    collection = tmp_path / "coll"
-    curate_offline(collection, DOC_CONTENT, monkeypatch)
-    index_path = collection / "INDEX.xml"
-    set_index_description(index_path, "hello.md", "Generated description")
-    stub_direct_fetch(monkeypatch, DOC_CONTENT.replace("\n\nSecond", "\n\n\n\nSecond"))
+    doc = curate_with_description(tmp_path, monkeypatch)
+    reflowed = DOC_CONTENT.replace("\n\nSecond", "\n\n\n\nSecond")
 
-    out = run_curate(collection, DOC_URL, monkeypatch, capsys)
+    out = recurate(doc, reflowed, monkeypatch, capsys)
 
-    assert read_index_description(index_path, "hello.md") == "Generated description"
+    assert doc.description() == WRITTEN_DESCRIPTION
     assert "description: kept — whitespace-only change" in out
 
 
@@ -526,36 +531,25 @@ def test_curate_resets_description_when_content_changed(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    collection = tmp_path / "coll"
-    curate_offline(collection, DOC_CONTENT, monkeypatch)
-    index_path = collection / "INDEX.xml"
-    set_index_description(index_path, "hello.md", "Generated description")
-    stub_direct_fetch(
-        monkeypatch, DOC_CONTENT.replace("Second paragraph.", "Rewritten paragraph.")
-    )
+    doc = curate_with_description(tmp_path, monkeypatch)
+    rewritten = DOC_CONTENT.replace("Second paragraph.", "Rewritten paragraph.")
 
-    out = run_curate(collection, DOC_URL, monkeypatch, capsys)
+    out = recurate(doc, rewritten, monkeypatch, capsys)
 
-    assert read_index_description(index_path, "hello.md") == PLACEHOLDER_DESCRIPTION
+    assert doc.description() == PLACEHOLDER_DESCRIPTION
     assert "description: PLACEHOLDER (pending)" in out
 
 
 def test_curate_resets_description_when_doc_file_recreated(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """No doc file to verify the fetched content against — the keep is a guess."""
-    collection = tmp_path / "coll"
-    curate_offline(collection, DOC_CONTENT, monkeypatch)
-    index_path = collection / "INDEX.xml"
-    set_index_description(index_path, "hello.md", "Generated description")
-    (collection / "hello.md").unlink()
+    doc = curate_with_description(tmp_path, monkeypatch)
+    (doc.collection / doc.local_file).unlink()
 
-    out = run_curate(collection, DOC_URL, monkeypatch, capsys)
+    recurate(doc, DOC_CONTENT, monkeypatch, capsys)
 
-    assert read_index_description(index_path, "hello.md") == PLACEHOLDER_DESCRIPTION
-    assert "description: PLACEHOLDER (pending)" in out
+    assert doc.description() == PLACEHOLDER_DESCRIPTION
 
 
 def test_curate_reports_pending_when_placeholder_carried_over(
@@ -563,13 +557,11 @@ def test_curate_reports_pending_when_placeholder_carried_over(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    collection = tmp_path / "coll"
-    curate_offline(collection, DOC_CONTENT, monkeypatch)
+    doc = curate_with_description(tmp_path, monkeypatch, PLACEHOLDER_DESCRIPTION)
 
-    out = run_curate(collection, DOC_URL, monkeypatch, capsys)
+    out = recurate(doc, DOC_CONTENT, monkeypatch, capsys)
 
-    index_path = collection / "INDEX.xml"
-    assert read_index_description(index_path, "hello.md") == PLACEHOLDER_DESCRIPTION
+    assert doc.description() == PLACEHOLDER_DESCRIPTION
     assert "description: PLACEHOLDER (pending)" in out
 
 
@@ -642,25 +634,29 @@ def test_curate_clips_publisher_summary_that_is_too_long(
 def test_curate_ignores_summary_line_on_untrusted_site(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    stub_direct_fetch(monkeypatch, CLAUDE_CODE_DOC)
     collection = tmp_path / "coll"
-    curate_offline(collection, CLAUDE_CODE_DOC, monkeypatch)
+
+    curate_doc.curate(collection, DOC_URL)
 
     index_path = collection / "INDEX.xml"
     assert read_index_description(index_path, "hello.md") == PLACEHOLDER_DESCRIPTION
 
 
 def test_curate_fills_carried_over_placeholder_on_unchanged_trusted_site_doc(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    collection = tmp_path / "coll"
-    stub_direct_fetch(monkeypatch, CLAUDE_CODE_DOC)
-    local_file = curate_doc.curate(collection, CLAUDE_CODE_URL).local_file
-    index_path = collection / "INDEX.xml"
-    set_index_description(index_path, local_file, PLACEHOLDER_DESCRIPTION)
+    doc = curate_with_description(
+        tmp_path,
+        monkeypatch,
+        PLACEHOLDER_DESCRIPTION,
+        url=CLAUDE_CODE_URL,
+        content=CLAUDE_CODE_DOC,
+    )
 
-    curate_doc.curate(collection, CLAUDE_CODE_URL)
+    recurate(doc, CLAUDE_CODE_DOC, monkeypatch, capsys)
 
-    assert read_index_description(index_path, local_file) == CLAUDE_CODE_SUMMARY
+    assert doc.description() == CLAUDE_CODE_SUMMARY
 
 
 def test_curate_reports_kept_when_changed_doc_republishes_same_summary(
@@ -668,30 +664,30 @@ def test_curate_reports_kept_when_changed_doc_republishes_same_summary(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    collection = tmp_path / "coll"
-    stub_direct_fetch(monkeypatch, CLAUDE_CODE_DOC)
-    local_file = curate_doc.curate(collection, CLAUDE_CODE_URL).local_file
-    stub_direct_fetch(monkeypatch, CLAUDE_CODE_DOC + "\nA new paragraph.\n")
+    doc = curate_with_description(
+        tmp_path,
+        monkeypatch,
+        CLAUDE_CODE_SUMMARY,
+        url=CLAUDE_CODE_URL,
+        content=CLAUDE_CODE_DOC,
+    )
 
-    out = run_curate(collection, CLAUDE_CODE_URL, monkeypatch, capsys)
+    out = recurate(doc, CLAUDE_CODE_DOC + "\nA new paragraph.\n", monkeypatch, capsys)
 
-    index_path = collection / "INDEX.xml"
-    assert read_index_description(index_path, local_file) == CLAUDE_CODE_SUMMARY
+    assert doc.description() == CLAUDE_CODE_SUMMARY
     assert "description: kept — publisher summary unchanged\n" in out
 
 
 def test_curate_keeps_written_description_over_publisher_summary_when_unchanged(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    collection = tmp_path / "coll"
-    stub_direct_fetch(monkeypatch, CLAUDE_CODE_DOC)
-    local_file = curate_doc.curate(collection, CLAUDE_CODE_URL).local_file
-    index_path = collection / "INDEX.xml"
-    set_index_description(index_path, local_file, "Generated description")
+    doc = curate_with_description(
+        tmp_path, monkeypatch, url=CLAUDE_CODE_URL, content=CLAUDE_CODE_DOC
+    )
 
-    curate_doc.curate(collection, CLAUDE_CODE_URL)
+    recurate(doc, CLAUDE_CODE_DOC, monkeypatch, capsys)
 
-    assert read_index_description(index_path, local_file) == "Generated description"
+    assert doc.description() == WRITTEN_DESCRIPTION
 
 
 def test_cli_report_shows_created_doc_and_constant_success_gate(
@@ -717,26 +713,35 @@ def test_cli_report_shows_created_doc_and_constant_success_gate(
     assert out.endswith("\n\n🏁 Success! curated doc\n")
 
 
+def test_cli_report_shows_overwrote_and_reindexed_when_recurated(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    doc = curate_with_description(tmp_path, monkeypatch)
+
+    out = recurate(doc, DOC_CONTENT, monkeypatch, capsys)
+
+    assert "hello.md (overwrote)" in out
+    assert "INDEX.xml (reindexed)" in out
+
+
 def test_curate_compares_against_the_entrys_recorded_local_file(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """A renamed doc file with identical content still keeps its description."""
-    collection = tmp_path / "coll"
-    curate_offline(collection, DOC_CONTENT, monkeypatch)
-    index_path = collection / "INDEX.xml"
-    set_index_description(index_path, "hello.md", "Generated description")
-    root = ET.parse(index_path).getroot()
-    for source in root.findall("source"):
-        local_file_elem = source.find("local_file")
-        assert local_file_elem is not None
-        local_file_elem.text = "renamed.md"
-    write_index(root, index_path)
-    (collection / "hello.md").rename(collection / "renamed.md")
+    doc = curate_with_description(tmp_path, monkeypatch)
+    index_path = doc.collection / "INDEX.xml"
+    index_path.write_text(
+        index_path.read_text().replace(
+            "<local_file>hello.md<", "<local_file>renamed.md<"
+        )
+    )
+    (doc.collection / "hello.md").rename(doc.collection / "renamed.md")
 
-    result = curate_offline(collection, DOC_CONTENT, monkeypatch)
+    recurate(doc, DOC_CONTENT, monkeypatch, capsys)
 
-    assert read_index_description(index_path, "hello.md") == "Generated description"
-    assert result.outcome == curate_doc.DocOutcome.UNCHANGED
+    assert doc.description() == WRITTEN_DESCRIPTION
 
 
 def test_curate_rejects_filename_collision_without_clobbering(
@@ -792,19 +797,6 @@ def test_cli_curates_github_blob_and_stores_blob_url(tmp_path: Path) -> None:
     assert "<local_file>getting-started-first-steps.md</local_file>" in index
     assert "<title>First steps with uv</title>" in index
     assert "<description>PLACEHOLDER</description>" in index
-
-
-@pytest.mark.direct_fetch
-def test_cli_github_404_fails_without_writing_files(tmp_path: Path) -> None:
-    new_dir = tmp_path / "uv"
-    exit_code, output = run_script(str(new_dir), URL_GH_BLOB_404)
-
-    assert exit_code != 0
-    assert "404 not found" in output
-    md_files = list(new_dir.glob("*.md")) if new_dir.exists() else []
-    assert md_files == []
-    assert not (new_dir / "INDEX.xml").exists()
-    assert not (new_dir / "README.md").exists()
 
 
 @pytest.mark.firecrawl

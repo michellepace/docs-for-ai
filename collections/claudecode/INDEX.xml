@@ -7,6 +7,13 @@
     <curated_at>2026-12-22</curated_at>
   </source>
   <source>
+    <title>How Claude Code uses prompt caching</title>
+    <description>See why a model switch triggers a slow uncached turn in Claude Code, what `/compact` costs, and how to check your prompt cache hit rate.</description>
+    <source_url>https://code.claude.com/docs/en/prompt-caching</source_url>
+    <local_file>en-prompt-caching.md</local_file>
+    <curated_at>2026-12-22</curated_at>
+  </source>
+  <source>
     <title>How Claude remembers your project</title>
     <description>Give Claude persistent instructions with CLAUDE.md or AGENTS.md files, and let Claude accumulate learnings automatically with auto memory.</description>
     <source_url>https://code.claude.com/docs/en/memory</source_url>
@@ -56,6 +63,20 @@
     <curated_at>2026-12-22</curated_at>
   </source>
   <source>
+    <title>Let Claude coordinate ongoing work with Projects</title>
+    <description>Hand Claude a stream of related tasks in one conversation and let it run them as parallel cloud sessions that share repositories, instructions, and memory.</description>
+    <source_url>https://code.claude.com/docs/en/claude-projects</source_url>
+    <local_file>en-claude-projects.md</local_file>
+    <curated_at>2026-12-22</curated_at>
+  </source>
+  <source>
+    <title>Use Claude Code with Chrome</title>
+    <description>Connect Claude Code to your Chrome browser to test web apps, debug with console logs, automate form filling, and extract data from web pages.</description>
+    <source_url>https://code.claude.com/docs/en/chrome</source_url>
+    <local_file>en-chrome.md</local_file>
+    <curated_at>2026-12-22</curated_at>
+  </source>
+  <source>
     <title>Get started with Claude Code in the cloud</title>
     <description>Run Claude Code in the cloud from your browser or phone. Connect a GitHub repository, submit a task, and review the PR without local setup.</description>
     <source_url>https://code.claude.com/docs/en/web-quickstart</source_url>
@@ -77,24 +98,24 @@
     <curated_at>2026-12-22</curated_at>
   </source>
   <source>
-    <title>Let Claude coordinate ongoing work with Projects</title>
-    <description>Hand Claude a stream of related tasks in one conversation and let it run them as parallel cloud sessions that share repositories, instructions, and memory.</description>
-    <source_url>https://code.claude.com/docs/en/claude-projects</source_url>
-    <local_file>en-claude-projects.md</local_file>
-    <curated_at>2026-12-22</curated_at>
-  </source>
-  <source>
-    <title>Use Claude Code with Chrome</title>
-    <description>Connect Claude Code to your Chrome browser to test web apps, debug with console logs, automate form filling, and extract data from web pages.</description>
-    <source_url>https://code.claude.com/docs/en/chrome</source_url>
-    <local_file>en-chrome.md</local_file>
-    <curated_at>2026-12-22</curated_at>
-  </source>
-  <source>
     <title>Use Claude Code in VS Code</title>
     <description>Install the Claude Code extension for VS Code or Cursor, sign in, and have your first conversation with Claude in a chat panel beside your files.</description>
     <source_url>https://code.claude.com/docs/en/vs-code</source_url>
     <local_file>en-vs-code.md</local_file>
+    <curated_at>2026-12-22</curated_at>
+  </source>
+  <source>
+    <title>Use the VS Code extension</title>
+    <description>Chat with Claude in VS Code: add files, switch models, review and undo edits, manage sessions, and connect MCP servers, plugins, and Chrome.</description>
+    <source_url>https://code.claude.com/docs/en/vs-code-guide</source_url>
+    <local_file>en-vs-code-guide.md</local_file>
+    <curated_at>2026-12-22</curated_at>
+  </source>
+  <source>
+    <title>VS Code extension settings and shortcuts</title>
+    <description>Reference for Claude Code VS Code extension settings, commands, and shortcuts, plus using the CLI with VS Code and uninstalling.</description>
+    <source_url>https://code.claude.com/docs/en/vs-code-settings</source_url>
+    <local_file>en-vs-code-settings.md</local_file>
     <curated_at>2026-12-22</curated_at>
   </source>
   <source>
@@ -345,8 +366,8 @@
   <source>
     <title>Agent SDK overview</title>
     <description>Build production AI agents with Claude Code as a library</description>
-    <source_url>https://code.claude.com/docs/en/agent-sdk</source_url>
-    <local_file>en-agent-sdk.md</local_file>
+    <source_url>https://code.claude.com/docs/en/agent-sdk/overview</source_url>
+    <local_file>en-agent-sdk-overview.md</local_file>
     <curated_at>2026-12-22</curated_at>
   </source>
   <source>

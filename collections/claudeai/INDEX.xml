@@ -4,244 +4,244 @@
     <description>The site's `llms.txt`: each doc page. ≈360 lines.</description>
     <source_url>https://claude.com/docs/llms.txt</source_url>
     <local_file>llms.txt</local_file>
-    <curated_at>2026-12-20</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Claude Cowork and chat in one conversation</title>
     <description>Use chat and Cowork in one conversation: give Claude multi-step tasks, create files, connect apps, and choose how much Claude checks with you.</description>
     <source_url>https://claude.com/docs/cowork/overview</source_url>
     <local_file>cowork-overview.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Build for Claude</title>
     <description>Build a plugin people use inside Claude: an MCP connector to your product, skills for your workflows, optional MCP Apps UI, and a listing in the directory.</description>
     <source_url>https://claude.com/docs/build/overview</source_url>
     <local_file>build-overview.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Decide what to include in your plugin</title>
     <description>Decide which pieces your Claude plugin needs: an MCP connector backed by a server you host, skills, commands, agents, or UI, and how they're listed together.</description>
     <source_url>https://claude.com/docs/connectors/building/what-to-build</source_url>
     <local_file>connectors-building-what-to-build.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Build your first plugin</title>
     <description>Build a plugin with one skill and an optional MCP connector, test it in Claude Code, validate it, and push it to GitHub, ready to submit your own.</description>
     <source_url>https://claude.com/docs/plugins/quickstart</source_url>
     <local_file>plugins-quickstart.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Plugin structure and testing</title>
     <description>Reference for the plugin folder: what each file is, the manifest fields every app reads, bundling an MCP connector with its skill, and testing on each app.</description>
     <source_url>https://claude.com/docs/plugins/build</source_url>
     <local_file>plugins-build.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Plugin feature support across platforms</title>
     <description>Look up which plugin components and install paths work in claude.ai chat, Cowork, and Claude Code, and why a plugin behaves differently on each.</description>
     <source_url>https://claude.com/docs/plugins/platform-support</source_url>
     <local_file>plugins-platform-support.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Build an MCP server for Claude</title>
     <description>Build a remote MCP server that people use as a connector in Claude: where it runs, authentication, what it exposes, size and timeout limits, and distribution.</description>
     <source_url>https://claude.com/docs/connectors/building</source_url>
     <local_file>connectors-building.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Build your first MCP server for Claude</title>
     <description>Build a minimal MCP server with one tool in JavaScript, run it on your machine, and connect it to Claude Code so Claude calls your tool.</description>
     <source_url>https://claude.com/docs/connectors/building/quickstart</source_url>
     <local_file>connectors-building-quickstart.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Authentication for connectors</title>
     <description>Meet Claude's OAuth requirements for remote MCP servers: supported authentication types, client registration, discovery, callback URLs, and token refresh.</description>
     <source_url>https://claude.com/docs/connectors/building/authentication</source_url>
     <local_file>connectors-building-authentication.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Lazy authentication for MCP servers</title>
     <description>Let users call public tools immediately and defer OAuth until a protected tool is actually invoked.</description>
     <source_url>https://claude.com/docs/connectors/building/lazy-authentication</source_url>
     <local_file>connectors-building-lazy-authentication.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Enterprise Managed Auth for connectors</title>
     <description>Let organizations connect their users to your connector automatically. Accept identity assertions from their identity provider or Claude to skip OAuth consent.</description>
     <source_url>https://claude.com/docs/connectors/building/enterprise-managed-auth</source_url>
     <local_file>connectors-building-enterprise-managed-auth.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Ask the user for input with MCP elicitation</title>
     <description>MCP elicitation in Claude: where Claude shows form and link requests from your connector, the specification version to target, and the limits.</description>
     <source_url>https://claude.com/docs/connectors/building/elicitation</source_url>
     <local_file>connectors-building-elicitation.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Test your connector</title>
     <description>Test your MCP server against Claude as a custom connector before you submit it to the directory, including a local server exposed through a tunnel.</description>
     <source_url>https://claude.com/docs/connectors/building/testing</source_url>
     <local_file>connectors-building-testing.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Support file uploads and downloads</title>
     <description>Let a tool on your MCP server receive files from Claude and return files to it: requirements, host approval, uploads, downloads, limits, and testing.</description>
     <source_url>https://claude.com/docs/connectors/building/files</source_url>
     <local_file>connectors-building-files.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Troubleshoot your connector</title>
     <description>Diagnose and resolve common connection, authorization, and tool-call failures for custom and directory MCP connectors</description>
     <source_url>https://claude.com/docs/connectors/building/troubleshooting</source_url>
     <local_file>connectors-building-troubleshooting.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Build a desktop extension with MCPB</title>
     <description>Package a local MCP server as a single-click .mcpb install for Claude Desktop: when to build one, the CLI quickstart, manifest.json, and how users install it.</description>
     <source_url>https://claude.com/docs/connectors/building/mcpb</source_url>
     <local_file>connectors-building-mcpb.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Model Context Protocol (MCP)</title>
     <description>Get oriented to the Model Context Protocol, the open standard behind Claude's connectors: local and remote servers, tools, resources, and prompts.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp</source_url>
     <local_file>connectors-building-mcp.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Get started with MCP Apps</title>
     <description>See what an MCP App can do in Claude, such as the side panel, app tools, and embedded websites, then try an example and build your own with the SDK.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/getting-started</source_url>
     <local_file>connectors-building-mcp-apps-getting-started.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Add an interactive UI to your MCP server</title>
     <description>Add an MCP App to the quickstart MCP server: register a ui:// resource with the MCP Apps SDK, link it to a tool, and check that the server advertises the...</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/quickstart</source_url>
     <local_file>connectors-building-mcp-apps-quickstart.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Design guidelines</title>
     <description>Design MCP Apps that feel native to Claude: display modes, mobile layout, visual style, interaction patterns, and the host's style variables.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/design-guidelines</source_url>
     <local_file>connectors-building-mcp-apps-design-guidelines.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Show your MCP App in the side panel or full screen</title>
     <description>Move your MCP App from the conversation to the side panel or full screen. Declare display modes, request a mode, and lay out by the size Claude reports.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/display-modes</source_url>
     <local_file>connectors-building-mcp-apps-display-modes.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Let people open your MCP App without asking Claude</title>
     <description>Mark a tool as a global entry point so people can open your MCP App from the Artifacts page in Claude, and check why it might not appear.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/entry-points</source_url>
     <local_file>connectors-building-mcp-apps-entry-points.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Let Claude call tools in your MCP App</title>
     <description>Register tools in your MCP App so that Claude can change what's on screen. Test a tool and fix SDK errors.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/app-tools</source_url>
     <local_file>connectors-building-mcp-apps-app-tools.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Send messages to Claude from your MCP App</title>
     <description>Send a message from your MCP App's view to Claude with app.sendMessage. Handle each result, and keep messages within what Claude accepts.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/send-messages</source_url>
     <local_file>connectors-building-mcp-apps-send-messages.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Embed a website in an MCP App</title>
     <description>Embed your own website in an MCP App. Declare its origin in frameDomains, check whether it loads for your connector, and set your site's frame-ancestors header.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/embedded-sites</source_url>
     <local_file>connectors-building-mcp-apps-embedded-sites.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Download files from your MCP App</title>
     <description>Save a file from your MCP App to the user's device with app.downloadFile. Handle the result, fix rejected requests, and avoid refused file types.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/download-files</source_url>
     <local_file>connectors-building-mcp-apps-download-files.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Blend your MCP App with Claude's theme</title>
     <description>Make your MCP App's background transparent and style it with Claude's host style variables so it blends into the conversation in light and dark mode.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/transparent-theming</source_url>
     <local_file>connectors-building-mcp-apps-transparent-theming.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Supersede older widget instances</title>
     <description>Keep only the newest copy of an MCP App widget active when Claude calls its tool more than once in a conversation, using a server key and BroadcastChannel.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/instance-supersession</source_url>
     <local_file>connectors-building-mcp-apps-instance-supersession.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Open external links from MCP Apps</title>
     <description>Declare allowed link destinations so ui/open-link requests from your directory connector's MCP App open without Claude's confirmation modal.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/external-links</source_url>
     <local_file>connectors-building-mcp-apps-external-links.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Troubleshoot MCP Apps</title>
     <description>Debug MCP Apps in Claude with developer tools on desktop and iOS, and fix invisible apps, large tool results, iOS-only request failures, and ui.domain errors.</description>
     <source_url>https://claude.com/docs/connectors/building/mcp-apps/troubleshooting</source_url>
     <local_file>connectors-building-mcp-apps-troubleshooting.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Directory connectors vs custom connectors</title>
     <description>Compare directory-listed and custom connectors: Anthropic review, in-product discovery, install links, Suggested Connectors, and per-tenant URL listings.</description>
     <source_url>https://claude.com/docs/connectors/building/directory-vs-custom</source_url>
     <local_file>connectors-building-directory-vs-custom.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Connector pre-submission checklist</title>
     <description>Check your MCP connector against what Anthropic reviewers test, including tool design, prompt-injection patterns, and functional quality, before you submit.</description>
     <source_url>https://claude.com/docs/connectors/building/review-criteria</source_url>
     <local_file>connectors-building-review-criteria.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Manage your listing after publishing</title>
     <description>Update your MCP server, plugin, and directory listing after publication, keep your listing URL stable, and delist when you need to.</description>
     <source_url>https://claude.com/docs/connectors/building/after-publishing</source_url>
     <local_file>connectors-building-after-publishing.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
   <source>
     <title>Manage your directory listing</title>
     <description>Track submissions, monitor server health and usage metrics, and edit your directory listing</description>
     <source_url>https://claude.com/docs/connectors/building/managing-your-listing</source_url>
     <local_file>connectors-building-managing-your-listing.md</local_file>
-    <curated_at>2026-12-18</curated_at>
+    <curated_at>2026-12-22</curated_at>
   </source>
 </docs_index>

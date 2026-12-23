@@ -26,7 +26,7 @@ Each mode makes a different tradeoff between convenience and oversight. The tabl
 | :- | :- | :- |
 | `default` | File reads inside your working directories and actions such as [starting a subagent](https://code.claude.com/docs/en/tools-reference.md#agent-tool-behavior) | Sensitive work, unfamiliar code |
 | [`acceptEdits`](#auto-approve-file-edits-with-acceptedits-mode) | Reads, file edits, and common filesystem commands (`mkdir`, `touch`, `mv`, `cp`, etc.) | Iterating on code you're reviewing |
-| [`plan`](#analyze-before-you-edit-with-plan-mode) | Reads, plus classifier-approved commands when [auto mode](#eliminate-prompts-with-auto-mode) is available | Exploring a codebase before changing it |
+| [`plan`](#analyze-before-you-edit-with-plan-mode) | Reads, plus commands that the [auto mode](#eliminate-prompts-with-auto-mode) classifier reviews and approves | Exploring a codebase before changing it |
 | [`auto`](#eliminate-prompts-with-auto-mode) | Everything, with background safety checks | Long tasks, reducing prompt fatigue |
 | [`dontAsk`](#allow-only-pre-approved-tools-with-dontask-mode) | File reads inside your working directories and pre-approved tools; anything that would prompt is denied, though a [mod](https://code.claude.com/docs/en/plugins/mods/overview.md) you installed can still approve some of those calls | Locked-down CI and scripts |
 | [`bypassPermissions`](#skip-all-checks-with-bypasspermissions-mode) | Everything, with a few exceptions | Isolated containers and VMs only |
@@ -105,7 +105,7 @@ When the flag, a settings file, or the built-in default selects `auto` but auto 
 The first time the built-in default starts one of your sessions in auto mode, Claude Code shows a notice that links to this page:
 
 * In a terminal, once, at the top of the session
-* In the VS Code extension, as a card on the new-conversation screen that stays until you dismiss it
+* In the VS Code extension, on the new-conversation screen, until you dismiss the notice
 
 If your `~/.claude/settings.json` sets a `defaultMode` other than `auto` and no other settings file sets one, your sessions keep starting in that mode.
 
@@ -315,7 +315,7 @@ Plan mode tells Claude to research and propose changes before starting the work.
 What happens to a shell command during planning depends on the session, and the first of these cases that matches applies:
 
 * **Interactive terminal sessions with bypass permissions available**: planning commands can run with neither the classifier nor a prompt. [Skip all checks with bypassPermissions mode](#skip-all-checks-with-bypasspermissions-mode) covers what still prompts there.
-* **[Auto mode](https://code.claude.com/docs/en/auto-mode-config.md) available and the `useAutoModeDuringPlan` setting on**, which it is by default: the classifier reviews shell commands other than some [critical-path removals](#critical-paths) instead of prompting you.
+* **[Auto mode](https://code.claude.com/docs/en/auto-mode-config.md) available and the `useAutoModeDuringPlan` setting on**, which it is by default: the classifier reviews shell commands other than some [critical-path removals](#critical-paths) instead of asking you to approve them. From February 16, 2027, [permission prompts can replace this review](#permission-prompts-in-plan-mode).
 * **Auto mode not available, or `useAutoModeDuringPlan` off**: commands outside the [built-in read-only set](https://code.claude.com/docs/en/permissions.md#read-only-commands) prompt for approval, including when the sandbox's [auto-allow mode](https://code.claude.com/docs/en/sandbox-setup.md#sandbox-modes) is enabled.
 
 To start a session in plan mode, pass the `--permission-mode plan` flag:
@@ -325,6 +325,23 @@ claude --permission-mode plan
 ```
 
 Unless [`/plan` opens a sidebar](#plan-in-a-sidebar) in your session, you can also enter plan mode by pressing `Shift+Tab` or prefixing a single prompt with `/plan`. With no approval prompt open, press `Shift+Tab` again to leave plan mode. At the approval prompt, press `Esc` first, since pressing `Shift+Tab` there approves the plan.
+
+### Permission prompts in plan mode from February 16, 2027
+
+From February 16, 2027, in Claude Code v2.1.348 or later, permission prompts can replace the [auto mode](#eliminate-prompts-with-auto-mode) classifier's review when you plan in these sessions:
+
+* Sessions on a [cloud provider](https://code.claude.com/docs/en/third-party-integrations.md), such as Amazon Bedrock, or a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway)
+* Sessions where you turn off [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) with an environment variable set outside the repository's settings files
+* VS Code extension sessions with VS Code's telemetry setting off
+
+You're then asked to approve shell commands that the classifier would have reviewed. Commands in the [built-in read-only set](https://code.claude.com/docs/en/permissions.md#read-only-commands), and commands that an [allow rule](https://code.claude.com/docs/en/permissions.md#manage-permissions) approves, can run without a permission prompt. If you enter plan mode from [`dontAsk` mode](#allow-only-pre-approved-tools-with-dontask-mode), Claude Code denies the commands that need approval.
+
+Unless you enter plan mode from `dontAsk` mode, the February 16 change doesn't apply in these cases:
+
+* You enter plan mode directly from auto mode
+* Nothing can answer a permission prompt in your `-p` or Agent SDK run
+* The session is a [Desktop scheduled task](https://code.claude.com/docs/en/desktop-scheduled-tasks.md) that nobody has joined
+* The session is a [cloud scheduled task](https://code.claude.com/docs/en/routines.md)
 
 ### Review and approve a plan
 
@@ -381,6 +398,10 @@ If Claude Code reports auto mode as unavailable, first check these requirements 
 
 A separate message that names a model and says auto mode "cannot determine the safety" of an action means a classifier request failed. That failure is usually transient, but on Amazon Bedrock it can repeat until your account can invoke the named model. See the [error reference](https://code.claude.com/docs/en/errors.md#auto-mode-cannot-determine-the-safety-of-an-action) for the causes and what to do.
 
+> [!NOTE]
+>
+> To keep auto mode working from February 16, 2027, [update Claude Code](https://code.claude.com/docs/en/setup.md#update-claude-code) to v2.1.345 or later and check that your sessions use [server-side classifier review](#server-side-classifier-review). Otherwise, you can see a permission prompt or a denial for actions auto mode would check. For the steps, see [Keep auto mode's checks](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#keep-auto-modes-checks).
+
 ### Auto mode on Bedrock, Agent Platform, or Foundry
 
 On [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md), and signed-in [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) sessions, auto mode is available by default. You can use it there with Claude Opus 4.6 or later, Sonnet 4.6 or later, Haiku 5.5, and the Fable models. For Claude Desktop, see [Auto mode availability](https://code.claude.com/docs/en/desktop.md#auto-mode-availability) instead.
@@ -418,7 +439,11 @@ Where the server reviews the actions, its verdicts decide them. Other outcomes a
 
 If your gateway or proxy blocks server review, ask whoever runs it to [pass the review request and results through](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#make-the-session-eligible). Until your gateway is fixed, if auto mode denies actions, [switch to Manual mode](#switch-permission-modes). In sessions that can't prompt you, such as `-p` runs, also add [allow rules](https://code.claude.com/docs/en/permissions.md#manage-permissions) for the actions you want Claude to take.
 
-If you set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` and leave [`CLAUDE_CODE_AUTO_MODE_SERVER`](https://code.claude.com/docs/en/env-vars) unset, Claude Code stops asking the server, except as [Disable pre-release capabilities](https://code.claude.com/docs/en/llm-gateway-protocol.md#disable-pre-release-capabilities) describes. On a direct connection to the Anthropic API, setting `CLAUDE_CODE_AUTO_MODE_SERVER=1` turns server review on in a session that doesn't have it yet, unless `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` is keeping it off. The `CLAUDE_CODE_AUTO_MODE_SERVER` variable requires Claude Code v2.1.281 or later on a direct connection.
+Before [February 16, 2027](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#when-the-fallback-ends), if you set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` and leave [`CLAUDE_CODE_AUTO_MODE_SERVER`](https://code.claude.com/docs/en/env-vars) unset, Claude Code stops asking the server, except as [Disable pre-release capabilities](https://code.claude.com/docs/en/llm-gateway-protocol.md#disable-pre-release-capabilities) describes. On a direct connection to the Anthropic API, set `CLAUDE_CODE_AUTO_MODE_SERVER=1` to turn server review on in a session that doesn't have it yet, unless `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` is keeping it off. The `CLAUDE_CODE_AUTO_MODE_SERVER` variable requires Claude Code v2.1.281 or later on a direct connection.
+
+#### Hooks that add a secret
+
+From February 16, 2027, an action may not run if a hook adds a secret to it, such as in a flag, header, or URL. If a Bash command doesn't read any variables, have the hook put the secret in a variable at the start instead, as in `GH_TOKEN=<token> gh pr list`. For other actions, or if the command still doesn't run, use another permission mode.
 
 ### Default classifier model
 
@@ -430,7 +455,7 @@ The following table lists some sessions whose classifier model can differ from S
 | - | - |
 | Has an Anthropic-configured classifier model | The configured model. [Check the debug log](#classifier-model-check) to see which |
 | Runs on Claude Sonnet 4.6 | Sonnet 4.6 |
-| Has [`ANTHROPIC_DEFAULT_SONNET_MODEL`](https://code.claude.com/docs/en/model-config#environment-variables) set | Its value, or Sonnet 5 if its value is Claude Sonnet 5.5 or Claude Opus 5.5 |
+| Has [`ANTHROPIC_DEFAULT_SONNET_MODEL`](https://code.claude.com/docs/en/model-config#environment-variables) set | The model in that variable. If that model is Claude Sonnet 5.5 or later, or Opus 5.5 or later, the classifier model is Sonnet 5 |
 
 If Sonnet 5 or the model in `ANTHROPIC_DEFAULT_SONNET_MODEL` is unavailable from your provider or excluded by a [model policy](https://code.claude.com/docs/en/model-config.md#restrict-model-selection), Claude Code uses a fallback model. That's your session's model, or an Opus model in a [Fable session](https://code.claude.com/docs/en/model-config.md#work-with-fable).
 
@@ -446,16 +471,17 @@ With Claude Code v2.1.302 or later, set [`CLAUDE_CODE_AUTO_MODE_MODEL`](https://
 }
 ```
 
-#### When your model doesn't review
+#### Troubleshoot your classifier model
 
-| Situation | What happens | What to do |
+If auto mode isn't using the model that you set in `CLAUDE_CODE_AUTO_MODE_MODEL`, check these causes in order:
+
+| Why your model isn't used | What checks your actions | What to do |
 | - | - | - |
-| The [debug log](#classifier-model-check) reports an Anthropic-configured classifier model | That model reviews | None needed |
-| You set Claude Opus 5, Sonnet 5.5, Opus 5.5, or one that a [model policy](https://code.claude.com/docs/en/model-config.md#restrict-model-selection) excludes | The [default classifier model](#default-classifier-model) reviews | Set another model |
-| Your provider can't serve the model | Classifier checks fail, so Claude Code [denies each action it checks](https://code.claude.com/docs/en/errors.md#auto-mode-cannot-determine-the-safety-of-an-action) | Set a model it serves, or remove the variable |
-| In a session, `/status` shows [`Auto mode server`](#server-side-classifier-review) as `Enabled` | The server reviews without your model | None needed |
-
-If several situations apply, go by the first listed.
+| `/status` shows **Auto mode server** as **Enabled** | The server, through [server-side review](#server-side-classifier-review) | Nothing, this is expected. For actions that the server skips, check the next causes |
+| The [debug log](#classifier-model-check) reports an Anthropic-configured classifier model | That model | Nothing |
+| A [model policy](https://code.claude.com/docs/en/model-config.md#restrict-model-selection) excludes your model | The [default classifier model](#default-classifier-model) | Set a model that the policy allows |
+| You set Claude Opus 5 or later, or Sonnet 5.5 or later, which Claude Code doesn't accept as the classifier | The default classifier model | Set another model |
+| Your provider can't serve your model | Nothing. Checks fail, so Claude Code [denies each action it checks](https://code.claude.com/docs/en/errors.md#auto-mode-cannot-determine-the-safety-of-an-action) | Set a model that it serves, or remove the variable |
 
 #### Check which model the classifier used
 
@@ -564,6 +590,10 @@ Pushing to any branch of the repository you're working in and creating a pull re
 
 In auto mode, Claude reads files outside your [working directories](https://code.claude.com/docs/en/permissions.md#working-directories) without a prompt by default, apart from files on [network paths](https://code.claude.com/docs/en/permissions.md#network-paths). To make Claude's file tools refuse reads outside your working directories, set [`permissions.blockReadsOutsideWorkingDirectories`](https://code.claude.com/docs/en/settings-reference#permissions-blockreadsoutsideworkingdirectories) to `true`.
 
+### Have Claude ask before using a connector tool
+
+In auto mode, Claude can use a [connector](https://code.claude.com/docs/en/mcp.md#use-mcp-servers-from-claude-ai) tool without asking, even if you set it to **Needs approval**. To have Claude ask first in [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) you start, set the tool to **Always ask** in your [connector settings](https://claude.ai/customize/connectors), if available.
+
 ### Boundaries you state in conversation
 
 The classifier treats boundaries you state in the conversation as a block signal. If you tell Claude "don't push" or "wait until I review before deploying", the classifier blocks matching actions [it reviews](#how-the-classifier-evaluates-actions) even when the default rules would allow them. A boundary stays in force until you lift it in a later message. Claude's own judgment that a condition was met does not lift it.
@@ -590,7 +620,7 @@ When auto mode can't approve your session's actions, what happens depends on the
 
 #### Repeated-block thresholds
 
-The thresholds of 3 blocks in a row and 20 blocks total are not configurable. The total counter persists for the session and resets only when its own limit triggers a fallback. Claude Code doesn't count a denial toward either threshold when a safety check separate from auto mode refuses the classifier's own request.
+You can't change the thresholds of 3 blocks in a row and 20 blocks total. When Claude Code asks for your approval at 20 blocks total, it resets that count. Claude Code doesn't count a denial toward either threshold when a safety check separate from auto mode refuses the classifier's own request.
 
 If your [non-interactive](https://code.claude.com/docs/en/headless.md) `-p` run has no [permission host](https://code.claude.com/docs/en/headless.md#turn-off-permission-prompts-in-unattended-runs), Claude keeps working past a threshold. A blocked action from the main conversation then runs only if a [PermissionRequest hook](https://code.claude.com/docs/en/hooks.md#permissionrequest) allows it. With [`permissions.denyInsteadOfPrompting`](https://code.claude.com/docs/en/settings-reference#permissions-denyinsteadofprompting) on, the turn ends after 20 consecutive blocked or refused calls.
 
@@ -711,7 +741,7 @@ claude --permission-mode dontAsk
 
 ## Skip all checks with bypassPermissions mode
 
-`bypassPermissions` mode disables most permission prompts and safety checks so tool calls execute immediately, including writes to [protected paths](#protected-paths).
+`bypassPermissions` mode disables most permission prompts and safety checks so tool calls execute immediately, including writes to [protected paths](#protected-paths). [Claude in Chrome](https://code.claude.com/docs/en/chrome.md) actions can skip safety checks and permission prompts in this mode. Desktop [Browser pane](https://code.claude.com/docs/en/desktop.md#preview-your-app) actions can skip them too, on Claude Code v2.1.345 or later.
 
 In `bypassPermissions` mode, each of the [actions no mode auto-approves](#actions-no-mode-auto-approves) ends in a prompt or a denial by default, though you can [turn off the prompt for dangerous `rm` commands](#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode). The sandbox's auto-allow mode [can approve some removals in inline scripts](#critical-paths). The [Remove-Item in PowerShell](#remove-item-in-powershell) denies also apply in this mode.
 
@@ -794,7 +824,7 @@ A small set of paths holds repository state and Claude's own configuration, so e
 | Mode | Protected-path writes |
 | :- | :- |
 | `default`, `acceptEdits` | Prompted |
-| `plan` | Can be allowed in interactive terminal sessions with [bypass permissions](#skip-all-checks-with-bypasspermissions-mode) available. Otherwise, routed to the classifier when [auto mode](#eliminate-prompts-with-auto-mode) is available during planning, and prompted when it isn't |
+| `plan` | Can be allowed in interactive terminal sessions with [bypass permissions](#skip-all-checks-with-bypasspermissions-mode) available. Otherwise, routed to the classifier when [it reviews commands during planning](#analyze-before-you-edit-with-plan-mode), and prompted when it doesn't |
 | `auto` | Routed to the classifier, which decides |
 | `dontAsk` | Denied |
 | `bypassPermissions` | Allowed |
@@ -1097,7 +1127,7 @@ If `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS` has no effect and remova
 * **A `PreToolUse` hook answers `ask` for a removal**: change what the hook returns
 * **Claude Code starts the session for you**: [background sessions](https://code.claude.com/docs/en/agent-view.md), [agent team](https://code.claude.com/docs/en/agent-teams.md) teammates in split panes, and sessions a [Remote Control](https://code.claude.com/docs/en/remote-control.md) server creates start without the variable. Start `claude` from your own shell
 * **Managed settings can't be read**: Claude Code hasn't successfully read your [managed settings](https://code.claude.com/docs/en/managed-settings.md) sources. If server-managed settings keep failing to load, see [Remote managed settings failed to load](https://code.claude.com/docs/en/errors.md#remote-managed-settings-failed-to-load). For any other failure that isn't a registry query, ask whoever manages that source to fix it
-* **The Windows registry can't be queried**: on Windows and in WSL, the variable needs an answer from the registry, even when [WSL doesn't use it for settings](https://code.claude.com/docs/en/settings-reference.md#wslinheritswindowssettings). The query can fail all session on a non-English Windows, in WSL with interop off, or in a container on a WSL2 kernel. If interop is off, turn it on. Otherwise, run those removals yourself
+* **The Windows registry can't be queried**: on Windows and in WSL, the variable needs an answer from the registry, even when [WSL doesn't use it for settings](https://code.claude.com/docs/en/settings-reference.md#wslinheritswindowssettings). The query can fail for the whole session in a container on a WSL2 kernel, or in WSL when Windows isn't in English or interop is off. If interop is off, turn it on. Otherwise, run those removals yourself
 
 ### Remove-Item in PowerShell
 

@@ -292,7 +292,7 @@ To stop syncing for everyone, an organization can turn off the **Plugins and ski
 
 To run a skill synced from claude.ai that has the same name as another command, type `/` followed by the skill's full name, such as `/anthropic-skills:pdf` for Anthropic's `pdf` skill. To find the full name, open `/skills` in your terminal and look at the skill's row labeled `claude.ai sync`.
 
-Typing the shared name, `/<name>`, runs the other command when that command is, for example:
+If you type the shared name, `/<name>`, in your terminal, commands such as these run instead of the synced skill:
 
 * A built-in command or a [bundled skill](#bundled-skills)
 * A skill at any [local level](#where-skills-live) or a file in `.claude/commands/`
@@ -324,7 +324,7 @@ In a terminal or VS Code session, a synced skill's `!` lines, `@` file reference
 
 ### Skills from MCP servers
 
-[MCP servers can provide skills](https://code.claude.com/docs/en/mcp.md#use-skills-from-mcp-servers). Using them requires Claude Code v2.1.331 or later. Claude reads a skill's supporting files from the server as [MCP resources](https://code.claude.com/docs/en/mcp.md#use-mcp-resources). For prompts and rules, see [Approvals for MCP skills](https://code.claude.com/docs/en/mcp.md#approvals-for-mcp-skills).
+[MCP servers can provide skills](https://code.claude.com/docs/en/mcp.md#use-skills-from-mcp-servers). Using them requires Claude Code v2.1.331 or later. Skills from [claude.ai connectors](https://code.claude.com/docs/en/mcp.md#use-mcp-servers-from-claude-ai) require v2.1.347 or later. Claude reads a skill's supporting files from the server as [MCP resources](https://code.claude.com/docs/en/mcp.md#use-mcp-resources). For prompts and rules, see [Approvals for MCP skills](https://code.claude.com/docs/en/mcp.md#approvals-for-mcp-skills).
 
 #### Features Claude Code ignores in MCP skills
 

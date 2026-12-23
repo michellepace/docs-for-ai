@@ -335,4 +335,18 @@
     <local_file>generated-api-data-model.md</local_file>
     <curated_at>2026-12-20</curated_at>
   </source>
+  <source>
+    <title>Module: nextjs</title>
+    <description>Helpers for integrating Convex into Next.js applications using server rendering.</description>
+    <source_url>https://docs.convex.dev/api/modules/nextjs</source_url>
+    <local_file>api-modules-nextjs.md</local_file>
+    <curated_at>2026-12-21</curated_at>
+  </source>
+  <source>
+    <title>Module: values</title>
+    <description>Utilities for working with values stored in Convex.</description>
+    <source_url>https://docs.convex.dev/api/modules/values</source_url>
+    <local_file>api-modules-values.md</local_file>
+    <curated_at>2026-12-21</curated_at>
+  </source>
 </docs_index>

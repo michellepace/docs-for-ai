@@ -28,9 +28,7 @@ dev = [
 ]
 
 [tool.uv]
-# Floor read by .claude/hooks/session-start.sh; keep in step with
-# the uv-pre-commit rev in .pre-commit-config.yaml
-required-version = ">=0.14.0"
+required-version = ">=0.14.0" # makes session-start.sh upgrade cloud's old uv
 
 
 # TESTING (PYTEST)

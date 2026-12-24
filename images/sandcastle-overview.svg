@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 750" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="How Sandcastle, Claude Code and GitHub fit together"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs><rect width="1100" height="750" fill="#fff"/><text x="30" y="38" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">How Sandcastle fits together</text>
+<text x="30" y="62" font-size="13" font-weight="400" fill="#475569" text-anchor="start">The issue-to-PR flow is how Matt’s own repo is wired. You get Sandcastle from npm; you write or copy the GitHub part.</text>
+<rect x="30" y="82" width="1040" height="132" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="46" y="106" font-size="13" font-weight="700" fill="#475569" text-anchor="start">GITHUB: where work is recorded</text>
+<rect x="30" y="268" width="1040" height="150" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="1054" y="406" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="end">GITHUB ACTIONS: .yml workflows that react to labels</text>
+<rect x="50" y="122" width="190" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="145.0" y="143.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Issue</text>
+<text x="145.0" y="163.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">you add the label</text>
+<text x="145.0" y="183.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">agent:implement</text>
+<rect x="395" y="122" width="190" height="72" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="490.0" y="143.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Draft PR</text>
+<text x="490.0" y="163.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">workflow adds the label</text>
+<text x="490.0" y="183.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">agent:review</text>
+<rect x="690" y="122" width="150" height="72" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="765.0" y="153.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">PR marked ready</text>
+<text x="765.0" y="173.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">review posted</text>
+<rect x="890" y="122" width="160" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="970.0" y="153.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">You read and merge</text>
+<text x="970.0" y="173.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">no auto-merge</text>
+<rect x="150" y="288" width="260" height="92" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="280.0" y="319.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Implement workflow</text>
+<text x="280.0" y="339.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">runs a Sandcastle script,</text>
+<text x="280.0" y="359.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">then pushes and opens the PR</text>
+<rect x="515" y="288" width="260" height="92" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="645.0" y="319.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Review workflow</text>
+<text x="645.0" y="339.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">runs a Sandcastle script,</text>
+<text x="645.0" y="359.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">then pushes fixes and comments</text>
+<path d="M190 194 V282" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M400 288 V241 H440 V200" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M540 194 V282" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M750 288 V200" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M840 158 H884" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M280 380 V474" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M645 380 V474" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="655" y="446" font-size="13" font-weight="600" fill="#9a3412" text-anchor="start">each script calls run()</text>
+<rect x="30" y="480" width="1040" height="216" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+<text x="46" y="506" font-size="13" font-weight="700" fill="#9a3412" text-anchor="start">SANDCASTLE: what one run() does (on your laptop or in an Actions job)</text>
+<rect x="50" y="560" width="190" height="92" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="145.0" y="591.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">1. Prepare</text>
+<text x="145.0" y="611.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">make a git worktree,</text>
+<text x="145.0" y="631.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">fill in the prompt</text>
+<rect x="280" y="524" width="255" height="142" rx="10" fill="#fff" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="407" y="546" font-size="13" font-weight="600" fill="#9a3412" text-anchor="middle">SANDBOX: walled off from your files</text>
+<rect x="300" y="560" width="215" height="92" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="407.5" y="591.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">2. Claude Code works</text>
+<text x="407.5" y="611.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">claude --print, no approvals,</text>
+<text x="407.5" y="631.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">edits, tests and commits</text>
+<rect x="580" y="560" width="205" height="92" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="682.5" y="591.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">3. Hand back commits</text>
+<text x="682.5" y="611.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">merge into your branch, or</text>
+<text x="682.5" y="631.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">leave on a named branch</text>
+<rect x="830" y="560" width="220" height="92" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="940.0" y="591.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">4. Finished?</text>
+<text x="940.0" y="611.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">agent said COMPLETE, or</text>
+<text x="940.0" y="631.0" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">iteration limit reached</text>
+<path d="M240 606 H294" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M515 606 H574" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M785 606 H824" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M940 652 V682 H145 V658" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="720" y="676" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">no: go again, with a fresh sandbox and fresh context</text>
+<rect x="30" y="716" width="16" height="16" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+<text x="54" y="729" font-size="13" font-weight="400" fill="#475569" text-anchor="start">You</text>
+<rect x="120" y="716" width="16" height="16" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+<text x="144" y="729" font-size="13" font-weight="400" fill="#475569" text-anchor="start">GitHub Actions</text>
+<rect x="280" y="716" width="16" height="16" rx="3" fill="#ffedd5" stroke="#ea580c"/>
+<text x="304" y="729" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Sandcastle</text>
+<text x="400" y="729" font-size="13" font-weight="400" fill="#475569" text-anchor="start">In Matt’s Actions jobs the sandbox is switched off (noSandbox): the throwaway runner is the boundary.</text></svg>

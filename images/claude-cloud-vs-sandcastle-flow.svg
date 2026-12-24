@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 1210" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Side by side flows from idea to merged code, showing which steps need you"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs><rect width="1110" height="1210" fill="#fff"/><text x="40" y="44" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start">From idea to merged code: where you come in</text>
+<text x="40" y="72" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Green steps with a figure need you. Everything else runs without you.</text>
+<text x="295.0" y="122" font-size="21" font-weight="700" fill="#2563eb" text-anchor="middle">Claude Code and its cloud</text>
+<text x="295.0" y="146" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">my recommendation</text>
+<text x="855.0" y="122" font-size="21" font-weight="700" fill="#ea580c" text-anchor="middle">Sandcastle with GitHub Actions</text>
+<text x="855.0" y="146" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">how Matt’s own repo does it</text>
+<rect x="100" y="176" width="390" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="295.0" y="206" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">1. Decide what to build</text>
+<text x="295.0" y="230" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Plan with Claude in your terminal,</text>
+<text x="295.0" y="251" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">then save it as a GitHub issue</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="58" cy="190" r="10" fill="#fff"/><path d="M58 200V226M43 210H73M58 226L46 246M58 226L70 246"/></g>
+<text x="58" y="266" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<path d="M295.0 268 V297" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="100" y="302" width="390" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="295.0" y="332" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">2. Send it off</text>
+<text x="295.0" y="356" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Type one command:</text>
+<text x="295.0" y="377" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">claude --cloud “…”</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="58" cy="316" r="10" fill="#fff"/><path d="M58 326V352M43 336H73M58 352L46 372M58 352L70 372"/></g>
+<text x="58" y="392" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<path d="M295.0 394 V423" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="100" y="428" width="390" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="295.0" y="458" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">3. Claude builds it</text>
+<text x="295.0" y="482" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">On its own cloud computer:</text>
+<text x="295.0" y="503" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">writes the code and runs the tests</text>
+<path d="M295.0 520 V549" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="100" y="554" width="390" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="295.0" y="584" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">4. A second Claude reviews it</text>
+<text x="295.0" y="608" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">A fresh subagent checks the work,</text>
+<text x="295.0" y="629" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">and the first Claude fixes what it finds</text>
+<path d="M295.0 646 V675" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="100" y="680" width="390" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="295.0" y="710" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">5. Claude opens the PR</text>
+<text x="295.0" y="734" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">It then watches the PR (auto-fix)</text>
+<text x="295.0" y="755" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">for failed checks and comments</text>
+<path d="M295.0 772 V801" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="100" y="806" width="390" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="295.0" y="836" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">6. Claude fixes problems</text>
+<text x="295.0" y="860" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Failed check or review comment?</text>
+<text x="295.0" y="881" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">It pushes a fix, or asks you if unsure</text>
+<path d="M295.0 898 V927" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="100" y="932" width="390" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="295.0" y="962" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">7. Read the PR and merge</text>
+<text x="295.0" y="986" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Not happy? Leave a comment on the PR</text>
+<text x="295.0" y="1007" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">and Claude goes back to step 6</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="58" cy="946" r="10" fill="#fff"/><path d="M58 956V982M43 966H73M58 982L46 1002M58 982L70 1002"/></g>
+<text x="58" y="1022" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<path d="M490 978.0 H516 V852.0 H496" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="660" y="176" width="390" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="855.0" y="206" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">1. Decide what to build</text>
+<text x="855.0" y="230" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Plan with Claude in your terminal,</text>
+<text x="855.0" y="251" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">then save it as a GitHub issue</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="618" cy="190" r="10" fill="#fff"/><path d="M618 200V226M603 210H633M618 226L606 246M618 226L630 246"/></g>
+<text x="618" y="266" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<path d="M855.0 268 V297" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="302" width="390" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="855.0" y="332" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">2. Send it off</text>
+<text x="855.0" y="356" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Add a label to the issue:</text>
+<text x="855.0" y="377" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">agent:implement</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="618" cy="316" r="10" fill="#fff"/><path d="M618 326V352M603 336H633M618 352L606 372M618 352L630 372"/></g>
+<text x="618" y="392" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<path d="M855.0 394 V423" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="428" width="390" height="92" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="855.0" y="458" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">3. Claude builds it</text>
+<text x="855.0" y="482" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">On a GitHub Actions computer:</text>
+<text x="855.0" y="503" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">your script starts Claude Code</text>
+<path d="M855.0 520 V549" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="554" width="390" height="92" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="855.0" y="584" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">4. The workflow opens a draft PR</text>
+<text x="855.0" y="608" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">It adds the label agent:review,</text>
+<text x="855.0" y="629" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">which starts the next workflow</text>
+<path d="M855.0 646 V675" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="680" width="390" height="92" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="855.0" y="710" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">5. A second Claude reviews it</text>
+<text x="855.0" y="734" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Another script starts the reviewer,</text>
+<text x="855.0" y="755" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">which can fix things; PR marked ready</text>
+<path d="M855.0 772 V801" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="806" width="390" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="855.0" y="836" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">6. Ask for fixes, if needed</text>
+<text x="855.0" y="860" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">It reads comments, not failed checks:</text>
+<text x="855.0" y="881" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">comment, then add agent:implement</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="618" cy="820" r="10" fill="#fff"/><path d="M618 830V856M603 840H633M618 856L606 876M618 856L630 876"/></g>
+<text x="618" y="896" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<path d="M855.0 898 V927" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="932" width="390" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="855.0" y="962" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">7. Read the PR and merge</text>
+<text x="855.0" y="986" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Not happy? Go back to step 6</text>
+<text x="855.0" y="1007" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">and ask for another fix</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="618" cy="946" r="10" fill="#fff"/><path d="M618 956V982M603 966H633M618 982L606 1002M618 982L630 1002"/></g>
+<text x="618" y="1022" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<path d="M1050 978.0 H1076 V852.0 H1056" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="40" y="1064" width="450" height="118" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="60" y="1094" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Set up once</text>
+<text x="60" y="1119" font-size="15" font-weight="400" fill="#475569" text-anchor="start">• The Claude GitHub App on your repo</text>
+<text x="60" y="1142" font-size="15" font-weight="400" fill="#475569" text-anchor="start">• A cloud environment (you have this)</text>
+<text x="60" y="1165" font-size="15" font-weight="400" fill="#475569" text-anchor="start">• Automatic tests that run on each PR</text>
+<rect x="600" y="1064" width="450" height="118" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="620" y="1094" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Set up once, then maintain</text>
+<text x="620" y="1119" font-size="15" font-weight="400" fill="#475569" text-anchor="start">• Sandcastle scripts and prompts</text>
+<text x="620" y="1142" font-size="15" font-weight="400" fill="#475569" text-anchor="start">• GitHub Actions workflow files, labels and tokens</text>
+<text x="620" y="1165" font-size="15" font-weight="400" fill="#475569" text-anchor="start">• Automatic tests that run on each PR</text></svg>

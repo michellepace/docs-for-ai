@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1276" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Workflow using Matt Pocock skills with Claude Code: plan, build, merge"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs><rect width="1100" height="1276" fill="#fff"/><rect x="30" y="1112" width="1040" height="138" rx="14" fill="#f6fef9" stroke="#bbf7d0"/>
+<rect x="30" y="582" width="1040" height="512" rx="14" fill="#f5f9ff" stroke="#bfdbfe"/>
+<rect x="30" y="92" width="1040" height="470" rx="14" fill="#f6fef9" stroke="#bbf7d0"/>
+<text x="30" y="42" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start">Matt’s skills with Claude Code, without Sandcastle</text>
+<text x="30" y="70" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Plan in your terminal, build in the cloud, then you merge. The right-hand side shows what each step leaves behind.</text>
+<text x="50" y="122" font-size="17" font-weight="700" fill="#15803d" text-anchor="start">PLAN: you and Claude, in your terminal</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="80" cy="162" r="10" fill="#fff"/><path d="M80 172V198M65 182H95M80 198L68 218M80 198L92 218"/></g>
+<text x="80" y="238" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<rect x="130" y="142" width="250" height="104" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="255.0" y="178.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">/grill-with-docs</text>
+<text x="255.0" y="199.0" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Most work: you can hold</text>
+<text x="255.0" y="220.0" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">the idea in your head</text>
+<rect x="410" y="142" width="270" height="104" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="545.0" y="178.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">/wayfinder</text>
+<text x="545.0" y="199.0" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Huge and unclear work: repeat it</text>
+<text x="545.0" y="220.0" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">until every question is answered</text>
+<text x="720" y="166" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Grill: no issue, just a shared plan</text>
+<text x="720" y="187" font-size="15" font-weight="400" fill="#475569" text-anchor="start">(plus glossary and decision notes)</text>
+<text x="720" y="222" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Wayfinder: issues that are questions</text>
+<text x="720" y="243" font-size="15" font-weight="400" fill="#475569" text-anchor="start">to settle, not work to build</text>
+<path d="M255 246 V290" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M545 246 V268 H440 V290" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="130" y="296" width="550" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="405.0" y="336.5" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">/to-spec</text>
+<text x="405.0" y="357.5" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Writes up everything you agreed. No new questions</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="80" cy="310" r="10" fill="#fff"/><path d="M80 320V346M65 330H95M80 346L68 366M80 346L92 366"/></g>
+<text x="80" y="386" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<text x="720" y="338" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">One GitHub issue: the spec</text>
+<text x="720" y="359" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Small job? This is the issue you build</text>
+<path d="M405 388 V430" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="130" y="436" width="550" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="405.0" y="476.5" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">/to-tickets</text>
+<text x="405.0" y="497.5" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Only if it’s too big for one session. You approve the split</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="80" cy="450" r="10" fill="#fff"/><path d="M80 460V486M65 470H95M80 486L68 506M80 486L92 506"/></g>
+<text x="80" y="526" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<text x="720" y="478" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Several GitHub issues, in order</text>
+<text x="720" y="499" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Each one is a slice that works by itself</text>
+<path d="M405 528 V622" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="50" y="612" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="start">BUILD: Claude alone, in a new cloud session for each issue</text>
+<rect x="130" y="628" width="550" height="442" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+<text x="405" y="658" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">/implement #42, then push and open a PR</text>
+<rect x="170" y="674" width="470" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="405.0" y="702.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Build it, test first (/tdd)</text>
+<text x="720" y="693" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Commits</text>
+<text x="720" y="714" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Your commit checks run on each one</text>
+<path d="M405 720 V735" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="170" y="739" width="470" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="405.0" y="767.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Run all tests, including end-to-end</text>
+<text x="720" y="767" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Working code before anyone reviews it</text>
+<path d="M405 785 V800" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="170" y="804" width="470" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="405.0" y="832.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">/code-review</text>
+<text x="720" y="823" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Two fresh reviewers report back:</text>
+<text x="720" y="844" font-size="15" font-weight="400" fill="#475569" text-anchor="start">does it match the issue, and your standards?</text>
+<path d="M405 850 V865" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="170" y="869" width="470" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="405.0" y="897.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Fix what they found</text>
+<text x="720" y="897" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">More commits, checked again</text>
+<path d="M405 915 V930" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="170" y="934" width="470" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="405.0" y="962.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Push</text>
+<text x="720" y="953" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">End-to-end tests run again</text>
+<text x="720" y="974" font-size="15" font-weight="400" fill="#475569" text-anchor="start">If they fail, nothing is pushed: fix and retry</text>
+<path d="M405 980 V995" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="170" y="999" width="470" height="46" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="405.0" y="1027.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Open the PR</text>
+<text x="720" y="1018" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">One PR per issue; GitHub checks run</text>
+<text x="720" y="1039" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Merging it closes the issue</text>
+<path d="M405 1070 V1148" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="50" y="1142" font-size="17" font-weight="700" fill="#15803d" text-anchor="start"></text>
+<rect x="130" y="1154" width="550" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="405.0" y="1186.5" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Read the PR, try the preview, merge</text>
+<text x="405.0" y="1207.5" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">You make the final decision</text>
+<g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="80" cy="1154" r="10" fill="#fff"/><path d="M80 1164V1190M65 1174H95M80 1190L68 1210M80 1190L92 1210"/></g>
+<text x="80" y="1230" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">YOU</text>
+<text x="720" y="1174" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Finished work, live</text>
+<text x="720" y="1195" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Then start the next issue</text>
+<path d="M130 1200 H112" stroke="none"/>
+<path d="M680 1218 H1056 V648 H686" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/></svg>

@@ -1,0 +1,177 @@
+<docs_index>
+  <source>
+    <title>React Documentation</title>
+    <description>The site's `llms.txt`: each Learn guide and API reference page. ≈250 lines.</description>
+    <source_url>https://react.dev/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>eslint-plugin-react-hooks</title>
+    <description>`eslint-plugin-react-hooks` provides ESLint rules to enforce the Rules of React.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks</source_url>
+    <local_file>reference-eslint-plugin-react-hooks.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>exhaustive-deps</title>
+    <description>Validates that dependency arrays for React hooks contain all necessary dependencies.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/exhaustive-deps</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-exhaustive-deps.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>rules-of-hooks</title>
+    <description>Validates that components and hooks follow the Rules of Hooks.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/rules-of-hooks</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-rules-of-hooks.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>component-hook-factories</title>
+    <description>Validates against higher order functions defining nested components or hooks. Components and hooks should be defined at the module level.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/component-hook-factories</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-component-hook-factories.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>config</title>
+    <description>Validates React Compiler configuration options: correct names and value types.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/config</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-config.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>error-boundaries</title>
+    <description>Validates usage of Error Boundaries instead of try/catch for errors in child components.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/error-boundaries</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-error-boundaries.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>gating</title>
+    <description>Validates configuration of gating mode, for gradually adopting React Compiler.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/gating</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-gating.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>globals</title>
+    <description>Validates against assignment/mutation of globals during render, part of ensuring that side effects must run outside of render.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/globals</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-globals.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>immutability</title>
+    <description>Validates against mutating props, state, and other values that are immutable.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/immutability</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-immutability.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>incompatible-library</title>
+    <description>Validates against usage of libraries which are incompatible with memoization (manual or automatic).</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/incompatible-library</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-incompatible-library.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>preserve-manual-memoization</title>
+    <description>Validates that existing manual memoization is preserved by the compiler. React Compiler will only compile components and hooks if its inference matches or exceeds the existing manual memoization.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/preserve-manual-memoization</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-preserve-manual-memoization.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>purity</title>
+    <description>Validates that components/hooks are pure by checking that they do not call known-impure functions.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/purity</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-purity.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>refs</title>
+    <description>Validates correct usage of refs, not reading/writing during render. See the "pitfalls" section in `useRef()` usage.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/refs</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-refs.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>set-state-in-effect</title>
+    <description>Validates against calling setState synchronously in an effect, which can lead to re-renders that degrade performance.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-set-state-in-effect.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>set-state-in-render</title>
+    <description>Validates against unconditionally setting state during render, which can trigger additional renders and potential infinite render loops.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-render</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-set-state-in-render.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>static-components</title>
+    <description>Validates that components are static, not recreated every render. Components that are recreated dynamically can reset state and trigger excessive re-rendering.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/static-components</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-static-components.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>unsupported-syntax</title>
+    <description>Validates against syntax that React Compiler does not support. If you need to, you can still use this syntax outside of React, such as in a standalone utility function.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/unsupported-syntax</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-unsupported-syntax.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>use-memo</title>
+    <description>Validates that the `useMemo` hook is used with a return value. See `useMemo` docs for more information.</description>
+    <source_url>https://react.dev/reference/eslint-plugin-react-hooks/lints/use-memo</source_url>
+    <local_file>reference-eslint-plugin-react-hooks-lints-use-memo.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>useRef</title>
+    <description>`useRef` is a React Hook that lets you reference a value that's not needed for rendering.</description>
+    <source_url>https://react.dev/reference/react/useRef</source_url>
+    <local_file>reference-react-useref.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>useMemo</title>
+    <description>`useMemo` is a React Hook that lets you cache the result of a calculation between re-renders.</description>
+    <source_url>https://react.dev/reference/react/useMemo</source_url>
+    <local_file>reference-react-usememo.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>Rules of React</title>
+    <description>Short overview of every rule, linking to the page that explains each.</description>
+    <source_url>https://react.dev/reference/rules</source_url>
+    <local_file>reference-rules.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>Components and Hooks must be pure</title>
+    <description>What may run during render, when mutation is fine, and fixes for mutated props, state and Hook arguments.</description>
+    <source_url>https://react.dev/reference/rules/components-and-hooks-must-be-pure</source_url>
+    <local_file>reference-rules-components-and-hooks-must-be-pure.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>React calls Components and Hooks</title>
+    <description>Why not to call components as functions, or pass Hooks around as values.</description>
+    <source_url>https://react.dev/reference/rules/react-calls-components-and-hooks</source_url>
+    <local_file>reference-rules-react-calls-components-and-hooks.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>Rules of Hooks</title>
+    <description>Where Hooks can and can't be called, with examples of each violation.</description>
+    <source_url>https://react.dev/reference/rules/rules-of-hooks</source_url>
+    <local_file>reference-rules-rules-of-hooks.md</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+</docs_index>

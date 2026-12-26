@@ -1546,6 +1546,10 @@ Every line below is an automated test.
 - A menu inside a panel opens its own panel.
 - A link in a nested panel closes every menu.
 
+**Web.css**
+
+- A disabled trigger looks disabled and doesn't fill on hover. Web components only.
+
 Runs in React, Vue and web components.
 
 Beyond the pattern's baseline:
@@ -1572,6 +1576,7 @@ Beyond the pattern's baseline:
 
 - Each panel opens as its own popup below its trigger.
 - Panels switch, close on Escape and return focus like with one.
+- Moving the pointer to another trigger leaves focus on the page.
 
 **Motion**
 

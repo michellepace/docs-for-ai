@@ -299,4 +299,8 @@ Give the input a visible field label or an `aria-label`, and give the clear butt
 - Pressing the group's text focuses its field.
 - The clear button hides while its field is disabled.
 
+**Web.css**
+
+- A disabled field in a group dims once, like the group's text. Web components only.
+
 Runs in React, Vue and web components.

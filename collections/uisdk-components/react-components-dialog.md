@@ -1447,6 +1447,7 @@ The trigger is a button that opens a dialog, and the dialog follows the [WAI-ARI
 - Tab keeps focus inside where the browser's Tab skips the buttons.
 - Shift+Tab from the first element wraps to the last.
 - … from inside an iframe that is the … element wraps around the dialog.
+- Tab from inside an iframe in a shadow root at the end wraps around the dialog.
 - Shift+Tab from the first element wraps to the checked radio of a group outside a form.
 - Tab reaches radios whose group's checked radio is behind the dialog.
 - Tab visits a positive tabindex first, like the browser.

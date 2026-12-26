@@ -1437,8 +1437,8 @@ Props and callbacks are the same as below, as React props.
 - `onPagesChange?` (`((pages: string[], details: ChangeDetails<CommandPagesChangeReason>) => void)`): Runs when a page opens or Backspace or Escape goes back.
 - `onAction?` (`((value: string, details: CommandActionDetails) => unknown)`): Runs when a command runs, with its value: Enter, a click, or its shortcut. Return a Promise to mark the command pending until it settles: it gets `data-pending`, `aria-busy` and `aria-disabled`, and running it again waits. A rejection puts the reason in its `error` state until the next run.
 - `pendingAnnouncement?` (`string`): What screen readers hear once a command has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.
-- `items?` (`CommandData`): The commands as data. Renders them for you, ranked as the user types, with pages for commands that have `items`.
-- `emptyItems?` (`CommandData`): Commands shown instead of `items` on the first page while the search is empty, like recent or suggested ones. Groups work, like `{ type: "group", label: "Suggestions", items }`. Needs `items`.
+- `items?` (`ReadonlyListData<string, CommandDataItem>`): The commands as data. Renders them for you, ranked as the user types, with pages for commands that have `items`.
+- `emptyItems?` (`ReadonlyListData<string, CommandDataItem>`): Commands shown instead of `items` on the first page while the search is empty, like recent or suggested ones. Groups work, like `{ type: "group", label: "Suggestions", items }`. Needs `items`.
 - `filter?` (`SearchFilter<string>`): How typing narrows the list: `"fuzzy"` keeps commands with the text's letters in order, best matches first; `"contains"` and `"startsWith"` match the text itself. A function returns a score (0 hides) or a boolean. `false` keeps every command, for results a server already filtered. Composed commands keep their order, and data commands are ranked by score.
 - `autoHighlight?` (`boolean`): Whether the first command is highlighted while nothing else is, and the best match as the user types, so Enter runs it.
 - `loop?` (`boolean`): Whether arrow keys wrap from the last command to the first.
@@ -1542,7 +1542,7 @@ What render functions, state-based class names and slots receive, per part.
 `CommandEmpty`:
 
 - `loading` (`boolean`): Whether results are loading.
-- `empty` (`boolean`): Whether no item matches.
+- `empty` (`boolean`): Whether no item matches. False while results load and after a load fails.
 - `query` (`string`): The text the list is filtered by.
 
 `CommandStatus`:
@@ -1661,6 +1661,7 @@ The first available command is highlighted by default. Set `autoHighlight` to `f
 **Keyboard**
 
 - Arrow keys move the highlight while focus stays in the field.
+- The page follows the highlight past the window's edge.
 - Home and End stay in the field for the caret.
 - The highlighted option has the id aria-activedescendant names.
 - Enter runs the highlighted command.

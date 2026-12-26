@@ -4,11 +4,48 @@ Choose actions and settings from a button or a context menu.
 
 Start with a trigger and a few actions. Add groups, checkboxes, radio choices, or submenus as the task grows. The menu handles focus, arrow keys, typeahead, and dismissal.
 
-<ComponentExample
-  name="menu/basic"
-  inspect
-  caption="Press Open Menu and choose an item, with the pointer or the arrow keys and Enter. The menu closes and the console logs your choice."
-/>
+```tsx title="basic.tsx"
+"use client"
+
+import {
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@ui-sdk/react/menu"
+import { useLog } from "./log"
+
+function Example() {
+  const log = useLog()
+
+  return (
+    <Menu onAction={(value) => log(`Chose ${value}`)}>
+      <MenuTrigger>Open Menu</MenuTrigger>
+      <MenuContent>
+        <MenuGroup>
+          <MenuGroupLabel>Project</MenuGroupLabel>
+          <MenuItem value="overview">Overview</MenuItem>
+          <MenuItem value="members">Members</MenuItem>
+          <MenuItem value="settings">Settings</MenuItem>
+        </MenuGroup>
+        <MenuSeparator />
+        <MenuGroup>
+          <MenuGroupLabel>Help</MenuGroupLabel>
+          <MenuItem value="docs">Documentation</MenuItem>
+          <MenuItem value="feedback">Send feedback</MenuItem>
+        </MenuGroup>
+      </MenuContent>
+    </Menu>
+  )
+}
+
+export { Example }
+```
+
+Press Open Menu and choose an item, with the pointer or the arrow keys and Enter. The menu closes and the console logs your choice.
 
 ## Installation
 
@@ -973,6 +1010,7 @@ Each part has a `data-slot`, such as `menu-item`, and its state attributes are l
 `[data-slot="menu-trigger"]`
 
 - `data-closed`: Present on a trigger while the menu isn't open from it.
+- `data-disabled`: Present when the trigger is disabled.
 - `data-open`: Present on the trigger that opened the menu, while it's open.
 
 ### MenuContextTrigger
@@ -1008,6 +1046,7 @@ Each part has a `data-slot`, such as `menu-item`, and its state attributes are l
 
 - `data-checked`: Present on checked checkbox items, and on the radio item that's its group's value.
 - `data-unchecked`: Present on items that aren't checked.
+- `data-disabled`: Present when the item can't be chosen.
 - `data-highlighted`: Present on the item with keyboard focus or under the pointer.
 
 ### MenuItemIndicator
@@ -1021,7 +1060,17 @@ Each part has a `data-slot`, such as `menu-item`, and its state attributes are l
 
 - `data-checked`: Present on checked checkbox items, and on the radio item that's its group's value.
 - `data-unchecked`: Present on items that aren't checked.
+- `data-disabled`: Present when the item can't be chosen.
 - `data-highlighted`: Present on the item with keyboard focus or under the pointer.
+
+### MenuSubTrigger
+`[data-slot="menu-trigger"]`
+
+- `data-closed`: Present while its submenu is closed.
+- `data-disabled`: Present when the item can't be chosen.
+- `data-open`: Present while its submenu is open.
+- `data-highlighted`: Present on the item with keyboard focus or under the pointer.
+- `data-has-icon`: Present on an item while it holds an icon part.
 
 ### MenuItemIcon
 `[data-slot="menu-item-icon"]`

@@ -672,14 +672,14 @@ What render functions, state-based class names and slots receive, per part.
 
 Why spans expanded or collapsed:
 
-- `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
+- `trigger-press` (`KeyboardEvent | MouseEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
 - `imperative` (`none`): A controller or `api` call.
 
 Why the selection changed:
 
 - `imperative` (`none`): A controller or `api` call.
-- `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
+- `item-press` (`KeyboardEvent | MouseEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
 
 ### Controller
 

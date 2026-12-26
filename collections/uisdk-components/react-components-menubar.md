@@ -454,4 +454,8 @@ Every line below is an automated test.
 
 - Up and Down move between triggers, and Right opens a menu to the side.
 
+**Web.css**
+
+- A vertical menubar stands its triggers in a column. Web components only.
+
 Runs in React, Vue and web components.

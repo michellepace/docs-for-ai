@@ -946,6 +946,7 @@ Beyond the baseline:
 
 - It starts at the end.
 - New messages, streamed words and late images keep the end in view.
+- A wheel toward the end at the end keeps following when sizes are fractional.
 - A wheel toward the start lets go, and growth no longer moves the view.
 - Content streaming in during a wheel toward the start doesn't pull the view back.
 - PageUp in the viewport lets go.

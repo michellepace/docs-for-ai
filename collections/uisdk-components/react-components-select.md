@@ -4,11 +4,55 @@ Choose one value or several from a popup list.
 
 Use a Select when someone needs to choose from a set of options. It handles opening the list, keyboard navigation, selection, and the value submitted with a form. You provide the parts and styles.
 
-<ComponentExample
-  name="select/demo"
-  inspect
-  caption="Open Role and choose Editor. The list closes and the trigger shows your choice."
-/>
+```tsx title="demo.tsx"
+"use client"
+
+import { Field, FieldLabel } from "@ui-sdk/react/field"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectTrigger,
+  SelectValue,
+} from "@ui-sdk/react/select"
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
+
+const roles = [
+  { value: "viewer", label: "Viewer" },
+  { value: "commenter", label: "Commenter" },
+  { value: "editor", label: "Editor" },
+  { value: "admin", label: "Admin" },
+]
+
+function Example() {
+  return (
+    <Field>
+      <FieldLabel>Role</FieldLabel>
+      <Select placeholder="Select a role">
+        <SelectTrigger>
+          <SelectValue />
+          <ChevronDownIcon />
+        </SelectTrigger>
+        <SelectContent>
+          {roles.map((role) => (
+            <SelectItem key={role.value} value={role.value}>
+              {role.label}
+              <SelectItemIndicator>
+                <CheckIcon />
+              </SelectItemIndicator>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
+  )
+}
+
+export { Example }
+```
+
+Open Role and choose Editor. The list closes and the trigger shows your choice.
 
 ## Installation
 
@@ -1815,8 +1859,8 @@ Each part has a `data-slot`, such as `select-trigger`, and its state attributes 
 - `defaultOpen?` (`boolean`): Whether the list starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<SelectOpenChangeReason>) => void)`): Runs when the list wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
 - `onOpenChangeComplete?` (`((open: boolean) => void)`): Runs once the list has finished opening or closing, after any animation.
-- `items?` (`ListData<T>`): The items as data. Renders the list for you, and lets the trigger show labels and find items by typing before the list has ever opened.
-- `emptyItems?` (`ListData<T>`): Items shown instead of `items` while the search field is empty, like recent choices. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items` and a `SelectInput`.
+- `items?` (`ReadonlyListData<T>`): The items as data. Renders the list for you, and lets the trigger show labels and find items by typing before the list has ever opened.
+- `emptyItems?` (`ReadonlyListData<T>`): Items shown instead of `items` while the search field is empty, like recent choices. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items` and a `SelectInput`.
 - `query?` (`string`): The text in the search field, which filters the list. Pass it to control it. Closing the list empties it.
 - `defaultQuery?` (`string`): The search field's text at first, when uncontrolled.
 - `onQueryChange?` (`((query: string, details: TextChangeDetails<SelectQueryChangeReason>) => void)`): Runs when the search field's text wants to change: typing, or closing the list, which empties it.
@@ -1979,7 +2023,7 @@ What render functions, state-based class names and slots receive, per part.
 `SelectEmpty`:
 
 - `loading` (`boolean`): Whether results are loading.
-- `empty` (`boolean`): Whether no item matches.
+- `empty` (`boolean`): Whether no item matches. False while results load and after a load fails.
 - `query` (`string`): The text the list is filtered by.
 
 `SelectStatus`:
@@ -2082,6 +2126,7 @@ Set `virtualFocus` to keep focus on the trigger while the list is open, as on a 
 Every line below is an automated test.
 
 - With alignItemWithTrigger, the selected item sits over the trigger.
+- With alignItemWithTrigger, the list stays put while it closes after a new pick.
 - A controller opens the list.
 
 **Trigger**

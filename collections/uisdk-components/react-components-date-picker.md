@@ -981,7 +981,7 @@ Press Choose Christmas to set the date from outside, or Open to open the calenda
 
 ## Styling
 
-The root, inputs, and trigger expose `data-disabled`. Invalid input sets `data-invalid` on that input and the root. The root and trigger expose `data-open`; presets expose `data-selected`, and Clear exposes `data-empty`. Calendar days carry [Calendar’s state attributes](/docs/react/components/calendar#styling).
+The root, inputs, trigger, and Clear expose `data-disabled`. Invalid input sets `data-invalid` on that input and the root. The root and trigger expose `data-open`; presets expose `data-selected`, and Clear exposes `data-empty`. Calendar days carry [Calendar’s state attributes](/docs/react/components/calendar#styling).
 
 Each part has a `data-slot`, such as `date-picker-input`, and its state attributes are listed under [Data Attributes](#data-attributes).
 
@@ -1043,6 +1043,7 @@ Each part has a `data-slot`, such as `date-picker-input`, and its state attribut
 ### DatePickerClear
 `[data-slot="date-picker-clear"]`
 
+- `data-disabled`: Present when the date picker is disabled.
 - `data-empty`: Present when there's no date to clear.
 
 ### DatePickerPreset
@@ -1217,7 +1218,7 @@ Create one with `createDatePickerController()` and pass it as `controller`.
 - `getValue()` (`() => DatePickerValue`): The selected value: an ISO date, a `[start, end]` range, or `null`.
 - `setValue(value, options?)` (`(value: DatePickerValue, options?: DatePickerChangeOptions<DatePickerValueChangeReason> | undefined) => boolean`): Selects a value. Returns false when canceled, unchanged, disabled, read-only, or holding a date people can't pick, like one past `max`.
 - `clear(options?)` (`(options?: DatePickerChangeOptions<DatePickerValueChangeReason> | undefined) => boolean`): Selects nothing, as the Clear part does. Returns false when canceled or unchanged.
-- `getMonth()` (`() => string`): The first month the calendar shows, like `"2026-10"`.
+- `getMonth()` (`() => string | null`): The first month the calendar shows, like `"2026-10"`.
 - `setMonth(month, options?)` (`(month: string, options?: DatePickerChangeOptions<DatePickerMonthChangeReason> | undefined) => boolean`): Shows a month first. Returns false when canceled or unchanged.
 - `previous(options?)` (`(options?: DatePickerChangeOptions<DatePickerMonthChangeReason> | undefined) => boolean`): Shows the months before, as the Previous part does.
 - `next(options?)` (`(options?: DatePickerChangeOptions<DatePickerMonthChangeReason> | undefined) => boolean`): Shows the months after, as the Next part does.
@@ -1285,5 +1286,10 @@ Opening focuses the selected date, otherwise today, otherwise the first focusabl
 - Each end can be typed, and the value changes once both are set.
 - An end before the start is invalid.
 - An end that isn't a date blocks the form's submit until it's fixed.
+
+**Web.css**
+
+- The input ends where the date picker ends, with its buttons inside. Web components only.
+- A range's inputs keep their height, and only the last makes room for the buttons. Web components only.
 
 Runs in React, Vue and web components.

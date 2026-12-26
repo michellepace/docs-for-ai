@@ -455,4 +455,9 @@ The following behaviors are covered by automated tests:
 - Still pending after a second, it tells screen readers it's loading.
 - A rejected Promise ends the pending state.
 
+**Web.css**
+
+- A button's own hover transition starts at once, and pending dims after 150ms. Web components only.
+- A trigger with aria-disabled looks unavailable, like a disabled one. Web components only.
+
 Runs in React, Vue and web components.

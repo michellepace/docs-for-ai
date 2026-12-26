@@ -122,7 +122,7 @@ function Example() {
 export { Example }
 ```
 
-`toast()` works from anywhere, not only from components, and returns the toast's id. Place the region once, near your app's root. Without children, it renders each toast's title, description, action and cancel button with unstyled parts.
+`toast()` works from anywhere, not only from components, and returns the toast's id. On the server it does nothing, so call it from code that runs in the browser. Place the region once, near your app's root. Without children, it renders each toast's title, description, action and cancel button with unstyled parts.
 
 The examples below each call `createToaster()` for a queue of their own and pass it to their region as `toaster`, so their toasts don't mix.
 
@@ -606,7 +606,7 @@ Press Add Toast a few times, then hover the stack to expand it. Past four toasts
 
 ## Duration
 
-Set `duration` in milliseconds, on the toaster or on one toast, or `Infinity` for a toast that stays until it's dismissed. The default is five seconds. Timers pause while the pointer or keyboard focus is in the region, and while the page is hidden or its window is inactive.
+Set `duration` in milliseconds, on the toaster or on one toast, or `Infinity` for a toast that stays until it's dismissed. A `duration` of 0 or less closes the toast as soon as it shows. The default is five seconds. Timers pause while the pointer or keyboard focus is in the region, and while the page is hidden or its window is inactive. Pass `pauseOnHover={false}` on the region to let them run under the pointer, or `pauseOnWindowBlur={false}` to let them run while the window is inactive. Keyboard focus in the region and a hidden page always pause them.
 
 ```tsx title="duration.tsx"
 import * as React from "react"
@@ -1226,6 +1226,8 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 - `data-type` (`default`, `success`, `error`, `info`, `warning`, `loading`): What the toast is about.
 - `data-front`: Present on the newest toast, in front of a collapsed stack. A closing toast keeps it while it animates out.
 - `data-expanded`: Present while the stack is expanded: hovered, focused from the keyboard, or always with `expanded`.
+- `data-swiping`: Present while the toast is being swiped.
+- `data-swipe-direction` (`up`, `down`, `left`, `right`): The direction a swipe dismissed the toast toward, while it animates out.
 - `data-starting-style`: Present for a toast's first frame. Style the state you animate from.
 - `data-ending-style`: Present while a toast animates out. Style the state you animate to.
 - `data-paused`: Present on a toast while its timer is paused: the pointer or keyboard focus is in the region, the page or its window is away, it's being swiped, or one of its actions is pending. Pause a progress animation with it.
@@ -1248,15 +1250,15 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 - `title?` (`Content`): The main message.
 - `description?` (`Content`): More detail, under the title.
 - `type?` (`ToastType`): What it's about, for styling through `data-type`, and for how it's announced.
-- `duration?` (`number`): How long it shows, in ms, while nothing pauses it. `Infinity` keeps it until dismissed.
+- `duration?` (`number`): How long it shows, in ms, while nothing pauses it. `Infinity` keeps it until dismissed, and 0 or less closes it as soon as it shows.
 - `priority?` (`"assertive" | "polite"`): How screen readers announce it: `"polite"` waits for a pause, `"assertive"` interrupts.
 - `action?` (`ToastAction<Content>`): A button that does something, like Undo.
 - `cancel?` (`ToastCancel<Content>`): A button that dismisses it, like Cancel.
-- `dismissible?` (`boolean`): Whether the user can dismiss it: swiping, Escape and Close parts. Timers and `dismiss()` still close it.
+- `dismissible?` (`boolean`): Whether the user can dismiss it by swiping or pressing Escape. Its Close parts, timers and `dismiss()` still close it.
 - `data?` (`unknown`): Anything else, for your own rendering, like an avatar.
 - `onDismiss?` (`((details: ToastDismissDetails) => void)`): Runs when it closes, with why. Calling `details.cancel()` keeps it.
 
-`toast(message, options)` and `toast(options)` return the toast's id. `toast.success`, `.info`, `.warning`, `.error` and `.loading` set the type. `toast.promise(promise, { loading, success, error })` returns the id too, and `toast.update(id, options)` returns whether the toast was still there. `toast.dismiss(id)` closes one, and `toast.dismiss()` every one.
+`toast(message, options)` and `toast(options)` return the toast's id. `toast.success`, `.info`, `.warning`, `.error` and `.loading` set the type. `toast.promise(promise, { loading, success, error })` returns the id too, and `toast.update(id, options)` returns whether the toast was still there. `toast.dismiss(id)` closes one, and `toast.dismiss()` every one. A function that passes messages on to `toast.promise()` can type them as `ToastPromiseMessages<Content, Value>`.
 
 ### Actions
 
@@ -1264,6 +1266,8 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 - `onAction?` (`((event: Event | undefined, details: ToastActionDetails) => unknown)`): Runs when it's pressed. A returned Promise marks the action pending, then dismisses the toast once it resolves. A rejection keeps the toast. `details.source` says how it was pressed, for changes made after an `await`.
 - `href?` (`string`): Makes the action a link.
 - `dismiss?` (`boolean`): Whether pressing it dismisses the toast.
+
+### Cancel
 
 - `label` (`Content`): The button's text.
 - `onCancel?` (`((event: Event | undefined, details: ToastActionDetails) => void)`): Runs when it's pressed, before the toast closes. `details.source` says how it was pressed.
@@ -1276,8 +1280,12 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 - `maxVisible?` (`number`): How many toasts show at once. Older ones wait, with their timers stopped, until there's room.
 - `expanded?` (`boolean`): Whether the stack is always expanded. Otherwise it expands while the pointer or keyboard focus is in it.
 - `shortcut?` (`string | null`): The key that moves focus into the region and back, like `"F6"` or `"alt+t"`. `null` turns it off.
+- `pauseOnHover?` (`boolean`): Whether the pointer resting on the region pauses its toasts' timers. Focus in the region always does.
+- `pauseOnWindowBlur?` (`boolean`): Whether the window losing focus, like to another app, pauses the timers. A hidden page always does.
 - `pendingAnnouncement?` (`string`): What screen readers hear once a toast's action or close button has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.
 - `debug?` (`boolean`): Logs every state change with its reason to the console, in development builds.
+
+`children` gets two arguments, the toast and its place in the list as `{ toast, index, leaving }`, and returns that toast's markup. `container` renders the region somewhere else, like a shadow root.
 
 ### ToastAction
 
@@ -1372,11 +1380,13 @@ Every line below is an automated test.
 **Timers**
 
 - Hovering the region pauses its timers, and leaving resumes them.
+- With pauseOnHover off, hovering the region doesn't pause its timers.
 - Focus in the region pauses its timers.
 
 **Keyboard**
 
 - F6 moves focus to the newest toast, and again back where it was.
+- F6 from nowhere moves focus to the newest toast, and again back to the page.
 - The shortcut is configurable.
 - The region names its shortcut.
 - When the focused toast closes, focus goes to the next one, then back where it was.
@@ -1413,8 +1423,13 @@ Every line below is an automated test.
 **More pausing and keys**
 
 - The window losing focus pauses timers, and getting it back resumes them.
+- With pauseOnWindowBlur off, the window losing focus doesn't pause timers.
 - F6 does nothing while there are no toasts, so the browser keeps it.
 - A toast on the top edge swipes up, and a swipe down snaps back.
+
+**Web.css**
+
+- The title, an action and the close button share the first line. Web components only.
 
 Runs in React, Vue and web components.
 

@@ -4,11 +4,34 @@ Switch between related panels with one tab selected at a time.
 
 Use Tabs when several views share the same space, such as settings sections or a preview and its source. Each tab opens the panel with the same value.
 
-<ComponentExample
-  name="tabs/basic"
-  inspect
-  caption="Choose Password to show its panel. Use the left and right arrow keys to move between the tabs."
-/>
+```tsx title="basic.tsx"
+"use client"
+
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs"
+
+function Example() {
+  return (
+    <Tabs defaultValue="account">
+      <TabsList aria-label="Settings">
+        <TabsTab value="account">Account</TabsTab>
+        <TabsTab value="password">Password</TabsTab>
+      </TabsList>
+      <TabsPanel value="account">
+        Update your name, email address and profile photo. Your team sees
+        changes right away.
+      </TabsPanel>
+      <TabsPanel value="password">
+        Choose a new password for hollis@example.com. You stay signed in on this
+        device.
+      </TabsPanel>
+    </Tabs>
+  )
+}
+
+export { Example }
+```
+
+Choose Password to show its panel. Use the left and right arrow keys to move between the tabs.
 
 ## Installation
 

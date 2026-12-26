@@ -127,7 +127,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`mcp/`](collections/mcp/) | [📄](collections/mcp/INDEX.xml) | Protocol connecting AI to tools | 2026-12-20 |
 | 📦 [`nextjs/`](collections/nextjs/) | [📄](collections/nextjs/INDEX.xml) | React framework | 2026-12-20 |
 | 📦 [`playwrightcli/`](collections/playwrightcli/) | [📄](collections/playwrightcli/INDEX.xml) | Browser automation CLI for agents | 2026-12-18 |
-| 📦 [`prettier/`](collections/prettier/) | [📄](collections/prettier/INDEX.xml) | Opinionated code formatter | 2026-12-17 |
+| 📦 [`prettier/`](collections/prettier/) | [📄](collections/prettier/INDEX.xml) | Opinionated code formatter | 2026-12-26 |
 | 📦 [`react/`](collections/react/) | [📄](collections/react/INDEX.xml) | UI component library (JS/TS) | 2026-12-26 |
 | 📦 [`rich/`](collections/rich/) | [📄](collections/rich/INDEX.xml) | Terminal formatting (Python) | 2026-12-01 |
 | 📦 [`shiny/`](collections/shiny/) | [📄](collections/shiny/INDEX.xml) | Python dashboards & web apps | 2026-12-16 |

@@ -243,6 +243,7 @@ You choose the keys. These are the usual ones, with the method each calls in the
 
 - `key` (`Key`): The state key that holds the selected keys, a `string[]`. Example: [Add the Behavior](#add-the-behavior).
 - `set` (`(value: string[], details: Why<Reason>) => boolean`): Asks for a new selection and returns whether it went through. Pass the primitive's change, so `on<Key>Change`, `cancel()` and controlled values work: `set: (value, details) => change("value", value, details)`. Example: [Add the Behavior](#add-the-behavior).
+- `latest?` (`(() => readonly string[])`): The keys the next change builds on. Pass the change's latest value, so two changes in one tick build on each other while a controlled value waits for its owner: `latest: () => change.latest("value")`. Defaults to the state key.
 - `order` (`() => readonly string[]`): Every key in list order, for ranges and select all, like the visible items' keys. Example: [Add the Behavior](#add-the-behavior).
 - `multiple?` (`(() => boolean)`): Whether more than one item can be selected. Defaults to `false`. Example: [Choose Many](#choose-many).
 - `selectable?` (`((key: string) => boolean)`): Whether a key can be chosen, toggled, or added to a range. Replacing the selection can still remove it. Defaults to every item. Example: [Keep Items Out](#keep-items-out).

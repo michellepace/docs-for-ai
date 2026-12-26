@@ -269,7 +269,7 @@ With virtual focus, Home, End and typing stay with the input. Enter, Space and E
 
 - `key` (`keyof State & string`): The state key that holds the highlighted option's key. Start it at `null`. Example: [Add the Behavior](#add-the-behavior).
 - `focus?` (`"real" | "virtual"`): `"real"` moves focus to the highlighted option. `"virtual"` keeps it where it is, like in an input that points `aria-activedescendant` at `activeId(state)`. Defaults to `"real"`. Example: [Add the Behavior](#add-the-behavior).
-- `items?` (`(() => ListData<T>)`): The options as data: items, plain strings, groups and separators. Without it, the bound parts are the options, in document order. Example: [Options as Data](#options-as-data).
+- `items?` (`(() => ReadonlyListData<T>)`): The options as data: items, plain strings, groups and separators. Without it, the bound parts are the options, in document order. Example: [Options as Data](#options-as-data).
 - `query?` (`(() => string)`): The text options are filtered by. Empty shows every option. Example: [Filter as You Type](#filter-as-you-type).
 - `filter?` (`(() => ListFilter<T>)`): How `query` narrows the options. A function that returns a number ranks them too, best first. Defaults to `"contains"`. Example: [Filter as You Type](#filter-as-you-type).
 - `loop?` (`(() => boolean)`): Whether moving past either end wraps around. Defaults to `true`. Example: [Stop at the Ends](#stop-at-the-ends).

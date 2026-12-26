@@ -227,7 +227,7 @@ The place can also come first without the `>`. When the whole name fits nothing,
 
 A step that names a tab or a section and gives no arguments means that item: `{ ref: "Email", action: "open" }` opens the Email section, and `{ ref: "Members", action: "press" }` selects the Members tab.
 
-When a step names a component, an item or a button that isn't there, its error also lists what the closed tabs and sections hold, such as `Behind what is closed: Members: Invite only. Notifications > Email: Deploy failures, Weekly digest.` One wrong name is enough to correct every later one in the same call. A page of a pagination is listed as `page 2`.
+When a step names a component, an item or a button that isn't there, its error also lists what the closed tabs and sections hold, such as `Behind what is closed: Members: Invite only. Notifications > Email: Deploy failures, Weekly digest.` One wrong name is enough to correct every later one in the same call. A page of a pagination is listed as `page 2`, and only the first two other pages are read for it, so a list that loads each page from a server isn't paged through.
 
 When an open modal covers the rest of the page, nothing under it is looked through. The error names the modal and its buttons instead, such as `Edit order (c9) is open over the rest of the page, with the buttons Cancel, Apply`, so the next call can finish it first.
 
@@ -401,14 +401,15 @@ const sizePicker = definePrimitive({
 })
 ```
 
-| Key       | Description                                                                                                            |
-| --------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `actions` | The api methods an agent can call. Development builds warn about a name the api doesn't have.                          |
-| `closed`  | Its value is always one of its items, so the bridge refuses text that names none of them.                              |
-| `items`   | A function from the api to its items, when they aren't in the state's `items`.                                         |
-| `reveals` | Its closed items, pages or closed panel hide other components. A step that can't find its component looks behind them. |
-| `shown`   | A function from the state that says whether the agent sees it now, like a field only while it has errors.              |
-| `secret`  | Its value reads `"[redacted]"` once it's filled, like a password's.                                                    |
+| Key       | Description                                                                                                              |
+| --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `actions` | The api methods an agent can call. Development builds warn about a name the api doesn't have.                            |
+| `closed`  | Its value is always one of its items, so the bridge refuses text that names none of them.                                |
+| `current` | A function from the api to the item a person sees as its value, which can differ from its state's. A change asks it too. |
+| `items`   | A function from the api to its items, when they aren't in the state's `items`.                                           |
+| `reveals` | Its closed items, pages or closed panel hide other components. A step that can't find its component looks behind them.   |
+| `shown`   | A function from the state that says whether the agent sees it now, like a field only while it has errors.                |
+| `secret`  | Its value reads `"[redacted]"` once it's filled, like a password's.                                                      |
 
 [The Agent Key](/docs/agents/connect-an-agent/your-components) walks through each key with examples.
 

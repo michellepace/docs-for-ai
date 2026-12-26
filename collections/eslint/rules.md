@@ -105,9 +105,11 @@ _Metadata_
 | [`@typescript-eslint/no-unsafe-enum-comparison`](https://typescript-eslint.io/rules/no-unsafe-enum-comparison/)<br>Disallow comparing an enum value with a non-enum value | ✅ | 💡 | 💭 |  |  |
 | [`@typescript-eslint/no-unsafe-function-type`](https://typescript-eslint.io/rules/no-unsafe-function-type/)<br>Disallow using the unsafe built-in Function type | ✅ |  |  |  |  |
 | [`@typescript-eslint/no-unsafe-member-access`](https://typescript-eslint.io/rules/no-unsafe-member-access/)<br>Disallow member access on a value with type `any` | ✅ |  | 💭 |  |  |
+| [`@typescript-eslint/no-unsafe-operand`](https://typescript-eslint.io/rules/no-unsafe-operand/)<br>Disallow arithmetic, bitwise, and relational operations on a value with type `any` |  |  | 💭 |  |  |
 | [`@typescript-eslint/no-unsafe-return`](https://typescript-eslint.io/rules/no-unsafe-return/)<br>Disallow returning a value with type `any` from a function | ✅ |  | 💭 |  |  |
 | [`@typescript-eslint/no-unsafe-type-assertion`](https://typescript-eslint.io/rules/no-unsafe-type-assertion/)<br>Disallow type assertions that narrow a type |  |  | 💭 |  |  |
 | [`@typescript-eslint/no-unsafe-unary-minus`](https://typescript-eslint.io/rules/no-unsafe-unary-minus/)<br>Require unary negation to take a number | ✅ |  | 💭 |  |  |
+| [`@typescript-eslint/no-unused-destructure-type-properties`](https://typescript-eslint.io/rules/no-unused-destructure-type-properties/)<br>Disallow members of inline object types that are never destructured | 🔒 | 💡 | 💭 |  |  |
 | [`@typescript-eslint/no-unused-expressions`](https://typescript-eslint.io/rules/no-unused-expressions/)<br>Disallow unused expressions | ✅ |  |  | 🧱 |  |
 | [`@typescript-eslint/no-unused-private-class-members`](https://typescript-eslint.io/rules/no-unused-private-class-members/)<br>Disallow unused private class members |  |  |  | 🧱 |  |
 | [`@typescript-eslint/no-unused-vars`](https://typescript-eslint.io/rules/no-unused-vars/)<br>Disallow unused variables | ✅ | 🔧<br>💡 |  | 🧱 |  |

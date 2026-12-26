@@ -2,42 +2,42 @@
 title: Agent Resources
 description: Set up AI coding tools with Vercel documentation, reusable skills, and secure access to projects, deployments, and logs.
 url: "https://vercel.com/docs/agent-resources"
-last_updated: 2026-11-14
+docs_index: /llms.txt
+lastUpdated: 2026-12-16
+navTitle: "Agent Resources"
 related:
   - /docs/agent-resources/integrations-for-agents
+  - /docs/cli/docs
   - /docs/cli/kb
+  - /docs/llms-full.txt
   - /docs/agent-resources/markdown-access
-  - /docs/graph.json
-  - /docs/agent-resources/vercel-mcp
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# Agent Resources
-
-## Set up your coding agent for Vercel
+> For an index of all documentation, see [/llms.txt](/llms.txt).
 
 Give AI coding tools Vercel documentation, reusable skills, and secure access to projects, deployments, and logs.
 
-#### Install the plugin
+**Install the plugin**
 
-```bash filename="terminal"
+```bash title="Terminal"
 npx plugins add vercel/vercel-plugin
 
 # In OpenCode
 opencode plugin add github:vercel/vercel-plugin
 ```
 
-#### Install agent skills
+**Install agent skills**
 
-```bash filename="terminal"
+```bash title="Terminal"
 npx skills add vercel-labs/agent-skills
 ```
 
-#### Connect Vercel MCP
+**Connect Vercel MCP**
 
-```bash filename="terminal"
+```bash title="Terminal"
 npx -y add-mcp https://mcp.vercel.com -g
 ```
 
@@ -49,22 +49,25 @@ Browse the [prompt library](/kb/prompts) to build an app, extend an agent, or im
 
 Choose a task and copy its prompt into your coding agent. Open your project in the agent and configure any required credentials separately.
 
-## Search Knowledge Base guides
+## Search the docs and Knowledge Base
 
-You and your coding agent can search the [Knowledge Base](/kb) with [`vercel kb search`](/docs/cli/kb#search) and read a guide as Markdown with [`vercel kb inspect`](/docs/cli/kb#inspect), without logging in:
+You and your coding agent can use the Vercel CLI to read individual pages as Markdown without logging in or linking a project.
 
-```bash filename="terminal"
-npx vercel@latest kb search "rewrites and redirects"
+For example, use [`vercel docs`](/docs/cli/docs) to look up the AI SDK and [`vercel kb`](/docs/cli/kb) to find a Knowledge Base guide on tracking token usage:
+
+```bash title="Terminal"
+npx vercel@latest docs search "AI SDK"
+npx vercel@latest docs inspect ai-sdk
+
+npx vercel@latest kb search "AI SDK token usage"
 npx vercel@latest kb inspect ai-sdk-and-evlog
 ```
 
+Your agent can pass a URL from either search to the corresponding `inspect` command.
+
 ## llms-full.txt
 
-The `llms-full.txt` file provides a comprehensive, machine-readable version of Vercel's documentation optimized for large language models.
-
-**URL:** [`https://vercel.com/docs/llms-full.txt`](https://vercel.com/docs/llms-full.txt)
-
-Use this file to give AI assistants full context about Vercel's platform, features, and best practices. This is helpful when you want an AI to understand Vercel comprehensively before answering questions or generating code.
+Use [`llms-full.txt`](/docs/llms-full.txt) to give your agent the Vercel docs in a single text file. For a question about one feature, [request an individual page as Markdown](/docs/agent-resources/markdown-access) to keep the input smaller.
 
 ### Using llms-full.txt with AI tools
 
@@ -86,18 +89,19 @@ See [Markdown and Agent Discovery](/docs/agent-resources/markdown-access) for de
 - Accessing the complete cross-link graph at [`/docs/graph.json`](/docs/graph.json)
 - Exploring per-page `.graph.md` cross-link maps
 - Feeding documentation to AI assistants
+- [Making your own site readable by AI agents](/docs/agent-resources/markdown-access#make-your-site-readable-by-ai-agents)
 
 ## Site-wide discovery files
 
 Agents can use these files to navigate or load the broader documentation set:
 
-| File | Use |
-| --- | --- |
-| `https://vercel.com/llms.txt` | A compact index of Vercel documentation |
-| `https://vercel.com/docs/llms-full.txt` | The full Vercel docs corpus in one file |
-| `https://vercel.com/docs/sitemap.md` | A semantic page index with summaries and prerequisites |
-| `https://vercel.com/docs/taxonomy.json` | Canonical product names, aliases, and deprecations |
-| `https://vercel.com/docs/graph.json` | The complete cross-site documentation graph |
+| File                                    | Use                                                    |
+| --------------------------------------- | ------------------------------------------------------ |
+| `https://vercel.com/llms.txt`           | A compact index of Vercel documentation                |
+| `https://vercel.com/docs/llms-full.txt` | The full Vercel docs corpus in one file                |
+| `https://vercel.com/docs/sitemap.md`    | A semantic page index with summaries and prerequisites |
+| `https://vercel.com/docs/taxonomy.json` | Canonical product names, aliases, and deprecations     |
+| `https://vercel.com/docs/graph.json`    | The complete cross-site documentation graph            |
 
 ## Vercel MCP server
 
@@ -109,6 +113,8 @@ The [Vercel MCP server](/docs/agent-resources/vercel-mcp) connects AI assistants
 - Query visitors, page views, and custom events
 - Check domain availability
 
+To let agents call tools in your own application, [build an MCP server on Vercel](/docs/mcp/build).
+
 ## Coding agents
 
 Connect terminal and editor-based coding agents such as Claude Code, OpenAI Codex, Cline, and Roo Code to AI Gateway.
@@ -117,11 +123,11 @@ See [Coding Agents](/docs/ai-gateway/coding-agents) for setup guides and configu
 
 ## Skills.sh
 
-[Skills.sh](https://skills.sh) is the open ecosystem for reusable AI agent capabilities. Skills are procedural knowledge packages that enhance AI coding assistants with specialized expertise.
+[Skills.sh](https://skills.sh/) is the open ecosystem for reusable AI agent capabilities. Skills are procedural knowledge packages that enhance AI coding assistants with specialized expertise.
 
 Install skills with a single command:
 
-```bash filename="terminal"
+```bash title="Terminal"
 npx skills add <owner/repo>
 ```
 
@@ -131,13 +137,13 @@ Skills.sh supports 18+ AI agents including Claude Code, GitHub Copilot, Cursor, 
 - Development tools (testing, deployment, documentation)
 - Specialized domains (security, infrastructure, marketing)
 
-See [Agent Skills](/docs/agent-resources/skills) for the complete list of Vercel-provided skills, or browse the [Skills.sh directory](https://skills.sh) to find skills from the community.
+See [Agent Skills](/docs/agent-resources/skills) for the complete list of Vercel-provided skills, or browse the [Skills.sh directory](https://skills.sh/) to find skills from the community.
 
 ## TanStack Intent
 
 [TanStack Intent](https://tanstack.com/intent/latest) loads agent skills from installed dependencies, keeping the guidance aligned with the package version in your project. Use it when building with libraries that publish skills, such as TanStack AI, Start, and Query.
 
-Follow the [TanStack Intent setup instructions](/docs/agent-resources/skills#tanstack-intent) to select permitted skills and configure your coding agent. See [Choosing between TanStack Intent and skills](/kb/guide/tanstack-intent-vs-skills) for how the two tools fit into your workflow.
+[Set up TanStack Intent](/docs/agent-resources/skills#tanstack-intent) to choose which packages your agent can read, or [install a standalone skill](/docs/agent-resources/skills#installing-skills) for a workflow you use across projects.
 
 ## CLI workflows
 
@@ -150,6 +156,10 @@ See [CLI Workflows](/docs/agent-resources/workflows) for the full list, includin
 - [Debugging slow Vercel Functions](/docs/functions/debug-slow-functions)
 - [Deploying a project from the CLI](/docs/projects/deploy-from-cli)
 - [Deploying without logging in](/docs/deployments/deploy-without-logging-in)
+
+## Generate an interface for each response
+
+Use [generative UI](/docs/agent-resources/generative-ui) to let an agent choose how to display results. See how a follow-up question turns a deployment chart into a table.
 
 ## Build a software factory
 
@@ -169,38 +179,10 @@ To have your coding agent review your project against the checklist, copy the ag
 
 - [The complete guide to Agent Plugins](/kb/guide/agent-plugins)
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](/agents.md)

@@ -1,20 +1,25 @@
 ---
-title: Use Vercel
+title: "Use Vercel's MCP server"
 description: Vercel MCP has tools available for searching docs, managing teams, projects, and deployments, and querying Web Analytics.
 url: "https://vercel.com/docs/agent-resources/vercel-mcp"
-last_updated: 2026-09-15
+docs_index: /llms.txt
+lastUpdated: 2026-12-16
+navTitle: "Vercel MCP Server"
 related:
+  - /docs/plans
+  - /docs/mcp/build
+  - /docs/observability/mcp
   - /docs/agent-resources/vercel-mcp/tools
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# Use Vercel
+> For an index of all documentation, see [/llms.txt](/llms.txt).
 
-> Vercel MCP is available on all plans and your use is subject to [Vercel's AI Product Terms](/legal/ai-product-terms).
+> Vercel MCP is available on [all plans](/docs/plans) and your use is subject to [Vercel's AI Product Terms](/legal/ai-product-terms).
 
-Connect your AI tools to Vercel using the [Model Context Protocol (MCP)](https://modelcontextprotocol.io),
+Connect your AI tools to Vercel using the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/),
 an open standard that lets AI assistants interact with your Vercel projects.
 
 ## Quick Setup
@@ -41,6 +46,8 @@ It integrates with popular AI assistants like Claude, enabling you to:
 Vercel MCP implements the latest [MCP Authorization](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)
 and [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http)
 specifications.
+
+To expose tools from your own app, [build and deploy an MCP server](/docs/mcp/build). Use [MCP Observability](/docs/observability/mcp) to track tool calls and investigate failures.
 
 ## Available tools
 
@@ -117,7 +124,9 @@ claude
 
 ### Claude.ai and Claude for desktop
 
-> **💡 Note:** Custom connectors using remote MCP are available on Claude and Claude Desktop
+> **Note:**
+>
+> Custom connectors using remote MCP are available on Claude and Claude Desktop
 > for users on [Pro, Max, Team, and Enterprise
 > plans](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
 
@@ -127,14 +136,18 @@ claude
    - Name: `Vercel`
    - URL: `https://mcp.vercel.com`
 
-> **💡 Note:** On Claude Team and Enterprise plans, an admin can connect Vercel for the whole
+> **Note:**
+>
+> On Claude Team and Enterprise plans, an admin can connect Vercel for the whole
 > organization with Claude auto-connect, which uses Enterprise Managed
 > Authentication (EMA), so members don't need to do their own setup and
 > authentication. See [Set up Claude auto-connect](#set-up-claude-auto-connect).
 
 ### ChatGPT
 
-> **💡 Note:** You can connect custom MCP servers in ChatGPT on the web. Access depends on
+> **Note:**
+>
+> You can connect custom MCP servers in ChatGPT on the web. Access depends on
 > your workspace permissions and security restrictions.
 
 Follow OpenAI's [custom MCP server guide](https://developers.openai.com/api/docs/guides/custom-mcp-server#how-to-use) to add Vercel as a plugin:
@@ -191,7 +204,7 @@ Once the server is added, Cursor will attempt to connect and display a `Needs lo
 
 Use the one-click installation by clicking the button above to add Vercel MCP, or follow the steps below to do it manually:
 
-1. Open the Command Palette (`` `Ctrl+Shift+P` `` on Windows/Linux or `` `Cmd+Shift+P` `` on macOS)
+1. Open the Command Palette (`Ctrl+Shift+P` on Windows/Linux or `Cmd+Shift+P` on macOS)
 2. Run **MCP: Add Server**
 3. Select **HTTP**
 4. Enter the following details:
@@ -204,7 +217,7 @@ Use the one-click installation by clicking the button above to add Vercel MCP, o
 
 Now that you've added Vercel MCP, let's start the server and authorize:
 
-1. Open the Command Palette (`` `Ctrl+Shift+P` `` on Windows/Linux or `` `Cmd+Shift+P` `` on macOS)
+1. Open the Command Palette (`Ctrl+Shift+P` on Windows/Linux or `Cmd+Shift+P` on macOS)
 2. Run **MCP: List Servers**
 3. Select **Vercel**
 4. Click **Start Server**
@@ -298,7 +311,7 @@ For more details on configuring MCP servers with Gemini tools, see the [Google d
 
 ### OpenCode
 
-[OpenCode](https://opencode.ai) is a terminal coding agent. Use `add-mcp` or add the snippet below to `opencode.json` or `~/.config/opencode/opencode.json`. For more details, see the [OpenCode MCP documentation](https://opencode.ai/docs/mcp-servers/).
+[OpenCode](https://opencode.ai/) is a terminal coding agent. Use `add-mcp` or add the snippet below to `opencode.json` or `~/.config/opencode/opencode.json`. For more details, see the [OpenCode MCP documentation](https://opencode.ai/docs/mcp-servers/).
 
 ```bash
 npx add-mcp https://mcp.vercel.com -a opencode
@@ -319,7 +332,7 @@ When OpenCode needs to authenticate, it starts the OAuth flow. You can also run 
 
 ### Pi
 
-[Pi](https://pi.dev) connects to MCP servers through [pi-mcp-adapter](https://pi.dev/packages/pi-mcp-adapter). Install the adapter, then add Vercel MCP with `add-mcp` or by merging the snippet below into `~/.pi/agent/mcp.json` (or `.mcp.json` in the project).
+[Pi](https://pi.dev/) connects to MCP servers through [pi-mcp-adapter](https://pi.dev/packages/pi-mcp-adapter). Install the adapter, then add Vercel MCP with `add-mcp` or by merging the snippet below into `~/.pi/agent/mcp.json` (or `.mcp.json` in the project).
 
 ```bash
 pi install npm:pi-mcp-adapter
@@ -340,7 +353,7 @@ Restart Pi, or run `/reload` in a running session, then complete the Vercel sign
 
 ### fx
 
-[fx](https://fx.sh) is a terminal coding agent. Inside fx, add Vercel MCP with `/mcp add`. You can also use `add-mcp`, which configures fx globally, or merge the snippet below into `~/.fx/mcp.json`. For more details, see the [fx MCP documentation](https://fx.sh/docs/capabilities/mcp).
+[fx](https://fx.sh/) is a terminal coding agent. Inside fx, add Vercel MCP with `/mcp add`. You can also use `add-mcp`, which configures fx globally, or merge the snippet below into `~/.fx/mcp.json`. For more details, see the [fx MCP documentation](https://fx.sh/docs/capabilities/mcp).
 
 ```bash
 /mcp add vercel https://mcp.vercel.com
@@ -363,7 +376,9 @@ npx add-mcp https://mcp.vercel.com -a fx -g
 
 When you add the server with `/mcp add`, fx opens your browser to complete the Vercel sign-in flow. If you edited the file or used `add-mcp`, run `/mcp login vercel`.
 
-> **💡 Note:** Setup steps may vary based on your MCP client version. Always check your
+> **Note:**
+>
+> Setup steps may vary based on your MCP client version. Always check your
 > client's documentation for the latest instructions.
 
 ## Enterprise managed authentication
@@ -372,12 +387,12 @@ Enterprise managed authentication (EMA) lets an admin connect Claude to Vercel M
 
 With Claude auto-connect, also called Claude-issued enterprise managed authentication, Claude signs the identity assertion itself, so you don't need an identity provider that supports Cross App Access. Members with a matching Vercel account see Vercel already connected in Claude, with no sign-in or consent screen.
 
-Vercel accepts identity assertions from two sources. A Vercel team can trust more than one issuer, so you can use both.
+Claude-issued (Claude auto-connect) is the only identity source currently available for the Claude connection. Identity provider-issued assertions, such as Okta-issued Cross App Access, are not yet available. Use Claude auto-connect to set up enterprise managed authentication.
 
-| Identity source | Who signs the assertion | How Vercel matches the member | When to use it |
-| --- | --- | --- | --- |
-| Claude-issued (Claude auto-connect) | Your Claude organization, using an issuer URL unique to that organization | Primary or verified secondary email on the member's Vercel account | Your identity provider doesn't support Cross App Access |
-| Identity provider-issued | Your identity provider, such as Okta | The member's existing Vercel SAML SSO profile | Your team already uses Okta for Cross App Access |
+| Identity source                     | Who signs the assertion                                                   | How Vercel matches the member                                      | Availability                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Claude-issued (Claude auto-connect) | Your Claude organization, using an issuer URL unique to that organization | Primary or verified secondary email on the member's Vercel account | Available. Use this when your identity provider doesn't support Cross App Access |
+| Identity provider-issued            | Your identity provider, such as Okta                                      | The member's existing Vercel SAML SSO profile                      | Not yet available for the Claude connection                                      |
 
 ### Requirements for enterprise managed authentication
 
@@ -413,14 +428,13 @@ The connection is bound to the team you select.
 
 ### Manage trusted issuers manually
 
-Add an issuer manually when you configure an identity provider such as Okta, or when you set up Claude auto-connect by copying the issuer URL yourself.
+Add an issuer manually when you set up Claude auto-connect by copying the issuer URL yourself, instead of letting setup add it for you.
 
-1. Get the issuer URL for the identity source you use. You need only one of these:
-   - **Claude auto-connect**: In Claude, go to **Organization settings > Connectors** and click **Set up auto-connect** next to Vercel. Under **Identity source**, select **Claude-issued**. Expand **Set up manually** and copy the issuer URL shown in Claude. Each Claude organization has its own issuer URL.
-   - **Identity provider-issued**: Use the issuer URL from your identity provider's Cross App Access configuration. For Okta, configure its cross-app access integration separately and use a custom application if the required catalog integration isn't available.
-2. In Vercel, open your team's [**Settings > Security**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fsettings%2Fsecurity\&title=Go+to+Security+settings) and find **Authentication and User Provisioning**. Under **Enterprise Managed Authentication**, select **Manage**.
+1. Get the Claude-issued issuer URL. In Claude, go to **Organization settings > Connectors** and click **Set up auto-connect** next to Vercel. Under **Identity source**, select **Claude-issued**. Expand **Set up manually** and copy the issuer URL shown in Claude. Each Claude organization has its own issuer URL.
+   - **Identity provider-issued issuers aren't supported yet**: Identity provider-issued enterprise managed authentication, such as Okta-issued Cross App Access, is not yet available for the Claude connection. Adding an identity provider's issuer URL here won't connect Claude today, so use the Claude-issued issuer URL instead.
+2. In Vercel, open your team's [**Settings > Security**](/d?to=%2F%5Bteam%5D%2F%7E%2Fsettings%2Fsecurity\&title=Go+to+Security+settings) and find **Authentication and User Provisioning**. Under **Enterprise Managed Authentication**, select **Manage**.
 3. Enter each trusted issuer URL on its own line, enable authentication, and select **Save Changes**.
-4. [Install the Claude app](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fsettings%2Fapps%2Finstall%2Fcl_1rr7jWjXWKsoFqaZWS3K5zXeoUGmKIya\&title=Install+Claude) with the permissions and project access your members need. Saving a trusted issuer doesn't install the app.
+4. [Install the Claude app](/d?to=%2F%5Bteam%5D%2F%7E%2Fsettings%2Fapps%2Finstall%2Fcl_1rr7jWjXWKsoFqaZWS3K5zXeoUGmKIya\&title=Install+Claude) with the permissions and project access your members need. Saving a trusted issuer doesn't install the app.
 5. For Claude auto-connect, go back to Claude, click **Run test**, confirm that every check passes, and click **Continue**. In the **Roles** step, choose who gets the connector, then click **Save**.
 6. Test a protected operation, such as listing projects, from Claude.
 
@@ -439,12 +453,12 @@ Trust changes can take a moment to propagate. For urgent revocation, also revoke
 
 ### Troubleshoot enterprise managed authentication
 
-| Symptom | What to check |
-| --- | --- |
-| Claude reports an untrusted issuer | The issuer URL in **Enterprise Managed Authentication** matches the one Claude or your identity provider shows, and authentication is enabled. Wait a moment for settings to propagate, then retry. |
-| A member isn't connected automatically | The member's Claude email matches a primary or verified secondary Vercel email, the member is a confirmed team member, and the Claude app is installed on the team. |
-| Setup fails | You can manage settings and install apps on the team, organization policies don't lock the issuer settings, and the team hasn't reached the limit of 32 trusted issuers. |
-| A team or project is missing | The member's role and project access, and the projects the Claude app installation covers. |
+| Symptom                                | What to check                                                                                                                                                                                                                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude reports an untrusted issuer     | The issuer URL in **Enterprise Managed Authentication** matches the Claude-issued issuer URL shown in Claude, and authentication is enabled. Identity provider-issued issuers aren't supported yet, so use the Claude-issued issuer URL. Wait a moment for settings to propagate, then retry. |
+| A member isn't connected automatically | The member's Claude email matches a primary or verified secondary Vercel email, the member is a confirmed team member, and the Claude app is installed on the team.                                                                                                                           |
+| Setup fails                            | You can manage settings and install apps on the team, organization policies don't lock the issuer settings, and the team hasn't reached the limit of 32 trusted issuers.                                                                                                                      |
+| A team or project is missing           | The member's role and project access, and the projects the Claude app installation covers.                                                                                                                                                                                                    |
 
 ## Security best practices
 
@@ -459,7 +473,7 @@ The MCP ecosystem and technology are evolving quickly. Here are our current best
   - When you use "one-click" MCP installation from a third-party marketplace, double-check the domain name/URL to ensure it's one you and your organization trust
 
 - **Security awareness**
-  - Familiarize yourself with key security concepts like [prompt injection](https://vercel.com/blog/building-secure-ai-agents) to better protect your workspace
+  - Familiarize yourself with key security concepts like [prompt injection](/blog/building-secure-ai-agents) to better protect your workspace
 
 - **Confused deputy protection**
   - Vercel MCP protects against [confused deputy attacks](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices#confused-deputy-problem) by requiring explicit user consent for each client connection
@@ -479,38 +493,10 @@ The MCP ecosystem and technology are evolving quickly. Here are our current best
   - This allows you to review and approve each step before it's executed
   - Prevents accidental or harmful changes to your projects and deployments
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](/agents.md)

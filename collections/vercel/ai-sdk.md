@@ -2,27 +2,27 @@
 title: AI SDK
 description: Build TypeScript agents and AI applications with a unified API for models, tools, structured output, and streaming.
 url: "https://vercel.com/docs/ai-sdk"
-last_updated: 2026-10-05
+docs_index: /llms.txt
+lastUpdated: 2026-12-16
+navTitle: "AI SDK"
 related:
+  - /docs/mcp/build
+  - /docs/mcp/agents/ai-sdk
   - /docs/ai-gateway/sdks-and-apis/ai-sdk-python
   - /docs/chat-sdk
   - /docs/chat-sdk/quickstart
-  - /docs/chat-sdk/integrations/ai-gateway
-  - /docs/connect/frameworks/ai-sdk-and-mcp
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# AI SDK
-
-## Build AI agents
+> For an index of all documentation, see [/llms.txt](/llms.txt).
 
 Build TypeScript agents and AI applications with one API for models, tools, structured output, and streaming across Next.js, Vue, Svelte, Node.js, and other frameworks.
 
-#### Build an agent
+**Build an agent**
 
-```typescript filename="agent.ts"
+```typescript title="agent.ts"
 import { ToolLoopAgent, tool } from 'ai';
 import { z } from 'zod';
 
@@ -48,9 +48,9 @@ const { text } = await agent.generate({
 console.log(text);
 ```
 
-#### Generate text
+**Generate text**
 
-```typescript filename="index.ts"
+```typescript title="index.ts"
 import { generateText } from 'ai';
 
 const { text } = await generateText({
@@ -61,9 +61,9 @@ const { text } = await generateText({
 console.log(text);
 ```
 
-#### Generate structured data
+**Generate structured data**
 
-```typescript filename="classify.ts"
+```typescript title="classify.ts"
 import { generateObject } from 'ai';
 import { z } from 'zod';
 
@@ -183,31 +183,33 @@ Presets that include write tools, such as `issue-triage`, request approval
 before a write runs. Your application answers those requests through the AI
 SDK's [tool approval flow](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling#tool-execution-approval).
 
+To share tools across applications, [build a Model Context Protocol (MCP) server](/docs/mcp/build). Then [connect the AI SDK to your server](/docs/mcp/agents/ai-sdk) to discover its tools and pass them to `generateText`.
+
 ## Getting started with the AI SDK
 
 The AI SDK is available as a package. To install it, run the following command:
 
 **pnpm**
 
-```bash
+```bash title="Terminal"
 pnpm i ai
 ```
 
 **yarn**
 
-```bash
+```bash title="Terminal"
 yarn add ai
 ```
 
 **npm**
 
-```bash
+```bash title="Terminal"
 npm i ai
 ```
 
 **bun**
 
-```bash
+```bash title="Terminal"
 bun add ai
 ```
 
@@ -229,9 +231,9 @@ Use [Chat SDK](/docs/chat-sdk) to handle messages and interactions in platforms 
 
 ## Stream generative UI
 
-Generative UI lets a model respond with interface elements instead of text alone. In a web app, AI SDK UI connects tool results to React components. See [Generative User Interfaces](https://ai-sdk.dev/docs/ai-sdk-ui/generative-user-interfaces).
+[Generative UI](/docs/agent-resources/generative-ui) lets a model respond with interface elements instead of text alone. In a web app, AI SDK UI connects tool results to React components. See [Generative User Interfaces](https://ai-sdk.dev/docs/ai-sdk-ui/generative-user-interfaces).
 
-To let the model compose the interface, use [json-render](https://json-render.dev). You define a catalog of components and pass `catalog.prompt()` to `streamText` as the model's instructions. The model then streams a JSON spec built from those components. In a web app, [render the spec with your React components](https://json-render.dev/docs/ai-sdk). For Slack, Microsoft Teams, and other chat platforms, `@json-render/chat` converts the spec into a card with tables, charts, and buttons, and [Chat SDK](/docs/chat-sdk) posts the card in each platform's native format. Follow [Stream generative UI with json-render](/docs/chat-sdk/integrations/ai-gateway#stream-generative-ui-with-json-render) to build the chat version.
+To let the model compose the interface, use [json-render](https://json-render.dev/). You define a catalog of components and pass `catalog.prompt()` to `streamText` as the model's instructions. The model then streams a JSON spec built from those components. In a web app, [render the spec with your React components](https://json-render.dev/docs/ai-sdk). For Slack, Microsoft Teams, and other chat platforms, `@json-render/chat` converts the spec into a card with tables, charts, and buttons, and [Chat SDK](/docs/chat-sdk) posts the card in each platform's native format. Follow [Stream generative UI with json-render](/docs/chat-sdk/integrations/ai-gateway#stream-generative-ui-with-json-render) to build the chat version.
 
 ## Use Vercel Connect with AI SDK
 
@@ -286,11 +288,15 @@ The AI SDK is a free, open-source TypeScript library from Vercel for building AI
 
 ### Can I use the AI SDK without Vercel or AI Gateway?
 
-Yes. The AI SDK is a library, so it runs in your Node.js app on Vercel or any other host. When you pass a model string such as `'anthropic/claude-sonnet-5'`, the AI SDK sends the request through AI Gateway. AI Gateway authenticates with the `AI_GATEWAY_API_KEY` environment variable or, on Vercel deployments, an OIDC token. To call a provider directly, install its provider package, such as `@ai-sdk/openai` or `@ai-sdk/anthropic`, and pass its model instead of a string. See [AI SDK providers](https://ai-sdk.dev/docs/foundations/providers-and-models) for the full list and [AI SDK with AI Gateway](/docs/ai-gateway/sdks-and-apis/ai-sdk#authentication) for authentication.
+Yes. The AI SDK runs in your Node.js app on any host.
+
+When you pass a model string such as `'anthropic/claude-sonnet-5'`, the AI SDK sends the request through AI Gateway. You can [create an AI Gateway API key](/docs/ai-gateway/authentication-and-byok/api-keys) with a Vercel account and set `AI_GATEWAY_API_KEY` on your server. You don't need a Vercel project or deployment. On Vercel, the AI SDK can use the deployment's OIDC token instead.
+
+To call a provider directly, install its provider package, such as `@ai-sdk/openai` or `@ai-sdk/anthropic`, and pass its model instead of a string. See [AI SDK providers](https://ai-sdk.dev/docs/foundations/providers-and-models) for the full list and [AI SDK with AI Gateway](/docs/ai-gateway/sdks-and-apis/ai-sdk#authentication) for authentication.
 
 ### Which version of the AI SDK should I use?
 
-Use AI SDK 7, the latest major version of the `ai` package. It requires Node.js 22 or later and supports ESM only, so replace `require()` calls with `import`. AI Gateway supports AI SDK 6 and 7. AI SDK 5 is deprecated, and AI Gateway stops accepting AI SDK 5 requests on January 8, 2027. AI SDK 7 renames several options, such as `system` to `instructions` and `stepCountIs` to `isStepCount`. Run `npx @ai-sdk/codemod v7` to apply many of these changes automatically, then follow the [AI SDK 7 migration guide](https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0).
+Use AI SDK 7, the latest major version of the `ai` package. It requires Node.js 22 or later and supports ESM only, so replace `require()` calls with `import`. AI Gateway supports AI SDK 6 and 7. AI SDK 5 is deprecated. It keeps working with models available on AI Gateway before January 8, 2027, but newer models, providers, and features need AI SDK 6 or later. See [AI SDK 5 on AI Gateway](/docs/ai-gateway/sdks-and-apis/ai-sdk#ai-sdk-5). AI SDK 7 renames several options, such as `system` to `instructions` and `stepCountIs` to `isStepCount`. Run `npx @ai-sdk/codemod v7` to apply many of these changes automatically, then follow the [AI SDK 7 migration guide](https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0).
 
 ### Should I build my agent with the AI SDK or eve?
 
@@ -306,52 +312,24 @@ Use [Chat SDK](/docs/chat-sdk), an open-source TypeScript library from Vercel fo
 
 ## More resources
 
-**AI SDK documentation**: Read the official AI SDK reference and guides. [Learn more →](https://ai-sdk.dev/docs)
+[AI SDK documentation](https://ai-sdk.dev/docs): Read the official AI SDK reference and guides.
 
-**AI SDK examples**: Browse runnable examples for common patterns. [Learn more →](https://ai-sdk.dev/cookbook)
+[AI SDK examples](https://ai-sdk.dev/cookbook): Browse runnable examples for common patterns.
 
-**AI SDK guides**: Step-by-step guides for building AI features. [Learn more →](https://vercel.com/kb/ai-sdk)
+[AI SDK guides](/kb/ai-sdk): Step-by-step guides for building AI features.
 
-**AI SDK templates**: Start from a production-ready Vercel template. [Learn more →](https://vercel.com/templates?type=ai)
+[AI SDK templates](/templates?type=ai): Start from a production-ready Vercel template.
 
 You and your coding agent can search the [Knowledge Base](/kb) for AI SDK guides with [`vercel kb search`](/docs/cli/kb#search), without logging in:
 
-```bash filename="terminal"
+```bash title="Terminal"
 npx vercel@latest kb search "AI SDK"
-```
-
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
 ```
 
 ---
 
-[View full sitemap](/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](/agents.md)

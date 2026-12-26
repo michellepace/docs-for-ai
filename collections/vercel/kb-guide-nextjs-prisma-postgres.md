@@ -1,10 +1,11 @@
 ---
-title: Build a fullstack app with Next.js 16 and Prisma Postgres
-description: Create a fullstack blog with the Next.js App Router, Prisma, Sign in with Vercel, Prisma Postgres from the Vercel Marketplace, and deploy it to Vercel.
+title: "Build a fullstack app with Next.js 16 and Prisma Postgres"
+description: "Create a fullstack blog with the Next.js App Router, Prisma, Sign in with Vercel, Prisma Postgres from the Vercel Marketplace, and deploy it to Vercel."
+products: ["Next.js","Vercel CLI"]
 url: "https://vercel.com/kb/guide/nextjs-prisma-postgres"
 published: 2025-11-03
 last_updated: 2026-10-02
-authors: Lee Robinson
+authors: "Lee Robinson"
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: npx vercel@latest kb search "<query>"
 read_with_vercel_cli: "npx vercel@latest kb inspect nextjs-prisma-postgres"
@@ -29,11 +30,15 @@ To follow this tutorial, you need:
 
 Create a Next.js 16 project from the starter repository:
 
+**terminal**
+
 ```bash
 npx create-next-app --example https://github.com/prisma/blogr-nextjs-prisma/tree/main blogr-nextjs-prisma
 ```
 
 Move into the project and start the development server:
+
+**terminal**
 
 ```bash
 cd blogr-nextjs-prisma
@@ -63,6 +68,8 @@ Use [Prisma Postgres](https://vercel.com/marketplace/prisma), a serverless Postg
 
 First, create a GitHub repository for your project and push the starter code:
 
+**terminal**
+
 ```bash
 git init
 git add .
@@ -83,6 +90,8 @@ For Prisma schema commands, you can optionally set `DIRECT_URL` to a direct conn
 
 Install the Vercel CLI and pull the Vercel project environment variables into your local project:
 
+**terminal**
+
 ```bash
 npm i -g vercel@latest
 vercel env pull .env
@@ -94,12 +103,16 @@ Your local `.env` file now contains the database connection strings that Prisma 
 
 Install Prisma, Prisma Client, the `pg` adapter for Prisma, and `dotenv`:
 
+**terminal**
+
 ```bash
 npm install @prisma/client @prisma/adapter-pg dotenv
 npm install prisma --save-dev
 ```
 
 Add a `postinstall` script to `package.json` so Prisma Client is generated during installs and Vercel builds:
+
+**package.json**
 
 ```json
 {
@@ -113,6 +126,8 @@ Add a `postinstall` script to `package.json` so Prisma Client is generated durin
 ```
 
 Create a `prisma` directory and add `prisma/schema.prisma`:
+
+**prisma/schema.prisma**
 
 ```prisma
 generator client {
@@ -149,6 +164,8 @@ model User {
 
 Prisma 7 configures database connection strings in `prisma.config.ts` instead of the `datasource` block. Create `prisma.config.ts` in the project root:
 
+**prisma.config.ts**
+
 ```typescript
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
@@ -165,11 +182,15 @@ The Prisma CLI uses `DIRECT_URL` when you provide it because schema commands sho
 
 Update `.gitignore` so the generated Prisma Client is not committed:
 
+**.gitignore**
+
 ```txt
 generated/prisma/
 ```
 
 Push the schema to Prisma Postgres and generate Prisma Client:
+
+**terminal**
 
 ```bash
 npx prisma db push
@@ -177,6 +198,8 @@ npx prisma generate
 ```
 
 Create `lib/prisma.ts` to instantiate Prisma Client with the Prisma `pg` adapter:
+
+**lib/prisma.ts**
 
 ```typescript
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -209,6 +232,8 @@ Replace the hardcoded feed with a Prisma query.
 
 Update `components/post-card.tsx`:
 
+**components/post-card.tsx**
+
 ```tsx
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
@@ -234,6 +259,8 @@ export default function PostCard({ post }: { post: PostCardData }) {
 ```
 
 Update `app/page.tsx`:
+
+**app/page.tsx**
 
 ```tsx
 import PostCard, { type PostCardData } from "@/components/post-card";
@@ -266,6 +293,8 @@ export default async function FeedPage() {
 ```
 
 Update `app/posts/[id]/page.tsx`:
+
+**app/posts/\[id\]/page.tsx**
 
 ```tsx
 import { notFound } from "next/navigation";
@@ -305,6 +334,8 @@ export default async function PostPage({ params }: PostPageProps) {
 
 You can add sample data in Prisma Studio:
 
+**terminal**
+
 ```bash
 npx prisma studio
 ```
@@ -316,6 +347,8 @@ Create a `User` with a placeholder `vercelId`, such as `demo-user`, then create 
 [Sign in with Vercel](https://vercel.com/docs/sign-in-with-vercel) lets users authenticate with their Vercel account. The app will redirect users to Vercel's authorization endpoint, exchange the returned code for tokens, verify the ID Token, and store the access token in an HTTP-only cookie.
 
 Install `jose` to verify the ID Token signature:
+
+**terminal**
 
 ```bash
 npm install jose
@@ -342,12 +375,16 @@ Create a Sign in with Vercel App in the Vercel dashboard:
 
 Add the App credentials to `.env`:
 
+**.env**
+
 ```bash
 NEXT_PUBLIC_VERCEL_APP_CLIENT_ID="your_vercel_app_client_id_here"
 VERCEL_APP_CLIENT_SECRET="your_vercel_app_client_secret_here"
 ```
 
 Create `app/api/auth/authorize/route.ts` to start the OAuth flow:
+
+**app/api/auth/authorize/route.ts**
 
 ```typescript
 import crypto from "node:crypto";
@@ -419,6 +456,8 @@ export async function GET(request: NextRequest) {
 ```
 
 Create `app/api/auth/callback/route.ts` to exchange the authorization code for tokens and sync the Vercel user into Prisma Postgres:
+
+**app/api/auth/callback/route.ts**
 
 ```typescript
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from "jose";
@@ -579,6 +618,8 @@ export async function GET(request: NextRequest) {
 
 Create `lib/auth.ts` to read the access token cookie, request Vercel user info, and return the matching database user:
 
+**lib/auth.ts**
+
 ```typescript
 import { cookies } from "next/headers";
 import prisma from "@/lib/prisma";
@@ -635,6 +676,8 @@ export async function getCurrentUser() {
 
 Create `app/api/auth/signout/route.ts` to revoke the access token and clear the cookie:
 
+**app/api/auth/signout/route.ts**
+
 ```typescript
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
@@ -664,6 +707,8 @@ export async function POST(request: NextRequest) {
 
 Create `app/auth/error/page.tsx` for failed sign-in attempts:
 
+**app/auth/error/page.tsx**
+
 ```tsx
 import Link from "next/link";
 
@@ -681,6 +726,8 @@ export default function AuthErrorPage() {
 ```
 
 Update `app/layout.tsx` to show login, logout, draft, and new post controls:
+
+**app/layout.tsx**
 
 ```tsx
 import type { Metadata } from "next";
@@ -741,6 +788,8 @@ Restart the development server and select the **Sign in with Vercel** button. Af
 Server Actions let your forms mutate data without creating separate API Route files.
 
 Create `app/actions.ts`:
+
+**app/actions.ts**
 
 ```typescript
 "use server";
@@ -829,6 +878,8 @@ export async function deletePost(id: string) {
 
 Create `app/create/page.tsx`:
 
+**app/create/page.tsx**
+
 ```tsx
 import Link from "next/link";
 import { createPost } from "@/app/actions";
@@ -871,6 +922,8 @@ export default async function CreatePage() {
 ```
 
 Create `app/drafts/page.tsx`:
+
+**app/drafts/page.tsx**
 
 ```tsx
 import PostCard, { type PostCardData } from "@/components/post-card";
@@ -916,6 +969,8 @@ export default async function DraftsPage() {
 ```
 
 Update `app/posts/[id]/page.tsx` so authors can publish and delete their posts:
+
+**app/posts/\[id\]/page.tsx**
 
 ```tsx
 import { notFound } from "next/navigation";
@@ -974,6 +1029,8 @@ export default async function PostPage({ params }: PostPageProps) {
 ```
 
 Add the form and button styles to `app/globals.css`:
+
+**app/globals.css**
 
 ```css
 button,
@@ -1070,6 +1127,8 @@ If you connected Prisma Postgres from the **Storage** tab, Vercel adds `DATABASE
 
 Commit and push your changes:
 
+**terminal**
+
 ```bash
 git add .
 git commit -m "build fullstack blog"
@@ -1077,6 +1136,8 @@ git push
 ```
 
 Create a deployment from the Vercel dashboard or with the Vercel CLI:
+
+**terminal**
 
 ```bash
 vercel deploy
@@ -1090,9 +1151,9 @@ You built and deployed a fullstack blog with Next.js 16, the App Router, Prisma,
 
 ## More Next.js guides
 
-- [Identify users and control access in Next.js with Vercel Passport](/kb/guide/vercel-passport-nextjs): Use \`getIdentity()\` to read a visitor’s verified Vercel Passport identity in Next.js, then personalize pages, restrict routes by group, and log actions.
-- [Using Vercel Passport with Microsoft Entra ID](/kb/guide/vercel-passport-microsoft-entra-id): Configure Microsoft Entra ID and Vercel Passport to protect a Next.js app, limit access to assigned users, and read verified visitor identities.
-- [Vercel vs Webflow Cloud](/kb/guide/vercel-vs-webflow-cloud): Compare Vercel and Webflow Cloud for deploying Next.js and Astro apps, including runtime, framework support, storage, pricing, and where your code runs.
+- [Migrate self-hosted Next.js and containers from AWS to Vercel](/kb/guide/migrate-containers-from-aws-to-vercel): Migrate Next.js apps and HTTP containers from AWS to Vercel. Configure AWS access, assess background workers, and plan testing, DNS cutover, and rollback.
+- [Optimize Fast Data Transfer on Vercel](/kb/guide/optimize-fast-data-transfer): Find what drives Fast Data Transfer on Vercel, from heavy pages and bundles to bots and 404s, and reduce the bytes your project sends to visitors.
+- [How to set up Google tag gateway for advertisers on Vercel](/kb/guide/google-tag-gateway-for-advertisers-on-vercel): Rewrite a path on your domain to Google's gateway with Routing Middleware, pass the visitor's location from Vercel's geolocation headers, and verify the setup.
 
 ## Reference Architecture
 

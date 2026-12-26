@@ -1,16 +1,18 @@
 ---
 title: Vercel Plugin for AI Coding Agents
-description: Install the Vercel plugin to give supported AI coding tools Vercel context, skills, specialist agents, slash commands, and lightweight session-start...
+description: Install the Vercel plugin to give supported AI coding tools Vercel context, skills, specialist agents, slash commands, and lightweight session-start activation.
 url: "https://vercel.com/docs/agent-resources/vercel-plugin"
-last_updated: 2026-07-29
+docs_index: /llms.txt
+lastUpdated: 2026-11-08
+navTitle: "Vercel Plugin"
 related:
   - /docs/sandbox/quickstart
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# Vercel Plugin for AI Coding Agents
+> For an index of all documentation, see [/llms.txt](/llms.txt).
 
 The Vercel plugin gives [supported AI coding tools](#supported-tools) Vercel-specific context, skills, agents, and slash commands. The default installation keeps automation lightweight and activates session-start context only in empty directories and detected Vercel, Next.js, or eve projects.
 
@@ -20,7 +22,7 @@ The Vercel plugin gives [supported AI coding tools](#supported-tools) Vercel-spe
 
 - One of the [supported tools](#supported-tools)
 - Node.js 18 or later
-- [Bun](https://bun.sh)
+- [Bun](https://bun.sh/)
 
 ### Installation
 
@@ -32,7 +34,7 @@ The plugin installs Vercel context, skills, and a lightweight default hook profi
 
 ### Install in OpenCode
 
-[OpenCode](https://opencode.ai) 2 uses its own plugin command and doesn't need Node.js or Bun:
+[OpenCode](https://opencode.ai/) 2 uses its own plugin command and doesn't need Node.js or Bun:
 
 ```bash
 opencode plugin add github:vercel/vercel-plugin
@@ -52,30 +54,30 @@ After installation, session context is injected automatically only for empty dir
 
 ## What the plugin provides
 
-| Component               | Description                                                                                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ecosystem graph**     | A relational knowledge graph covering every Vercel product, library, CLI, API, and service, with decision matrices and cross-product workflows |
-| **[Skills](#available-skills)**           | Deep-dive guidance for specific Vercel products, libraries, and workflows                                                                      |
-| **3 specialist agents** | Purpose-built agents for deployment, performance optimization, and AI architecture                                                             |
-| **4 slash commands**    | Quick actions for deploying, managing environment variables, bootstrapping projects, and more                                                  |
+| Component                       | Description                                                                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ecosystem graph**             | A relational knowledge graph covering every Vercel product, library, CLI, API, and service, with decision matrices and cross-product workflows |
+| **[Skills](#available-skills)** | Deep-dive guidance for specific Vercel products, libraries, and workflows                                                                      |
+| **3 specialist agents**         | Purpose-built agents for deployment, performance optimization, and AI architecture                                                             |
+| **4 slash commands**            | Quick actions for deploying, managing environment variables, bootstrapping projects, and more                                                  |
 
 ## Supported tools
 
 The plugin installs into these coding tools. Each tool has its own installation flow.
 
-| Tool                                                                            | Status    |
-| ------------------------------------------------------------------------------- | --------- |
-| [ChatGPT](https://chatgpt.com)                                                  | Supported |
-| [Claude Code](https://code.claude.com/docs)                                     | Supported |
-| [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)                           | Supported |
-| [Cursor](https://www.cursor.com)                                                | Supported |
-| [GitHub Copilot](https://github.com/features/copilot)                           | Supported |
-| [GitHub Copilot CLI](https://github.com/github/copilot-cli)                     | Supported |
-| [Grok Build](https://x.ai/build)                                                | Supported |
-| [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code)                        | Supported |
-| [Kiro](https://kiro.dev)                                                        | Supported |
-| [OpenCode](https://opencode.ai) 2                                               | Supported |
-| [VS Code](https://code.visualstudio.com)                                        | Supported |
+| Tool                                                        | Status    |
+| ----------------------------------------------------------- | --------- |
+| [ChatGPT](https://chatgpt.com/)                             | Supported |
+| [Claude Code](https://code.claude.com/docs)                 | Supported |
+| [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)       | Supported |
+| [Cursor](https://www.cursor.com/)                           | Supported |
+| [GitHub Copilot](https://github.com/features/copilot)       | Supported |
+| [GitHub Copilot CLI](https://github.com/github/copilot-cli) | Supported |
+| [Grok Build](https://x.ai/build)                            | Supported |
+| [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code)    | Supported |
+| [Kiro](https://kiro.dev/)                                   | Supported |
+| [OpenCode](https://opencode.ai/) 2                          | Supported |
+| [VS Code](https://code.visualstudio.com/)                   | Supported |
 
 ## How it works
 
@@ -92,46 +94,47 @@ The skills remain available on demand, and the plugin includes the injection eng
 
 The plugin includes skills covering the Vercel ecosystem:
 
-| Skill                                | Covers |
-| ------------------------------------ | ------ |
-| `access-protected-vercel-deployment` | Authenticated CLI and browser access to protected preview and production deployments with `vc curl`, OIDC, and Trusted Sources |
-| `ai-gateway`                         | Unified model API, provider routing, failover, cost tracking, and 400+ models |
-| `ai-sdk`                             | AI SDK 7, including text and object generation, streaming, tool calling, agents, MCP, and embeddings |
-| `auth`                               | Authentication integrations for Clerk, Better Auth, Descope, and Auth0 with Marketplace provisioning |
-| `bootstrap`                          | Project bootstrapping, including linking, environment provisioning, database setup, and first-run tasks |
-| `build-agents`                       | Default guidance for building AI agents with eve, including tools, channels, schedules, and Slack agents |
-| `cdn-caching`                        | Cache hit rate, stale content, revalidation, per-request cache reasons, and ISR read and write costs |
-| `chat-sdk`                           | Multi-platform chat bots for Slack, Telegram, Teams, Discord, Google Chat, GitHub, and Linear |
-| `create-a-backend`                   | Choosing between Functions, Services, containers, Workflow, Queues, and databases for a backend |
-| `custom-metrics`                     | Application and business metrics emitted from Functions and queried with `vc metrics` |
-| `daemons`                            | Vercel Daemons, including long-running workers built from a Dockerfile, the `daemons` key in `vercel.json`, instances per region, and `SIGTERM` handling |
-| `deployments-cicd`                   | Deployment and CI/CD workflows, including deploy, promote, rollback, `--prebuilt`, and CI files |
-| `domains`                            | Domain search and pricing, registration, project domains, DNS, transfers, and renewals |
-| `env-vars`                           | Environment variable management, including `.env` files, `vercel env`, and OIDC tokens |
-| `eve`                                | The eve framework for durable AI agents, including channels, sandboxes, schedules, evals, and frontend clients |
-| `flags-sdk`                          | Flags SDK code in Next.js and SvelteKit, including `flag()` declarations, provider adapters, precompute, and Flags Explorer |
-| `is-agentic`                         | Agent readiness scores for websites and public MCP endpoints with Is Agentic |
-| `knowledge-update`                   | Knowledge update guidance for the plugin |
-| `marketplace`                        | Integration discovery and installation with `vercel integration add` and `vercel install`, auto-provisioned environment variables, and unified billing |
-| `microfrontends`                     | Microfrontends on Vercel, including path routing, project composition, local development, and troubleshooting |
-| `offload-to-sandbox`                  | Move heavy builds, test suites, and parallel experiments to Vercel Sandboxes, collect results, and clean up task sandboxes |
-| `queues`                             | Vercel Queues, including durable topics, consumer groups, retries, delays, and idempotency |
-| `react-best-practices`               | React and Next.js performance guidance across component, data, and rendering patterns |
-| `routing-middleware`                 | Request interception before cache, rewrites, redirects, and personalization for Edge, Node.js, and Bun |
-| `runtime-cache`                      | Ephemeral per-region key-value cache with tag-based invalidation across Vercel Functions, Routing Middleware, and Builds |
-| `vercel-agent`                       | Vercel Agent in the dashboard and Slack, including code review, investigations, and approved actions |
-| `vercel-cli`                         | Vercel CLI commands for deploy, env, dev, domains, cache management, MCP integration, and Marketplace provisioning with `vercel install` |
-| `vercel-connect`                     | Vercel Connect guidance for scoped OAuth tokens, third-party services, MCP servers, and eve agent connections |
-| `vercel-firewall`                    | DDoS protection, WAF rules, rate limiting, bot filtering, and IP controls |
-| `vercel-flags`                       | Vercel Flags, including choosing an integration, the `vercel flags` CLI, rollouts, and A/B tests |
-| `vercel-functions`                   | Node.js, Bun, Python, and Rust runtimes on Fluid Compute, streaming, WebSockets, and Cron Jobs |
-| `vercel-sandbox`                     | Run generated or user-submitted code in isolated Linux environments, with SDK and CLI guidance for files, previews, and sandbox lifecycle |
-| `vercel-schedules`                   | Vercel Schedules, including static schedules in `vercel.json`, dynamic schedules with `@vercel/schedules`, one-time runs, and migration from Cron Jobs |
-| `vercel-services`                    | Multiple frontends and backends in one project, with public rewrites and private service bindings |
-| `vercel-storage`                     | Blob, Global Config, Neon Postgres, Upstash Redis, one-command Marketplace provisioning with `vercel install`, and migration from sunset packages |
-| `vercel-tracing`                     | OpenTelemetry tracing, including `@vercel/otel` setup, custom spans, and span queries with `vercel traces` |
-| `verification`                       | End-to-end verification across browser, API, data, and response flows |
-| `workflow`                           | Workflow SDK, including durable execution, WorkflowAgent, steps, Worlds, and pause or resume flows |
+| Skill                                | Covers                                                                                                                                                                                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `access-protected-vercel-deployment` | Authenticated CLI and browser access to protected preview and production deployments with `vc curl`, OIDC, and Trusted Sources                                                                                                                                                     |
+| `ai-gateway`                         | Unified model API, provider routing, failover, cost tracking, and 400+ models                                                                                                                                                                                                      |
+| `ai-sdk`                             | AI SDK 7, including text and object generation, streaming, tool calling, agents, MCP, and embeddings                                                                                                                                                                               |
+| `auth`                               | Authentication integrations for Clerk, Better Auth, Descope, and Auth0 with Marketplace provisioning                                                                                                                                                                               |
+| `bootstrap`                          | Project bootstrapping, including linking, environment provisioning, database setup, and first-run tasks                                                                                                                                                                            |
+| `build-agents`                       | Default guidance for building AI agents with eve, including tools, channels, schedules, and Slack agents                                                                                                                                                                           |
+| `cdn-caching`                        | Cache hit rate, stale content, revalidation, per-request cache reasons, and ISR read and write costs                                                                                                                                                                               |
+| `chat-sdk`                           | Multi-platform chat bots for Slack, Telegram, Teams, Discord, Google Chat, GitHub, and Linear                                                                                                                                                                                      |
+| `create-a-backend`                   | Choosing between Functions, Services, containers, Workflow, Queues, and databases for a backend                                                                                                                                                                                    |
+| `custom-metrics`                     | Application and business metrics emitted from Functions and queried with `vc metrics`                                                                                                                                                                                              |
+| `daemons`                            | Vercel Daemons, including long-running workers built from a Dockerfile, the `daemons` key in `vercel.json`, instances per region, and `SIGTERM` handling                                                                                                                           |
+| `deployments-cicd`                   | Deployment and CI/CD workflows, including deploy, promote, rollback, `--prebuilt`, and CI files                                                                                                                                                                                    |
+| `domains`                            | Domain search and pricing, registration, project domains, DNS, transfers, and renewals                                                                                                                                                                                             |
+| `env-vars`                           | Environment variable management, including `.env` files, `vercel env`, and OIDC tokens                                                                                                                                                                                             |
+| `eve`                                | The eve framework for durable AI agents, including channels, sandboxes, schedules, evals, and frontend clients                                                                                                                                                                     |
+| `flags-sdk`                          | Flags SDK code in Next.js and SvelteKit, including `flag()` declarations, provider adapters, precompute, and Flags Explorer                                                                                                                                                        |
+| `is-agentic`                         | Agent readiness scores for websites and public MCP endpoints with Is Agentic                                                                                                                                                                                                       |
+| `knowledge-update`                   | Knowledge update guidance for the plugin                                                                                                                                                                                                                                           |
+| `marketplace`                        | Integration discovery and installation with `vercel integration add` and `vercel install`, auto-provisioned environment variables, and unified billing                                                                                                                             |
+| `microfrontends`                     | Microfrontends on Vercel, including path routing, project composition, local development, and troubleshooting                                                                                                                                                                      |
+| `offload-to-sandbox`                 | Move heavy builds, test suites, and parallel experiments to Vercel Sandboxes, collect results, and clean up task sandboxes                                                                                                                                                         |
+| `queues`                             | Vercel Queues, including durable topics, consumer groups, retries, delays, and idempotency                                                                                                                                                                                         |
+| `react-best-practices`               | React and Next.js performance guidance across component, data, and rendering patterns                                                                                                                                                                                              |
+| `routing-middleware`                 | Request interception before cache, rewrites, redirects, and personalization for Edge, Node.js, and Bun                                                                                                                                                                             |
+| `runtime-cache`                      | Ephemeral per-region key-value cache with tag-based invalidation across Vercel Functions, Routing Middleware, and Builds                                                                                                                                                           |
+| `vercel-agent`                       | Vercel Agent in the dashboard and Slack, including code review, investigations, and approved actions                                                                                                                                                                               |
+| `vercel-ci`                          | Vercel CI setup and `vercel ci enable`, tagging Turborepo tasks in `turbo.json`, CI configuration in `vercel.json`, secrets and environment variables, images and Docker, testing deployments with OIDC, run and log inspection from the CLI and MCP, and GitHub Actions migration |
+| `vercel-cli`                         | Vercel CLI commands for deploy, env, dev, domains, cache management, MCP integration, and Marketplace provisioning with `vercel install`                                                                                                                                           |
+| `vercel-connect`                     | Vercel Connect guidance for scoped OAuth tokens, third-party services, MCP servers, and eve agent connections                                                                                                                                                                      |
+| `vercel-firewall`                    | DDoS protection, WAF rules, rate limiting, bot filtering, and IP controls                                                                                                                                                                                                          |
+| `vercel-flags`                       | Vercel Flags, including choosing an integration, the `vercel flags` CLI, rollouts, and A/B tests                                                                                                                                                                                   |
+| `vercel-functions`                   | Node.js, Bun, Python, and Rust runtimes on Fluid Compute, streaming, WebSockets, and Cron Jobs                                                                                                                                                                                     |
+| `vercel-sandbox`                     | Run generated or user-submitted code in isolated Linux environments, with SDK and CLI guidance for files, previews, and sandbox lifecycle                                                                                                                                          |
+| `vercel-schedules`                   | Vercel Schedules, including static schedules in `vercel.json`, dynamic schedules with `@vercel/schedules`, one-time runs, and migration from Cron Jobs                                                                                                                             |
+| `vercel-services`                    | Multiple frontends and backends in one project, with public rewrites and private service bindings                                                                                                                                                                                  |
+| `vercel-storage`                     | Blob, Global Config, Neon Postgres, Upstash Redis, one-command Marketplace provisioning with `vercel install`, and migration from sunset packages                                                                                                                                  |
+| `vercel-tracing`                     | OpenTelemetry tracing, including `@vercel/otel` setup, custom spans, and span queries with `vercel traces`                                                                                                                                                                         |
+| `verification`                       | End-to-end verification across browser, API, data, and response flows                                                                                                                                                                                                              |
+| `workflow`                           | Workflow SDK, including durable execution, WorkflowAgent, steps, Worlds, and pause or resume flows                                                                                                                                                                                 |
 
 The plugin doesn't ship Next.js skills. Next.js includes version-matched docs for agents, and you can add its workflow skills with `npx skills add vercel/next.js`. See the [Next.js AI agents guide](https://nextjs.org/docs/app/guides/ai-agents).
 
@@ -160,12 +163,12 @@ The plugin includes three specialist agents:
 
 Use slash commands directly in your AI coding tool:
 
-| Command                      | Purpose                                                           |
-| ---------------------------- | ----------------------------------------------------------------- |
-| `/vercel-plugin:bootstrap`   | Bootstrap a project with linking, env provisioning, and db setup  |
-| `/vercel-plugin:deploy`      | Deploy to Vercel (preview or production)                          |
-| `/vercel-plugin:env`         | Manage environment variables (list, pull, add, remove, diff)      |
-| `/vercel-plugin:status`      | View project status, recent deployments, and environment overview |
+| Command                    | Purpose                                                           |
+| -------------------------- | ----------------------------------------------------------------- |
+| `/vercel-plugin:bootstrap` | Bootstrap a project with linking, env provisioning, and db setup  |
+| `/vercel-plugin:deploy`    | Deploy to Vercel (preview or production)                          |
+| `/vercel-plugin:env`       | Manage environment variables (list, pull, add, remove, diff)      |
+| `/vercel-plugin:status`    | View project status, recent deployments, and environment overview |
 
 To deploy to production, pass `prod` as an argument:
 
@@ -225,38 +228,10 @@ If a skill gives incorrect advice or injection does not fire when expected, file
 - What the plugin injected, or did not inject. Enable debug logs with `VERCEL_PLUGIN_LOG_LEVEL=debug`
 - What was wrong about it
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](/agents.md)

@@ -46,5 +46,20 @@ sock.ev.on('call', async (calls) => {
 >
 > Baileys itself cannot accept or carry voice or video calls. Rejecting is the only action it supports for incoming calls. To answer and place calls, use the [`baileys-voip`](https://baileys.wiki/calls/overview) package.
 
+## Create a call link
+
+`createCallLink` creates a link that anyone can open to join a call. It returns the link's token, which goes after `CALL_VIDEO_PREFIX` or `CALL_AUDIO_PREFIX`:
+
+```typescript theme={null}
+import { CALL_VIDEO_PREFIX } from 'baileys'
+
+const token = await sock.createCallLink('video')
+if (!token) throw new Error('WhatsApp did not return a call link')
+
+await sock.sendMessage(jid, { text: `Join the call: ${CALL_VIDEO_PREFIX}${token}` })
+```
+
+To plan the call for later, pass the start time in Unix seconds as the second argument: `createCallLink('audio', { startTime })`. To send an invitation with a call link, use an [event message](https://baileys.wiki/messaging/sending-messages.md#event-message).
+
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

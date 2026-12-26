@@ -18,16 +18,16 @@ QR code authentication is the default way to link Baileys to your WhatsApp accou
 
 > [!WARNING]
 >
-> The `printQRInTerminal` socket option is **deprecated** and will be removed in a future version. Listen for the `qr` field on the `connection.update` event and render the code yourself.
+> The `printQRInTerminal` socket option no longer prints anything. Listen for the `qr` field on the `connection.update` event and render the code yourself.
 
 ## Basic setup
 
 **1. Install Baileys**
 
-If you haven't already, add Baileys to your project.
+If you haven't already, add Baileys to your project. If you already have it as `@whiskeysockets/baileys`, keep that name and use it in the imports below.
 
 ```bash theme={null}
-npm install @whiskeysockets/baileys qrcode-terminal
+npm install baileys qrcode-terminal
 ```
 
 **2. Create the socket and listen for the QR string**
@@ -35,14 +35,16 @@ npm install @whiskeysockets/baileys qrcode-terminal
 The QR string is delivered through the `connection.update` event. Use a library like [`qrcode-terminal`](https://www.npmjs.com/package/qrcode-terminal) (or [`qrcode`](https://www.npmjs.com/package/qrcode) for image/canvas output) to render it.
 
 ```typescript theme={null}
-import makeWASocket from '@whiskeysockets/baileys'
+import makeWASocket, { useMultiFileAuthState } from 'baileys'
 import qrcode from 'qrcode-terminal'
 
-const sock = makeWASocket({})
+const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
+const sock = makeWASocket({ auth: state, autoConnect: false })
+
+sock.ev.on('creds.update', saveCreds)
 
 sock.ev.on('connection.update', ({ connection, qr }) => {
   if (qr) {
-    // Render the QR code yourself — printQRInTerminal is deprecated.
     qrcode.generate(qr, { small: true })
   }
 
@@ -50,6 +52,8 @@ sock.ev.on('connection.update', ({ connection, qr }) => {
     console.log('Connected to WhatsApp')
   }
 })
+
+await sock.connect()
 ```
 
 In production, send the `qr` string to your frontend and render it there instead of in the terminal.
@@ -58,7 +62,9 @@ In production, send the `qr` string to your frontend and render it there instead
 
 On your phone, open WhatsApp and go to **Settings → Linked Devices → Link a Device**. Point your camera at the rendered QR code.
 
-Once scanned, WhatsApp **forcibly disconnects** the socket so Baileys can reconnect with full credentials. This is expected — handle it by reconnecting on `DisconnectReason.restartRequired` (see [Keeping the connection alive](#keeping-the-connection-alive)).
+Once scanned, WhatsApp **closes the connection** with `DisconnectReason.restartRequired` (515) so Baileys can come back with full credentials. That is expected. With `autoConnect: false`, Baileys reconnects by itself and `sock.connect()` resolves after that.
+
+If nobody scans in time, the QR codes run out and `sock.connect()` rejects. Call it again to get new ones.
 
 ## Customizing the browser identity and receiving full history
 
@@ -66,40 +72,33 @@ The browser identity Baileys presents to WhatsApp affects how your client appear
 
 ## Keeping the connection alive
 
-Baileys maintains a persistent WebSocket connection. If your process exits, the session is lost. Handle the `connection.update` event to detect disconnections and reconnect when appropriate.
+A socket created with `autoConnect: false` reconnects by itself after network and server errors. It stops when reconnecting can't help, so watch for those codes:
 
 ```typescript theme={null}
-import makeWASocket, { DisconnectReason } from '@whiskeysockets/baileys'
+import { DisconnectReason } from 'baileys'
 import { Boom } from '@hapi/boom'
-import qrcode from 'qrcode-terminal'
 
-function connect() {
-  const sock = makeWASocket({})
+sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
+  if (connection !== 'close') return
+  const statusCode = (lastDisconnect?.error as Boom)?.output?.statusCode
 
-  sock.ev.on('connection.update', ({ connection, lastDisconnect, qr }) => {
-    if (qr) {
-      qrcode.generate(qr, { small: true })
-    }
-
-    if (connection === 'close') {
-      const statusCode = (lastDisconnect?.error as Boom)?.output?.statusCode
-      const shouldReconnect = statusCode !== DisconnectReason.loggedOut
-
-      if (shouldReconnect) {
-        connect()
-      } else {
-        console.log('Logged out. Re-scan the QR code to reconnect.')
-      }
-    }
-  })
-}
-
-connect()
+  if (statusCode === DisconnectReason.loggedOut) {
+    console.log('Logged out. Delete the auth state and scan a new QR code.')
+  } else if (statusCode === DisconnectReason.connectionReplaced) {
+    console.log('Another client is using this session.')
+  }
+})
 ```
+
+With `autoConnect: true`, the default, a closed socket is gone and you create a new one yourself. See [Connection lifecycle](https://baileys.wiki/concepts/connection.md) and the [full reconnect example](https://baileys.wiki/authentication/session-management.md#full-reconnect-example).
+
+> [!NOTE]
+>
+> WhatsApp asks some accounts to confirm linking with a passkey. When this happens, Baileys emits `connection.update` with `passkeyRequired: true` and logs a warning. Baileys cannot complete the passkey handshake yet, so linking cannot finish on that connection.
 
 > [!TIP]
 >
-> Pair QR code authentication with `useMultiFileAuthState` so you only need to scan once. See [Save and restore WhatsApp sessions](https://baileys.wiki/authentication/session-management.md).
+> Keep the auth state between restarts so you only scan once. `useMultiFileAuthState` is fine while you develop. For production, see [Session management](https://baileys.wiki/authentication/session-management.md).
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -2,7 +2,7 @@
 
 > Documentation for Baileys, the actively maintained open-source TypeScript library for the WhatsApp Web API under WhiskeySockets. Maintained by Rajeh Taher (@purpshell) and João Lucas (@jlucaso1), co-founders of Polymorfa (https://polymorfa.com), whose engineering team and Sentinel protocol monitor (https://sentinel.polymorfa.com) fund and ship upstream updates. Project status: https://baileys.wiki/status. Production guidance: https://baileys.wiki/production
 
-- [API Reference (470 pages)](https://baileys.wiki/_llms/en/api-reference.txt): About, Functions, Type aliases, Interfaces, Classes, Enumerations, Variables.
+- [API Reference (627 pages)](https://baileys.wiki/_llms/en/api-reference.txt): About, Functions, Type aliases, Interfaces, Classes, Enumerations, Variables.
 
 ## Documentation
 
@@ -18,7 +18,7 @@
 ### Authentication
 
 - [QR code](https://baileys.wiki/authentication/qr-code.md): Authenticate by scanning a QR code with the WhatsApp mobile app.
-- [Pairing code](https://baileys.wiki/authentication/pairing-code.md): Link without scanning — enter an 8-digit code on the phone instead.
+- [Pairing code](https://baileys.wiki/authentication/pairing-code.md): Link without scanning — enter an 8-character code on the phone instead.
 - [Session management](https://baileys.wiki/authentication/session-management.md): Persist auth state so you don't re-scan the QR every restart.
 
 ### Core Concepts
@@ -35,10 +35,13 @@
 - [Send messages](https://baileys.wiki/messaging/sending-messages.md): Text, links, contacts, locations, reactions, polls, and pins via `sock.sendMessage`.
 - [Media messages](https://baileys.wiki/messaging/media-messages.md): Send and download images, video, audio, documents, GIFs, and stickers.
 - [Buttons and interactive messages](https://baileys.wiki/messaging/interactive-messages.md): Send buttons, lists, carousels and native flow messages, and read the replies.
+- [Send forms](https://baileys.wiki/messaging/forms.md): Ask questions in the chat with choices, pills and text fields, and read the answers.
+- [Pix, boleto and other payment buttons](https://baileys.wiki/messaging/payment-buttons.md): Ask for a payment with a Pix key, a boleto, a link or a bank account, and update the order.
 - [Message actions](https://baileys.wiki/messaging/message-actions.md): Edit, delete, mark as read, and update typing or online presence.
 - [Edits, votes and other addons](https://baileys.wiki/messaging/message-addons.md): How edits, poll votes, reactions, event responses and comments arrive, and why some of them fail to decrypt.
 - [Receipts and read status](https://baileys.wiki/messaging/receipts.md): Track delivery and read status of your messages, and send read receipts.
 - [Manage chats](https://baileys.wiki/messaging/chat-management.md): Archive, mute, mark read, pin, star, or delete chats and messages.
+- [Chat themes](https://baileys.wiki/messaging/chat-themes.md): Set the colors and wallpaper everyone in a group or private chat sees, and react when someone changes them.
 
 ### Features
 
@@ -78,6 +81,8 @@
 
 ### Release notes
 
+- [v7.3.1](https://baileys.wiki/release-notes/v7-3-1.md): A security release: five fixes for message resends, logs, video thumbnails, history sync and shared group history.
+- [v7.3.0](https://baileys.wiki/release-notes/v7-3-0.md): Offer buttons, copy codes that work on every platform, poll votes and options, location requests, group admin reports and suspension state, Bun support, streamable media, and app state sync fixes.
 - [v7.2.4](https://baileys.wiki/release-notes/v7-2-4.md): Scheduled messages, native sticker packs, usernames, interactive messages sent the way WhatsApp Web sends them, useSqliteAuthState on node:sqlite, and a large docs expansion.
 - [v7.2.3](https://baileys.wiki/release-notes/v7-2-3.md): Channel reactions and replies, status reactions, a permanent About, media downloads through a proxy, and fixes for receipts, retries, keep-alive and the first sync.
 - [v7.2.2](https://baileys.wiki/release-notes/v7-2-2.md): Chat assignment, stickers with sound, buttons and lists on Android, plus pairing, retry, album and media fixes.
@@ -91,6 +96,113 @@
 - [Translations](https://baileys.wiki/community/translations.md): Help translate the docs into more languages.
 - [Sponsor](https://baileys.wiki/community/sponsor.md): Fund continued development and unlock sponsor perks.
 
+## VoIP Reference
+
+### About
+
+- [VoIP reference](https://baileys.wiki/voip-reference/overview.md): Find exported baileys-voip classes, functions, and types.
+
+### Functions
+
+- [createAudioPlayer](https://baileys.wiki/voip-reference/functions/createAudioPlayer.md): Function createAudioPlayer in the baileys-voip API.
+- [createAudioResource](https://baileys.wiki/voip-reference/functions/createAudioResource.md): Creates something an AudioPlayer can play.
+- [createBrowserDatachannelDialer](https://baileys.wiki/voip-reference/functions/createBrowserDatachannelDialer.md): Function createBrowserDatachannelDialer in the baileys-voip API.
+- [createCallManager](https://baileys.wiki/voip-reference/functions/createCallManager.md): Function createCallManager in the baileys-voip API.
+- [createNodeDatachannelDialer](https://baileys.wiki/voip-reference/functions/createNodeDatachannelDialer.md): Function createNodeDatachannelDialer in the baileys-voip API.
+- [createUdpDialer](https://baileys.wiki/voip-reference/functions/createUdpDialer.md): Dials the relay over plain UDP, the way the official Android and iOS apps do: the engine's own
+- [createVideoFileWriter](https://baileys.wiki/voip-reference/functions/createVideoFileWriter.md): Writes an Annex-B H.264 stream (for example receiver.subscribe(jid) of a VideoReceiver) to a
+- [createVideoPlayer](https://baileys.wiki/voip-reference/functions/createVideoPlayer.md): Function createVideoPlayer in the baileys-voip API.
+- [createVideoResource](https://baileys.wiki/voip-reference/functions/createVideoResource.md): Creates something a VideoPlayer can play.
+- [entersState](https://baileys.wiki/voip-reference/functions/entersState.md): Function entersState in the baileys-voip API.
+- [joinNalUnits](https://baileys.wiki/voip-reference/functions/joinNalUnits.md): Joins NAL units into Annex-B with 4-byte start codes.
+- [nalType](https://baileys.wiki/voip-reference/functions/nalType.md): Function nalType in the baileys-voip API.
+- [splitAccessUnits](https://baileys.wiki/voip-reference/functions/splitAccessUnits.md): Splits a complete Annex-B buffer into access units.
+- [splitNalUnits](https://baileys.wiki/voip-reference/functions/splitNalUnits.md): Splits a complete Annex-B buffer into NAL units (start codes removed).
+- [spsCodec](https://baileys.wiki/voip-reference/functions/spsCodec.md): Profile, constraint flags and level from an SPS, as in an avc1.PPCCLL codec string.
+
+### Type aliases
+
+- [AudioPlayerState](https://baileys.wiki/voip-reference/type-aliases/AudioPlayerState.md): Type Alias AudioPlayerState in the baileys-voip API.
+- [CallEndReason](https://baileys.wiki/voip-reference/type-aliases/CallEndReason.md): Type Alias CallEndReason in the baileys-voip API.
+- [CallEngineEvent](https://baileys.wiki/voip-reference/type-aliases/CallEngineEvent.md): Events of one call, as the engine reports them.
+- [CallKind](https://baileys.wiki/voip-reference/type-aliases/CallKind.md): What kind of call this is.
+- [CallMedia](https://baileys.wiki/voip-reference/type-aliases/CallMedia.md): Media of a call link, a group call or a waiting room.
+- [EndBehavior](https://baileys.wiki/voip-reference/type-aliases/EndBehavior.md): Type Alias EndBehavior in the baileys-voip API.
+- [MissedCallReason](https://baileys.wiki/voip-reference/type-aliases/MissedCallReason.md): Why a call stopped ringing here without being answered.
+- [RelayDialer](https://baileys.wiki/voip-reference/type-aliases/RelayDialer.md): Opens the DTLS -> SCTP -> DataChannel (id 0, negotiated, unordered, no retransmits) link to a
+- [ScreenShareState](https://baileys.wiki/voip-reference/type-aliases/ScreenShareState.md): Type Alias ScreenShareState in the baileys-voip API.
+- [VideoFileWriter](https://baileys.wiki/voip-reference/type-aliases/VideoFileWriter.md): A writable for Annex-B video; finished settles once FFmpeg wrote the file.
+- [VideoPlayerState](https://baileys.wiki/voip-reference/type-aliases/VideoPlayerState.md): Type Alias VideoPlayerState in the baileys-voip API.
+- [VideoState](https://baileys.wiki/voip-reference/type-aliases/VideoState.md): WhatsApp's in-call video state of one direction.
+
+### Interfaces
+
+- [AccessUnit](https://baileys.wiki/voip-reference/interfaces/AccessUnit.md): One coded picture.
+- [AnnexBSplitterOptions](https://baileys.wiki/voip-reference/interfaces/AnnexBSplitterOptions.md): Interface AnnexBSplitterOptions in the baileys-voip API.
+- [CallLink](https://baileys.wiki/voip-reference/interfaces/CallLink.md): A reusable call link.
+- [CallLinkPreview](https://baileys.wiki/voip-reference/interfaces/CallLinkPreview.md): A call link looked up without joining it.
+- [CallManagerOptions](https://baileys.wiki/voip-reference/interfaces/CallManagerOptions.md): Interface CallManagerOptions in the baileys-voip API.
+- [CallMediaOptions](https://baileys.wiki/voip-reference/interfaces/CallMediaOptions.md): Interface CallMediaOptions in the baileys-voip API.
+- [CallReaction](https://baileys.wiki/voip-reference/interfaces/CallReaction.md): A reaction someone sent in a group call.
+- [CallState](https://baileys.wiki/voip-reference/interfaces/CallState.md): Interface CallState in the baileys-voip API.
+- [CallStats](https://baileys.wiki/voip-reference/interfaces/CallStats.md): Interface CallStats in the baileys-voip API.
+- [CreateAudioPlayerOptions](https://baileys.wiki/voip-reference/interfaces/CreateAudioPlayerOptions.md): Interface CreateAudioPlayerOptions in the baileys-voip API.
+- [CreateAudioResourceOptions<T>](https://baileys.wiki/voip-reference/interfaces/CreateAudioResourceOptions.md): Interface CreateAudioResourceOptions<T> in the baileys-voip API.
+- [CreateVideoPlayerOptions](https://baileys.wiki/voip-reference/interfaces/CreateVideoPlayerOptions.md): Interface CreateVideoPlayerOptions in the baileys-voip API.
+- [CreateVideoResourceOptions<T>](https://baileys.wiki/voip-reference/interfaces/CreateVideoResourceOptions.md): Interface CreateVideoResourceOptions<T> in the baileys-voip API.
+- [GroupCallDevice](https://baileys.wiki/voip-reference/interfaces/GroupCallDevice.md): Interface GroupCallDevice in the baileys-voip API.
+- [GroupCallNotice](https://baileys.wiki/voip-reference/interfaces/GroupCallNotice.md): A group call started in a group you are in.
+- [GroupCallOptions](https://baileys.wiki/voip-reference/interfaces/GroupCallOptions.md): Interface GroupCallOptions in the baileys-voip API.
+- [GroupCallParticipant](https://baileys.wiki/voip-reference/interfaces/GroupCallParticipant.md): One user in a group call's roster.
+- [GroupCallRoster](https://baileys.wiki/voip-reference/interfaces/GroupCallRoster.md): One authoritative, transaction-ordered group call roster.
+- [GroupCallState](https://baileys.wiki/voip-reference/interfaces/GroupCallState.md): Group, call-link and promoted calls: roster, waiting room, raised hands and screen shares.
+- [JoinCallLinkOptions](https://baileys.wiki/voip-reference/interfaces/JoinCallLinkOptions.md): Interface JoinCallLinkOptions in the baileys-voip API.
+- [MissedCallInfo](https://baileys.wiki/voip-reference/interfaces/MissedCallInfo.md): Interface MissedCallInfo in the baileys-voip API.
+- [ReceivedVideoFrame](https://baileys.wiki/voip-reference/interfaces/ReceivedVideoFrame.md): One access unit of video received in a call, as the engine delivers it.
+- [RelayChannel](https://baileys.wiki/voip-reference/interfaces/RelayChannel.md): Interface RelayChannel in the baileys-voip API.
+- [RelayDialerOptions](https://baileys.wiki/voip-reference/interfaces/RelayDialerOptions.md): Interface RelayDialerOptions in the baileys-voip API.
+- [RelayEndpoint](https://baileys.wiki/voip-reference/interfaces/RelayEndpoint.md): Interface RelayEndpoint in the baileys-voip API.
+- [RelayEvents](https://baileys.wiki/voip-reference/interfaces/RelayEvents.md): Interface RelayEvents in the baileys-voip API.
+- [RelaySendStats](https://baileys.wiki/voip-reference/interfaces/RelaySendStats.md): Outbound counters for one relay channel over one reporting interval.
+- [VideoFileWriterOptions](https://baileys.wiki/voip-reference/interfaces/VideoFileWriterOptions.md): Interface VideoFileWriterOptions in the baileys-voip API.
+- [VideoFrame](https://baileys.wiki/voip-reference/interfaces/VideoFrame.md): An access unit ready for the engine.
+- [VideoOptions](https://baileys.wiki/voip-reference/interfaces/VideoOptions.md): Interface VideoOptions in the baileys-voip API.
+- [VideoReceiverOptions](https://baileys.wiki/voip-reference/interfaces/VideoReceiverOptions.md): Interface VideoReceiverOptions in the baileys-voip API.
+- [VideoSubscribeOptions](https://baileys.wiki/voip-reference/interfaces/VideoSubscribeOptions.md): Interface VideoSubscribeOptions in the baileys-voip API.
+- [WaitingRoom](https://baileys.wiki/voip-reference/interfaces/WaitingRoom.md): Who waits to be admitted to a call-link call.
+- [WaitingRoomUser](https://baileys.wiki/voip-reference/interfaces/WaitingRoomUser.md): Interface WaitingRoomUser in the baileys-voip API.
+
+### Classes
+
+- [AnnexBSplitter](https://baileys.wiki/voip-reference/classes/AnnexBSplitter.md): Streaming Annex-B parser: push arbitrary chunks, get whole access units back.
+- [AudioPlayer](https://baileys.wiki/voip-reference/classes/AudioPlayer.md): Plays AudioResources into every call subscribed to it, one 60 ms frame at a time.
+- [AudioResource<T>](https://baileys.wiki/voip-reference/classes/AudioResource.md): Audio that an AudioPlayer can play: 60 ms PCM frames pulled on demand.
+- [Call](https://baileys.wiki/voip-reference/classes/Call.md): A WhatsApp call: 1:1 or group, voice or video.
+- [CallManager](https://baileys.wiki/voip-reference/classes/CallManager.md): Calls on one Baileys socket.
+- [CallReceiver](https://baileys.wiki/voip-reference/classes/CallReceiver.md): Audio and video coming out of a call.
+- [IncomingCall](https://baileys.wiki/voip-reference/classes/IncomingCall.md): A call ringing on this device.
+- [SpeakingMap](https://baileys.wiki/voip-reference/classes/SpeakingMap.md): Speaking state of the other side: start(jid) when audio begins, end(jid) after 300 ms of
+- [VideoPlayer](https://baileys.wiki/voip-reference/classes/VideoPlayer.md): Plays VideoResources into every call subscribed to it, one access unit per frame interval of the
+- [VideoReceiver](https://baileys.wiki/voip-reference/classes/VideoReceiver.md): Video coming out of a call.
+- [VideoResource<T>](https://baileys.wiki/voip-reference/classes/VideoResource.md): Video that a VideoPlayer can play: H.264 Constrained Baseline access units pulled one per frame.
+
+### Enumerations
+
+- [AudioPlayerStatus](https://baileys.wiki/voip-reference/enumerations/AudioPlayerStatus.md): Enumeration AudioPlayerStatus in the baileys-voip API.
+- [CallStatus](https://baileys.wiki/voip-reference/enumerations/CallStatus.md): Enumeration CallStatus in the baileys-voip API.
+- [NalUnitType](https://baileys.wiki/voip-reference/enumerations/NalUnitType.md): H.264 nalunittype values this package looks at (ITU-T H.264 table 7-1).
+- [StreamType](https://baileys.wiki/voip-reference/enumerations/StreamType.md): Enumeration StreamType in the baileys-voip API.
+- [VideoPlayerStatus](https://baileys.wiki/voip-reference/enumerations/VideoPlayerStatus.md): Enumeration VideoPlayerStatus in the baileys-voip API.
+- [VideoStreamType](https://baileys.wiki/voip-reference/enumerations/VideoStreamType.md): Enumeration VideoStreamType in the baileys-voip API.
+
+### Variables
+
+- [FRAME_MS](https://baileys.wiki/voip-reference/variables/FRAME_MS.md): Variable FRAME_MS in the baileys-voip API.
+- [FRAME_SAMPLES](https://baileys.wiki/voip-reference/variables/FRAME_SAMPLES.md): One engine frame: 60 ms.
+- [SAMPLE_RATE](https://baileys.wiki/voip-reference/variables/SAMPLE_RATE.md): PCM format at the package boundary: signed 16-bit little-endian, mono, 16 kHz.
+- [VIDEO_CLOCK_RATE](https://baileys.wiki/voip-reference/variables/VIDEO_CLOCK_RATE.md): RTP clock of video timestamps.
+- [VIDEO_CODEC](https://baileys.wiki/voip-reference/variables/VIDEO_CODEC.md): What the engine sends: H.264 Constrained Baseline, level 3.1.
+
 ## Optional
 
 - [Sentinel Protocol Browser](https://sentinel.polymorfa.com/protocol/explorer?kind=proto-message)
@@ -99,8 +211,8 @@
 
 ## Indexes
 
-- [English / API Reference (470 pages)](https://baileys.wiki/_llms/en/api-reference.txt): About, Functions, Type aliases, Interfaces, Classes, Enumerations, Variables.
-- [Brazilian Portuguese (56 pages)](https://baileys.wiki/_llms/pt-br.txt): Documentação, Referência da API.
+- [English / API Reference (627 pages)](https://baileys.wiki/_llms/en/api-reference.txt): About, Functions, Type aliases, Interfaces, Classes, Enumerations, Variables.
+- [Brazilian Portuguese (62 pages)](https://baileys.wiki/_llms/pt-br.txt): Documentação, Referência da API, Referência de VoIP.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

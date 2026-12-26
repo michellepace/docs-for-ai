@@ -22,11 +22,11 @@ No. Baileys is an independent open-source library that connects to WhatsApp Web'
 
 ## Why does my socket disconnect right after I scan the QR code?
 
-That's expected. After you scan the QR, WhatsApp forces a reconnect so Baileys can present full credentials. Watch for `DisconnectReason.restartRequired` in `connection.update` and reopen the socket. See [Connect with a QR code](https://baileys.wiki/authentication/qr-code.md).
+That's expected. After you scan the QR, WhatsApp forces a reconnect so Baileys can present full credentials. With `autoConnect: false`, Baileys reconnects by itself. Otherwise, watch for `DisconnectReason.restartRequired` in `connection.update` and create a new socket. See [Connect with a QR code](https://baileys.wiki/authentication/qr-code.md).
 
 ## Why isn't the QR code printing in my terminal?
 
-The `printQRInTerminal` socket option is **deprecated**. Listen for the `qr` field on `connection.update` and render it yourself with a library like [`qrcode-terminal`](https://www.npmjs.com/package/qrcode-terminal) or [`qrcode`](https://www.npmjs.com/package/qrcode).
+The `printQRInTerminal` socket option no longer prints anything. Listen for the `qr` field on `connection.update` and render it yourself with a library like [`qrcode-terminal`](https://www.npmjs.com/package/qrcode-terminal) or [`qrcode`](https://www.npmjs.com/package/qrcode).
 
 ```ts theme={null}
 import qrcode from 'qrcode-terminal'
@@ -50,14 +50,16 @@ You can, and many teams do. You then own protocol updates, session storage, upti
 
 ## How do I receive my full chat history?
 
-Set `syncFullHistory: true` and use a desktop browser preset. Both options are part of the socket config — see [Receiving full message history](https://baileys.wiki/concepts/socket-config.md#receiving-full-message-history).
+Use a desktop browser preset, keep `syncFullHistory: true`, and accept `FULL` chunks, which Baileys skips by default. Set all three before you link the device. See [History sync](https://baileys.wiki/advanced/history-sync.md#requesting-full-history).
 
 ```ts theme={null}
-import makeWASocket, { Browsers } from '@whiskeysockets/baileys'
+import makeWASocket, { Browsers } from 'baileys'
 
 const sock = makeWASocket({
+  auth: state,
   browser: Browsers.macOS('Desktop'),
   syncFullHistory: true,
+  shouldSyncHistoryMessage: () => true,
 })
 ```
 
@@ -72,9 +74,13 @@ A **LIDJID** (Linked Identity Jabber Identifier, on `@lid`) is a per-user, anony
 Every `sendMessage` call to a group fetches the group participant list to encrypt to each member. Without caching, this hits the rate limit fast. Provide a `cachedGroupMetadata` callback in the socket config:
 
 ```ts theme={null}
-const groupCache = new NodeCache(/* ... */)
+import NodeCache from '@cacheable/node-cache'
+import type { GroupMetadata } from 'baileys'
+
+const groupCache = new NodeCache<GroupMetadata>({ stdTTL: 5 * 60, useClones: false })
 
 const sock = makeWASocket({
+  auth: state,
   cachedGroupMetadata: async (jid) => groupCache.get(jid),
 })
 ```

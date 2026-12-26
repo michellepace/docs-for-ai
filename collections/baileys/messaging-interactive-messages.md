@@ -14,15 +14,25 @@ agent:
 
 > Send buttons, lists, carousels and native flow messages, and read the replies.
 
-Baileys can send the button and list messages that WhatsApp clients render, and it turns the replies into plain data you can act on. This page shows each type, the reply it produces, and where it is known to render.
+Baileys can send the button, list, carousel and native flow messages that WhatsApp clients render, and it turns the replies into plain data you can act on. This page shows each type, how Baileys handles client differences, the reply each type produces, and where each one renders.
 
 > [!WARNING]
 >
-> WhatsApp built these messages for business accounts. WhatsApp Web renders them from any sender when the message is well formed, but the phone apps may show them differently, disable the buttons, or hide them, and the server may change what it accepts at any time. Test with the clients your users have before you rely on them. See [Where each type renders](#where-each-type-renders).
+> WhatsApp built interactive messages for business accounts, and individual clients enforce different rules on them. Quick replies, `cta_url`, `cta_call` and `list` messages render across Android, iPhone, WhatsApp Web, Windows and WhatsApp for Mac. Copy-code (`cta_copy`) buttons require per-device handling in 1:1 chats, which Baileys applies automatically by default. See [Where each type renders](#where-each-type-renders).
 
 ## Native flow buttons
 
 `interactive` with `nativeFlow` sends an `interactiveMessage`. This is the format WhatsApp uses for current business messages.
+
+> [tab] Android
+>
+> ![A question with two reply buttons](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/quick-replies/android-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=e074c062ccecda59ee5858982c3ef366)
+
+> [tab] Web
+>
+> ![A question with two reply buttons](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/quick-replies/web-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=17ded8d7c53ce188960fac27fb5c3de0)
+
+Quick replies
 
 ```typescript theme={null}
 await sock.sendMessage(jid, {
@@ -42,6 +52,26 @@ await sock.sendMessage(jid, {
 
 Call-to-action buttons open a link, start a call or copy a code. They do not send a reply.
 
+> [tab] Android
+>
+> ![A message with a button that opens a link](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/cta-url/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=74b28c72ec655d64d51b96eb5c9c689c)
+
+> [tab] Web
+>
+> ![A message with a button that opens a link](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/cta-url/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=9407f5047bc708bf20188ee070e4b396)
+
+Link button
+
+> [tab] Android
+>
+> ![A message with a button that starts a call](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/cta-call/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=75e30d5ff07d7d05c3ab424e5a5be8b6)
+
+> [tab] Web
+>
+> ![A message with a button that starts a call](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/cta-call/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=2c785f3479e137c11dfc992961327018)
+
+Call button
+
 ```typescript theme={null}
 await sock.sendMessage(jid, {
 	interactive: {
@@ -49,19 +79,144 @@ await sock.sendMessage(jid, {
 		nativeFlow: {
 			buttons: [
 				{ type: 'cta_url', text: 'Track', url: 'https://example.com/track/123' },
-				{ type: 'cta_call', text: 'Call us', phoneNumber: '+15550100' },
-				{ type: 'cta_copy', text: 'Copy code', code: 'SAVE10' }
+				{ type: 'cta_call', text: 'Call us', phoneNumber: '+15550100' }
 			]
 		}
 	}
 })
 ```
 
-A message holds either quick replies (up to 10) or call-to-action buttons (up to 3). WhatsApp does not render a message that mixes the two or goes over the limit. Baileys logs a warning when you do.
+Keep either quick replies only (up to 10) or call-to-action buttons only (up to 3) in one message. Phone apps and WhatsApp for Mac still render mixed button sets, but WhatsApp Web refuses any message that mixes quick replies with call-to-action buttons or exceeds those limits. Baileys logs a warning when you do.
+
+### Open a page inside WhatsApp
+
+Set `webview: true` on a link button to open the page inside WhatsApp instead of the browser. People can close it and are back in the chat:
+
+```typescript theme={null}
+await sock.sendMessage(jid, {
+	interactive: {
+		body: 'Your table for two is ready to book',
+		nativeFlow: {
+			buttons: [{ type: 'cta_url', text: 'Book a table', url: 'https://example.com/book', webview: true }]
+		}
+	}
+})
+```
+
+WhatsApp decides whether to follow this, so make sure that the page also works in a normal browser. WhatsApp Web always opens it in the browser.
+
+### Copy-code buttons
+
+Recent consumer Android clients drop incoming 1:1 text-only `cta_copy` `interactiveMessage` payloads from non-enterprise senders (including WhatsApp Business app accounts), and iPhone hides unwrapped `cta_copy` `interactiveMessage` payloads altogether. WhatsApp Web, on the other hand, drops `<biz>` metadata when unwrapping `documentWithCaptionMessage` and does not render `limited_time_offer` cards in chat bubbles.
+
+By default (`copyButtonFormat: 'auto'`), Baileys resolves this automatically in 1:1 chats by patching each recipient device in the fan-out (phones are left out if the message has a [named flow](#orders-and-payments)) under `<native_flow v="9" name="mixed"/>`:
+
+* **Primary phones** (recipient and your own primary phone): a text-only `cta_copy` message goes out as a native `limited_time_offer` copy card (no media header required — renders and copies natively on consumer Android, Business Android and iPhone); a `cta_copy` message with header media (`image`, `video` or `document`) goes out wrapped in `documentWithCaptionMessage`.
+* **Linked devices** (such as WhatsApp Web and Windows): receive the unwrapped `interactiveMessage` with `cta_copy`, so one-click copying works for both normal and Business accounts.
+
+> [tab] Android
+>
+> ![A card with the name of the shop and a discount code](https://mintcdn.com/whiskeysockets/AKV6LfIEc88rfaPa/images/messages/copy-code-auto/android-light.webp?fit=max\&auto=format\&n=AKV6LfIEc88rfaPa\&q=85\&s=f58d177e8358e5c3618671bdd9c04a3e)
+
+> [tab] Web
+>
+> ![A discount code with a button that copies it](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/copy-code-auto/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=a1b11e35158663d01c2de721b5e416eb)
+
+Copy-code button
+
+```typescript theme={null}
+await sock.sendMessage(jid, {
+	interactive: {
+		header: { title: 'Discount' },
+		body: 'Your code: SAVE10',
+		footer: 'Shop',
+		nativeFlow: {
+			buttons: [{ type: 'cta_copy', text: 'Copy code', code: 'SAVE10' }]
+		}
+	}
+})
+```
+
+Always include the code in the message body as well (for example, `Your code: SAVE10`) so recipients can read and copy it manually on any client. To add a title and an end date to the code, send an [offer button](#offer-buttons).
+
+You can override the automatic per-device strategy with `nativeFlow.copyButtonFormat`:
+
+* `'auto'` (default): per-device patching in 1:1 chats (`limited_time_offer` for text-only phones, `documentWithCaptionMessage` for media-header phones, unwrapped `cta_copy` for Web); unwrapped `interactiveMessage` in groups.
+* `'offer'`: sends a text-only `cta_copy` as a `limited_time_offer` copy card to every device (renders and copies on consumer Android, Business Android, iPhone and Mac; WhatsApp Web does not render offer cards).
+* `'wrapped'`: wraps the `interactiveMessage` in `documentWithCaptionMessage` for every device. This renders and copies on iPhone, WhatsApp for Mac, Business Android and (with header media) consumer Android, but WhatsApp Web cannot load wrapped native flow messages.
+* `'interactive'`: sends the unwrapped `interactiveMessage` untouched to every device (for verified Enterprise accounts or Web-only targets).
+
+### Offer buttons
+
+On a phone, an offer is a card with its name, a code or a link, and an end date if you set one. A tap on the card copies the code or opens the link. Set it with `limitedTimeOffer`, next to `buttons`. You can combine it with link buttons, like "Shop now" here:
+
+> [tab] Android
+>
+> ![An offer card with its name, end date and code, above a link button](https://mintcdn.com/whiskeysockets/AKV6LfIEc88rfaPa/images/messages/limited-time-offer/android-light.webp?fit=max\&auto=format\&n=AKV6LfIEc88rfaPa\&q=85\&s=5522e7d458c65b0b2de1616e43b1e9e1)
+
+> [tab] Web
+>
+> ![An offer with a link button and a button that copies the code](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/limited-time-offer/web-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=aa290e58861097d24ae99952a0690b47)
+
+Offer button
+
+> [tab] Android
+>
+> ![An offer that shows a link instead of a code](https://mintcdn.com/whiskeysockets/AKV6LfIEc88rfaPa/images/messages/limited-time-offer-link/android-light.webp?fit=max\&auto=format\&n=AKV6LfIEc88rfaPa\&q=85\&s=7018551d9ae0d34d4614afe1cc024a43)
+
+Offer with a link
+
+```typescript theme={null}
+await sock.sendMessage(jid, {
+	interactive: {
+		body: 'Use code SAVE20 before midnight',
+		nativeFlow: {
+			buttons: [{ type: 'cta_url', text: 'Shop now', url: 'https://example.com' }],
+			limitedTimeOffer: {
+				text: '20% off today',
+				copyCode: 'SAVE20',
+				expirationTime: new Date('2027-01-15T23:59:59Z')
+			}
+		}
+	}
+})
+```
+
+* `text` is the name of the offer.
+* `copyCode` is the code to copy. You can pass `url` instead, to open a page. If you set both, `copyCode` wins.
+* `expirationTime` is optional and takes a `Date` or Unix milliseconds.
+
+WhatsApp Web doesn't show offers. In individual chats, Baileys sends it a normal button instead: a copy button for a code, or a link button for a link. If the message has quick replies or already has three buttons, Baileys puts the code or the link in the text.
 
 ### Header media
 
 The header can carry one image, video or document. Baileys uploads it like any other media.
+
+> [tab] Android
+>
+> ![A photo above the text and a link button](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/header-image/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=6b6782adb76a8fcf65bb9354272d9eb5)
+
+> [tab] Web
+>
+> ![A photo above the text and a link button](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/header-image/web-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=64e79e90e9566cb31eeb65c62bb6f401)
+
+Picture above the buttons
+
+> [tab] Web
+>
+> ![A video above the text and a link button](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/header-video/web-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=41938aa7c0608f1a1ddbae210499d35c)
+
+Video above the buttons
+
+> [tab] Android
+>
+> ![A PDF above the text and a link button](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/header-document/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=a6d8935b60865a1c8dd03dc94636efe4)
+
+> [tab] Web
+>
+> ![A PDF above the text and a link button](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/header-document/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=3041c2a7b4212581b0c27237bbcdbd62)
+
+Document above the buttons
 
 ```typescript theme={null}
 await sock.sendMessage(jid, {
@@ -75,48 +230,61 @@ await sock.sendMessage(jid, {
 })
 ```
 
-For a document header, pass `mimetype` and optionally `fileName` next to `document`.
+For a document header, pass `mimetype` and optionally `fileName` next to `document`. Location headers are ignored by WhatsApp Web (the buttons still render without a map).
 
 ### Other native flows
 
-`single_select` opens a list sheet and `send_location` asks for a location. Only the phone apps show them; WhatsApp Web asks the user to open the phone.
+For any other native flow, such as `booking_confirmation` or `galaxy_message`, pass the button name and its parameters yourself. [Native flow names](#native-flow-names) lists the flows WhatsApp Web knows and what each needs to render.
+
+```typescript theme={null}
+const button = { name: 'review_and_pay', buttonParamsJson: JSON.stringify(params) }
+// or
+const sameButton = { name: 'review_and_pay', params }
+```
+
+The typed `single_select` and `send_location` buttons still work, but iPhone and WhatsApp Web don't show them. Prefer [Lists](#lists) for a menu. To ask for a location, write it in a text message: [`requestLocation`](https://baileys.wiki/messaging/sending-messages#location-message) doesn't show everywhere either.
+
+### Orders and payments
+
+[Payment buttons](https://baileys.wiki/messaging/payment-buttons.md) shows how to send a Pix key, a boleto, a payment link or an order. This section is about the flow name.
+
+Baileys sends most buttons under the flow name `mixed`. Android drops a message that starts with `payment_info`, `review_and_pay`, `payment_reminder`, `payment_status` or `payment_method` under that name, so Baileys uses the name of the flow for these. Set `nativeFlow.bizMode` to choose the name yourself:
 
 ```typescript theme={null}
 await sock.sendMessage(jid, {
 	interactive: {
-		body: 'What would you like?',
+		body: 'Your order',
 		nativeFlow: {
-			buttons: [
-				{
-					type: 'single_select',
-					title: 'Open menu',
-					sections: [
-						{
-							title: 'Drinks',
-							rows: [
-								{ id: 'tea', title: 'Tea', description: 'Black tea' },
-								{ id: 'coffee', title: 'Coffee' }
-							]
-						}
-					]
-				}
-			]
+			bizMode: 'merchant',
+			buttons: [{ name: 'review_and_pay', params }]
 		}
 	}
 })
 ```
 
-For any other flow, such as `review_and_pay` or `galaxy_message`, pass the button name and its parameters yourself.
+| `bizMode` | The name in the stanza | WhatsApp Web uses it for |
+| - | - | - |
+| `'compat'` | `mixed` | Every other set of buttons |
+| `'merchant'` | An attribute, such as `<biz native_flow_name="order_details">` | Orders, order status, payment status and payment methods |
+| `'interactive'` | A nested `<native_flow>` node with the name of the flow | Pix codes, Pix keys and payment requests |
 
-```typescript theme={null}
-{ name: 'review_and_pay', buttonParamsJson: JSON.stringify(params) }
-// or
-{ name: 'review_and_pay', params }
-```
+The name comes from the first button, so put the payment button first. With `'merchant'` or `'interactive'`, `sendMessage` throws a `Boom` error with status 400 if the first button has no known flow, or if the buttons can't be in one message. With a named flow, phones don't get the automatic changes for [copy-code buttons](#copy-code-buttons). If you set `'merchant'` or `'interactive'` yourself, linked devices don't get them either. An explicit `copyButtonFormat` still applies. `'offer'` turns the copy button into a card, so `sendMessage` also throws if that button comes first, because it would name the flow. WhatsApp can refuse a named flow that the account may not use, so set `bizMode` only if the default doesn't work for you.
+
+The message itself does not say which `bizMode` you chose. Baileys remembers it while the sent message is in its cache for retries. A retry that takes the message from your `getMessage` uses the default name for its first button.
 
 ## Carousels
 
-A carousel is a row of cards. Each card needs an image or video header and its own buttons.
+A carousel is a horizontal row of cards. Each card needs an image or video header and its own buttons (including `quick_reply`, `cta_url` or `cta_copy`).
+
+> [tab] Android
+>
+> ![A row of cards, each with a photo and a button](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/carousel/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=2ee7fc981865a17de5fcb0b6f6a52d22)
+
+> [tab] Web
+>
+> ![A row of cards, each with a photo and a button](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/carousel/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=b74a928f0d3616d39344391620366ad7)
+
+Carousel
 
 ```typescript theme={null}
 await sock.sendMessage(jid, {
@@ -140,9 +308,59 @@ await sock.sendMessage(jid, {
 })
 ```
 
+Carousels render on Android, iPhone and WhatsApp Web, including `cta_copy` buttons inside cards. WhatsApp for Mac shows a placeholder ("This message can't be displayed here") because its carousel feature flag is off. Baileys always sends carousels unwrapped; wrapping a carousel breaks card rendering on iPhone.
+
+## Forms
+
+A form asks up to three steps of questions in the chat, with choices, pills and text fields. People send all answers back as one message. See [Forms](https://baileys.wiki/messaging/forms.md) for every kind of step, how to read the answers, and a full example.
+
+> [tab] Android
+>
+> ![A question with a Give feedback button](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/form/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=15915b6144b6d694203ffc7274509dfc)
+
+> [tab] Web
+>
+> ![A question with a Give feedback button](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/form/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=062c743358af41a3aace47dc10b0ae8c)
+
+Form
+
+> [tab] Android
+>
+> ![The first of three steps, a question with three answers to pick from](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/form/android-light-open.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=d903ffe27b1918d26e80888bce75000a)
+
+> [tab] Web
+>
+> ![The first of three steps, a question with three answers to pick from](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/form/web-light-open.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=83c0b176be6a8c6cca1153cc87a8ffbb)
+
+Open form
+
 ## Lists
 
 `list` sends a single-select `listMessage`. The recipient opens it with the button and picks one row.
+
+> [!WARNING]
+>
+> In Baileys 7.2.4, WhatsApp did not deliver lists sent with `type="single_select"`. Baileys sends every list with `type="product_list"` and no hosting attributes, which renders on consumer Android, Business Android, iPhone, WhatsApp Web and WhatsApp for Mac. Use `list` for menus instead of a `single_select` native flow.
+
+> [tab] Android
+>
+> ![A question with a button that opens the list](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/list/android-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=663997f82117b2db082d4c08118efe7c)
+
+> [tab] Web
+>
+> ![A question with a button that opens the list](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/list/web-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=6a47db1aacd9a53e4ea37f4333de69ff)
+
+List
+
+> [tab] Android
+>
+> ![The open list with three rows to pick from](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/list/android-light-open.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=8a1532271ebc6917f79a753b3a780196)
+
+> [tab] Web
+>
+> ![The open list with three rows to pick from](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/list/web-light-open.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=bc6c49a1a8352c9cf3be1492aa8d326b)
+
+Open list
 
 ```typescript theme={null}
 await sock.sendMessage(jid, {
@@ -166,7 +384,17 @@ await sock.sendMessage(jid, {
 
 ## Reply buttons
 
-`replyButtons` sends the older `buttonsMessage`. Prefer native flow quick replies for new code.
+`replyButtons` is a shorthand for native flow quick replies. Baileys sends it as an `interactiveMessage`, so it renders across every client.
+
+> [tab] Android
+>
+> ![A question with a footer and two reply buttons](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/reply-buttons/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=b1abd4e8c13c0f7b997eb7e0c80903d5)
+
+> [tab] Web
+>
+> ![A question with a footer and two reply buttons](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/reply-buttons/web-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=1031763ab688857260d329d381b412f2)
+
+Reply buttons
 
 ```typescript theme={null}
 await sock.sendMessage(jid, {
@@ -184,30 +412,38 @@ await sock.sendMessage(jid, {
 
 The header can also be an image, video, document or location.
 
-## Templates
+Taps on these buttons arrive as a `templateButtonReplyMessage`, like any native flow quick reply. `getInteractiveResponse` returns them with `type: 'template'` and the button's `id` and `text`.
 
-`template` sends a `templateMessage` with quick reply, URL and call buttons.
+## Types that don't show everywhere
 
-```typescript theme={null}
-await sock.sendMessage(jid, {
-	template: {
-		body: 'Your appointment is tomorrow',
-		buttons: [
-			{ type: 'quick_reply', id: 'confirm', text: 'Confirm' },
-			{ type: 'url', text: 'Reschedule', url: 'https://example.com' },
-			{ type: 'call', text: 'Call', phoneNumber: '+15550100' }
-		]
-	}
-})
-```
+Baileys still sends these, but some or all apps don't show them when they come from a linked device:
 
-> [!NOTE]
->
-> WhatsApp only shows template messages that come from the WhatsApp Business API. A linked device cannot send them in a form recipients accept, so they usually do not appear at all. Use `interactive` instead.
+* **`template` (`templateMessage`)**: WhatsApp only shows templates that its server marks with an `<hsm>` node, which it adds for official WhatsApp Business API senders. Prefer `interactive` or `replyButtons`.
+* **`single_select` and `send_location` buttons**: WhatsApp Web asks the user to open the phone, and iPhone hides them. Prefer `list` for menus, and ask for a location in a text message.
+
+Raw `buttonsMessage` content is rejected with a 400 error, as in 7.2.4, and the deprecated `buildButtonsMessage` and `buildReplyButtons` helpers always throw. Use `replyButtons` or `interactive` instead.
+
+Receiving and parsing replies to all of these types remains supported in `getInteractiveResponse`.
 
 ## Read the reply
 
 Replies arrive in `messages.upsert` like any other message. `getInteractiveResponse` turns every reply type into one shape.
+
+> [tab] Android
+>
+> ![A question with two reply buttons, and the answer that quotes it](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/quick-reply-response/android-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=afd1ca4ed8d907975851875d6031e778)
+
+> [tab] Web
+>
+> ![A question with two reply buttons, and the answer that quotes it](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/quick-reply-response/web-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=90fadadaedcb5fd8ba1e7d0028af437c)
+
+Answer to quick replies
+
+> [tab] Web
+>
+> ![A question with a list button, and the picked row that quotes it](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/list-response/web-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=834fe3acdd9e96431b518418178f0c34)
+
+Answer to a list
 
 ```typescript theme={null}
 import { getInteractiveResponse } from 'baileys'
@@ -224,7 +460,7 @@ sock.ev.on('messages.upsert', ({ messages }) => {
 			case 'template': // quick reply on interactive messages, carousels and templates
 				console.log(response.id, response.text, response.carouselCardIndex)
 				break
-			case 'buttons': // reply button
+			case 'buttons': // reply button on a buttonsMessage
 			case 'list': // list row
 				console.log(response.id)
 				break
@@ -239,11 +475,11 @@ sock.ev.on('messages.upsert', ({ messages }) => {
 | What the user tapped | Reply message | `type` |
 | - | - | - |
 | Native flow, carousel or template quick reply | `templateButtonReplyMessage` | `template` |
-| Reply button | `buttonsResponseMessage` | `buttons` |
+| Reply button on a `buttonsMessage` from another client | `buttonsResponseMessage` | `buttons` |
 | List row | `listResponseMessage` | `list` |
 | Flow, form or `single_select` on the phone | `interactiveResponseMessage` | `native_flow` |
 
-For `native_flow` replies, `params` holds the parsed `paramsJson` and `id` holds `params.id` when it is a string.
+For `native_flow` replies, `params` holds the parsed `paramsJson` and `id` holds `params.id` when it is a string. Replies to a [form](#forms) also have `answers`.
 
 ## Send a reply
 
@@ -281,41 +517,88 @@ await sock.sendMessage(jid, {
 
 ## Where each type renders
 
-The WhatsApp Web column comes from reading the WhatsApp Web client source. The phone columns are not verified: they reflect community reports, which disagree with each other.
+WhatsApp Desktop for Windows runs WhatsApp Web and shares its behavior. WhatsApp for Mac shares the iOS codebase, with its own companion feature flags (such as carousels disabled).
 
-| Type | WhatsApp Web | Android and iOS |
-| - | - | - |
-| Native flow quick replies | Renders | Reported to render; iOS may show the buttons disabled when the sender is not a business |
-| `cta_url`, `cta_call`, `cta_copy` | Renders | Reported to render |
-| `single_select`, `send_location` | Asks the user to open the phone | Not verified |
-| Carousel | Renders | iOS reported to show only text and images |
-| List | Renders | Renders on Android; the chat shows a "secure service from Meta" notice |
-| Reply buttons | Renders | Renders on Android, also with an image header; the chat shows a "secure service from Meta" notice |
-| Template | Does not render | Does not render unless sent by the Business API |
-| Replies (all types) | Renders | Renders |
+| Type | WhatsApp Web / Windows | Consumer Android | Business Android | iPhone | WhatsApp for Mac |
+| - | - | - | - | - | - |
+| Quick replies (`quick_reply`, `replyButtons`) | Renders | Renders | Renders | Renders | Renders |
+| `cta_url` | Renders | Renders | Renders | Renders | Renders |
+| `cta_call` | Renders (a click opens a dialog instead of calling) | Renders | Renders | Renders | Renders |
+| `cta_copy` (default `'auto'`, text-only, 1:1) | Renders and copies | Renders and copies (offer button) | Renders and copies (offer button) | Renders and copies (offer button) | Hidden (use a `cta_copy` button with `copyButtonFormat: 'offer'` for Mac) |
+| `cta_copy` (default `'auto'`, with header media, 1:1) | Renders and copies | Renders and copies | Renders and copies | Renders and copies | Hidden (use a `cta_copy` button with `copyButtonFormat: 'wrapped'` for Mac) |
+| `cta_copy` (`copyButtonFormat: 'offer'`, text-only) | Does not render card | Renders and copies | Renders and copies | Renders and copies | Renders and copies |
+| `cta_copy` (`copyButtonFormat: 'wrapped'`) | Does not render | Renders and copies with header media; hidden if text-only | Renders and copies | Renders and copies | Renders and copies |
+| Carousel (image or video cards, including `cta_copy`) | Renders | Renders | Renders | Renders | Placeholder ("can't be displayed here") |
+| List (`list`) | Renders | Renders | Renders | Renders | Renders |
+| Mixed quick replies and CTA buttons | Does not render | Renders | Renders | Renders | Renders |
+| `cta_catalog`, `catalog_message`, order, payment, booking, signup, form and `galaxy_message` flows | Renders when parameters match and flow is enabled | Depends on flow parameters and flags | Depends on flow parameters and flags | Depends on flow parameters and flags | Depends on flow parameters and flags |
+| `template` | Does not render | Does not render | Does not render | Does not render | Does not render |
+| `single_select` | Asks to open the phone | Renders | Not verified | Hidden | Not verified |
+| `send_location` | Asks to open the phone | Hidden | Not verified | Hidden | Not verified |
+| Raw `buttonsMessage` | Rejected (400) | Rejected (400) | Rejected (400) | Rejected (400) | Rejected (400) |
+| Replies (all types) | Renders | Renders | Renders | Renders | Renders |
 
 ## Wire details
 
-`sendMessage` adds the `<biz>` node WhatsApp expects next to these messages. Without it, WhatsApp Web drops lists and reply buttons and ignores native flow buttons:
+`sendMessage` adds the `<biz>` node WhatsApp expects next to these messages, and decides it in one place, `getBizNodeForMessage`. Without it, WhatsApp Web drops lists and ignores native flow buttons:
 
-* native flow and carousel: `<biz><interactive type="native_flow" v="1"><native_flow name="…"/></interactive></biz>`, where the name comes from the first button (`mixed` when there is no button or the button is not a known flow)
-* list: `<biz actual_actors="2" host_storage="2" privacy_mode_ts="…"><list type="product_list" v="2"/><quality_control source_type="third_party"/></biz>`
-* reply buttons: the same hosted `<biz>`, with `<interactive type="native_flow" v="1"><native_flow v="9" name="mixed"/></interactive>` in place of `<list>`
+* native flow, carousel and `replyButtons`: `<biz><interactive type="native_flow" v="1"><native_flow v="9" name="mixed"/></interactive></biz>`
+* a [form](#forms), native flow with `bizMode: 'interactive'`, and by default when the first button is `payment_info`, `review_and_pay`, `payment_reminder`, `payment_status` or `payment_method`: the same nested nodes, with the name of the flow and without `v` on `<native_flow>`
+* native flow with `bizMode: 'merchant'`: only `<biz native_flow_name="…"/>`
+* list: `<biz><list type="product_list" v="2"/></biz>`, for single-select lists too. The server does not deliver a list sent with `type="single_select"` (and returns error 405 from Business accounts).
 
-The phone apps render lists and reply buttons only from a business that uses Meta's hosting, so Baileys sends them that way. Recipients then see a "this business uses a secure service from Meta" notice in the chat. Native flow messages and carousels don't need it and don't show the notice.
+The `<native_flow>` name on an `interactiveMessage` is `mixed` unless it is a form, the message starts with one of those five buttons, or you set [`bizMode`](#orders-and-payments). WhatsApp Web accepts `mixed` for any set of buttons and still checks each flow from the buttons themselves, and the server accepts `mixed` from both normal and Business accounts. With the name `mixed`, the `<native_flow>` node also carries `v="9"`, without which recipients accept the message and show no buttons.
 
-Native flow replies carry `native_flow_name` on the `<enc>` node. Baileys sets `messageVersion: 1` on native flow and carousel payloads and a `headerType` on reply buttons, because WhatsApp Web shows nothing without them. No `viewOnce` or `documentWithCaption` wrapper is needed.
+In default `'auto'` mode, 1:1 sends and 1:1 retry resends run `patchInteractiveMessageForDevice` per device under the same `<native_flow v="9" name="mixed"/>` stanza: primary phones (`device === 0`) receive a text-only `cta_copy` as an offer button (`limited_time_offer`, or wrapped in `documentWithCaptionMessage` when header media is attached), while linked devices (`device > 0`, e.g. WhatsApp Web, which does not render offer buttons natively in chat bubbles) receive an unwrapped `interactiveMessage` with a native `cta_copy` or `cta_url` button. Whenever the linked-device copy carries a `cta_copy` button, Baileys strips `limited_time_offer` from `messageParamsJson` (preserving any other keys) so linked devices receive a plain `interactiveMessage` without mixing an offer card and `cta_copy`; link-only offers and offers paired with `quick_reply` keep the offer card and fall back to `cta_url` or body text so no code or URL is lost. When both `copyCode` and `url` are set on `limitedTimeOffer`, `url` is ignored (phones and linked devices both prioritize `copyCode`). With a [named flow](#orders-and-payments), the stanza carries that name instead of `mixed` and phones get the message unchanged. Custom `patchMessageBeforeSending` hooks that return a per-recipient array override this automatic patching.
+
+Baileys never adds the hosting attributes (`actual_actors`, `host_storage`, `privacy_mode_ts`) or `<quality_control>`. WhatsApp Web adds those attributes only when the recipient is a business hosted by Meta, and recipients display a Meta-hosted business notice when they are present.
+
+Native flow replies carry `native_flow_name` on the `<enc>` node. Baileys sets `messageVersion: 1` on native flow and carousel payloads, because WhatsApp Web shows nothing without it.
 
 If you build the proto yourself and send it with `relayMessage`, add the node with `getBizNodeForMessage`:
 
 ```typescript theme={null}
 import { getBizNodeForMessage } from 'baileys'
 
-const bizNode = getBizNodeForMessage(message)
-await sock.relayMessage(jid, message, {
+const bizNode = getBizNodeForMessage(content)
+await sock.relayMessage(jid, content, {
 	additionalNodes: bizNode ? [bizNode] : []
 })
 ```
+
+### Native flow names
+
+These are the button names WhatsApp Web maps to a flow, with the flow WhatsApp Web works out from each one and the condition WhatsApp Web checks before it renders the message. A flow marked "first only" can be the first button, but not a later one.
+
+| Button name | Flow | WhatsApp Web renders it when |
+| - | - | - |
+| `quick_reply` | `quick_reply` | Always |
+| `cta_url`, `cta_call`, `cta_copy` | same as the button | Always |
+| `cta_catalog`, `catalog_message` | same as the button | Always |
+| `galaxy_message` | `galaxy_message` | The client supports the flow |
+| `review_and_pay` | `order_details` | The parameters hold an order (first only) |
+| `payment_info` | `payment_info` | The parameters hold an order (first only) |
+| `review_order`, `order_status` | `order_status` | The parameters hold an order status |
+| `payment_status`, `payment_method` | same as the button | The parameters hold a payment status (first only) |
+| `payment_reminder` | `payment_reminder` | The parameters hold a payment reminder |
+| `booking_confirmation`, `booking_status` | `booking_confirmation` | The parameters hold a booking |
+| `payment_request` | `payment_request` | The parameters hold a payment request |
+| `offer_payment_account` | `offer_payment_account` | Pix key offers are turned on and the parameters hold one (first only) |
+| `br_payment_state` | `br_payment_state` | Brazil payment updates are turned on (first only) |
+| `open_webview` | `message_with_link` | Link messages are turned on and the button has parameters (first only) |
+| `message_with_link_status` | `message_with_link_status` | Link messages are turned on (first only) |
+| `api_signup` | `api_signup` | The parameters hold a signup prompt |
+| `inapp_signup` | `inapp_signup` | In-app signup is turned on and the parameters hold a confirmation |
+| `cta_app` | `cta_app` | App buttons are turned on |
+| `form_message` | `form_message` | Forms are not switched off and the parameters hold a form |
+| `call_permission_request` | `call_permission_request` | Call permission requests are turned on (first only) |
+
+WhatsApp Web maps no flow for other names:
+
+* `single_select` and `send_location` are not mapped on WhatsApp Web (asks the user to open the phone) and do not render on iPhone.
+* `address_message` is a real flow: WhatsApp Web reads an `address_message` reply, but does not map the button to a flow and asks the user to open the phone.
+* `cta_reminder` and `cta_cancel_reminder` do not appear in the WhatsApp Web client; WhatsApp Web asks the user to open the phone.
+* `menu_options` and `a2ui_reply_action` are flow names WhatsApp Web knows, but no button maps to them and WhatsApp Web never renders them.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

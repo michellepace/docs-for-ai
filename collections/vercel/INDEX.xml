@@ -1,51 +1,79 @@
 <docs_index>
   <source>
-    <title>AI SDK</title>
-    <description>Build TypeScript agents and AI applications with a unified API for models, tools, structured output, and streaming.</description>
-    <source_url>https://vercel.com/docs/ai-sdk</source_url>
-    <local_file>ai-sdk.md</local_file>
-    <curated_at>2026-12-01</curated_at>
-  </source>
-  <source>
-    <title>Build a fullstack app with Next.js 16 and Prisma Postgres</title>
-    <description>Create a fullstack blog with the Next.js App Router, Prisma, Sign in with Vercel, Prisma Postgres from the Vercel Marketplace, and deploy it to Vercel.</description>
-    <source_url>https://vercel.com/kb/guide/nextjs-prisma-postgres</source_url>
-    <local_file>kb-guide-nextjs-prisma-postgres.md</local_file>
-    <curated_at>2026-12-01</curated_at>
-  </source>
-  <source>
     <title>Agent Resources</title>
     <description>Set up AI coding tools with Vercel documentation, reusable skills, and secure access to projects, deployments, and logs.</description>
     <source_url>https://vercel.com/docs/agent-resources</source_url>
     <local_file>agent-resources.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-27</curated_at>
   </source>
   <source>
     <title>Vercel Plugin for AI Coding Agents</title>
-    <description>Install the Vercel plugin to give supported AI coding tools Vercel context, skills, specialist agents, slash commands, and lightweight session-start...</description>
+    <description>Install the Vercel plugin to give supported AI coding tools Vercel context, skills, specialist agents, slash commands, and lightweight session-start activation.</description>
     <source_url>https://vercel.com/docs/agent-resources/vercel-plugin</source_url>
     <local_file>agent-resources-vercel-plugin.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-27</curated_at>
   </source>
   <source>
     <title>Agent Skills</title>
-    <description>Install skills to enhance AI coding agents with specialized capabilities for React, Next.js, deployment, and more.</description>
+    <description>Create and share agent skills with SKILL.md, install standalone skills with the skills CLI, or use TanStack Intent to ship and load skills with npm packages.</description>
     <source_url>https://vercel.com/docs/agent-resources/skills</source_url>
     <local_file>agent-resources-skills.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-27</curated_at>
   </source>
   <source>
     <title>CLI Workflows</title>
     <description>End-to-end workflows that show how to compose Vercel CLI commands into complete debugging, deployment, and recovery sessions.</description>
     <source_url>https://vercel.com/docs/agent-resources/workflows</source_url>
     <local_file>agent-resources-workflows.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-27</curated_at>
   </source>
   <source>
-    <title>Use Vercel</title>
+    <title>Use Vercel's MCP server</title>
     <description>Vercel MCP has tools available for searching docs, managing teams, projects, and deployments, and querying Web Analytics.</description>
     <source_url>https://vercel.com/docs/agent-resources/vercel-mcp</source_url>
     <local_file>agent-resources-vercel-mcp.md</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>AI SDK</title>
+    <description>Build TypeScript agents and AI applications with a unified API for models, tools, structured output, and streaming.</description>
+    <source_url>https://vercel.com/docs/ai-sdk</source_url>
+    <local_file>ai-sdk.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Build an MCP Server with Next.js</title>
+    <description>Build an MCP server in the Next.js App Router on Vercel. Serve tools over Streamable HTTP with mcp-handler and protect the route with OAuth.</description>
+    <source_url>https://vercel.com/docs/mcp/build/nextjs</source_url>
+    <local_file>mcp-build-nextjs.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Connect an Agent to an MCP Server</title>
+    <description>Connect eve, AI SDK, Chat SDK, TanStack AI, Mastra, or Flue to a Model Context Protocol (MCP) server on Vercel to discover and call tools.</description>
+    <source_url>https://vercel.com/docs/mcp/agents</source_url>
+    <local_file>mcp-agents.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>MCP Apps</title>
+    <description>Build and deploy an MCP App with Next.js on Vercel. Test a tool and its HTML resource, then render an interactive widget in a React host with the AI SDK.</description>
+    <source_url>https://vercel.com/docs/mcp/apps</source_url>
+    <local_file>mcp-apps.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>WebMCP</title>
+    <description>Use WebMCP and UI SDK to let a browser agent read and edit a field in a React app. Limit which actions it can take and test the page on...</description>
+    <source_url>https://vercel.com/docs/mcp/webmcp</source_url>
+    <local_file>mcp-webmcp.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Build a fullstack app with Next.js 16 and Prisma Postgres</title>
+    <description>Create a fullstack blog with the Next.js App Router, Prisma, Sign in with Vercel, Prisma Postgres from the Vercel Marketplace, and deploy it to Vercel.</description>
+    <source_url>https://vercel.com/kb/guide/nextjs-prisma-postgres</source_url>
+    <local_file>kb-guide-nextjs-prisma-postgres.md</local_file>
+    <curated_at>2026-12-27</curated_at>
   </source>
 </docs_index>

@@ -388,7 +388,7 @@ class TestGithubFilenameFromBlobUrl:
         [
             (URL_GH_BLOB_MD, "getting-started-first-steps.md"),
             (URL_GH_BLOB_DEEPLY_NESTED, "concepts-projects-dependencies.md"),
-            ("https://github.com/o/r/blob/main/readme.md", "readme.md"),
+            ("https://github.com/o/my-repo/blob/main/README.md", "my-repo-readme.md"),
             ("https://github.com/o/r/blob/main/docs/index.md", "index.md"),
             (URL_GH_BLOB_MDX, "src-content-docs-guides-getting-started.mdx"),
             (URL_GH_BLOB_QMD, "get-started-deploy-cloud.qmd"),
@@ -405,7 +405,7 @@ class TestGithubFilenameFromBlobUrl:
         ids=[
             "docs-prefix-dropped",
             "deeply-nested",
-            "root-file",
+            "main-readme-prefixed-with-repo",
             "docs-index",
             "mdx-extension-kept",
             "qmd-extension-kept",

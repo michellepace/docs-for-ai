@@ -615,6 +615,7 @@ Every line below is an automated test.
 
 - The pagination is a named navigation landmark with a list of pages.
 - The first page is current to start with, or the default page.
+- The current page reads in a solid link. Web components only.
 - Pressing a page goes there.
 - Enter on a focused page goes there.
 - Space on a focused page goes there.
@@ -632,6 +633,10 @@ Every line below is an automated test.
 - A canceled change stops a link from navigating.
 - The controller pages it from outside.
 - A controlled pagination follows its owner. React and Vue only.
+
+**Web.css**
+
+- First and Last look like Previous. Web components only.
 
 Runs in React, Vue and web components.
 

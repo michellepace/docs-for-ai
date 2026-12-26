@@ -1244,11 +1244,17 @@ Fields and widgets inside slides keep their arrow keys: a text field's caret mov
 - Pressing keys with no waits lands on the right slide.
 - A fast flick moves one page, not more.
 - The current slide stays in view when the slides change size.
+- Slides moved to a new order are counted in it.
 
 **Hidden slides**
 
 - A hidden slide isn't paged or counted.
 - A slide hidden while it loops shows again in its own place.
+- A looping carousel hidden mid-move keeps its page, and shows it again.
+
+**Web.css**
+
+- A focused slide's outline stays inside the viewport. Web components only.
 
 Runs in React, Vue and web components.
 

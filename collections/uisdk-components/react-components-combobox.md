@@ -454,7 +454,7 @@ Type “sw” and press Enter. The first matching country is already highlighted
 
 ## Highlight Matches
 
-`ComboboxItemText` marks the matching text. Matching ignores case and accents using the current locale, while the label keeps its original spelling. Its state also exposes segments if you want to render the marks yourself.
+`ComboboxItemText` marks the matching text. Matching ignores case and accents using the current locale, while the label keeps its original spelling. Its state also exposes segments if you want to render the marks yourself. With `filter` set to `false`, as for results a server already matched, the list can't tell how an item matched, so mark the text yourself with [`matchRanges` and `matchSegments`](/docs/core/text#highlight-what-matched).
 
 ```tsx title="highlight.tsx"
 "use client"
@@ -1916,7 +1916,7 @@ function Example() {
       defaultQuery="the"
       filter={false}
       status={movies.status}
-      onQueryChange={(query) => movies.setQuery(query)}
+      onQueryChange={movies.setQuery}
     >
       <div data-slot="stack">
         <ComboboxLabel>Movie</ComboboxLabel>
@@ -2060,7 +2060,7 @@ function Example() {
       items={movies.items}
       filter={false}
       status={movies.status}
-      onQueryChange={(query) => movies.setQuery(query)}
+      onQueryChange={movies.setQuery}
       onLoadMore={movies.loadMore}
     >
       <div data-slot="stack">
@@ -3200,8 +3200,8 @@ Props and callbacks are the same as below, as React props.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<ComboboxOpenChangeReason>) => void)`): Runs when the list wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
 - `onOpenChangeComplete?` (`((open: boolean) => void)`): Runs once the list has finished opening or closing, after any animation.
 - `maxSelected?` (`number`): With `multiple`, how many items can be selected. Once reached, the other items are disabled.
-- `items?` (`ListData<T>`): The items as data. Renders the list for you, and filters it without rendering every item.
-- `emptyItems?` (`ListData<T>`): Items shown instead of `items` while the input is empty, like recent choices or suggestions. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items`.
+- `items?` (`ReadonlyListData<T>`): The items as data. Renders the list for you, and filters it without rendering every item.
+- `emptyItems?` (`ReadonlyListData<T>`): Items shown instead of `items` while the input is empty, like recent choices or suggestions. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items`.
 - `filter?` (`ListFilter<T>`): How typing narrows the list: `"contains"`, `"startsWith"`, a function of the item and the text, whose numeric result also sorts data items, or `false` to keep every item, for results a server already filtered.
 - `itemToValue?` (`((value: T) => string)`): The string an item's value submits as and is identified by, for object values. Strings pass through, and objects use their `value` or `id`.
 - `itemToLabel?` (`((value: T) => string)`): The text a value shows, for values whose item isn't rendered, like async results.
@@ -3407,7 +3407,7 @@ What render functions, state-based class names and slots receive, per part.
 `ComboboxEmpty`:
 
 - `loading` (`boolean`): Whether results are loading.
-- `empty` (`boolean`): Whether no item matches.
+- `empty` (`boolean`): Whether no item matches. False while results load and after a load fails.
 - `query` (`string`): The text the list is filtered by.
 
 `ComboboxStatus`:

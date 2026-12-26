@@ -667,6 +667,7 @@ Each part has a `data-slot`, such as `tooltip-content`, and its state attributes
 - `data-ending-style`: Present while the tooltip animates out. Style the state you animate to.
 - `data-side` (`top`, `right`, `bottom`, `left`): Where the tooltip ended up, after flipping away from edges. Set on the arrow too.
 - `data-align` (`start`, `center`, `end`): How the tooltip lines up with its trigger.
+- `data-instant`: Present when the tooltip opened at once, because another one was open a moment ago. Skip the transition with it.
 
 ### TooltipArrow
 `[data-slot="tooltip-arrow"]`
@@ -753,10 +754,10 @@ What render functions, state-based class names and slots receive, per part.
 
 - `trigger-hover` (`PointerEvent`): The pointer rested on a trigger, or left it, with hover opening.
 - `trigger-focus` (`FocusEvent`): Keyboard focus reached a trigger that opens on focus, like a tooltip's.
-- `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
+- `trigger-press` (`KeyboardEvent | MouseEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `focus-out` (`KeyboardEvent | FocusEvent`): Focus left the layer, or Tab moved it out.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
-- `close-press` (`MouseEvent | KeyboardEvent | SubmitEvent`): A Close part was pressed, or a form with `method="dialog"` was submitted.
+- `close-press` (`KeyboardEvent | MouseEvent | SubmitEvent`): A Close part was pressed, or a form with `method="dialog"` was submitted.
 - `outside-press` (`MouseEvent`): A press outside the layer.
 - `window-blur` (`FocusEvent`): The window lost focus.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
@@ -767,7 +768,7 @@ For a payload change, it says what opened the tooltip or took it over.
 
 - `trigger-hover` (`PointerEvent`): The pointer rested on a trigger, or left it, with hover opening.
 - `trigger-focus` (`FocusEvent`): Keyboard focus reached a trigger that opens on focus, like a tooltip's.
-- `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
+- `trigger-press` (`KeyboardEvent | MouseEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `imperative` (`none`): A controller or `api` call.
 
 ### Controller

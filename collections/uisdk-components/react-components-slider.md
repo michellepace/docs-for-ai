@@ -4,11 +4,42 @@ Adjust a number or a range with draggable thumbs and keyboard controls.
 
 Use a slider to pick a number or a range along a scale, like a volume or a price range, by dragging a thumb or with the arrow keys.
 
-<ComponentExample
-  name="slider/basic"
-  inspect
-  caption="Drag the thumb, or focus it and use the arrow keys, to adjust Volume."
-/>
+```tsx title="basic.tsx"
+"use client"
+
+import { Field, FieldLabel } from "@ui-sdk/react/field"
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from "@ui-sdk/react/slider"
+
+function Example() {
+  return (
+    <Field>
+      <Slider defaultValue={75}>
+        <div data-slot="row">
+          <FieldLabel>Volume</FieldLabel>
+          <SliderValue />
+        </div>
+        <SliderControl>
+          <SliderTrack>
+            <SliderIndicator />
+            <SliderThumb />
+          </SliderTrack>
+        </SliderControl>
+      </Slider>
+    </Field>
+  )
+}
+
+export { Example }
+```
+
+Drag the thumb, or focus it and use the arrow keys, to adjust Volume.
 
 ## Installation
 
@@ -1215,6 +1246,7 @@ Runs in React, Vue and web components.
 Beyond the pattern:
 
 - A dragged range thumb stops at its neighbour, as the APG's multi-thumb slider says.
+- A thumb grabbed off its center still reaches both ends.
 - Each range thumb's own range ends at its neighbour.
 - A form reset returns every slider to its default.
 - Holding an arrow key commits once, when the key comes up.

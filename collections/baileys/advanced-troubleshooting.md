@@ -20,46 +20,33 @@ Most Baileys problems fall into a small set of categories: connection handling, 
 
 > [accordion] Connection keeps dropping / reconnecting
 >
-> Baileys does not automatically reconnect after a connection is closed — that is intentional. You must handle reconnection yourself in the `connection.update` event.
->
-> The key is to check `DisconnectReason.loggedOut` before retrying. A `401` status code means the user actively logged out and reconnecting will not help — you need a fresh QR code. Any other error is safe to retry:
+> A socket created with the default options is gone once it closes. Set `autoConnect: false` and Baileys reconnects by itself, with longer pauses after each failure:
 >
 > ```typescript theme={null}
-> import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@whiskeysockets/baileys'
-> import { Boom } from '@hapi/boom'
+> import makeWASocket, { useMultiFileAuthState } from 'baileys'
 >
-> async function connectToWhatsApp () {
->     const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
->     const sock = makeWASocket({
->         auth: state
->     })
->     sock.ev.on('connection.update', (update) => {
->         const { connection, lastDisconnect } = update
->         if(connection === 'close') {
->             const shouldReconnect = (lastDisconnect.error as Boom)?.output?.statusCode !== DisconnectReason.loggedOut
->             console.log('connection closed due to ', lastDisconnect.error, ', reconnecting ', shouldReconnect)
->             // reconnect if not logged out
->             if(shouldReconnect) {
->                 connectToWhatsApp()
->             }
->         } else if(connection === 'open') {
->             console.log('opened connection')
->         }
->     })
+> const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
+> const sock = makeWASocket({ auth: state, autoConnect: false })
 >
->     sock.ev.on('creds.update', saveCreds)
-> }
->
-> connectToWhatsApp()
+> sock.ev.on('creds.update', saveCreds)
+> await sock.connect()
 > ```
 >
-> Check the `DisconnectReason` enum for all possible status codes and their meanings.
+> If it still drops, look at the status code in `lastDisconnect`:
+>
+> * **515** right after pairing is normal. Baileys reconnects at once.
+> * **440** means another client uses the same session. Find it and stop it. Reconnecting only makes the two throw each other out.
+> * **401** means the device was removed. Delete the auth state and pair again.
+> * **403** and **411** mean WhatsApp refuses the session. Reconnecting does not help.
+> * **408**, **428**, **500** and **503** are network or server problems. Reconnect with a pause. The session is fine.
+>
+> [Connection lifecycle](https://baileys.wiki/concepts/connection.md) has all codes. To reconnect with your own code, start from the [full reconnect example](https://baileys.wiki/authentication/session-management.md#full-reconnect-example).
 
 > [accordion] QR code not appearing or keeps refreshing
 >
 > If the QR code never appears, the most likely cause is that valid credentials already exist in your auth state. When Baileys finds existing credentials on startup, it tries to reconnect silently without generating a QR.
 >
-> **To force a new QR code**, delete your auth state folder (for example, `auth_info_baileys/`) and restart. Baileys will then start fresh and print a new QR.
+> **To force a new QR code**, delete your auth state folder (for example, `auth_info_baileys/`) and restart. Baileys then starts fresh and emits a new QR in `connection.update`.
 >
 > If you expect a QR but the socket connects immediately, add a log in `connection.update` to inspect the full update object:
 >
@@ -71,7 +58,7 @@ Most Baileys problems fall into a small set of categories: connection handling, 
 >
 > > [!NOTE]
 > >
-> > `printQRInTerminal` is marked as deprecated in `SocketConfig` and may not work in newer versions. If you need QR output, listen for the `'qr'` property in `connection.update` and render it yourself using a package like `qrcode-terminal`.
+> > `printQRInTerminal` no longer prints anything. Listen for the `'qr'` property in `connection.update` and render it yourself using a package like `qrcode-terminal`.
 
 > [accordion] Messages failing to send ('this message can take a while')
 >
@@ -81,6 +68,7 @@ Most Baileys problems fall into a small set of categories: connection handling, 
 >
 > ```typescript theme={null}
 > const sock = makeWASocket({
+>     auth: state,
 >     getMessage: async (key) => await getMessageFromStore(key)
 > })
 > ```
@@ -91,51 +79,30 @@ Most Baileys problems fall into a small set of categories: connection handling, 
 >
 > ```typescript theme={null}
 > import NodeCache from '@cacheable/node-cache'
-> import { CacheStore } from '@whiskeysockets/baileys'
+> import type { CacheStore } from 'baileys'
 >
 > const msgRetryCounterCache = new NodeCache() as CacheStore
 >
 > const sock = makeWASocket({
+>     auth: state,
 >     msgRetryCounterCache,
 >     getMessage: async (key) => await getMessageFromStore(key),
 > })
 > ```
 
-> [accordion] Poll votes not decrypting
+> [accordion] Edits, poll votes or reactions not arriving
 >
-> Poll votes are encrypted and arrive as updates in the `messages.update` event, not as new messages. To decrypt them you need two things:
+> Edits, poll votes, event responses, encrypted reactions and comments are encrypted with the `messageSecret` of the message they point at. Baileys decrypts them before it emits `messages.update`, `messages.reaction` or `messages.upsert`. When it cannot find that secret, you only see the raw addon (for example a `secretEncryptedMessage`) on `messages.upsert`, and nothing else.
 >
-> 1. `getMessage` implemented in `SocketConfig` (see above) — Baileys needs the original poll message to decrypt the vote
-> 2. The `getAggregateVotesInPollMessage` utility
+> Set your logger to `debug` and look for `could not decrypt message addon`. A `reason` of `parent-missing` or `secret-missing` means Baileys has no stored secret for the original message and your `getMessage` did not return it. Implement `getMessage` and store the full `message` of each `messages.upsert`, including `messageContextInfo`.
 >
-> ```typescript theme={null}
-> import { getAggregateVotesInPollMessage } from '@whiskeysockets/baileys'
->
-> sock.ev.on('messages.update', async event => {
->     for(const { key, update } of event) {
->         if(update.pollUpdates) {
->             const pollCreation = await getMessage(key)
->             if(pollCreation) {
->                 console.log(
->                     'got poll update, aggregation: ',
->                     getAggregateVotesInPollMessage({
->                         message: pollCreation,
->                         pollUpdates: update.pollUpdates,
->                     })
->                 )
->             }
->         }
->     }
-> })
-> ```
->
-> If `getMessage` returns `undefined`, the vote will be silently dropped. Make sure your store correctly indexes messages by their full key.
+> See [Edits, votes and other addons](https://baileys.wiki/messaging/message-addons.md) for every reason and how to count votes.
 
 > [accordion] Audio messages not playing on some devices
 >
-> WhatsApp requires audio to be in Ogg format with the Opus codec. Files in other formats will fail to play on some clients, particularly on iOS.
+> For voice notes (`ptt: true`), add [`convertAudio: true`](https://baileys.wiki/messaging/media-messages#voice-note) and Baileys turns the file into the format of WhatsApp's own voice notes. Other audio can be MP3, M4A, AAC, AMR or WAV too, but if a file doesn't play on some clients, Ogg Opus is the safest choice.
 >
-> Convert your audio with `ffmpeg` before sending:
+> To convert other audio, use `ffmpeg` before sending:
 >
 > ```bash theme={null}
 > ffmpeg -i input.mp4 -c:a libopus -ac 1 -avoid_negative_ts make_zero output.ogg
@@ -164,21 +131,23 @@ Most Baileys problems fall into a small set of categories: connection handling, 
 >
 > ```typescript theme={null}
 > import NodeCache from '@cacheable/node-cache'
+> import type { GroupMetadata } from 'baileys'
 >
-> const groupCache = new NodeCache({ stdTTL: 5 * 60, useClones: false })
+> const groupCache = new NodeCache<GroupMetadata>({ stdTTL: 5 * 60, useClones: false })
 >
 > const sock = makeWASocket({
+>     auth: state,
 >     cachedGroupMetadata: async (jid) => groupCache.get(jid)
 > })
 >
-> sock.ev.on('groups.update', async ([event]) => {
->     const metadata = await sock.groupMetadata(event.id)
->     groupCache.set(event.id, metadata)
+> sock.ev.on('groups.update', async (updates) => {
+>     for (const { id } of updates) {
+>         if (id) groupCache.set(id, await sock.groupMetadata(id))
+>     }
 > })
 >
-> sock.ev.on('group-participants.update', async (event) => {
->     const metadata = await sock.groupMetadata(event.id)
->     groupCache.set(event.id, metadata)
+> sock.ev.on('group-participants.update', async ({ id }) => {
+>     groupCache.set(id, await sock.groupMetadata(id))
 > })
 > ```
 >
@@ -216,7 +185,7 @@ Most Baileys problems fall into a small set of categories: connection handling, 
 >
 > **2. Restart and scan a new QR**
 >
-> Restart your application. Baileys will generate a new QR code for you to scan.
+> Restart your application. Baileys emits a new QR code for you to show and scan.
 >
 > **3. Verify you save creds on every update**
 >
@@ -240,7 +209,7 @@ Most Baileys problems fall into a small set of categories: connection handling, 
 >
 > ```typescript theme={null}
 > import { createWriteStream } from 'fs'
-> import { downloadMediaMessage, getContentType } from '@whiskeysockets/baileys'
+> import { downloadMediaMessage, getContentType } from 'baileys'
 >
 > sock.ev.on('messages.upsert', async ({ messages }) => {
 >     for (const m of messages) {
@@ -268,18 +237,19 @@ Most Baileys problems fall into a small set of categories: connection handling, 
 
 ## Enable full debug logging
 
-When you cannot identify the root cause from the symptoms alone, enable `debug`-level logging to see every raw WebSocket frame that Baileys sends and receives:
+When you cannot identify the root cause from the symptoms alone, set the logger to `trace` to see every frame that Baileys sends and receives:
 
 ```typescript theme={null}
-import makeWASocket from '@whiskeysockets/baileys'
+import makeWASocket from 'baileys'
 import P from 'pino'
 
 const sock = makeWASocket({
-    logger: P({ level: 'debug' }),
+    auth: state,
+    logger: P({ level: 'trace' }),
 })
 ```
 
-This will print every binary node to the console as structured JSON, including the `tag`, `attrs`, and `content` of each frame. Look for unexpected frames or error tags (such as `'failure'` or `'stream:error'`) that indicate what WhatsApp is objecting to.
+Each frame is logged as XML in the `xml` field, with `xml send` or `recv xml` as the message. Look for error tags such as `failure` or `stream:error`, which say what WhatsApp is objecting to. These logs contain phone numbers, message data and session details, so remove them before you share a log. If your logs go to a shared collector, write these to a local file instead, and turn `trace` off when you are done. `debug` logs less: what Baileys is doing, and the received frames that nothing handles.
 
 For more on interpreting these frames, see [Extend Baileys with custom functionality](https://baileys.wiki/advanced/custom-functionality.md).
 

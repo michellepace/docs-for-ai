@@ -796,6 +796,8 @@ Radio groups follow the [WAI-ARIA radio group pattern](https://www.w3.org/WAI/AR
 
 Every line below is an automated test.
 
+- On a touch screen the bottom of a radio or its label selects that radio. Web components only.
+
 **Selection**
 
 - Nothing is checked at first without a default value.

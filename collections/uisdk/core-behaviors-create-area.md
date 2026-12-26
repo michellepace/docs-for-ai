@@ -193,6 +193,7 @@ Drag on the pad to sweep the filter, and let go to send it back. Turn on Hold to
 ### Options
 
 - `value` (`(state: State) => AreaValue`): Reads the point from state, like `(state) => state.value`, or one made from other state, like a color's saturation and brightness. Example: [Add the Behavior](#add-the-behavior).
+- `latest?` (`(() => AreaValue)`): Reads the point the last change asked for, which a controlled value holds until the owner renders it, like `() => change.latest("value")`. Defaults to `value` on the current state.
 - `set` (`(value: AreaValue, details: { reason: AreaReason; event?: Event; }) => boolean`): Asks for a new value and returns whether it went through. Pass the primitive's change: `set: (value, details) => change("value", value, details)`. Example: [Respond to a Change](#respond-to-a-change).
 - `x?` (`(() => AreaAxis)`): The x axis, left to right. Example: [Choose Each Axis](#choose-each-axis).
 - `y?` (`(() => AreaAxis)`): The y axis, bottom to top, like a chart: a higher value sits higher. Example: [Choose Each Axis](#choose-each-axis).

@@ -4,11 +4,103 @@ Choose a color by dragging across an area and along sliders, typing any CSS colo
 
 Use a color picker to choose a color, like a brand or theme color. The value is a CSS color string, and every part edits it: an area for two channels at once, a slider per channel, a text input that reads any CSS color, and presets.
 
-<ComponentExample
-  name="color-picker/basic"
-  inspect
-  caption="Drag across the area or along the sliders, or choose a preset. Choose HSL to write the color another way, or type one like rebeccapurple and press Enter."
-/>
+```tsx title="basic.tsx"
+"use client"
+
+import * as React from "react"
+import { formatColor, parseColor, type ColorFormat } from "@ui-sdk/react/color"
+import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerAreaThumb,
+  ColorPickerEyeDropper,
+  ColorPickerInput,
+  ColorPickerSlider,
+  ColorPickerSliderThumb,
+  ColorPickerSwatch,
+  ColorPickerSwatches,
+  ColorPickerSwatchItem,
+} from "@ui-sdk/react/color-picker"
+import { Pipette } from "lucide-react"
+
+const formats: { label: string; value: ColorFormat }[] = [
+  { label: "Hex", value: "hex" },
+  { label: "RGB", value: "srgb" },
+  { label: "HSL", value: "hsl" },
+  { label: "OKLCH", value: "oklch" },
+]
+
+const presets = [
+  "#ef4444",
+  "#f97316",
+  "#eab308",
+  "#22c55e",
+  "#0ea5e9",
+  "#6366f1",
+  "#a855f7",
+  "#ec4899",
+]
+
+function Example() {
+  const [format, setFormat] = React.useState<ColorFormat>("hex")
+  const [value, setValue] = React.useState("#0ea5e9")
+
+  function changeFormat(next: ColorFormat) {
+    setFormat(next)
+    setValue(formatColor(parseColor(value)!, next))
+  }
+
+  return (
+    <ColorPicker
+      aria-label="Brand color"
+      format={format}
+      value={value}
+      onValueChange={setValue}
+    >
+      <ColorPickerArea>
+        <ColorPickerAreaThumb />
+      </ColorPickerArea>
+      <div data-slot="row">
+        <ColorPickerEyeDropper aria-label="Pick from screen">
+          <Pipette aria-hidden="true" />
+        </ColorPickerEyeDropper>
+        <div data-slot="color-picker-sliders">
+          <ColorPickerSlider channel="hue">
+            <ColorPickerSliderThumb />
+          </ColorPickerSlider>
+          <ColorPickerSlider channel="alpha">
+            <ColorPickerSliderThumb />
+          </ColorPickerSlider>
+        </div>
+        <ColorPickerSwatch />
+      </div>
+      <div data-slot="row">
+        <select
+          aria-label="Format"
+          value={format}
+          onChange={(event) => changeFormat(event.target.value as ColorFormat)}
+        >
+          {formats.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <ColorPickerInput aria-label="Color" />
+      </div>
+      <ColorPickerSwatches aria-label="Presets">
+        {presets.map((preset) => (
+          <ColorPickerSwatchItem key={preset} value={preset} />
+        ))}
+      </ColorPickerSwatches>
+    </ColorPicker>
+  )
+}
+
+export { Example }
+```
+
+Drag across the area or along the sliders, or choose a preset. Choose HSL to write the color another way, or type one like rebeccapurple and press Enter.
 
 ## Installation
 
@@ -44,7 +136,7 @@ Every part is optional, so use the ones your picker needs.
 - **ColorPickerArea** edits two channels, like saturation across and brightness up. A press moves the thumb there and starts a drag. Its background is `--color-area-background`, so give it a size and that background.
 - **ColorPickerAreaCanvas** paints the area pixel by pixel, for channels no gradient can draw, like OKLCH's chroma and lightness.
 - **ColorPickerAreaThumb** shows where the color sits in the area. It's a slider that screen readers hear as both channels.
-- **ColorPickerSlider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`.
+- **ColorPickerSlider** edits one `channel`, like `hue` or `alpha`, drawn by `--color-slider-background`. A hue slider also sets `--color-slider-spectrum`, every hue at full saturation.
 - **ColorPickerSliderThumb** shows where the channel sits along its slider.
 - **ColorPickerSwatch** shows the color, named for screen readers, like "vivid blue".
 - **ColorPickerInput** reads any CSS color when you press Enter or leave it. Text that isn't a color goes back to the value.
@@ -482,6 +574,7 @@ Each part has a `data-slot`, such as `color-picker-area`, and its state attribut
 
 ### ColorPickerSlider
 - `--color-slider-background`: A gradient through the slider's channel, with the other channels as they are.
+- `--color-slider-spectrum`: On a hue slider, every hue at full saturation, whatever the color's other channels. Use `background: var(--color-slider-spectrum)` for a hue track that doesn't fade as the color goes gray or dark.
 
 ### ColorPickerSliderThumb
 - `--color-slider-thumb-position`: Where the thumb is along the slider, as a percentage.
@@ -737,5 +830,9 @@ Every line below is an automated test.
 
 - In OKLCH, a color past the sRGB edge writes the closest one inside, and the thumb moves there once it lifts.
 - The canvas paints the area, with the colors outside the gamut left clear.
+
+**Web.css**
+
+- An eye dropper the browser can't run looks disabled. Web components only.
 
 Runs in React, Vue and web components.

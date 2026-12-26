@@ -1111,6 +1111,7 @@ It shares [Dialog’s focus behavior](/docs/react/components/dialog#focus): focu
 - A press while it rises catches it and holds it under the finger.
 - A short drag back up keeps it open.
 - A click on a button inside it isn't a drag.
+- A drag inside a popup opened from it leaves it where it is. Web components only.
 - With side="…" it rests against the … edge.
 - With side="left" a drag toward the left closes it.
 
@@ -1189,10 +1190,22 @@ Also tested:
 
 - Past the largest snap point it stretches less than 24px and springs back.
 
+**Focus**
+
+- Focusing a scrolling area inside the drawer leaves it where it is.
+
 **Touch**
 
 - Pulling down on scrolled content scrolls it to the top, then moves the drawer in the same gesture.
 - Pushing up on content below the largest snap point grows the drawer before the content scrolls.
+
+**Pressing**
+
+- A mouse press on a control at the bottom of the scroll area leaves the area where it is.
+
+**By touch**
+
+- A tap on text in a tall focusable block leaves the area where it is.
 
 **Compositor**
 

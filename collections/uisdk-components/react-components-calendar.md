@@ -1125,7 +1125,7 @@ Choose a date or change the month. The console logs each change and its reason.
 
 ## Today
 
-Today gets `aria-current="date"` and `data-today`. When there is no selection or starting month, the calendar opens on today’s month. It reads today on the client; set `today` to pin a date explicitly.
+Today gets `aria-current="date"` and `data-today`. When there is no selection or starting month, the calendar opens on today’s month. It reads today on the client, so the server renders no month and the days fill in once the page loads. Set `defaultMonth` or `today` to render a month on the server.
 
 `timeZone` determines which date is today. It does not convert the selected date into another time zone.
 
@@ -1553,7 +1553,7 @@ What render functions, state-based class names and children functions receive, p
 `Calendar`:
 
 - `value` (`CalendarValue`): The selected value.
-- `month` (`string`): The first month shown.
+- `month` (`string | null`): The first month shown. Null on the server when only today could pick it, until the client reads today.
 - `mode` (`CalendarMode`): How it selects.
 - `disabled` (`boolean`): Whether nothing can be picked or focused.
 - `readOnly` (`boolean`): Whether dates can be focused but not picked.
@@ -1562,7 +1562,7 @@ What render functions, state-based class names and children functions receive, p
 
 `CalendarHeading`:
 
-- `month` (`string`): The first month shown, to format the heading yourself.
+- `month` (`string | null`): The first month shown, to format the heading yourself. Null until the client reads today, like `month` on the root.
 - `label` (`string`): The months shown in `monthFormat`, like "October 2026", or "October – November 2026".
 
 `CalendarMonthSelect` and `CalendarYearSelect`:
@@ -1573,12 +1573,12 @@ What render functions, state-based class names and children functions receive, p
 
 `CalendarPrevious` and `CalendarNext`:
 
-- `month` (`string`): The first month it shows.
+- `month` (`string | null`): The first month it shows. Null until the client reads today, like `month` on the root.
 - `disabled` (`boolean`): Whether it can't go further, past `min` or `max`.
 
 `CalendarGrid`:
 
-- `month` (`string`): The month it shows: the first month shown, plus its `offset`.
+- `month` (`string | null`): The month it shows: the first month shown, plus its `offset`. Null, with no weeks, until the client reads today.
 - `label` (`string`): The month's name and year in `monthFormat`, like "October 2026".
 - `weekdays` (`number[]`): The weekday of each column, 0 for Sunday, in the order they show.
 - `weeks` (`CalendarGridCell[][]`): The weeks, each seven cells. Render a day for each cell that isn't hidden.
@@ -1636,7 +1636,7 @@ Create one with `createCalendarController()` and pass it as `controller`. Every 
 
 - `getValue()` (`() => CalendarValue`): The selected value: an ISO date, a list of them, or a `[start, end]` range.
 - `setValue(value, options?)` (`(value: CalendarValue, options?: CalendarChangeOptions<CalendarValueChangeReason> | undefined) => boolean`): Selects a value. Returns false when canceled, unchanged, disabled, read-only, or holding a date people can't pick, like one past `max`.
-- `getMonth()` (`() => string`): The first month shown, like `"2026-10"`.
+- `getMonth()` (`() => string | null`): The first month shown, like `"2026-10"`. Null on the server when only today could pick it.
 - `setMonth(month, options?)` (`(month: string, options?: CalendarChangeOptions<CalendarMonthChangeReason> | undefined) => boolean`): Shows a month first. Returns false when canceled or unchanged.
 - `previous(options?)` (`(options?: CalendarChangeOptions<CalendarMonthChangeReason> | undefined) => boolean`): Shows the months before, as the Previous part does.
 - `next(options?)` (`(options?: CalendarChangeOptions<CalendarMonthChangeReason> | undefined) => boolean`): Shows the months after, as the Next part does.
@@ -1707,6 +1707,11 @@ The grid has one Tab stop: the selected date when visible, otherwise today, othe
 - They show the first month shown and turn the calendar, with the select-change reason.
 - Years run from min to max, and months past them are disabled.
 - They follow the page's language.
+
+**Web.css**
+
+- A header wrapped around Previous, the heading and Next keeps them in one row, with …. Web components only.
+- A day the calendar doesn't show keeps its column in a week that isn't a table row. Web components only.
 
 Runs in React, Vue and web components.
 

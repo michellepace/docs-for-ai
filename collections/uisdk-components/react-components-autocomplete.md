@@ -496,7 +496,7 @@ Type “bl” to complete blackberry inline. Backspace removes the completion; D
 
 ## Highlight Matches
 
-`AutocompleteItemText` marks the matching text, ignoring case and accents using the current locale. Its state exposes the matching segments when you want to render them yourself, as this example does in bold.
+`AutocompleteItemText` marks the matching text, ignoring case and accents using the current locale. Its state exposes the matching segments when you want to render them yourself, as this example does in bold. With `filter` set to `false`, as for results a server already matched, the list can't tell how an item matched, so mark the text yourself with [`matchRanges` and `matchSegments`](/docs/core/text#highlight-what-matched).
 
 ```tsx title="highlight.tsx"
 "use client"
@@ -1706,8 +1706,8 @@ Props and callbacks are the same as below, as React props.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<AutocompleteOpenChangeReason>) => void)`): Runs when the suggestions want to open or close. `details.reason` says why, and `details.cancel()` stops it.
 - `onOpenChangeComplete?` (`((open: boolean) => void)`): Runs once the suggestions have finished opening or closing, after any animation.
 - `onSubmit?` (`((value: string, details: AutocompleteSubmitDetails) => void)`): Runs with the text when Enter is pressed with no suggestion highlighted, or after choosing one with `submitOnSelect`. The surrounding form submits next, unless the event's `preventDefault()` is called.
-- `items?` (`ListData<string>`): The suggestions as data. Renders them for you, and filters them without rendering every one.
-- `emptyItems?` (`ListData<string>`): Suggestions shown instead of `items` while the field is empty, like recent searches, with `openOnFocus`. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items`.
+- `items?` (`ReadonlyListData<string>`): The suggestions as data. Renders them for you, and filters them without rendering every one.
+- `emptyItems?` (`ReadonlyListData<string>`): Suggestions shown instead of `items` while the field is empty, like recent searches, with `openOnFocus`. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items`.
 - `filter?` (`SearchFilter<string>`): How typing narrows the suggestions: `"contains"`, `"startsWith"`, `"fuzzy"`, a function of the item and the text, or `false` to keep every one, for results a server already filtered.
 - `inlineComplete?` (`boolean`): Whether typing completes the text with the first suggestion that starts with it, with the rest selected after the caret: ArrowRight or End accepts it, Backspace and Escape take it back out, and arrow keys fill in the suggestion they highlight.
 - `autoHighlight?` (`boolean`): Whether the first suggestion is highlighted while typing, so Enter chooses it.
@@ -1837,7 +1837,7 @@ What render functions, state-based class names and slots receive, per part.
 `AutocompleteEmpty`:
 
 - `loading` (`boolean`): Whether results are loading.
-- `empty` (`boolean`): Whether no item matches.
+- `empty` (`boolean`): Whether no item matches. False while results load and after a load fails.
 - `query` (`string`): The text the list is filtered by.
 
 `AutocompleteStatus`:

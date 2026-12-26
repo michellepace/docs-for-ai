@@ -2,7 +2,9 @@
 title: CLI Workflows
 description: End-to-end workflows that show how to compose Vercel CLI commands into complete debugging, deployment, and recovery sessions.
 url: "https://vercel.com/docs/agent-resources/workflows"
-last_updated: 2026-11-14
+docs_index: /llms.txt
+lastUpdated: 2026-11-19
+navTitle: "CLI Workflows"
 related:
   - /docs/observability/debug-production-errors
   - /docs/deployments/rollback-production-deployment
@@ -10,11 +12,11 @@ related:
   - /docs/caching/cdn-cache/debug-cache-issues
   - /docs/projects/deploy-from-cli
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# CLI Workflows
+> For an index of all documentation, see [/llms.txt](/llms.txt).
 
 These workflows show how to compose multiple Vercel CLI commands into complete work sessions. Each workflow walks through a real task from start to finish, including the reasoning between steps.
 
@@ -27,7 +29,7 @@ Workflows are distributed throughout the docs, colocated with the features they 
 | [Debugging production 500 errors](/docs/observability/debug-production-errors)           | Find, fix, and verify production 500 errors using logs, inspect, and preview deployments | Observability |
 | [Rolling back a production deployment](/docs/deployments/rollback-production-deployment) | Recover from a bad production deployment with rollback, investigation, and redeployment  | Deployments   |
 | [Debugging slow Vercel Functions](/docs/functions/debug-slow-functions)                  | Diagnose and fix slow functions using timing analysis, logs, and configuration tuning    | Functions     |
-| [Diagnosing and fixing cache issues](/docs/caching/cdn-cache/debug-cache-issues)                 | Identify and fix stale CDN cache, data cache, and build cache problems                   | CDN Cache     |
+| [Diagnosing and fixing cache issues](/docs/caching/cdn-cache/debug-cache-issues)         | Identify and fix stale CDN cache, data cache, and build cache problems                   | CDN Cache     |
 
 ## Setup and deployment
 
@@ -44,13 +46,13 @@ Workflows are distributed throughout the docs, colocated with the features they 
 
 | Workflow                                                                           | Description                                                            | Entry point |
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------- |
-| [Managing redirects at scale](/docs/routing/redirects/manage-redirects-at-scale)           | Add, bulk upload, version, and roll back project-level redirects       | Redirects   |
+| [Managing redirects at scale](/docs/routing/redirects/manage-redirects-at-scale)   | Add, bulk upload, version, and roll back project-level redirects       | Redirects   |
 | [Managing Vercel Blob storage from the CLI](/docs/vercel-blob/manage-blob-storage) | Create blob stores, upload files, organize content, and manage storage | Vercel Blob |
 
 ## Isolated environments
 
-| Workflow                                                                             | Description                                                                    | Entry point    |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | -------------- |
+| Workflow                                                                               | Description                                                                    | Entry point    |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------- |
 | [Running commands in a Vercel Sandbox](/docs/sandbox/examples/run-commands-in-sandbox) | Create isolated sandbox environments to run builds, tests, and commands safely | Vercel Sandbox |
 
 ## Feature flags
@@ -66,8 +68,8 @@ Workflows are distributed throughout the docs, colocated with the features they 
 
 These guides help you delegate code-generation tasks to a coding agent like Claude Code, Cursor, or Cline. Each one provides prompts you can copy into your agent to scaffold a full integration.
 
-| Guide                                                                              | Description                                                                   | Entry point         |
-| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------- |
+| Guide                                                                             | Description                                                                   | Entry point         |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------- |
 | [AI Gateway agent quickstart](/docs/ai-gateway/getting-started)                   | Set up AI Gateway with the AI SDK using prompts and cURL verification         | AI Gateway          |
 | [Sign in with Vercel agent quickstart](/docs/sign-in-with-vercel/getting-started) | Scaffold the full OAuth flow with PKCE, token handling, and a profile page    | Sign in with Vercel |
 | [Routing Middleware agent quickstart](/docs/routing-middleware/getting-started)   | Create routing middleware for redirects, auth checks, or geolocation rewrites | Routing Middleware  |
@@ -83,38 +85,10 @@ These workflows are designed as composition patterns. Each one shows a complete 
 - Compose commands into multi-step sessions for novel situations
 - Follow the same debugging methodology that experienced Vercel users follow
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](/agents.md)

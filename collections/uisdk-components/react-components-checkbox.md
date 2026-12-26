@@ -1018,6 +1018,10 @@ The checkbox follows the [WAI-ARIA checkbox pattern](https://www.w3.org/WAI/ARIA
 - Exit keyframes keyed on data-unchecked play before the indicator unmounts.
 - An infinite exit animation still unmounts the indicator.
 
+**Web.css**
+
+- Checking a checkbox in a label doesn't shift what follows. Web components only.
+
 Runs in React, Vue and web components.
 
 Groups and parent checkboxes:
@@ -1043,6 +1047,7 @@ In forms:
 - The form submits every checked control's name and value.
 - Hidden form inputs add no overflow to the scroller around a scroll area.
 - Right-to-left hidden form inputs add no overflow to a left-to-right scroller around a scroll area.
+- Hidden form inputs stay inside their containing block.
 - Unchecked controls submit nothing.
 - A checkbox outside the form joins it with the form attribute.
 - Required controls block submission.

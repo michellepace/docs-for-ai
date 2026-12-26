@@ -221,17 +221,16 @@ def github_blob_to_raw_url(url: str) -> str:
 
 
 def github_filename_from_blob_url(url: str) -> str:
-    """Derive a filename from a GitHub blob URL's path, keeping its extension.
-
-    Strips a leading `docs/`, then slugifies the rest.
-    """
+    """Filename for a GitHub blob URL, e.g. `.../docs/a/b.mdx` → `a-b.mdx`."""
     match = GITHUB_BLOB_RE.match(url)
     if match is None:
         _fail("Not a GitHub blob URL", locus=url)
     segments = match.group(4).split("/")
-    # Avoid a redundant "docs-" filename prefix.
     if segments and segments[0] == "docs":
         segments = segments[1:]
+    # Avoid clashing with the collection's README.md
+    if [s.lower() for s in segments] == ["readme"]:
+        segments = [match.group(2), "readme"]
     slug = _slugify("-".join(segments))
     return f"{slug or 'index'}.{match.group(5).lower()}"
 

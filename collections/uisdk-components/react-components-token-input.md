@@ -975,6 +975,7 @@ The editor is a multiline text box: it has the `textbox` role with `aria-multili
 Every line below is an automated test.
 
 - The editor says it offers suggestions from mount, before focus.
+- On a touch screen each remove button's hit area stays around it. Web components only.
 
 **Value**
 

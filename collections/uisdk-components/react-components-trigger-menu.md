@@ -183,7 +183,7 @@ function searchChannels(query: string, { signal }: { signal: AbortSignal }) {
 }
 
 const triggers: TriggerDefinition[] = [
-  { char: "@", items: people },
+  { char: "@", items: people, maxVisible: 10 },
   { char: "/", boundary: "start", items: commands },
   { char: "#", items: searchChannels },
 ]
@@ -870,7 +870,7 @@ Type @ and a name, press Escape, then Control+J to reopen the list. The console 
 
 ## Controller
 
-Create a controller with `createTriggerMenuController()` and pass it as `controller` to open suggestions, insert text at the caret, or read the current match. `open()` types the trigger at the caret and returns a Promise that resolves when the menu closes. `choose(value)` chooses an item of the open menu the way Enter does, running its `onSelect` and inserting it. An agent opens the menu with `open` and picks an item with `choose`.
+Create a controller with `createTriggerMenuController()` and pass it as `controller` to open suggestions, insert text at the caret, or read the current match. `open()` types the trigger at the caret and returns a Promise that resolves when the menu closes. Right after a word, it types a space first, so the trigger matches. `choose(value)` chooses an item of the open menu the way Enter does, running its `onSelect` and inserting it. An agent opens the menu with `open` and picks an item with `choose`.
 
 ```tsx title="controller.tsx"
 "use client"
@@ -1243,7 +1243,7 @@ What render functions and state-based class names receive, per part.
 `TriggerMenuEmpty`:
 
 - `loading` (`boolean`): Whether items are loading.
-- `empty` (`boolean`): Whether no item matches.
+- `empty` (`boolean`): Whether no item matches. False while items load and after a load fails.
 - `query` (`string`): The text after the trigger.
 
 `TriggerMenuStatus`:
@@ -1265,9 +1265,9 @@ What render functions and state-based class names receive, per part.
 
 - `input-change` (`Event`): Typing, pasting or dropping changed a text field's value; in a combobox it can also open or close it, or Enter keeps the typed text as the value.
 - `caret-move` (`Event | KeyboardEvent | PointerEvent`): The caret left a trigger menu's match: an arrow key, Home or End, a click, or a selection change.
-- `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
+- `item-press` (`KeyboardEvent | MouseEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
-- `close-press` (`MouseEvent | KeyboardEvent | SubmitEvent`): A Close part was pressed, or a form with `method="dialog"` was submitted.
+- `close-press` (`KeyboardEvent | MouseEvent | SubmitEvent`): A Close part was pressed, or a form with `method="dialog"` was submitted.
 - `outside-press` (`MouseEvent`): A press outside the layer.
 - `focus-out` (`KeyboardEvent | FocusEvent`): Focus left the layer, or Tab moved it out.
 - `window-blur` (`FocusEvent`): The window lost focus.
@@ -1283,7 +1283,7 @@ With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
 Why the query changed:
 
 - `input-change` (`Event`): Typing, pasting or dropping changed a text field's value; in a combobox it can also open or close it, or Enter keeps the typed text as the value.
-- `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
+- `item-press` (`KeyboardEvent | MouseEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
 - `imperative` (`none`): A controller or `api` call.
 
 ### Controller
@@ -1292,7 +1292,7 @@ Create one with `createTriggerMenuController()` and pass it as `controller`.
 
 - `isOpen()` (`() => boolean`): Whether the menu is open.
 - `setOpen(open, options?)` (`(open: boolean, options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean`): Opens or closes the menu. Opening needs a match; see `open()` for one that types the trigger. Returns false when the change was canceled or it was already open or closed.
-- `open(options?)` (`(options?: (TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> & { trigger?: string | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>`): Opens the menu for `trigger`, typing it at the caret first unless a match for it is already there, and resolves once it closes. Resolves exactly once and never rejects.
+- `open(options?)` (`(options?: (TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> & { trigger?: string | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>`): Opens the menu for `trigger`, typing it at the caret first unless a match for it is already there, and resolves once it closes. Right after a word, a space goes before the trigger, and where it still couldn't match, nothing is typed. Resolves exactly once and never rejects.
 - `close(options?)` (`(options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean`): Closes the menu. The match isn't dismissed, so typing in it opens it again. Returns false when the close was canceled or it was already closed.
 - `getQuery()` (`() => string`): The text after the trigger, or after the current argument's start. Empty while closed.
 - `getMatch()` (`() => TriggerMatch | null`): The current match, or null.
@@ -1394,6 +1394,11 @@ Every line below is an automated test.
 
 - The SDK's Textarea works as the field, and undo still works.
 - An <input> field works the same.
+
+**An agent**
+
+- Opens the list and chooses a suggestion.
+- Can't choose a suggestion the query filtered out.
 
 Runs in React, Vue and web components.
 

@@ -1235,21 +1235,21 @@ What render functions, state-based class names and slots receive, per part.
 
 Why branches expanded or collapsed:
 
-- `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
-- `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
+- `item-press` (`KeyboardEvent | MouseEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
+- `trigger-press` (`KeyboardEvent | MouseEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
 - `find-in-page` (`Event`): The browser's find in page matched hidden content.
 - `imperative` (`none`): A controller or `api` call.
 
 Why the selection changed:
 
-- `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
+- `item-press` (`KeyboardEvent | MouseEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
 - `imperative` (`none`): A controller or `api` call.
 
 And why the checkboxes changed:
 
-- `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
+- `item-press` (`KeyboardEvent | MouseEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
 - `imperative` (`none`): A controller or `api` call.
 
 ### Controller
@@ -1300,6 +1300,8 @@ Option is Alt on a Mac. In right-to-left text, Left and Right swap.
 
 Every line below is an automated test.
 
+- A pending item dims its row once, and not the rows in it. Web components only.
+
 **Expanding and collapsing**
 
 - Branches start collapsed, and only top-level items show.
@@ -1344,6 +1346,11 @@ Every line below is an automated test.
 
 - Every item says its level and place among its siblings.
 - The current page's item is marked.
+
+**Web.css**
+
+- An item's checkbox shows checked, unchecked and mixed. Web components only.
+- The indicator turns its built-in chevron, never an svg of its own. Web components only.
 
 Runs in React, Vue and web components.
 

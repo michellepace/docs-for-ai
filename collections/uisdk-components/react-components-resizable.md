@@ -999,4 +999,8 @@ Every line below is an automated test.
 
 - A touch drag that starts beside the handle, in its touch hit area, resizes without scrolling.
 
+**Web.css**
+
+- A panel collapsed to nothing takes no room, and one collapsed to a strip keeps its padding. Web components only.
+
 Runs in React, Vue and web components.

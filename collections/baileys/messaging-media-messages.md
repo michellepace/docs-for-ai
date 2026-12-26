@@ -17,10 +17,7 @@ agent:
 Baileys accepts media in three forms via the `WAMediaUpload` type: a raw `Buffer`, a `{ url: '...' }` object pointing to a remote or local path, or a `{ stream: Stream }` object backed by a Node.js `Readable`. All three forms work identically across image, video, audio, document, and sticker messages.
 
 ```typescript theme={null}
-// WAMediaUpload is one of:
-Buffer
-{ url: URL | string }
-{ stream: Readable }
+type WAMediaUpload = Buffer | { url: URL | string } | { stream: Readable }
 ```
 
 > [!TIP]
@@ -30,6 +27,16 @@ Buffer
 ## Sending media
 
 ### Image message
+
+> [tab] Android
+>
+> ![A photo of a mug with a caption](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/image/android-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=c06458ee2d19e54f4d0124961e93e655)
+
+> [tab] Web
+>
+> ![A photo of a mug with a caption](https://mintcdn.com/whiskeysockets/f9za6fL3KOthUYR5/images/messages/image/web-light.webp?fit=max\&auto=format\&n=f9za6fL3KOthUYR5\&q=85\&s=0232d0f7077c2fc36d44140a9f818db7)
+
+Image
 
 ```typescript theme={null}
 await sock.sendMessage(
@@ -43,9 +50,31 @@ await sock.sendMessage(
 )
 ```
 
+When the image is a progressive JPEG with at least three scans, Baileys computes `scansSidecar` and `scanLengths` while encrypting, so a recipient can verify and render each scan as it downloads. Like WhatsApp Web, it leaves both out when two scans end within the same 16-byte encryption block, which happens with very small scans. Channel media is sent unencrypted without a sidecar, and other image formats are sent as they are.
+
 ### Video message
 
 Set `ptv: true` to send the video as a video note (circle video).
+
+> [tab] Android
+>
+> ![A video with a play button and its length](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/video/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=ed5af6a20d5abbbd877fd69e3103e57e)
+
+> [tab] Web
+>
+> ![A video with a play button and its length](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/video/web-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=a0017d4c5564053d3931aa1a218c9da1)
+
+Video
+
+> [tab] Android
+>
+> ![A round video with a play button and its length](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/video-note/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=b3d7493d2523656c2eb9385a60d45c4c)
+
+> [tab] Web
+>
+> ![A round video with a play button and its length](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/video-note/web-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=4e8cc0161e0ba5c10a5ac8be62318821)
+
+Video note
 
 ```typescript theme={null}
 await sock.sendMessage(
@@ -60,7 +89,9 @@ await sock.sendMessage(
 )
 ```
 
-Baileys reads `seconds`, `width` and `height` from the MP4 or MOV file when you leave them out, so the recipient sees the duration and the right bubble shape before the video downloads. It doesn't need `ffmpeg` for this. Values you pass are kept. If the file can't be parsed, the video is sent without them.
+Baileys reads `seconds`, `width` and `height` from the MP4 or MOV file when you leave them out, so the recipient sees the duration and the right bubble shape before the video downloads. It doesn't need `ffmpeg` for this. Values you pass are kept. If the file can't be parsed, the video is sent without them. This works for video notes too, and they keep their thumbnail.
+
+Video and audio messages carry a `streamingSidecar`, computed during encryption, so receivers can verify and play partial downloads instead of waiting for the whole file. Channel media is sent unencrypted and carries none.
 
 ### Associated messages
 
@@ -116,10 +147,13 @@ Baileys writes the selected type to the message. For pass-through types, the rec
 | `ORIGINAL_VIDEO_DUAL_UPLOAD` | Original-quality copy of a video | Receives only |
 | `ORIGINAL_IMAGE_DUAL_UPLOAD` | Original-quality copy of an image | Receives only |
 | `STREAMED_HEVC_VIDEO_DUAL_UPLOAD` | HEVC copy of a video prepared for streaming | Receives only |
+| `AVIF_IMAGE_DUAL_UPLOAD` | AVIF-encoded copy of an image | Receives only |
 
 #### Image poll
 
 Send the poll, then send each image in a separate call. Use the option name as its caption. WhatsApp Web uses each image's SHA-256 digest to match it to the option at the same position in `values`.
+
+WhatsApp Web only shows image polls in channels. In individual chats and groups, it says that the message couldn't load and asks people to open it on their phone.
 
 ```typescript theme={null}
 import { createHash } from 'node:crypto'
@@ -144,6 +178,16 @@ if (poll) {
 
 Send the album with the image and video counts. Then send each file separately with a `MEDIA_ALBUM` association.
 
+> [tab] Android
+>
+> ![Three photos and a video grouped in one message](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/album/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=1b71a1240cdbde1a0f3cd3bd8fdd47b4)
+
+> [tab] Web
+>
+> ![Three photos and a video grouped in one message](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/album/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=cd24c3ece7f37bb65066b062361049d7)
+
+Album
+
 ```typescript theme={null}
 const album = await sock.sendMessage(jid, {
     album: { expectedImageCount: 1, expectedVideoCount: 1 }
@@ -158,6 +202,16 @@ if (album) {
 
 WhatsApp does not support `.gif` files. Send GIFs as `.mp4` videos with the `gifPlayback` flag set to `true`.
 
+> [tab] Android
+>
+> ![A GIF with the GIF label](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/gif/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=4e771b1ad46fc39360123b6ca65f0b2b)
+
+> [tab] Web
+>
+> ![A GIF with the GIF label](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/gif/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=437fce0db666672961fd4dcd1b26b34f)
+
+GIF
+
 ```typescript theme={null}
 await sock.sendMessage(
     jid,
@@ -171,7 +225,19 @@ await sock.sendMessage(
 
 ### Sticker message
 
-Stickers are `.webp` files. Baileys reads the WebP header and sets `isAnimated` for animated stickers, whether you pass a `Buffer`, a `url` or a `stream`. Pass `isAnimated` yourself to override the detection.
+Stickers are `.webp` files. Baileys reads the WebP header and sets `isAnimated` for animated stickers, whether you pass a `Buffer`, a `url` or a `stream`. Pass `isAnimated` yourself to override the detection. For animated stickers, Baileys also computes `firstFrameSidecar` and `firstFrameLength` while encrypting, so a recipient can verify and show the first frame before the whole sticker downloads. Channel media is sent unencrypted and carries none.
+
+> [tab] Android
+>
+> ![A sticker of a smiling mug, without a bubble around it](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/sticker/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=c822f0b4ee944ee228c14d2051a650ff)
+
+Sticker
+
+> [tab] Android
+>
+> ![An animated sticker of a smiling mug that tilts](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/sticker-animated/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=0daa16b010cd284f3cdc55138e590beb)
+
+Animated sticker
 
 ```typescript theme={null}
 await sock.sendMessage(
@@ -196,9 +262,102 @@ await sock.sendMessage(
 )
 ```
 
+### Sticker pack
+
+Pass `stickerPack` to send a whole pack. The recipient sees it as a pack they can open and save, the same as one sent from the WhatsApp app. Baileys zips the stickers with the cover, encrypts the archive and uploads it, then uploads a preview of the first four stickers.
+
+> [tab] Web
+>
+> ![A sticker pack with its name, a preview of four stickers and a button to view it](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/sticker-pack/web-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=bcca30e140dd37eb400b18085ab704b0)
+
+Sticker pack
+
+```typescript theme={null}
+await sock.sendMessage(
+    jid,
+    {
+        stickerPack: {
+            name: 'Cats',
+            publisher: 'Baileys',
+            description: 'Cats doing cat things',
+            cover: { url: './Media/cover.png' },
+            stickers: [
+                { data: { url: './Media/cat-1.webp' }, emojis: ['😺'] },
+                { data: { url: './Media/cat-2.webp' }, accessibilityLabel: 'A cat asleep on a keyboard' }
+            ]
+        }
+    }
+)
+```
+
+* `stickers` holds 1 to 60 stickers, with at most 180 emojis across the pack. Each sticker can be at most 1 MB.
+* WebP stickers are sent unchanged, so animation and sticker metadata are kept. Other image formats are converted to 512x512 WebP, which needs `sharp`; without it, a pack with a non-WebP sticker is rejected. Baileys reads at most 16 MB of each image it converts.
+* The `cover` becomes the pack's tray icon. It needs `sharp` or `jimp`, unless it is already a PNG.
+* The preview needs `sharp`. Without it the pack is sent without one, and WhatsApp Web builds its own from the stickers.
+* `packId` is optional. Use 1 to 128 letters, digits, `.`, `_` and `-`.
+* Channels do not accept sticker packs.
+
+Baileys checks all of this before uploading anything and throws a `Boom` error with status 400 when a pack breaks a rule.
+
+### Document message
+
+Send any file as a document. `mimetype` is required, and `fileName` is the name the recipient sees.
+
+> [tab] Android
+>
+> ![A PDF with a preview of its first page, its name, size and a caption](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/document-caption/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=6f354ee91e44c68a489bca88d17fd79f)
+
+> [tab] Web
+>
+> ![A PDF with a preview of its first page, its name, size and a caption](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/document-caption/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=3b2958a2bb227fbbf18036bbd54fa673)
+
+Document
+
+```typescript theme={null}
+await sock.sendMessage(jid, {
+    document: { url: './report.pdf' },
+    mimetype: 'application/pdf',
+    fileName: 'report.pdf',
+    caption: 'Quarterly report'
+})
+```
+
+With a caption, the document you receive is inside `documentWithCaptionMessage`. Read it with [`normalizeMessageContent`](#read-wrapped-messages).
+
+To show a preview of the first page, pass a picture of it in `previewImage`. It needs `sharp` or `jimp`. Baileys doesn't render documents, so create the picture yourself. `pageCount` adds the number of pages.
+
+```typescript theme={null}
+await sock.sendMessage(jid, {
+    document: { url: './report.pdf' },
+    mimetype: 'application/pdf',
+    fileName: 'report.pdf',
+    previewImage: { url: './report-page-1.png' },
+    pageCount: 12
+})
+```
+
+Baileys makes two previews from the picture, as WhatsApp Web does for a PDF:
+
+* A small one inside the message, of at most 1300 bytes, which shows right away.
+* A sharp one of up to 480 pixels, which is uploaded next to the document. Channels don't get this one.
+
+The picture can have up to 16 MB. If the previews can't be made within 30 seconds, the document is sent without them. To set the small one yourself, pass a JPEG in `jpegThumbnail`: a `Buffer`, a `Uint8Array` or a base64 string.
+
+`title` is the document's title. If you leave it out, Baileys uses `fileName`, like WhatsApp Web.
+
 ### Audio message
 
 For audio to play correctly across all devices, convert your file with `ffmpeg` before sending. The key flags are `libopus` codec, single channel (`-ac 1`), and `avoid_negative_ts make_zero`.
+
+> [tab] Android
+>
+> ![An audio file with a play button and its length](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/audio/android-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=ac0408853f1cbd6f4f58e4c0dc21635f)
+
+> [tab] Web
+>
+> ![An audio file with a play button and its length](https://mintcdn.com/whiskeysockets/xKMuPuWgXC75zOYr/images/messages/audio/web-light.webp?fit=max\&auto=format\&n=xKMuPuWgXC75zOYr\&q=85\&s=8435eb26201e37ebf034769b508f3ab8)
+
+Audio file
 
 ```bash theme={null}
 ffmpeg -i input.mp4 -c:a libopus -ac 1 -avoid_negative_ts make_zero output.ogg
@@ -224,11 +383,86 @@ await sock.sendMessage(
 > * `ac: 1` — single audio channel
 > * `avoid_negative_ts make_zero` — fixes timestamp issues
 
-If you leave out `seconds`, Baileys reads the duration from the file's headers without decoding the audio. This works for Ogg (Opus, Vorbis, FLAC), MP4/M4A, MP3, AAC (ADTS), WAV, AMR and FLAC. For other formats, the audio is sent without a duration.
+If you leave out `seconds`, Baileys reads the duration from the file's headers without decoding the audio. This works for Ogg (Opus, Vorbis, FLAC, Speex), MP4/M4A, MP3, AAC (ADTS), WAV, AMR and FLAC. For other formats, the audio is sent without a duration.
+
+If you leave out `mimetype`, Baileys reads the type from the file too: MP3, MP4/M4A, AAC, AMR (narrowband), WAV and Ogg Opus are sent with their own type. Voice notes (`ptt: true`) and other formats, such as AMR-WB, are sent as `audio/ogg; codecs=opus`. Baileys only converts audio for voice notes, and only when you ask for it.
+
+### Voice note
+
+Set `ptt: true` to send the audio as a voice note. Add `convertAudio: true` to have Baileys turn it into the format of WhatsApp's own voice notes.
+
+> [tab] Android
+>
+> ![A voice note with its waveform and the picture of the sender](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/voice-note/android-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=268e0e65c0985bd94d4d8506cdb54fd1)
+
+> [tab] Web
+>
+> ![A voice note with its waveform and the picture of the sender](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/voice-note/web-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=9d3dfe5b6181be1502cf5bec1cd0630a)
+
+Voice note
+
+```typescript theme={null}
+await sock.sendMessage(jid, {
+    audio: { url: './hello.mp3' },
+    ptt: true,
+    convertAudio: true
+})
+```
+
+WhatsApp records voice notes as mono Ogg Opus at 16 kHz. Its phone apps put several audio frames in each packet, usually three of 20 ms. WhatsApp Web and `ffmpeg` put one frame in each packet. iPhones were reported to refuse `ffmpeg` files with one frame in each packet, and files at 48 kHz.
+
+With `convertAudio: true`, Baileys looks at the start of the file and does only what is needed:
+
+* A file that already has this format is sent as it is.
+* An Ogg Opus file that only has one frame in each packet is packed again, with 60 ms in each. This doesn't change the sound and doesn't need `ffmpeg`.
+* Anything else is converted with `ffmpeg`, which has to be installed.
+
+If the conversion fails or finds that the file is damaged, `sendMessage` throws and nothing is sent. A file that needs no conversion is only checked up to its first audio, so damage after that is not noticed. `ffmpeg` is stopped after 10 minutes.
+
+Without `convertAudio`, the file is sent as it is. Baileys logs a warning if it isn't mono Ogg Opus, but not for the sample rate or the packets. To check those too, use `getVoiceNoteIssues`. It takes a path or a `Buffer`, reads the file up to the first audio, and returns an empty list when there is nothing to convert.
+
+```typescript theme={null}
+import { getVoiceNoteIssues } from 'baileys'
+
+const issues = await getVoiceNoteIssues('./hello.mp3')
+console.log(issues) // ['not-ogg-opus']
+```
+
+If the optional `audio-decode` package is installed, Baileys computes the waveform shown in the chat. You can also pass your own in `waveform`: a `Uint8Array` with 64 values from 0 to 100.
 
 ### View-once message
 
-Add `viewOnce: true` to any media content object to make the message self-destruct after the recipient views it. This works with images, videos, and audio.
+Add `viewOnce: true` to a photo, video or voice note. The recipient can open a photo or video once, or play a voice note once.
+
+> [tab] Android
+>
+> ![A photo that opens once, shown as a small label](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/view-once-image/android-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=b104da185ee9ee0bda913d902aa149b2)
+
+> [tab] Web
+>
+> ![A photo that opens once, shown as a small label](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/view-once-image/web-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=ec7d02efd4e1a923c9714f86ad536dd4)
+
+View-once photo
+
+> [tab] Android
+>
+> ![A voice note that plays once, shown as a small label](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/view-once-voice/android-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=23a6eddb5a600610ef5e0376d3507b44)
+
+> [tab] Web
+>
+> ![A voice note that plays once, shown as a small label](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/view-once-voice/web-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=387c03d5fe198522db2620e5434b9e52)
+
+Voice note that plays once
+
+> [tab] Android
+>
+> ![A video that opens once](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/view-once-video/android-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=4ad41e5b0574d3bdfb960439de672ce7)
+
+> [tab] Web
+>
+> ![A video that opens once](https://mintcdn.com/whiskeysockets/0bLZkP_LQW0bfawR/images/messages/view-once-video/web-light.webp?fit=max\&auto=format\&n=0bLZkP_LQW0bfawR\&q=85\&s=d5614d6016c305fbe0c158756cb1f4c0)
+
+View-once video
 
 ```typescript theme={null}
 await sock.sendMessage(
@@ -237,7 +471,7 @@ await sock.sendMessage(
         image: {
             url: './Media/ma_img.png'
         },
-        viewOnce: true, //works with video, audio too
+        viewOnce: true,
         caption: 'hello word'
     }
 )
@@ -263,10 +497,12 @@ Baileys generates thumbnails automatically when optional peer dependencies are p
 
 | Media type | Dependency | Install command |
 | - | - | - |
-| Images, stickers | `jimp` or `sharp` | `yarn add jimp` or `yarn add sharp` |
+| Images | `jimp` or `sharp` | `yarn add jimp` or `yarn add sharp` |
+| Sticker pack previews | `sharp` | `yarn add sharp` |
+| Document previews | `sharp` or `jimp` | `yarn add sharp` or `yarn add jimp` |
 | Videos | `ffmpeg` (system) | Install via your package manager |
 
-Without these dependencies, thumbnails are omitted and messages still send successfully.
+Without these dependencies, thumbnails are omitted and messages still send successfully. Sticker packs are the exception: converting a sticker that is not WebP needs `sharp`.
 
 ## Downloading received media
 
@@ -276,12 +512,15 @@ Pass `reuploadRequest: sock.updateMediaMessage` so Baileys can automatically re-
 
 ```typescript theme={null}
 import { createWriteStream } from 'fs'
-import { downloadMediaMessage, getContentType } from '@whiskeysockets/baileys'
+import { pipeline } from 'stream/promises'
+import { downloadMediaMessage, extractMessageContent, getContentType } from 'baileys'
 
 sock.ev.on('messages.upsert', async ({ messages }) => {
     for (const m of messages) {
         if (!m.message) continue
-        const messageType = getContentType(m.message) // 'imageMessage', 'videoMessage', etc.
+        // finds the media inside disappearing, view-once and other wrapped messages
+        const content = extractMessageContent(m.message)
+        const messageType = getContentType(content) // 'imageMessage', 'videoMessage', etc.
 
         if (messageType === 'imageMessage') {
             const stream = await downloadMediaMessage(
@@ -294,12 +533,75 @@ sock.ev.on('messages.upsert', async ({ messages }) => {
                     reuploadRequest: sock.updateMediaMessage
                 }
             )
-            const writeStream = createWriteStream('./my-download.jpeg')
-            stream.pipe(writeStream)
+            // waits for the whole file and throws if the download fails or the file is corrupt
+            await pipeline(stream, createWriteStream('./my-download.jpeg'))
         }
     }
 })
 ```
+
+Channel posts work the same way. WhatsApp stores their media without encryption, so Baileys downloads the file as it is and checks it against `fileSha256`. A channel file that has expired cannot be re-uploaded, so the download throws the `404` or `410` error. If you call `downloadContentFromMessage` for a channel post yourself, pass `allowUnencrypted: true`.
+
+On a connected socket, prefer `sock.downloadMediaMessage`. It takes the same arguments and uses the media host WhatsApp assigned to you and the socket's proxy settings:
+
+```typescript theme={null}
+const buffer = await sock.downloadMediaMessage(
+    m,
+    'buffer',
+    {},
+    { logger, reuploadRequest: sock.updateMediaMessage }
+)
+```
+
+### Download quoted media
+
+`downloadContentFromMessage` takes the media object itself, so it also works for a quoted message. The second argument is the media type: `'image'`, `'video'`, `'audio'`, `'document'`, `'sticker'` and so on.
+
+```typescript theme={null}
+import { extractMessageContent } from 'baileys'
+
+const quoted = m.message?.extendedTextMessage?.contextInfo?.quotedMessage
+const image = extractMessageContent(quoted)?.imageMessage
+if (image) {
+    const stream = await sock.downloadContentFromMessage(image, 'image')
+}
+```
+
+Pass `{ startByte, endByte }` as the third argument to download part of a file. Baileys checks that a file is intact at the end of a full download, so the stream throws if it isn't. It can't check a partial download.
+
+### Read a sticker pack
+
+A sticker pack arrives as one archive. Download it and pass it to `readStickerPack` to get the stickers:
+
+```typescript theme={null}
+import { normalizeMessageContent, readStickerPack } from 'baileys'
+
+sock.ev.on('messages.upsert', async ({ messages }) => {
+    for (const msg of messages) {
+        const received = normalizeMessageContent(msg.message)?.stickerPackMessage
+        if (!received) continue
+
+        const archive = await sock.downloadMediaMessage(msg, 'buffer', {})
+        const pack = await readStickerPack(archive, received)
+        for (const sticker of pack.stickers) {
+            console.log(pack.name, sticker.mimetype, sticker.emojis, sticker.data.length)
+        }
+    }
+})
+```
+
+The pack has the `name`, `publisher`, `packId`, `description` and `cover` of the original. Each sticker has its image in `data`, its `emojis`, its `accessibilityLabel`, and tells whether it `isAnimated` or `isLottie`.
+
+Baileys unpacks the archive in memory, with the same limits as WhatsApp Web, and gives you at most 60 stickers. An archive that can't be unpacked, holds no stickers or is over a limit throws a `Boom` error with status 400. The limits apply to the downloaded archive: the download itself has no size limit, and `'buffer'` keeps all of it in memory.
+
+To send the result again as `stickerPack`, it needs a `name`, a `publisher`, a `cover` and no Lottie stickers. Its `packId` has to be valid, or left out. The other limits for [sending a pack](#sticker-pack) apply too, so not every pack you can read can be sent.
+
+### Read wrapped messages
+
+WhatsApp puts some messages inside another one: disappearing messages, view-once media, documents with a caption, group statuses and others. For those, `getContentType(m.message)` returns the wrapper, such as `ephemeralMessage`. Unwrap the message before you read it:
+
+* `normalizeMessageContent(m.message)` removes the wrappers.
+* `extractMessageContent(m.message)` also takes the media or text out of template and buttons messages, and the image, video or document out of the header of an interactive message. It does not extract the text of an interactive message: read that from `interactiveMessage.body.text`.
 
 ## Re-uploading old media
 

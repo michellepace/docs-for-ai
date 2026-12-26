@@ -20,28 +20,50 @@ agent:
 >
 > If you send a malformed or inconsistent `chatModify` update, WhatsApp may log you out of all your devices and require you to log in again. Always pass the correct `lastMessages` array when the API requires it.
 
+## The `lastMessages` field
+
+Archiving, marking as read, clearing and deleting a chat take `lastMessages`. It tells your other devices up to which message the change applies. Pass the newest message of the chat from your [store](https://baileys.wiki/concepts/data-store.md):
+
+```typescript theme={null}
+import type { WAMessage } from 'baileys'
+
+const lastMessagesOf = (msg: WAMessage) => [{ key: msg.key, messageTimestamp: msg.messageTimestamp }]
+
+await sock.chatModify({ archive: true, lastMessages: lastMessagesOf(newestMessage) }, jid)
+```
+
+Baileys throws a 400 error when the message has no `key.id`, `key.remoteJid` or `messageTimestamp`, or when a message from someone else in a group has no `key.participant`.
+
 ## Archive a chat
 
 Pass the most recent message in the chat as `lastMessages` so WhatsApp can reconcile state. Set `archive: false` to unarchive.
+
+> [tab] Android
+>
+> ![The list of archived chats with one chat in it](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/screen-archived-chats/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=d25a1a6aa883e6c3af345f04ab119b26)
+
+> [tab] Web
+>
+> ![The list of archived chats with one chat in it](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/screen-archived-chats/web-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=7662f10995079265498d507e07a6ddf0)
+
+Archived chats
 
 ```typescript theme={null}
 const lastMsgInChat = await getLastMessageInChat(jid) // implement this on your end
 await sock.chatModify({ archive: true, lastMessages: [lastMsgInChat] }, jid)
 ```
 
+Archiving a pinned chat also unpins it, as in WhatsApp.
+
 ## Mute / unmute a chat
 
-Mute durations are expressed in **milliseconds**. Pass `null` to unmute immediately.
-
-| Duration | Milliseconds |
-| - | - |
-| Unmute | `null` |
-| 8 hours | 28800000 |
-| 7 days | 604800000 |
+`mute` is the time the mute ends, in Unix milliseconds. Use `-1` to mute a chat with no end, and `null` to unmute it.
 
 ```typescript theme={null}
 // mute for 8 hours
-await sock.chatModify({ mute: 8 * 60 * 60 * 1000 }, jid)
+await sock.chatModify({ mute: Date.now() + 8 * 60 * 60 * 1000 }, jid)
+// mute until you unmute it
+await sock.chatModify({ mute: -1 }, jid)
 // unmute
 await sock.chatModify({ mute: null }, jid)
 ```
@@ -56,24 +78,43 @@ await sock.chatModify({ markRead: false, lastMessages: [lastMsgInChat] }, jid)
 
 ## Delete a message for me
 
-This removes the message from your view only. Other participants are unaffected. Provide the message `id`, whether it was sent by you (`fromMe`), and its `timestamp`.
+This removes the message from your own devices. Other people in the chat still see it. Pass the message's full key: for someone else's message in a group it must have `participant`. `deleteMedia` also removes the downloaded file from your devices.
 
 ```typescript theme={null}
 await sock.chatModify(
     {
-        clear: {
-            messages: [
-                {
-                    id: 'ATWYHDNNWU81732J',
-                    fromMe: true,
-                    timestamp: '1654823909'
-                }
-            ]
+        deleteForMe: {
+            deleteMedia: true,
+            key: message.key,
+            timestamp: Number(message.messageTimestamp)
         }
     },
     jid
 )
 ```
+
+## Clear a chat
+
+Clearing a chat removes its messages while keeping the chat in your list. Pass `keepStarred: true` to leave starred messages intact (default `false`).
+
+```typescript theme={null}
+const lastMsgInChat = await getLastMessageInChat(jid) // implement this on your end
+await sock.chatModify(
+    {
+        clear: true,
+        keepStarred: true,
+        lastMessages: [
+            {
+                key: lastMsgInChat.key,
+                messageTimestamp: lastMsgInChat.messageTimestamp
+            }
+        ]
+    },
+    jid
+)
+```
+
+When you clear a chat on another device, Baileys emits [`chats.clear`](https://baileys.wiki/concepts/events#other-events). See [Apply a cleared chat](https://baileys.wiki/concepts/data-store.md#apply-a-cleared-chat) to update your store.
 
 ## Delete a chat
 
@@ -96,6 +137,16 @@ await sock.chatModify({
 
 ## Pin / unpin a chat
 
+> [tab] Android
+>
+> ![The chat list with a pinned chat at the top, unread chats and a muted chat](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/screen-chat-list/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=9d26261a82eaa87b22ebb07816acdc77)
+
+> [tab] Web
+>
+> ![The chat list with a pinned chat at the top, unread chats and a muted chat](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/screen-chat-list/web-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=197747f30cfe578dc19c8e34d4464a8b)
+
+Chat list
+
 ```typescript theme={null}
 await sock.chatModify({
         pin: true // or `false` to unpin
@@ -104,9 +155,58 @@ await sock.chatModify({
 )
 ```
 
+Pinning an archived chat also unarchives it. When you pin, `lastMessages` is optional. It tells your other devices up to which message the unarchive applies:
+
+```typescript theme={null}
+await sock.chatModify({ pin: true, lastMessages: [lastMsgInChat] }, jid)
+```
+
+If another device archives or pins the same chat at that moment, the call can fail with status 409 and change nothing. Check the chat before you try again.
+
+## Favorite chats
+
+`setFavorites` replaces the list of favorite chats, in order. It takes up to 100 people and groups. Build the new list from the last `favorites.update` event, because whatever you leave out is removed.
+
+```typescript theme={null}
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+
+// before makeWASocket(), so you don't miss a change while the file loads
+const file = 'favorites.json'
+let favorites: string[] | undefined = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined
+
+const sock = makeWASocket({ auth: state })
+
+sock.ev.on('favorites.update', ({ ids }) => {
+  favorites = ids
+  try {
+    writeFileSync(file, JSON.stringify(ids))
+  } catch (err) {
+    console.error('favorites not saved', err)
+  }
+})
+
+// once connected
+if (favorites) await sock.setFavorites([...favorites, jid])
+await sock.setFavorites([]) // remove all of them
+```
+
+If another device changes the list at the same moment, the call throws a `Boom` with status 409. Your listener has the new list by then, so build yours again and retry.
+
+Baileys doesn't send `favorites.update` again after a restart, so save it. With a database, write the changes in the order they arrive. If you never received one, or your app may have crashed before it saved the last one, change the favorites on the phone once: every change sends the full list. Favorites need a phone whose WhatsApp version supports them.
+
 ## Star / unstar a message
 
-Set `star: true` to star messages and `star: false` to unstar them. You can batch multiple messages in the same call.
+Set `star: true` to star messages and `star: false` to unstar them. You can batch multiple messages in the same call. For someone else's message in a group, also pass its `participant` from the message key.
+
+> [tab] Android
+>
+> ![The list of starred messages](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/screen-starred-messages/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=766031b057afd5416efdd4caf838871e)
+
+> [tab] Web
+>
+> ![The list of starred messages](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/screen-starred-messages/web-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=205464f4486134d88763c62f62a22213)
+
+Starred messages
 
 ```typescript theme={null}
 await sock.chatModify({
@@ -124,16 +224,28 @@ await sock.chatModify({
 )
 ```
 
+`sock.star` does the same in one line:
+
+```typescript theme={null}
+await sock.star(jid, [{ id: message.key.id!, fromMe: !!message.key.fromMe, participant: message.key.participant }], true)
+```
+
 ***
 
 ## User queries
 
 ### Check if a JID exists on WhatsApp
 
+Pass one or more phone numbers, phone number JIDs or LIDs.
+
 ```typescript theme={null}
-const [result] = await sock.onWhatsApp(jid)
-if (result.exists) console.log (`${jid} exists on WhatsApp, as jid: ${result.jid}`)
+const results = await sock.onWhatsApp('15551234567', '15557654321@s.whatsapp.net')
+for (const { jid, lid } of results ?? []) {
+    console.log(jid, lid)
+}
 ```
+
+Numbers that aren't on WhatsApp are left out of the result, so an empty array means that none were found. `jid` is the phone number JID when it is known, and the LID otherwise. Baileys saves each LID and phone number pair it learns here.
 
 ### Query chat history
 
@@ -144,7 +256,7 @@ const msg = await getOldestMessageInChat(jid) // implement this on your end
 await sock.fetchMessageHistory(
     50, //quantity (max: 50 per query)
     msg.key,
-    msg.messageTimestamp
+    Number(msg.messageTimestamp) * 1000 // milliseconds
 )
 ```
 
@@ -155,9 +267,11 @@ await sock.fetchMessageHistory(
 ### Fetch a user's status text
 
 ```typescript theme={null}
-const status = await sock.fetchStatus(jid)
-console.log('status: ' + status)
+const [user] = (await sock.fetchStatus(jid)) ?? []
+console.log(user?.status) // { status: 'Hello World!', setAt: 2026-12-22T10:00:00.000Z }
 ```
+
+You can pass several JIDs. In each result, `status` holds the About text (`null` when there is none or you can't see it), when it was set in `setAt`, and, if the user chose them, an `emoji` and a `duration` in seconds.
 
 ### Fetch a profile picture
 
@@ -176,8 +290,41 @@ const ppHighRes = await sock.profilePictureUrl(jid, 'image')
 
 ```typescript theme={null}
 const profile = await sock.getBusinessProfile(jid)
-console.log('business description: ' + profile.description + ', category: ' + profile.category)
+if (profile) {
+    console.log(profile.description, profile.category, profile.website, profile.business_hours)
+}
 ```
+
+The result is `undefined` when the account has no business profile.
+
+### Fetch a disappearing-messages timer
+
+`fetchDisappearingDuration` reads the default disappearing-messages timer of one or more users. Each entry has the user's `id` and `disappearing_mode`, with `duration` in seconds and `setAt`.
+
+```typescript theme={null}
+const list = await sock.fetchDisappearingDuration('1234@s.whatsapp.net', '5678@s.whatsapp.net')
+for (const entry of list ?? []) {
+  console.log(entry.id, entry.disappearing_mode)
+}
+```
+
+***
+
+## Save contacts
+
+`addOrEditContact` saves a contact to your address book through app state, so your other devices get it too. `removeContact` deletes it.
+
+```typescript theme={null}
+await sock.addOrEditContact('1234@s.whatsapp.net', {
+  fullName: 'Ana Souza',
+  firstName: 'Ana',
+  saveOnPrimaryAddressbook: true
+})
+
+await sock.removeContact('1234@s.whatsapp.net')
+```
+
+The second argument is a `proto.SyncActionValue.IContactAction`. Contacts saved on any device arrive as `contacts.upsert`, with `name`, `lid` and `phoneNumber` when known. A contact you save from this socket emits the event only when `emitOwnEvents` is `true`, which is the default.
 
 ***
 
@@ -185,9 +332,24 @@ console.log('business description: ' + profile.description + ', category: ' + pr
 
 ### Change profile status
 
+> [tab] Android
+>
+> ![The profile with its picture, name and about text](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/screen-profile/android-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=44903f6e008eee56fee2cbd9d622a6ca)
+
+> [tab] Web
+>
+> ![The profile with its picture, name and about text](https://mintcdn.com/whiskeysockets/kNmarl-hi1Dgqtbp/images/messages/screen-profile/web-light.webp?fit=max\&auto=format\&n=kNmarl-hi1Dgqtbp\&q=85\&s=75f517c9ca06099273e9b7911a611a7c)
+
+Profile
+
 ```typescript theme={null}
 await sock.updateProfileStatus('Hello World!')
+
+// with an emoji, gone after a day
+await sock.updateProfileStatus('At the beach', { emoji: '🏖️', duration: 86400 })
 ```
+
+Sets your About. It stays until you change it, unless you pass a `duration` in seconds. Pass an empty string to clear it.
 
 ### Change profile name
 
@@ -202,13 +364,15 @@ Install `jimp` or `sharp` before calling `updateProfilePicture`. Use `sharp` for
 Accepts the same `WAMediaUpload` types as media messages (`Buffer`, `{ url }`, or `{ stream }`).
 
 ```typescript theme={null}
-await sock.updateProfilePicture(jid, { url: './new-profile-picture.jpeg' })
+await sock.updateProfilePicture(sock.user!.id, { url: './new-profile-picture.jpeg' })
 ```
+
+Pass a group JID instead to change [the group's picture](https://baileys.wiki/features/groups.md#change-the-group-picture).
 
 ### Remove your profile picture
 
 ```typescript theme={null}
-await sock.removeProfilePicture(jid)
+await sock.removeProfilePicture(sock.user!.id)
 ```
 
 

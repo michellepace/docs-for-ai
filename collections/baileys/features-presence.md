@@ -62,12 +62,13 @@ sock.ev.on('presence.update', ({ id, presences }) => {
 The event payload has the shape:
 
 ```typescript theme={null}
-{
+type PresenceUpdate = {
     id: string,            // JID of the chat
     presences: {
         [participantJid: string]: {
             lastKnownPresence: WAPresence,  // current presence state
-            lastSeen?: number               // unix timestamp, when available
+            lastSeen?: number,              // unix timestamp, when available
+            groupOnlineCount?: number       // members online, for groups
         }
     }
 }
@@ -75,14 +76,15 @@ The event payload has the shape:
 
 > [!NOTE]
 >
-> For group chats, `presences` is a map of individual participant JIDs to their presence data. For one-on-one chats, it will contain a single entry for the contact.
+> For group chats, `presences` is a map of individual participant JIDs to their presence data. For one-on-one chats, it will contain a single entry for the contact. When someone stops typing, you receive `available`, not `paused`.
 
 ## Broadcast your own presence
 
-Use `sendPresenceUpdate` to tell WhatsApp what you are currently doing. You can optionally scope it to a specific chat JID; omitting `jid` broadcasts to all open subscriptions.
+Use `sendPresenceUpdate` to tell WhatsApp what you are currently doing. `available` and `unavailable` apply to your whole account and ignore the JID. `composing`, `recording` and `paused` apply to one chat, so they need its JID.
 
 ```typescript theme={null}
-await sock.sendPresenceUpdate('available', jid)
+await sock.sendPresenceUpdate('available') // the whole account
+await sock.sendPresenceUpdate('composing', jid) // one chat
 ```
 
 The available `WAPresence` values are:
@@ -105,6 +107,7 @@ When your Baileys client is marked as `available`, WhatsApp treats it as an acti
 
 ```typescript theme={null}
 const sock = makeWASocket({
+    auth: state,
     markOnlineOnConnect: false
 })
 ```

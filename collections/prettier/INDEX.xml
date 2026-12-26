@@ -1,5 +1,19 @@
 <docs_index>
   <source>
+    <title>Prettier</title>
+    <description>The site's `llms.txt`: each of the 24 docs pages. ≈30 lines. Pages have no `.md` version; use `https://github.com/prettier/prettier/blob/main/docs/{page}.md`.</description>
+    <source_url>https://prettier.io/llms.txt</source_url>
+    <local_file>llms.txt</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
+    <title>Llms Full</title>
+    <description>All 24 docs pages in one large file to search, including the API, plugin and editor pages not curated separately.</description>
+    <source_url>https://prettier.io/llms-full.txt</source_url>
+    <local_file>llms-full.txt</local_file>
+    <curated_at>2026-12-26</curated_at>
+  </source>
+  <source>
     <title>Prettier vs. Linters</title>
     <description>Why Prettier replaces linters' formatting rules but not their bug-catching ones, and has no rules to toggle.</description>
     <source_url>https://github.com/prettier/prettier/blob/main/docs/comparison.md</source_url>
@@ -68,5 +82,12 @@
     <source_url>https://github.com/prettier/prettier/blob/main/docs/related-projects.md</source_url>
     <local_file>related-projects.md</local_file>
     <curated_at>2026-12-17</curated_at>
+  </source>
+  <source>
+    <title>eslint-config-prettier</title>
+    <description>Turns off all ESLint rules that are unnecessary or might conflict with Prettier.</description>
+    <source_url>https://github.com/prettier/eslint-config-prettier/blob/main/README.md</source_url>
+    <local_file>eslint-config-prettier-readme.md</local_file>
+    <curated_at>2026-12-26</curated_at>
   </source>
 </docs_index>

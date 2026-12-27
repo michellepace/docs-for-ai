@@ -119,6 +119,13 @@
     <curated_at>2026-12-26</curated_at>
   </source>
   <source>
+    <title>Get a pull request ready with /ship and /steward</title>
+    <description>Run `/ship` to open a pull request, get a review, and have Claude work on feedback and failing checks, or `/steward` to skip the review on an open one.</description>
+    <source_url>https://code.claude.com/docs/en/ship-command</source_url>
+    <local_file>en-ship-command.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
     <title>Run agents in parallel</title>
     <description>Compare the ways Claude Code can take on multiple tasks at once: subagents, agent view, agent teams, dynamic workflows, and projects.</description>
     <source_url>https://code.claude.com/docs/en/agents</source_url>

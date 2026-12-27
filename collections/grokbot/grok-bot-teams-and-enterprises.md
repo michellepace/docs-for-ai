@@ -100,8 +100,8 @@ The pieces fit together like this:
    setting and plan requirement.
 3. The Bot. Shell, browser, and computer use inside the hosted computer. A Bot
    has no access by default and acts only with accounts the member signs it
-   into. It fills logins and cards from the member's Vault, a connected
-   password manager, or a Secure Form without seeing the values, and hands
+   into. It fills logins from the member's Vault, a connected password manager,
+   or a Secure Form by reference, and fills saved cards at checkout, and hands
    steps such as single sign-on and passkeys to the member.
 4. Connected apps. Your team's MCP (Model Context Protocol) policy
    applies in full, allowing or blocking each connector. OAuth tokens stay on
@@ -647,7 +647,8 @@ The security model, network policy, approvals and Auto Review, identity,
 logging, data handling, certifications, and common review questions live on
 [Grok Bot security](/grok-bot/security). To have your own AI security server
 check each model request, see
-[Grok Bot inference hooks](/grok-bot/inference-hooks).
+[Grok Bot inference hooks](/grok-bot/inference-hooks). For a dedicated
+environment, see [Single tenant deployment](/grok-bot/single-tenant).
 
 ## Recommended configuration
 

@@ -153,10 +153,10 @@ desktop and the mobile app.
 
 ## Keep passwords and payment details out of the chat
 
-Bots sign in without seeing your passwords. A Bot uses a login saved in
+Bots sign in without needing to read your passwords. A Bot uses a login saved in
 [Vault](/grok-bot/vault) first, then a connected password manager such as
 1Password, then asks you with a Secure Form. Logins from Vault and values from
-Secure Forms are filled into the page without being shown to the model. In
+Secure Forms are filled into the page by reference. In
 chats in the Grok Bot app, a Bot can see the number and security code of a card
 you saved in Vault, so it can type them at checkout. See
 [What Vault holds](/grok-bot/vault#what-vault-holds).

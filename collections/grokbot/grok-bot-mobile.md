@@ -135,7 +135,7 @@ offers **Use reset**. It isn't offered before you reach the limit, because using
 a reset early gives up the usage you have left that week.
 
 If you have no resets and can refer friends, **Usage limit resets** shows **No
-resets available**. Tap it to refer a friend for a free usage reset.
+resets available**. Tap it to refer a friend and earn credit.
 
 ## Message a Bot
 

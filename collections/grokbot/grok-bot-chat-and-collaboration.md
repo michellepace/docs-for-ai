@@ -212,8 +212,8 @@ for the hotel's confirmation before you book the same stay again.
 ## Have a Bot make a phone call
 
 A Bot can call a business for you, for example to book a table or ask about an
-order, and tell you how it went. Phone calls are available in the US, Canada
-and the UK from the Grok Bot desktop and phone apps.
+order, and tell you how it went. Phone calls are available in some countries
+from the Grok Bot desktop and phone apps. Ask your Bot where it can call.
 
 The first time, the Bot asks you to agree to the calling terms, including that
 you'll only call businesses and people who've consented to hear from you.

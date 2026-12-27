@@ -30,8 +30,8 @@ hardware-isolated. See
 
 ## Watch computer work
 
-Click the computer preview in the right-hand panel of a conversation to open
-the computer and watch clicks, typing, navigation, and current status.
+Click the computer preview in a conversation's right-hand panel to watch
+clicks, typing, navigation, and current status.
 
 You can leave the preview while work continues. Closing the Grok Bot app or
 your laptop does not stop cloud work.
@@ -41,7 +41,7 @@ your laptop does not stop cloud work.
 To sign in, a Bot uses a login saved in [Vault](/grok-bot/vault) first, then a
 connected password manager such as [1Password](#connect-1password), then asks
 you with a Secure Form. Logins from Vault and values from the Secure Form are
-filled in without the Bot seeing them. When a site emails a one-time code, the
+filled into the page by reference, so the Bot doesn't need to read them. When a site emails a one-time code, the
 Bot can read it from a connected [Gmail](https://x.ai/bot/plugin/45893410) or [Outlook](https://x.ai/bot/plugin/57302029) account or from [its own
 inbox](#give-your-bots-an-email-address). At checkout, it can use a card saved
 in Vault, a card you enter in a Secure Form, or a connected wallet such as Link,
@@ -287,7 +287,7 @@ workspace password, and that you can connect Slack from your computer instead.
 
 1Password lets your Bots sign in to websites on their computer with logins from
 your 1Password account. You approve each login in 1Password, and 1Password fills
-it in; your Bots never see the values. The new 1Password integration is rolling
+it in, so your Bots don't need to read the values. The new 1Password integration is rolling
 out gradually. It works with personal and Family 1Password accounts and needs
 1Password 8.12.42 or later.
 

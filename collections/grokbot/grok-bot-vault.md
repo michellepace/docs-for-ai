@@ -11,7 +11,7 @@ is not proof the secret was deleted.
 ## What Vault holds
 
 Vault keeps your logins, cards, and contact info so your Bots can sign in to
-websites and check out for you without seeing your passwords. Open it from
+websites and check out for you. Open it from
 **Settings → Vault** in the desktop app or on your phone, where you can add,
 edit, or remove anything. Vault needs Grok Bot 0.75.2 or later.
 
@@ -22,9 +22,10 @@ edit, or remove anything. Vault needs Grok Bot 0.75.2 or later.
 * **Contact info:** names, addresses, phone numbers, and emails for shipping and
   billing.
 
-A Bot never sees a saved password. It can see your contact info and which
-logins you saved, so it can pick the right entry and type contact details for
-you.
+Vault works like a password manager for your Bots: it fills saved passwords into
+the page by reference, so a Bot doesn't need to read them. It can see your
+contact info and which logins you saved, so it can pick the right entry and type
+contact details for you.
 
 In chats in the Grok Bot app, a Bot can also see a saved card's number and
 security code. It types them into a checkout after you tap **Pay** on the order
@@ -58,10 +59,8 @@ them. To change or remove one, open its **More actions** menu and choose
    * For contact info, enter the name, address, phone, and email, then choose
      **Save contact info**.
 
-On Grok Bot for iPhone 1.18.0 with iOS 26 or later, **New item** > **Login**
-shows only a back button, so a login typed there can't be saved. Cards and
-contact info aren't affected. This is fixed in iPhone 1.19.0; update Grok Bot
-from the App Store.
+On Grok Bot for iPhone 1.18.0 with iOS 26 or later, a login added from **New
+item** can't be saved. Update to 1.19.0 or later from the App Store.
 
 Under **Hints**, tell your Bots when to use an entry, such as “Use for work
 purchases.” A Bot follows the hint when it chooses between entries.
@@ -88,9 +87,8 @@ LastPass exports bring cards along too. The export holds your passwords
 unencrypted, so delete it once the import finishes.
 
 To change or delete an item, select it in **Settings → Vault** and edit it, or
-choose **Remove**. After you remove a login, Grok Bot can no longer sign in to
-that site with it; after you remove a card, Grok Bot can no longer pay with it.
-To change a card's number, remove the card and add it again. On the phone,
+choose **Remove**. Once removed, a login or card can't be used to sign in or
+pay. To change a card's number, remove the card and add it again. On the phone,
 saved cards can't be edited yet.
 
 A Bot can change contact info, and an entry's nickname and hints, when you ask.
@@ -105,13 +103,13 @@ To sign in, a Bot uses a login saved in Vault first, then a connected password
 manager such as
 [1Password](/grok-bot/computer-and-apps#connect-1password), then asks you
 with a Secure Form. Logins from Vault and values from a Secure Form are filled
-in without the Bot seeing them. When a site emails a one-time code, the Bot
+into the page by reference, so the Bot doesn't need to read them. When a site emails a one-time code, the Bot
 can read it from a connected [Gmail](https://x.ai/bot/plugin/45893410) or [Outlook](https://x.ai/bot/plugin/57302029) account or from
 [its own inbox](/grok-bot/computer-and-apps#give-your-bots-an-email-address).
 
 * **New accounts:** if you let a Bot choose the password when it signs up for a
-  site, Vault generates the password and saves the login, and the Bot never
-  sees it.
+  site, Vault generates the password and saves the login, so the Bot doesn't
+  need to read it.
 * **Checkout:** saved cards fill in at checkout, and contact info fills in
   shipping and billing details. See [Pay for things](#pay-for-things).
 * **Details you share in chat:** when you give a Bot a name, address, phone

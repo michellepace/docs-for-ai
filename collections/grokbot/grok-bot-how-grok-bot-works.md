@@ -85,8 +85,8 @@ The site asks for a password. The Bot looks for a login in this order:
 
 For this site, neither Vault nor 1Password has a login, so the Bot sends a Secure Form.
 
-Whichever one it uses, the login goes straight into the page, and your Bot never
-sees it.
+Whichever one it uses, the login goes straight into the page by reference, so
+your Bot doesn't need to read it.
 
 To pay, the Bot uses the work card you saved in Vault. A saved card fills in at
 checkout without asking you each time. If you'd rather approve every payment,
@@ -144,11 +144,11 @@ service-account credentials.
 
 * **Your Bots' computer** — All your Bots work here and share its files and browser sign-ins.
 
-Never shown to your Bots:
+Filled by reference:
 
 * **App sign-ins** — They stay on Grok Build's servers. Bots use your apps without ever getting them.
 
-* **Vault** — Saved logins and cards fill into the page without your Bot seeing them.
+* **Vault** — Saved logins fill into the page by reference. Saved cards fill in at checkout.
 
 Your Bots aren't separated from each other. Your other Bots are now signed in to
 the conference site too, and they can use the work card in Vault. Sign out of

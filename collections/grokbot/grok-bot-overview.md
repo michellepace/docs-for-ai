@@ -22,7 +22,7 @@ It's an agent with access to a real computer in the cloud, so it can do all the 
 
 * [Bots remember you](/grok-bot/bots#what-a-bot-remembers) — You never have to start over or repeat yourself. Your Bot picks up where it left off, with your preferences, files, and logins already in place.
 
-* [Works where you are](/grok-bot/faq#where-do-i-talk-to-grok-bot) — Your Bot meets you where you already work. Work with Bots on desktop, mobile, in Slack, or on X.
+* [Works where you are](/grok-bot/slack) — Your Bot meets you where you already work. Work with Bots on desktop, mobile, in Slack, or on X.
 
 ## Connect the tools you use every day
 
@@ -91,6 +91,7 @@ In depth: [Pitch Deck Coach](https://grok.com/marketplace/bots/pitch-deck-coach)
 
 * [Team Bots](/grok-bot/team-bots)
 * [Create and share a Team Bot](/grok-bot/create-a-team-bot)
+* [Slack](/grok-bot/slack)
 * [Microsoft Teams](/grok-bot/microsoft-teams)
 * [Meetings](/grok-bot/meetings)
 * [Tag @bot on X](/grok-bot/tag-on-x)
@@ -99,6 +100,7 @@ In depth: [Pitch Deck Coach](https://grok.com/marketplace/bots/pitch-deck-coach)
 **Teams and enterprises**
 
 * [Admin overview](/grok-bot/teams-and-enterprises)
+* [Single tenant deployment](/grok-bot/single-tenant)
 * [Deploy to your organization](/grok-bot/deployment)
 * [Identity and access](/grok-bot/identity-and-access)
 * [Manage computers](/grok-bot/computers)

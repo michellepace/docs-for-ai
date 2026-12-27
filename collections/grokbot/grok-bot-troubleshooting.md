@@ -492,9 +492,10 @@ To report a problem from the desktop app, open the account menu and choose
 conversation. In the phone app, open **Settings** and tap **Send Feedback**;
 if the problem is with one Bot, choose it and keep **Include Bot ID** on.
 
-For help from the support team, email [support@x.ai](mailto:support@x.ai)
-from the email on your Grok Bot account. Billing and cancellation questions go
-to the same address with a quick summary of the issue.
+For help from the support team, use the
+[Contact support form](https://grok.com/help?contact=1) from your Grok Bot
+account. Billing and cancellation questions go there too, with a quick summary
+of the issue.
 
 To find your version, open the account menu and choose **Support → About**,
 then **Copy version info**, which copies the version, release track, and OS. To

@@ -76,8 +76,8 @@ This tutorial will primarily focus on tools.
 >
 > ### System requirements
 >
-> * Python 3.10 or higher installed.
-> * You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/)).
+> * Python 3.11 or higher installed.
+> * You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.4.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/)).
 >
 > ### Set up your environment
 >
@@ -136,23 +136,78 @@ This tutorial will primarily focus on tools.
 > Add these to the top of your `weather.py`:
 >
 > ```python theme={null}
-> from typing import Any
+> from typing import Annotated, Any
 >
 > import httpx2
 > from mcp.server import MCPServer
 > from mcp.server.mcpserver.exceptions import ToolError
+> from mcp.types import CallToolResult, TextContent, ToolAnnotations
+> from pydantic import BaseModel, Field
 >
-> # Initialize MCPServer
-> mcp = MCPServer("weather")
+> # Initialize the MCP server.
+> mcp = MCPServer("weather", version="1.0.0", subscriptions=False)
 >
 > # Constants
 > NWS_API_BASE = "https://api.weather.gov"
 > USER_AGENT = "weather-app/1.0"
+>
+> # Hints for hosts: both tools only read data, and they read it from an outside
+> # service (the NWS API).
+> WEATHER_TOOL_ANNOTATIONS = ToolAnnotations(
+>     read_only_hint=True,
+>     destructive_hint=False,
+>     idempotent_hint=True,
+>     open_world_hint=True,
+> )
 > ```
 >
-> `httpx2` is the HTTP client the SDK itself depends on, so installing `mcp` already brought it in.
+> `httpx2` is the HTTP client the SDK itself depends on, and `pydantic` is the library it uses for schemas, so installing `mcp` already brought them both in.
 >
-> The MCPServer class uses Python type hints and docstrings to automatically generate tool definitions, making it easy to create and maintain MCP tools.
+> The `MCPServer` class uses Python type hints and docstrings to automatically generate tool definitions, making it easy to create and maintain MCP tools. `subscriptions=False` keeps the server from claiming to send list-change notifications, which it never does.
+>
+> `WEATHER_TOOL_ANNOTATIONS` holds the [annotations](https://modelcontextprotocol.io/specification/2026-07-28/schema.md#toolannotations) that both tools share. They tell a host that the tools only read data, and that the data comes from an outside service, so a host can, for example, run them without asking the user to confirm each call. Annotations are hints, not guarantees: a host should rely on them only for servers it trusts.
+>
+> ### Data structures
+>
+> Next, let's define the data our tools return:
+>
+> ```python theme={null}
+> class Alert(BaseModel):
+>     """One active weather alert."""
+>
+>     event: str = Field(description="The kind of weather event")
+>     area: str = Field(description="The area the alert covers")
+>     severity: str = Field(description="How severe the event is")
+>     description: str = Field(description="What is happening")
+>     instructions: str = Field(description="What people in the area should do")
+>
+>
+> class Alerts(BaseModel):
+>     """Active weather alerts for a US state."""
+>
+>     alerts: list[Alert] = Field(description="Active alerts, empty if there are none")
+>
+>
+> class Period(BaseModel):
+>     """One period of a forecast."""
+>
+>     name: str = Field(description="Label for the period, e.g. Tonight or Tuesday")
+>     temperature: int = Field(description="Forecast temperature")
+>     temperature_unit: str = Field(description="Unit of the temperature, F or C")
+>     wind_speed: str = Field(description="Wind speed, e.g. 10 to 15 mph")
+>     wind_direction: str = Field(description="Wind direction as a compass point")
+>     detailed_forecast: str = Field(description="Prose description of the period")
+>
+>
+> class Forecast(BaseModel):
+>     """The forecast for a location."""
+>
+>     latitude: float = Field(description="Latitude the forecast is for")
+>     longitude: float = Field(description="Longitude the forecast is for")
+>     periods: list[Period] = Field(description="The forecast periods, soonest first")
+> ```
+>
+> The SDK turns `Alerts` and `Forecast` into the output schemas of the two tools. An output schema tells clients what shape of data to expect, and each `description` explains a field to whoever reads the schema.
 >
 > ### Helper functions
 >
@@ -162,7 +217,7 @@ This tutorial will primarily focus on tools.
 > async def make_nws_request(url: str) -> dict[str, Any] | None:
 >     """Make a request to the NWS API with proper error handling."""
 >     headers = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
->     async with httpx2.AsyncClient(follow_redirects=True) as client:
+>     async with httpx2.AsyncClient() as client:
 >         try:
 >             response = await client.get(url, headers=headers, timeout=30.0)
 >             response.raise_for_status()
@@ -171,16 +226,27 @@ This tutorial will primarily focus on tools.
 >             return None
 >
 >
-> def format_alert(feature: dict) -> str:
->     """Format an alert feature into a readable string."""
->     props = feature["properties"]
->     return f"""
-> Event: {props.get("event", "Unknown")}
-> Area: {props.get("areaDesc", "Unknown")}
-> Severity: {props.get("severity", "Unknown")}
-> Description: {props.get("description", "No description available")}
-> Instructions: {props.get("instruction", "No specific instructions provided")}
-> """
+> def format_alert(alert: Alert) -> str:
+>     return "\n".join(
+>         [
+>             f"Event: {alert.event}",
+>             f"Area: {alert.area}",
+>             f"Severity: {alert.severity}",
+>             f"Description: {alert.description}",
+>             f"Instructions: {alert.instructions}",
+>         ]
+>     )
+>
+>
+> def format_period(period: Period) -> str:
+>     return "\n".join(
+>         [
+>             f"{period.name}:",
+>             f"Temperature: {period.temperature}°{period.temperature_unit}",
+>             f"Wind: {period.wind_speed} {period.wind_direction}",
+>             f"Forecast: {period.detailed_forecast}",
+>         ]
+>     )
 > ```
 >
 > ### Implementing tool execution
@@ -188,73 +254,115 @@ This tutorial will primarily focus on tools.
 > The tool execution handler is responsible for actually executing the logic of each tool. Let's add it:
 >
 > ```python theme={null}
-> @mcp.tool()
-> async def get_alerts(state: str) -> str:
->     """Get weather alerts for a US state.
->
->     Args:
->         state: Two-letter US state code (e.g. CA, NY)
->     """
->     url = f"{NWS_API_BASE}/alerts/active/area/{state.upper()}"
+> # Returning a CallToolResult sends hand-formatted text alongside the structured
+> # content; returning the model alone would send its JSON as the text.
+> @mcp.tool(title="Get Weather Alerts", annotations=WEATHER_TOOL_ANNOTATIONS)
+> async def get_alerts(
+>     state: Annotated[str, Field(min_length=2, max_length=2, description="Two-letter US state code (e.g. CA, NY)")],
+> ) -> Annotated[CallToolResult, Alerts]:
+>     """Get weather alerts for a US state."""
+>     state_code = state.upper()
+>     url = f"{NWS_API_BASE}/alerts/active/area/{state_code}"
 >     data = await make_nws_request(url)
 >
 >     if not data or "features" not in data:
->         raise ToolError("Unable to fetch alerts.")
+>         raise ToolError(f"Unable to fetch alerts for {state_code}.")
 >
->     if not data["features"]:
->         return "No active alerts for this state."
+>     # No alerts is an empty list, not an error.
+>     #
+>     # `or` rather than a `get` default: NWS sends these fields as explicit
+>     # nulls rather than omitting them, and a default only covers a missing key.
+>     alerts = Alerts(
+>         alerts=[
+>             Alert(
+>                 event=props.get("event") or "Unknown",
+>                 area=props.get("areaDesc") or "Unknown",
+>                 severity=props.get("severity") or "Unknown",
+>                 description=props.get("description") or "No description available",
+>                 instructions=props.get("instruction") or "No specific instructions provided",
+>             )
+>             for props in (feature["properties"] for feature in data["features"])
+>         ]
+>     )
 >
->     alerts = [format_alert(feature) for feature in data["features"]]
->     return "\n---\n".join(alerts)
+>     if alerts.alerts:
+>         text = "\n---\n".join(format_alert(alert) for alert in alerts.alerts)
+>     else:
+>         text = f"No active alerts for {state_code}."
+>     return CallToolResult(
+>         content=[TextContent(type="text", text=text)],
+>         structured_content=alerts.model_dump(mode="json"),
+>     )
 >
 >
-> @mcp.tool()
-> async def get_forecast(latitude: float, longitude: float) -> str:
->     """Get weather forecast for a location.
->
->     Args:
->         latitude: Latitude of the location
->         longitude: Longitude of the location
->     """
->     # First get the forecast grid endpoint
->     points_url = f"{NWS_API_BASE}/points/{latitude},{longitude}"
+> @mcp.tool(title="Get Weather Forecast", annotations=WEATHER_TOOL_ANNOTATIONS)
+> async def get_forecast(
+>     latitude: Annotated[float, Field(ge=-90, le=90, description="Latitude of the location")],
+>     longitude: Annotated[float, Field(ge=-180, le=180, description="Longitude of the location")],
+> ) -> Annotated[CallToolResult, Forecast]:
+>     """Get weather forecast for a location."""
+>     # First get the forecast grid endpoint. NWS redirects coordinates with more
+>     # than 4 decimal places, so round them.
+>     points_url = f"{NWS_API_BASE}/points/{latitude:.4f},{longitude:.4f}"
 >     points_data = await make_nws_request(points_url)
 >
->     if not points_data:
+>     # Get the forecast URL from the points response
+>     forecast_url = (points_data or {}).get("properties", {}).get("forecast")
+>     if not forecast_url:
 >         raise ToolError("Unable to fetch forecast data for this location.")
 >
->     # Get the forecast URL from the points response
->     forecast_url = points_data["properties"]["forecast"]
 >     forecast_data = await make_nws_request(forecast_url)
 >
 >     if not forecast_data:
 >         raise ToolError("Unable to fetch detailed forecast.")
 >
->     # Format the periods into a readable forecast
->     periods = forecast_data["properties"]["periods"]
+>     periods = forecast_data["properties"]["periods"][:5]  # Only show next 5 periods
 >     if not periods:
 >         raise ToolError("No forecast periods available.")
 >
->     forecasts = []
->     for period in periods[:5]:  # Only show next 5 periods
->         forecast = f"""
-> {period["name"]}:
-> Temperature: {period["temperature"]}°{period["temperatureUnit"]}
-> Wind: {period["windSpeed"]} {period["windDirection"]}
-> Forecast: {period["detailedForecast"]}
-> """
->         forecasts.append(forecast)
+>     forecast = Forecast(
+>         latitude=latitude,
+>         longitude=longitude,
+>         periods=[
+>             Period(
+>                 name=period["name"],
+>                 temperature=period["temperature"],
+>                 temperature_unit=period["temperatureUnit"],
+>                 wind_speed=period["windSpeed"],
+>                 wind_direction=period["windDirection"],
+>                 detailed_forecast=period["detailedForecast"],
+>             )
+>             for period in periods
+>         ],
+>     )
 >
->     return "\n---\n".join(forecasts)
+>     return CallToolResult(
+>         content=[TextContent(type="text", text="\n---\n".join(format_period(period) for period in forecast.periods))],
+>         structured_content=forecast.model_dump(mode="json"),
+>     )
 > ```
+>
+> Each tool returns its result in two forms:
+>
+> * `content` holds text for the model to read.
+> * `structured_content` holds the same data as JSON that matches the tool's output schema, for applications to use directly. See [Structured Content](https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md#structured-content) in the specification.
+>
+> The return type `Annotated[CallToolResult, Forecast]` tells the SDK that the tool builds its own `CallToolResult`, and that `Forecast` describes its structured content. The `Field` constraints on the parameters, such as `ge=-90`, become part of the input schema, and the SDK rejects a call that breaks them before your code runs.
+>
+> When a request to the weather service fails, the tool raises a `ToolError`. The client receives it as a tool result marked as an error, so the model can see what went wrong.
 >
 > ### Running the server
 >
 > Finally, let's initialize and run the server:
 >
 > ```python theme={null}
-> if __name__ == "__main__":
+> def main():
+>     # Initialize and run the server
 >     mcp.run(transport="stdio")
+>
+>
+> if __name__ == "__main__":
+>     main()
 > ```
 >
 > Your server is complete! Run `uv run weather.py` to start the MCP server, which will listen for messages from MCP hosts.
@@ -320,7 +428,7 @@ This tutorial will primarily focus on tools.
 >
 > > [!WARNING]
 > >
-> > You may need to put the full path to the `uv` executable in the `command` field. You can get this by running `which uv` on macOS/Linux or `where uv` on Windows.
+> > You may need to put the full path to the `uv` executable in the `command` field. You can get this by running `which uv` on macOS/Linux or `where.exe uv` on Windows.
 >
 > > [!NOTE]
 > >
@@ -368,7 +476,8 @@ This tutorial will primarily focus on tools.
 >
 > ### System requirements
 >
-> For TypeScript, make sure you have the latest version of Node installed.
+> * Node.js 24 or higher installed.
+> * You must use the [TypeScript MCP SDK](https://github.com/modelcontextprotocol/typescript-sdk) 2.0.0 or higher (see the [SDK documentation](https://ts.sdk.modelcontextprotocol.io/v2/)).
 >
 > ### Set up your environment
 >
@@ -379,8 +488,6 @@ This tutorial will primarily focus on tools.
 > node --version
 > npm --version
 > ```
->
-> For this tutorial, you'll need Node.js version 20 or higher.
 >
 > Now, let's create and set up our project:
 >
@@ -465,15 +572,15 @@ This tutorial will primarily focus on tools.
 > ```typescript theme={null}
 > import { McpServer } from "@modelcontextprotocol/server";
 > import { serveStdio } from "@modelcontextprotocol/server/stdio";
-> import { z } from "zod";
+> import * as z from "zod/v4";
 >
 > const NWS_API_BASE = "https://api.weather.gov";
 > const USER_AGENT = "weather-app/1.0";
 > ```
 >
-> ### Helper functions
+> ### Requesting weather data
 >
-> Next, let's add our helper functions for querying and formatting the data from the National Weather Service API:
+> Next, let's add a helper function that queries the National Weather Service API, and the types of the responses we use:
 >
 > ```typescript theme={null}
 > // Helper function for making NWS API requests
@@ -484,7 +591,10 @@ This tutorial will primarily focus on tools.
 >   };
 >
 >   try {
->     const response = await fetch(url, { headers });
+>     const response = await fetch(url, {
+>       headers,
+>       signal: AbortSignal.timeout(30_000),
+>     });
 >     if (!response.ok) {
 >       throw new Error(`HTTP error! status: ${response.status}`);
 >     }
@@ -500,31 +610,18 @@ This tutorial will primarily focus on tools.
 >     event?: string;
 >     areaDesc?: string;
 >     severity?: string;
->     status?: string;
->     headline?: string;
+>     description?: string;
+>     instruction?: string;
 >   };
-> }
->
-> // Format alert data
-> function formatAlert(feature: AlertFeature): string {
->   const props = feature.properties;
->   return [
->     `Event: ${props.event || "Unknown"}`,
->     `Area: ${props.areaDesc || "Unknown"}`,
->     `Severity: ${props.severity || "Unknown"}`,
->     `Status: ${props.status || "Unknown"}`,
->     `Headline: ${props.headline || "No headline"}`,
->     "---",
->   ].join("\n");
 > }
 >
 > interface ForecastPeriod {
 >   name?: string;
->   temperature?: number;
+>   temperature: number;
 >   temperatureUnit?: string;
 >   windSpeed?: string;
 >   windDirection?: string;
->   shortForecast?: string;
+>   detailedForecast?: string;
 > }
 >
 > interface AlertsResponse {
@@ -544,14 +641,99 @@ This tutorial will primarily focus on tools.
 > }
 > ```
 >
-> ### Implementing tool execution
+> ### Output schemas
 >
-> The tool execution handler is responsible for actually executing the logic of each tool. Let's add it, inside a `createServer()` function that builds the server instance and registers both tools on it:
+> Now let's define the data our tools return:
 >
 > ```typescript theme={null}
-> // Build a server instance and register its tools. serveStdio calls this
-> // whenever it needs an instance, so every call must return a fresh one.
-> function createServer() {
+> /** The output schema of `get_alerts`. */
+> const alertsOutputSchema = z.object({
+>   alerts: z
+>     .array(
+>       z.object({
+>         event: z.string().describe("The kind of weather event"),
+>         area: z.string().describe("The area the alert covers"),
+>         severity: z.string().describe("How severe the event is"),
+>         description: z.string().describe("What is happening"),
+>         instructions: z.string().describe("What people in the area should do"),
+>       }),
+>     )
+>     .describe("Active alerts, empty if there are none"),
+> });
+>
+> /** The output schema of `get_forecast`. */
+> const forecastOutputSchema = z.object({
+>   latitude: z.number().describe("Latitude the forecast is for"),
+>   longitude: z.number().describe("Longitude the forecast is for"),
+>   periods: z
+>     .array(
+>       z.object({
+>         name: z.string(),
+>         temperature: z.number().int(),
+>         temperature_unit: z.string(),
+>         wind_speed: z.string(),
+>         wind_direction: z.string(),
+>         detailed_forecast: z.string(),
+>       }),
+>     )
+>     .describe("The forecast periods, soonest first"),
+> });
+>
+> type Alert = z.infer<typeof alertsOutputSchema>["alerts"][number];
+> type Forecast = z.infer<typeof forecastOutputSchema>;
+> ```
+>
+> An output schema tells clients what shape of data to expect, and each `describe()` explains a field to whoever reads the schema. `z.infer` derives the TypeScript types from the schemas, so the compiler checks that your code returns matching data.
+>
+> `get_alerts` wraps its list in an object because clients that use protocol version 2025-11-25 or earlier only accept an object at the top level of an output schema.
+>
+> ### Formatting helpers
+>
+> Let's also add helper functions that turn the data into text for the model:
+>
+> ```typescript theme={null}
+> // Format alert data for the model to read
+> function formatAlert(alert: Alert): string {
+>   return [
+>     `Event: ${alert.event}`,
+>     `Area: ${alert.area}`,
+>     `Severity: ${alert.severity}`,
+>     `Description: ${alert.description}`,
+>     `Instructions: ${alert.instructions}`,
+>   ].join("\n");
+> }
+>
+> function formatPeriod(period: Forecast["periods"][number]): string {
+>   return [
+>     `${period.name}:`,
+>     `Temperature: ${period.temperature}°${period.temperature_unit}`,
+>     `Wind: ${period.wind_speed} ${period.wind_direction}`,
+>     `Forecast: ${period.detailed_forecast}`,
+>   ].join("\n");
+> }
+> ```
+>
+> ### Implementing tool execution
+>
+> The tool execution handler is responsible for actually executing the logic of each tool. First, add the annotations that both tools share:
+>
+> ```typescript theme={null}
+> // Hints for hosts: both tools only read data, and they read it from an outside
+> // service (the NWS API).
+> const weatherToolAnnotations = {
+>   readOnlyHint: true,
+>   destructiveHint: false,
+>   idempotentHint: true,
+>   openWorldHint: true,
+> };
+> ```
+>
+> [Annotations](https://modelcontextprotocol.io/specification/2026-07-28/schema.md#toolannotations) tell a host that the tools only read data, and that the data comes from an outside service, so a host can, for example, run them without asking the user to confirm each call. Annotations are hints, not guarantees: a host should rely on them only for servers it trusts.
+>
+> Then add a `buildServer()` function that creates the server instance and registers both tools on it:
+>
+> ```typescript theme={null}
+> function buildServer(): McpServer {
 >   const server = new McpServer({
 >     name: "weather",
 >     version: "1.0.0",
@@ -560,53 +742,47 @@ This tutorial will primarily focus on tools.
 >   server.registerTool(
 >     "get_alerts",
 >     {
->       description: "Get weather alerts for a state",
+>       title: "Get Weather Alerts",
+>       annotations: weatherToolAnnotations,
+>       description: "Get weather alerts for a US state.",
 >       inputSchema: z.object({
 >         state: z
 >           .string()
 >           .length(2)
->           .describe("Two-letter state code (e.g. CA, NY)"),
+>           .describe("Two-letter US state code (e.g. CA, NY)"),
 >       }),
+>       outputSchema: alertsOutputSchema,
 >     },
 >     async ({ state }) => {
 >       const stateCode = state.toUpperCase();
->       const alertsUrl = `${NWS_API_BASE}/alerts/active?area=${stateCode}`;
+>       const alertsUrl = `${NWS_API_BASE}/alerts/active/area/${stateCode}`;
 >       const alertsData = await makeNWSRequest<AlertsResponse>(alertsUrl);
 >
 >       if (!alertsData) {
->         return {
->           content: [
->             {
->               type: "text",
->               text: "Failed to retrieve alerts data",
->             },
->           ],
->           isError: true,
->         };
+>         throw new Error(`Unable to fetch alerts for ${stateCode}.`);
 >       }
 >
->       const features = alertsData.features || [];
->       if (!features.length) {
->         return {
->           content: [
->             {
->               type: "text",
->               text: `No active alerts for ${stateCode}`,
->             },
->           ],
->         };
->       }
+>       // No alerts is an empty list, not an error.
+>       // `??` catches the nulls NWS sends for these fields; it does not omit
+>       // them, so a key-missing default would not fire.
+>       const alerts: Alert[] = (alertsData.features ?? []).map((feature) => ({
+>         event: feature.properties.event ?? "Unknown",
+>         area: feature.properties.areaDesc ?? "Unknown",
+>         severity: feature.properties.severity ?? "Unknown",
+>         description:
+>           feature.properties.description ?? "No description available",
+>         instructions:
+>           feature.properties.instruction ?? "No specific instructions provided",
+>       }));
 >
->       const formattedAlerts = features.map(formatAlert);
->       const alertsText = `Active alerts for ${stateCode}:\n\n${formattedAlerts.join("\n")}`;
+>       const text =
+>         alerts.length === 0
+>           ? `No active alerts for ${stateCode}.`
+>           : alerts.map(formatAlert).join("\n---\n");
 >
 >       return {
->         content: [
->           {
->             type: "text",
->             text: alertsText,
->           },
->         ],
+>         content: [{ type: "text", text }],
+>         structuredContent: { alerts },
 >       };
 >     },
 >   );
@@ -614,7 +790,9 @@ This tutorial will primarily focus on tools.
 >   server.registerTool(
 >     "get_forecast",
 >     {
->       description: "Get weather forecast for a location",
+>       title: "Get Weather Forecast",
+>       annotations: weatherToolAnnotations,
+>       description: "Get weather forecast for a location.",
 >       inputSchema: z.object({
 >         latitude: z
 >           .number()
@@ -627,85 +805,46 @@ This tutorial will primarily focus on tools.
 >           .max(180)
 >           .describe("Longitude of the location"),
 >       }),
+>       outputSchema: forecastOutputSchema,
 >     },
 >     async ({ latitude, longitude }) => {
 >       // Get grid point data
 >       const pointsUrl = `${NWS_API_BASE}/points/${latitude.toFixed(4)},${longitude.toFixed(4)}`;
 >       const pointsData = await makeNWSRequest<PointsResponse>(pointsUrl);
 >
->       if (!pointsData) {
->         return {
->           content: [
->             {
->               type: "text",
->               text: `Failed to retrieve grid point data for coordinates: ${latitude}, ${longitude}. This location may not be supported by the NWS API (only US locations are supported).`,
->             },
->           ],
->           isError: true,
->         };
->       }
->
->       const forecastUrl = pointsData.properties?.forecast;
+>       const forecastUrl = pointsData?.properties?.forecast;
 >       if (!forecastUrl) {
->         return {
->           content: [
->             {
->               type: "text",
->               text: "Failed to get forecast URL from grid point data",
->             },
->           ],
->           isError: true,
->         };
+>         throw new Error("Unable to fetch forecast data for this location.");
 >       }
 >
 >       // Get forecast data
 >       const forecastData = await makeNWSRequest<ForecastResponse>(forecastUrl);
 >       if (!forecastData) {
->         return {
->           content: [
->             {
->               type: "text",
->               text: "Failed to retrieve forecast data",
->             },
->           ],
->           isError: true,
->         };
+>         throw new Error("Unable to fetch detailed forecast.");
 >       }
 >
->       const periods = forecastData.properties?.periods || [];
->       if (periods.length === 0) {
->         return {
->           content: [
->             {
->               type: "text",
->               text: "No forecast periods available",
->             },
->           ],
->           isError: true,
->         };
+>       const rawPeriods = forecastData.properties?.periods ?? [];
+>       if (rawPeriods.length === 0) {
+>         throw new Error("No forecast periods available.");
 >       }
 >
->       // Format forecast periods
->       const formattedForecast = periods.map((period: ForecastPeriod) =>
->         [
->           `${period.name || "Unknown"}:`,
->           `Temperature: ${period.temperature ?? "Unknown"}°${period.temperatureUnit || "F"}`,
->           `Wind: ${period.windSpeed || "Unknown"} ${period.windDirection || ""}`,
->           `${period.shortForecast || "No forecast available"}`,
->           "---",
->         ].join("\n"),
->       );
->
->       const forecastText = `Forecast for ${latitude}, ${longitude}:\n\n${formattedForecast.join("\n")}`;
->
->       return {
->         content: [
->           {
->             type: "text",
->             text: forecastText,
->           },
->         ],
+>       const forecast: Forecast = {
+>         latitude,
+>         longitude,
+>         // Only show the next 5 periods.
+>         periods: rawPeriods.slice(0, 5).map((period) => ({
+>           name: period.name ?? "Unknown",
+>           temperature: period.temperature,
+>           temperature_unit: period.temperatureUnit ?? "F",
+>           wind_speed: period.windSpeed ?? "Unknown",
+>           wind_direction: period.windDirection ?? "Unknown",
+>           detailed_forecast: period.detailedForecast ?? "No forecast available",
+>         })),
 >       };
+>
+>       const text = forecast.periods.map(formatPeriod).join("\n---\n");
+>
+>       return { content: [{ type: "text", text }], structuredContent: forecast };
 >     },
 >   );
 >
@@ -713,20 +852,32 @@ This tutorial will primarily focus on tools.
 > }
 > ```
 >
+> Each tool returns its result in two forms:
+>
+> * `content` holds text for the model to read.
+> * `structuredContent` holds the same data as JSON that matches the tool's output schema, for applications to use directly. See [Structured Content](https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md#structured-content) in the specification.
+>
+> The constraints in each `inputSchema`, such as `.min(-90)`, become part of the schema that clients see, and the SDK rejects a call that breaks them before your code runs.
+>
+> When a request to the weather service fails, the tool throws an error. The client receives it as a tool result marked as an error, so the model can see what went wrong.
+>
 > ### Running the server
 >
 > Finally, serve the server over stdio:
 >
 > ```typescript theme={null}
-> serveStdio(createServer, {
->   onerror: (error) => console.error("Weather MCP Server error:", error),
+> // One factory serves both protocol eras.
+> serveStdio(buildServer, {
+>   onerror: (error) => {
+>     console.error("Weather MCP Server error:", error);
+>   },
 > });
 > console.error("Weather MCP Server running on stdio");
 > ```
 >
-> `serveStdio` negotiates the protocol revision with each client, so the same server answers both 2026-07-28 clients and clients that still open with the 2025-era `initialize` handshake. It calls `createServer()` whenever it needs an instance, including once for a `server/discover` probe that is discarded if the client falls back to `initialize`, which is why the factory returns a new `McpServer` on every call. Wiring the server by hand with `server.connect(new StdioServerTransport())` still compiles, but a server started that way only serves 2025-era clients.
+> `serveStdio` negotiates the protocol revision with each client, so the same server answers both 2026-07-28 clients and clients that still open with the 2025-era `initialize` handshake. It calls `buildServer()` whenever it needs an instance, including once for a `server/discover` probe that is discarded if the client falls back to `initialize`, which is why the factory returns a new `McpServer` on every call. Wiring the server by hand with `server.connect(new StdioServerTransport())` still compiles, but a server started that way only serves 2025-era clients.
 >
-> Make sure to run `npm run build` to build your server! This is a very important step in getting your server to connect.
+> Your server is complete! Make sure to run `npm run build` to build it. This is a very important step in getting your server to connect.
 >
 > To check that the server answers 2026-07-28 clients, list its tools with the [Inspector CLI](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/cli.md) in the `modern` [protocol era](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/protocol-eras.md):
 >
@@ -779,16 +930,26 @@ This tutorial will primarily focus on tools.
 >   "mcpServers": {
 >     "weather": {
 >       "command": "node",
->       "args": ["C:\\PATH\\TO\\PARENT\\FOLDER\\weather\\build\\index.js"]
+>       "args": [
+>         "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\weather\\build\\index.js"
+>       ]
 >     }
 >   }
 > }
 > ```
 >
+> > [!WARNING]
+> >
+> > You may need to put the full path to the `node` executable in the `command` field. You can get this by running `which node` on macOS/Linux or `where.exe node` on Windows.
+>
+> > [!NOTE]
+> >
+> > Make sure you pass in the absolute path to your server. You can get this by running `pwd` on macOS/Linux or `cd` on Windows Command Prompt. On Windows, remember to use double backslashes (`\\`) or forward slashes (`/`) in the JSON path.
+>
 > This tells Claude for Desktop:
 >
 > 1. There's an MCP server named "weather"
-> 2. Launch it by running `node /ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/index.js`
+> 2. To launch it by running `node /ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/index.js`
 >
 > Save the file, and restart **Claude for Desktop**.
 
@@ -2953,17 +3114,7 @@ This tutorial will primarily focus on tools.
 
 ### Test with commands
 
-Let's make sure Claude for Desktop is picking up the two tools we've exposed in our `weather` server. You can do this by looking for the "Add files, connectors, and more /" ![](https://mintcdn.com/mcp/cpXzQjUOzyH0mCNH/images/claude-add-files-connectors-and-more.png?fit=max\&auto=format\&n=cpXzQjUOzyH0mCNH\&q=85\&s=53acf21f6807dd5323b70b84b5d98d8a) icon:
-
-![](https://mintcdn.com/mcp/zNouQwo2h8cbxlDS/images/visual-indicator-mcp-tools.png?fit=max\&auto=format\&n=zNouQwo2h8cbxlDS\&q=85\&s=1bf23a2cfc5f6dd3dac1c7574cceebc9)
-
-After clicking on the plus icon, hover over the "Connectors" menu. You should see your weather server listed:
-
-![](https://mintcdn.com/mcp/zNouQwo2h8cbxlDS/images/available-mcp-tools.png?fit=max\&auto=format\&n=zNouQwo2h8cbxlDS\&q=85\&s=e2ace1ac88895a5fe30ebd8d01456bc3)
-
-If your server isn't being picked up by Claude for Desktop, proceed to the [Troubleshooting](#troubleshooting) section for debugging tips.
-
-If the server has shown up in the "Connectors" menu, you can now test your server by running the following commands in Claude for Desktop:
+Ask Claude for Desktop these questions. It should call the tools in your `weather` server:
 
 * What's the weather in Sacramento?
 * What are the active weather alerts in Texas?
@@ -2971,6 +3122,8 @@ If the server has shown up in the "Connectors" menu, you can now test your serve
 ![](https://mintcdn.com/mcp/4ZXF1PrDkEaJvXpn/images/current-weather.png?fit=max\&auto=format\&n=4ZXF1PrDkEaJvXpn\&q=85\&s=dce7b2f8a06c20ba358e4bd2e75fa4c7)
 
 ![](https://mintcdn.com/mcp/4ZXF1PrDkEaJvXpn/images/weather-alerts.png?fit=max\&auto=format\&n=4ZXF1PrDkEaJvXpn\&q=85\&s=c4762bf2bd84a8781846d2965af3e4a4)
+
+If it doesn't, see [Troubleshooting](#troubleshooting).
 
 > [!NOTE]
 >

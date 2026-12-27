@@ -70,6 +70,13 @@
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
+    <title>Apps</title>
+    <description>Have a Bot build and host a web app via Grok Build Cloud Agents: publishing, sharing roles, secrets, API keys and admin controls.</description>
+    <source_url>https://docs.grok.com/grok-bot/apps</source_url>
+    <local_file>grok-bot-apps.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
     <title>Use the computer and apps</title>
     <description>Connect apps or 1Password, fix blocked sign-ins, give Bots an email address, and recover the cloud computer they all share.</description>
     <source_url>https://docs.grok.com/grok-bot/computer-and-apps</source_url>
@@ -249,6 +256,13 @@
     <description>Let Bots sign in to Okta-protected apps that require FastPass, using a Team Setup Script (Enterprise only).</description>
     <source_url>https://docs.grok.com/grok-bot/okta-fastpass</source_url>
     <local_file>grok-bot-okta-fastpass.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Grok Bot sign-in</title>
+    <description>Sign in on desktop or mobile with the shared SpaceXSI login, fix sign-in or phone verification errors, and what to send support.</description>
+    <source_url>https://docs.grok.com/x-subscription/grok-bot-sign-in</source_url>
+    <local_file>x-subscription-grok-bot-sign-in.md</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>

@@ -63,20 +63,6 @@
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
-    <title>Let Claude coordinate ongoing work with Projects</title>
-    <description>Hand Claude a stream of related tasks in one conversation and let it run them as parallel cloud sessions that share repositories, instructions, and memory.</description>
-    <source_url>https://code.claude.com/docs/en/claude-projects</source_url>
-    <local_file>en-claude-projects.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Use Claude Code with Chrome</title>
-    <description>Connect Claude Code to your Chrome browser to test web apps, debug with console logs, automate form filling, and extract data from web pages.</description>
-    <source_url>https://code.claude.com/docs/en/chrome</source_url>
-    <local_file>en-chrome.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
     <title>Get started with Claude Code in the cloud</title>
     <description>Run Claude Code in the cloud from your browser or phone. Connect a GitHub repository, submit a task, and review the PR without local setup.</description>
     <source_url>https://code.claude.com/docs/en/web-quickstart</source_url>
@@ -95,6 +81,20 @@
     <description>Put Claude Code on autopilot. Create scheduled tasks, formerly routines, that run in the cloud on a schedule, on API calls, or on GitHub events.</description>
     <source_url>https://code.claude.com/docs/en/routines</source_url>
     <local_file>en-routines.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Let Claude coordinate ongoing work with Projects</title>
+    <description>Hand Claude a stream of related tasks in one conversation and let it run them as parallel cloud sessions that share repositories, instructions, and memory.</description>
+    <source_url>https://code.claude.com/docs/en/claude-projects</source_url>
+    <local_file>en-claude-projects.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Use Claude Code with Chrome</title>
+    <description>Connect Claude Code to your Chrome browser to test web apps, debug with console logs, automate form filling, and extract data from web pages.</description>
+    <source_url>https://code.claude.com/docs/en/chrome</source_url>
+    <local_file>en-chrome.md</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
@@ -319,6 +319,13 @@
     <description>Configure cloud environments for Claude Code cloud sessions: network access levels, environment variables, setup scripts, and environment caching.</description>
     <source_url>https://code.claude.com/docs/en/cloud-environments</source_url>
     <local_file>en-cloud-environments.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Test self-hosted environments end to end</title>
+    <description>Verify a self-hosted runner image from CI: dispatch a session with the CLI, read Claude's replies through a Stop hook, and script the full loop.</description>
+    <source_url>https://code.claude.com/docs/en/self-hosted-environments-testing</source_url>
+    <local_file>en-self-hosted-environments-testing.md</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>

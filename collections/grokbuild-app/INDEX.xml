@@ -91,6 +91,20 @@
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
+    <title>Agent security</title>
+    <description>Which agent actions need approval by default, why edits hit disk unreviewed, and why restricted workspace trust breaks AI.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/security</source_url>
+    <local_file>build-agents-window-agent-security.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Run modes</title>
+    <description>Choose Auto-review, Allowlist or Run Everything for agent tool calls, and how the sandbox limits terminal commands' file and network access.</description>
+    <source_url>https://docs.grok.com/build/agents-window/agent/security/run-modes</source_url>
+    <local_file>build-agents-window-agent-security-run-modes.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
     <title>Terminal</title>
     <description>Mostly troubleshooting: skip heavy shell themes like Powerlevel10k when `CURSOR_AGENT` is set, so agent command output isn't truncated or garbled.</description>
     <source_url>https://docs.grok.com/build/agents-window/agent/tools/terminal</source_url>
@@ -123,20 +137,6 @@
     <description>Isolate parallel agents in their own Git checkouts, prepare each with `.cursor/worktrees.json` setup commands, compare models via `/best-of-n`, and keep auto-cleanup from deleting uncommitted work.</description>
     <source_url>https://docs.grok.com/build/agents-window/configuration/worktrees</source_url>
     <local_file>build-agents-window-configuration-worktrees.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Agent security</title>
-    <description>Which agent actions need approval by default, why edits hit disk unreviewed, and why restricted workspace trust breaks AI.</description>
-    <source_url>https://docs.grok.com/build/agents-window/agent/security</source_url>
-    <local_file>build-agents-window-agent-security.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Run modes</title>
-    <description>Choose Auto-review, Allowlist or Run Everything for agent tool calls, and how the sandbox limits terminal commands' file and network access.</description>
-    <source_url>https://docs.grok.com/build/agents-window/agent/security/run-modes</source_url>
-    <local_file>build-agents-window-agent-security-run-modes.md</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
@@ -200,48 +200,6 @@
     <description>Let a VS Code extension add MCP servers and plugin folders at runtime via `vscode.cursor`, with no `mcp.json` edits or plugin manifest needed.</description>
     <source_url>https://docs.grok.com/build/agents-window/extension-api</source_url>
     <local_file>build-agents-window-extension-api.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>permissions.json reference</title>
-    <description>Pre-approve MCP tools and terminal commands per user or repo and steer Auto-review; a file's allowlist replaces the in-app one, even if empty.</description>
-    <source_url>https://docs.grok.com/build/agents-window/reference/permissions</source_url>
-    <local_file>build-agents-window-reference-permissions.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>sandbox.json reference</title>
-    <description>Network, file and `/tmp` access rules, and how user, repo and admin files merge. Localhost and private IPs are blocked by default; config paths are always write-protected.</description>
-    <source_url>https://docs.grok.com/build/agents-window/reference/sandbox</source_url>
-    <local_file>build-agents-window-reference-sandbox.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Ignore file</title>
-    <description>Hide secrets or monorepo noise from Agent, Tab and @ mentions with `.cursorignore`. Terminal and MCP tools bypass it; `.gitignore`d files, `.env*` and lockfiles are excluded by default.</description>
-    <source_url>https://docs.grok.com/build/agents-window/reference/ignore-file</source_url>
-    <local_file>build-agents-window-reference-ignore-file.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Plugins reference</title>
-    <description>Complete reference for building, packaging and submitting a plugin, from the `.cursor-plugin/plugin.json` manifest to component formats and marketplace repos. `${PLUGIN_ROOT}` isn't expanded; use `${CURSOR_PLUGIN_ROOT}`.</description>
-    <source_url>https://docs.grok.com/build/agents-window/reference/plugins</source_url>
-    <local_file>build-agents-window-reference-plugins.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Third party hooks</title>
-    <description>Run existing Claude Code hooks as-is: how events, tools and responses translate, what doesn't carry over, and why a hook isn't blocking.</description>
-    <source_url>https://docs.grok.com/build/agents-window/reference/third-party-hooks</source_url>
-    <local_file>build-agents-window-reference-third-party-hooks.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Agents Window keyboard shortcuts</title>
-    <description>VS Code-based bindings, all remappable; many keys change action with context, and `Return` queues a message while `Cmd Return` force-sends.</description>
-    <source_url>https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts</source_url>
-    <local_file>build-agents-window-reference-keyboard-shortcuts.md</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
@@ -347,6 +305,55 @@
     <description>Trace customer tickets to their cause in code, even across several repos or without a dev setup. Then brief engineers or fix the docs yourself.</description>
     <source_url>https://docs.grok.com/build/agents-window/guides/support</source_url>
     <local_file>build-agents-window-guides-support.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>permissions.json reference</title>
+    <description>Pre-approve MCP tools and terminal commands per user or repo and steer Auto-review; a file's allowlist replaces the in-app one, even if empty.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/permissions</source_url>
+    <local_file>build-agents-window-reference-permissions.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>sandbox.json reference</title>
+    <description>Network, file and `/tmp` access rules, and how user, repo and admin files merge. Localhost and private IPs are blocked by default; config paths are always write-protected.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/sandbox</source_url>
+    <local_file>build-agents-window-reference-sandbox.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Ignore file</title>
+    <description>Hide secrets or monorepo noise from Agent, Tab and @ mentions with `.cursorignore`. Terminal and MCP tools bypass it; `.gitignore`d files, `.env*` and lockfiles are excluded by default.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/ignore-file</source_url>
+    <local_file>build-agents-window-reference-ignore-file.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Plugins reference</title>
+    <description>Complete reference for building, packaging and submitting a plugin, from the `.cursor-plugin/plugin.json` manifest to component formats and marketplace repos. `${PLUGIN_ROOT}` isn't expanded; use `${CURSOR_PLUGIN_ROOT}`.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/plugins</source_url>
+    <local_file>build-agents-window-reference-plugins.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Third party hooks</title>
+    <description>Run existing Claude Code hooks as-is: how events, tools and responses translate, what doesn't carry over, and why a hook isn't blocking.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/third-party-hooks</source_url>
+    <local_file>build-agents-window-reference-third-party-hooks.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Agents Window keyboard shortcuts</title>
+    <description>VS Code-based bindings, all remappable; many keys change action with context, and `Return` queues a message while `Cmd Return` force-sends.</description>
+    <source_url>https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts</source_url>
+    <local_file>build-agents-window-reference-keyboard-shortcuts.md</local_file>
+    <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>Security and privacy hardening</title>
+    <description>Admin checklist for locking down Grok Build and Grok Bot, starting with 12 priority steps. Most org-wide enforcement needs an Enterprise plan.</description>
+    <source_url>https://docs.grok.com/build/agents-window/enterprise/security-hardening</source_url>
+    <local_file>build-agents-window-enterprise-security-hardening.md</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
 </docs_index>

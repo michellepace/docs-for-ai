@@ -113,7 +113,7 @@ You can see more examples in the [test suite](https://github.com/convex/convex-t
 
      "test:debug": "vitest --inspect-brk --no-file-parallelism",
 
-     "test:coverage": "vitest run --coverage --coverage.reporter=text",
+     "test:coverage": "vitest run --coverage --coverage.reporter=text"
 
    }
    ```
@@ -197,6 +197,8 @@ You can see more examples in the [test suite](https://github.com/convex/convex-t
 
              environment: "edge-runtime",
 
+             server: { deps: { inline: ["convex-test"] } },
+
            },
 
          },
@@ -251,6 +253,8 @@ You can see more examples in the [test suite](https://github.com/convex/convex-t
 
        ],
 
+       server: { deps: { inline: ["convex-test"] } },
+
      },
 
    });
@@ -268,6 +272,10 @@ You can see more examples in the [test suite](https://github.com/convex/convex-t
      test: {
 
        environment: "edge-runtime",
+
+       // Lets convex-test find your functions with `import.meta.glob`
+
+       server: { deps: { inline: ["convex-test"] } },
 
      },
 

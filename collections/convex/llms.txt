@@ -494,36 +494,46 @@
 
 ## deployment-api
 
-- [Cancel an import job](/deployment-api/cancel-import-job.md): Cancel an import job
-- [Complete an import upload and start preparation](/deployment-api/complete-import-upload.md): Upload exactly parts 1 through `partCount` before completing. Each part
-- [Confirm an import job](/deployment-api/confirm-import-job.md): Confirm an import job
+- [Cancel backup](/deployment-api/cancel-backup.md): Requires `deployment:backups:delete`.
+- [Cancel import](/deployment-api/cancel-import-job.md): Cancel an unfinished import. [Get import](/deployment-api/get-import)
+- [Complete import upload](/deployment-api/complete-import-upload.md): Complete the upload to start preparing the import.
+- [Confirm import](/deployment-api/confirm-import-job.md): Call this in `awaiting_confirmation` after reviewing the import plan.
 - [Convex Deployment API](/deployment-api/convex-deployment-api.md): Admin API for interacting with deployments.
-- [Create an import job](/deployment-api/create-import.md): Send JSON for a chunked upload or multipart form data for a whole file.
+- [Create import](/deployment-api/create-import.md): Create an import job and get its `importId` to use in the rest of the flow.
 - [Create integration](/deployment-api/create-integration.md): Create a new integration for the deployment. Errors if a integration of the
 - [Create usage limit](/deployment-api/create-usage-limit.md): Create a new usage limit config for a deployment.
 - [Data sync](/deployment-api/data-sync.md): :::info[Requires a Convex Pro plan]
+- [Delete backup](/deployment-api/delete-backup.md): Only completed backups can be deleted.
+- [Disable backup schedule](/deployment-api/delete-backup-schedule.md): Requires `deployment:backups:disableSchedule`.
 - [Delete integration](/deployment-api/delete-integration.md): Delete the deployment's integration with the given id.
 - [Delete usage limit](/deployment-api/delete-usage-limit.md): Delete an existing usage limit config for a deployment.
+- [Download backup](/deployment-api/download-backup.md): Streams the ZIP file for a completed, unexpired backup. Requires
 - [Get an active data sync](/deployment-api/get-active-sync.md): :::info[Requires a Convex Pro plan]
+- [Get backup](/deployment-api/get-backup.md): Requires `deployment:backups:view`.
+- [Get backup schedule](/deployment-api/get-backup-schedule.md): Returns null when no schedule is configured.
 - [Get canonical URLs](/deployment-api/get-canonical-urls.md): Get the canonical URLs for a deployment.
 - [Get current usage](/deployment-api/get-current-usage.md): :::info[Beta]
 - [Get deployment info](/deployment-api/get-deployment-info.md): Returns identity information about this deployment.
-- [Get an import job](/deployment-api/get-import.md): Get an import job
+- [Get import](/deployment-api/get-import.md): Poll `state` from `uploading` (for uploads in parts) through `preparing`,
 - [Get integration](/deployment-api/get-integration.md): Get the config for a specific integration by id.
 - [List active data syncs](/deployment-api/list-active-syncs.md): :::info[Requires a Convex Pro plan]
 - [List audit log events](/deployment-api/list-audit-log-events.md): List a deployment's audit log events on or after a timestamp, from least to
+- [List backups](/deployment-api/list-backups.md): Backups are returned newest first. Completed backups are visible until
 - [List environment variables](/deployment-api/list-environment-variables.md): Get the environment variables in a deployment that aren't secrets.
 - [List integrations](/deployment-api/list-integrations.md): List configs for all existing integrations in a deployment.
 - [List usage limits](/deployment-api/list-usage-limits.md): Get all usage limit configs for a deployment.
 - [Deployment API](/deployment-api/overview.md): Deployment API
 - [Pause deployment](/deployment-api/pause-deployment.md): Disables a deployment without deleting any data. The deployment will not
+- [Request backup](/deployment-api/request-backup.md): Save `id` from the `requested` response and poll
+- [Restore backup](/deployment-api/restore-backup.md): Creates an import that replaces all tables once confirmed through the import
 - [Rotate webhook integration secret](/deployment-api/rotate-integration-webhook-secret.md): Rotate the secret for the webhook integration.
+- [Set backup schedule](/deployment-api/set-backup-schedule.md): Creates or replaces the deployment's single schedule. Requires
 - [Unpause deployment](/deployment-api/unpause-deployment.md): Reenables a deployment that was previously paused. The deployment will
 - [Update canonical URL](/deployment-api/update-canonical-url.md): Set or unset the canonical URL for a deployment's convex.cloud or
 - [Update environment variables](/deployment-api/update-environment-variables.md): Update one or many environment variables in a deployment.
 - [Update integration](/deployment-api/update-integration.md): Update an existing integration for the deployment. Omit a field to keep the
 - [Update usage limit](/deployment-api/update-usage-limit.md): Replace an existing usage limit config for a deployment.
-- [Upload or replace a part of an import](/deployment-api/upload-import-part.md): Different part numbers can upload in parallel. Wait for the response before
+- [Upload import part](/deployment-api/upload-import-part.md): Send one chunk of the import file as raw bytes (`application/octet-stream`).
 
 ## deployment-platform-api
 

@@ -436,7 +436,9 @@ This way the mutation can enforce invariants, such as preventing the user from e
 
 ## Limits[​](#limits "Direct link to Limits")
 
-Actions time out after 10 minutes. [Node.js](/functions/runtimes.md#nodejs-runtime) and [Convex runtime](/functions/runtimes.md#default-convex-runtime) have 512MB and 64MB memory limit respectively. Please [contact us](/production/contact.md) if you have a use case that requires configuring higher limits.
+Actions time out after 30 minutes in the Convex runtime and 25 minutes in the Node.js runtime. HTTP requests that call an action, and `ctx.runAction` calls from a Node.js action, currently wait at most 5 minutes for the result; see [execution time limits](/production/state/limits.md#execution-time-and-scheduling) for workarounds.
+
+[Node.js](/functions/runtimes.md#nodejs-runtime) and [Convex runtime](/functions/runtimes.md#default-convex-runtime) have 512MB and 64MB memory limit respectively. Please [contact us](/production/contact.md) if you have a use case that requires configuring higher limits.
 
 Actions can do up to 1000 concurrent operations, such as executing queries, mutations or performing fetch requests.
 

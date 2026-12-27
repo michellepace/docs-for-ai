@@ -120,7 +120,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`firecrawl/`](collections/firecrawl/) | [📄](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-16 |
 | 📦 [`grokbot/`](collections/grokbot/) | [📄](collections/grokbot/INDEX.xml) | AI agents as teammates | 2026-12-27 |
 | 📦 [`grokbuild-app/`](collections/grokbuild-app/) | [📄](collections/grokbuild-app/INDEX.xml) | AI coding desktop app (was Cursor) | 2026-12-27 |
-| 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | [📄](collections/grokbuild-tui/INDEX.xml) | AI coding terminal app | 2026-12-16 |
+| 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | [📄](collections/grokbuild-tui/INDEX.xml) | AI coding terminal app | 2026-12-27 |
 | 📦 [`knip/`](collections/knip/) | [📄](collections/knip/INDEX.xml) | Unused code finder (JS/TS) | 2026-12-18 |
 | 📦 [`lefthook/`](collections/lefthook/) | [📄](collections/lefthook/INDEX.xml) | Git hooks manager | 2026-12-17 |
 | 📦 [`marimo/`](collections/marimo/) | [📄](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 |

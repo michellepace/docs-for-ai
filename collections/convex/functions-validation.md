@@ -341,7 +341,7 @@ const userValidator = v.object({
 
   name: v.string(),
 
-  email: v.email(),
+  email: v.string(),
 
   status: statusValidator,
 

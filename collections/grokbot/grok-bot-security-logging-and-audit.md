@@ -38,6 +38,7 @@ The tables below list the Grok Bot events. For each event's fields, see
 | `grok_bot_group_resource` | A **Group Rule** is created, updated, or deleted, or a **Group Setup Script** is saved or deleted |
 | `grok_bot_team_setup_manifest` | [**Team Setup Scripts**](/grok-bot/security/bot-computers#team-setup-scripts) are saved or deleted |
 | `sand_trusted_ca_certificates` | The extra [trusted certificate authorities](/grok-bot/security/bot-computers#trusted-ca-certificates) for Bot computers change |
+| `grok_bot_user_settings` | A member changes their own Auto-review mode or rules, links or unlinks a phone, or turns **Route traffic through this computer** on or off. The desktop app reports that last change, so it's marked `client` |
 
 ### Connectors and accounts
 
@@ -56,8 +57,10 @@ The tables below list the Grok Bot events. For each event's fields, see
 | `grok_bot_created` | A Bot is created |
 | `grok_bot_lifecycle` | A Bot's profile, visibility, or primary status changes, it is published to or unpublished from the team, or it is deleted |
 | `grok_bot_skill` | A skill is added to, updated on, or removed from a Bot on the team (both Team Bots and members' personal Bots) |
-| `grok_bot_resource` | A Bot template, room, or setup file (`setup_file`) is created, published, or deleted, or its visibility or membership changes |
-| `grok_bot_routine` | A routine is created, updated, turned on or off, or deleted |
+| `grok_bot_resource` | A Bot template, room, or setup file (`setup_file`) is created, published, or deleted, or its visibility or membership changes. Also a Bot's secret saved or deleted (its name, never its value), and a file uploaded to a Bot |
+| `grok_bot_sharing` | A Team Bot's access list changes, or the Slack channels and workspaces it's shared in change |
+| `grok_bot_app` | A Bot's own Slack or Microsoft Teams app is installed, updated, removed, or waits for an admin's approval |
+| `grok_bot_routine` | A routine is created, updated, turned on or off, or deleted. Rows include the routine's schedules before and after |
 | `grok_bot_transfer` | A Team Bot moves to another team in the organization. Both teams get a row |
 | `grok_bot_bulk_transfer` | A request that moved several Team Bots completes |
 | `grok_bot_off_team_owner_action` | A Team Bot's owner who isn't on the Bot's team deletes it or moves it to another team |
@@ -181,6 +184,8 @@ Set these up in your SIEM or collector:
 * **Enforcement lifted for a group:** `grok_bot_group_settings`.
 * **Access widened:** `grok_bot_access_changed` where the new mode is all
   members.
+* **Team Bot shared more widely:** `grok_bot_sharing` where a change adds an
+  `other_team`, `organization`, or `slack_workspace` principal.
 * **Inference hooks not checking:** `inference_hooks_request_failed_open` and
   `inference_hooks_circuit_breaker_tripped`.
 * **Content blocked:** `inference_hooks_request_denied`, or

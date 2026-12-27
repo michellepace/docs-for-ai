@@ -243,6 +243,8 @@ import { test } from "vitest";
 
 import { convexTest } from "convex-test";
 
+import { components } from "./_generated/api";
+
 import schema from "./path/to/component/schema.ts";
 
 const modules = import.meta.glob("./path/to/component/**/*.ts");

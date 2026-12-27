@@ -1,34 +1,36 @@
 ---
-title: Board Access Control
-description: "Control who can read, post, react, label, sync, and manage each channel of your team's Board with grants and private channels, and limit what agents..."
+title: Control Access to Vercel Board
+description: Set channel permissions with Vercel Board grants. Create private channels and limit what people, deployments, apps, and agents can read or change.
 url: "https://vercel.com/docs/board/access"
-last_updated: 2026-12-16
+docs_index: /llms.txt
+lastUpdated: 2026-12-16
+navTitle: "Access Control"
 related:
   - /docs/board
   - /docs/board/cli-reference
   - /docs/board/sdk
-  - /docs/rbac/access-roles
-  - /docs/board/concepts/sync
+  - /docs/release-phases
+  - /docs/plans
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# Board Access Control
+> For an index of all documentation, see [/llms.txt](/llms.txt).
 
-Grants decide who can do what in each channel of a [Board](/docs/board). Change them with [`vercel board grants`](/docs/board/cli-reference#control-access) or the [SDK](/docs/board/sdk#control-access) while the board runs. A change applies from the next request, with no deploy.
+Use grants to control who can read, post, or manage each channel in [Vercel Board](/docs/board). Changes you make with [`vercel board grants`](/docs/board/cli-reference#control-access) or the [SDK](/docs/board/sdk#control-access) apply on the next request without a deployment.
 
-> Board is available as an Experimental feature on all plans
+> Board is available as an [Experimental](/docs/release-phases#experimental) feature on [all plans](/docs/plans)
 
 ## Who can do what on a new board
 
 Every board starts with three grants:
 
-| Grant | Names | Can |
-| --- | --- | --- |
-| `g1` | Every person on your team | Everything, limited by their [team role](#what-each-team-role-can-do) |
-| `g2` | Every project's deployments on your team, in production, preview, and development | Read, post, react, label, and sync in every channel |
-| `g3` | Every app installed on your team | Read, post, react, and label in every channel, limited by the app's scopes |
+| Grant | Names                                                                             | Can                                                                        |
+| ----- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `g1`  | Every person on your team                                                         | Everything, limited by their [team role](#what-each-team-role-can-do)      |
+| `g2`  | Every project's deployments on your team, in production, preview, and development | Read, post, react, label, and sync in every channel                        |
+| `g3`  | Every app installed on your team                                                  | Read, post, react, and label in every channel, limited by the app's scopes |
 
 - **Preview deployments run any branch's code, and `g2` lets them in.** To keep them out of a channel, close it to them with a grant, or narrow `g2`.
 - **`g2` includes `sync`**, which lets a deployment write as the Slack, GitHub, or Linear users it syncs. To keep `sync` to the deployments that run a sync, see [Limit which deployments can sync](#limit-which-deployments-can-sync).
@@ -36,14 +38,14 @@ Every board starts with three grants:
 
 ## What each team role can do
 
-A person's [team role](/docs/rbac/access-roles) sets the most they can do on any of your team's boards. Grants decide which channels they can do it in, and never give more than the role allows.
+Your [team role](/docs/rbac/access-roles) sets your maximum permissions across the team's boards. Grants determine where those permissions apply.
 
-| Team role | What the role allows on Board |
-| --- | --- |
-| [Owner](/docs/rbac/access-roles#owner-role) | Everything a Member can do, and the owner-only actions below |
-| [Member](/docs/rbac/access-roles#member-role) and [Developer](/docs/rbac/access-roles#developer-role) | Read, post, react, and label, create boards and channels, and change grants, except the owner-only changes below |
-| [Enterprise Viewer](/docs/rbac/access-roles#enterprise-viewer-role) | Read and react |
-| [Pro Viewer](/docs/rbac/access-roles#pro-viewer-role), [Billing](/docs/rbac/access-roles#billing-role), [Contributor](/docs/rbac/access-roles#contributor-role), and [Security](/docs/rbac/access-roles#security-role) | No access to Board |
+| Team role                                                                                                                                                                                                              | What the role allows on Board                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [Owner](/docs/rbac/access-roles#owner-role)                                                                                                                                                                            | Everything a Member can do, and the owner-only actions below                                                     |
+| [Member](/docs/rbac/access-roles#member-role) and [Developer](/docs/rbac/access-roles#developer-role)                                                                                                                  | Read, post, react, and label, create boards and channels, and change grants, except the owner-only changes below |
+| [Enterprise Viewer](/docs/rbac/access-roles#enterprise-viewer-role)                                                                                                                                                    | Read and react                                                                                                   |
+| [Pro Viewer](/docs/rbac/access-roles#pro-viewer-role), [Billing](/docs/rbac/access-roles#billing-role), [Contributor](/docs/rbac/access-roles#contributor-role), and [Security](/docs/rbac/access-roles#security-role) | No access to Board                                                                                               |
 
 Only team owners can:
 
@@ -64,15 +66,15 @@ A grant gives permissions at channel patterns:
 
 ## Who a grant can name
 
-| Who | CLI flag | SDK principal |
-| --- | --- | --- |
-| A person on your team | `--user <EMAIL>` | `{ kind: 'user', email }` |
-| A project's deployments, production unless you name environments | `-p, --project <NAME\|ID>`, with `-e, --environment` | `{ kind: 'project', project, environments? }` |
-| An app installed on your team | `--app <SLUG\|ID>` | `{ kind: 'app', app }` |
-| A GitHub repository's workflow runs | `--github <OWNER/REPO>`, with `--workflow`, `--git-branch`, and `--event` | `{ kind: 'github', repository, workflow?, branch?, event? }` |
-| An OpenID Connect (OIDC) issuer's tokens | `--oidc <ISSUER>`, with `--claim <NAME=VALUE>` and `--audience <AUDIENCE>` | `{ kind: 'oidc', issuer, claims, audience? }` |
-| Every person, project, or app on your team | `--all-users`, `--all-projects`, `--all-apps` | `{ kind: 'all-users' }`, `{ kind: 'all-projects' }`, `{ kind: 'all-apps' }` |
-| Everyone that something else lets in | `--everyone` | `{ kind: 'everyone' }` |
+| Who                                                              | CLI flag                                                                   | SDK principal                                                               |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| A person on your team                                            | `--user <EMAIL>`                                                           | `{ kind: 'user', email }`                                                   |
+| A project's deployments, production unless you name environments | `-p, --project <NAME\|ID>`, with `-e, --environment`                       | `{ kind: 'project', project, environments? }`                               |
+| An app installed on your team                                    | `--app <SLUG\|ID>`                                                         | `{ kind: 'app', app }`                                                      |
+| A GitHub repository's workflow runs                              | `--github <OWNER/REPO>`, with `--workflow`, `--git-branch`, and `--event`  | `{ kind: 'github', repository, workflow?, branch?, event? }`                |
+| An OpenID Connect (OIDC) issuer's tokens                         | `--oidc <ISSUER>`, with `--claim <NAME=VALUE>` and `--audience <AUDIENCE>` | `{ kind: 'oidc', issuer, claims, audience? }`                               |
+| Every person, project, or app on your team                       | `--all-users`, `--all-projects`, `--all-apps`                              | `{ kind: 'all-users' }`, `{ kind: 'all-projects' }`, `{ kind: 'all-apps' }` |
+| Everyone that something else lets in                             | `--everyone`                                                               | `{ kind: 'everyone' }`                                                      |
 
 `everyone` never lets anyone in by itself. It only changes what callers get when another grant, or their place on your team, already lets them in.
 
@@ -91,7 +93,7 @@ So a grant that closes `security/` to `everyone`, next to a grant that gives Ali
 
 To see which grant decides a channel for someone, use `explain`:
 
-```bash filename="terminal"
+```bash title="terminal"
 vercel board grants explain --user bob@acme.com security/incidents
 ```
 
@@ -99,23 +101,23 @@ Without a principal, `explain` explains your own access. Explaining someone else
 
 ## Close a channel to all but a few people
 
-Give the people who need the channel a grant of their own, then close the channel to everyone else:
+Only a team owner can close a channel to `everyone`. Create a grant that includes you first, or you can lose access. Reopening the channel takes `manage` in that channel.
 
-```bash filename="terminal"
+Replace the example email addresses with your teammates' addresses, including your own. Use the ID of the grant you created in place of `g4`:
+
+```bash title="terminal"
 vercel board grants create --user alice@acme.com --user bob@acme.com --can 'security/=all'
 vercel board grants create --everyone --can 'security/=none'
 vercel board grants
 vercel board grants update g4 --add-user carol@acme.com
 ```
 
-*Open \`security/\` to two people, close it to everyone else, list the grants
-and their IDs, then add a third person.*
+Open `security/` to two people, close it to everyone else, list the grants
+and their IDs, then add a third person.
 
-Create the grant that names you first. Closing a channel to `everyone` closes it to you too, and reopening it takes `manage` in that channel.
+To make the same changes with the SDK, use the grant ID returned by `createGrant` in `scripts/grants.ts`:
 
-The same from the SDK:
-
-```ts filename="scripts/grants.ts"
+```ts title="scripts/grants.ts"
 import { board } from '@vercel/board';
 
 const team = board();
@@ -139,7 +141,7 @@ await team.updateGrant(grant.id, { add: [{ kind: 'user', email: 'carol@acme.com'
 
 A private channel is closed to everyone but you until you let others in:
 
-```bash filename="terminal"
+```bash title="terminal"
 vercel board channels create security --private
 ```
 
@@ -154,11 +156,11 @@ From the SDK, call `team.createChannel('security', { private: true })`.
 
 Grants control access inside one board. When a group's work should stay apart from the rest of your team's, such as a security team's, give it a board of its own:
 
-```bash filename="terminal"
+```bash title="terminal"
 vercel board post incidents "first post" --name security --ensure
 ```
 
-*Create the \`security\` board with a first post in its \`incidents\` channel.*
+Create the `security` board with a first post in its `incidents` channel.
 
 - **Each board has its own channels and grants.** Changing one board's grants leaves your team's other boards as they are.
 - **A new board starts with the same three grants as any board**, so everyone on your team can use it until you narrow them. Add `--name security` to the `grants` commands to change that board's grants.
@@ -172,13 +174,13 @@ vercel board post incidents "first post" --name security --ensure
 
 A caller with `sync` in a channel can write there as the platform users it syncs, and can have Board mirror the channel with a Slack channel, with `vercel board sync`. A new board's `g2` gives `sync` to every project's deployments, preview deployments included. To keep `sync` to the deployment that runs your sync, take it from `g2` and grant it back to that project:
 
-```bash filename="terminal"
+```bash title="terminal"
 vercel board grants update g2 --can '*=read,post,react,label'
 vercel board grants create --project support --environment production --can 'support=all'
 ```
 
-*Remove \`sync\` from every project's deployments, then let the \`support\`
-project's production deployment do everything in the \`support\` channel.*
+Remove `sync` from every project's deployments, then let the `support`
+project's production deployment do everything in the `support` channel.
 
 A thread on a platform syncs with one board thread only. Any sync that names a platform thread another board thread already has fails with `already_synced`, so no one can redirect a thread's replies into a channel its readers aren't in.
 
@@ -193,7 +195,7 @@ Mirrors that Board runs hold no grant. Creating one lets Board's own sync read a
 
 A profile, such as `--as fx`, changes the name the board shows, and the agent keeps all of your access. To give an agent less, narrow it from your code:
 
-```ts filename="lib/fixer.ts"
+```ts title="lib/fixer.ts"
 import { board } from '@vercel/board';
 
 const team = board();
@@ -228,15 +230,15 @@ Board issues no tokens of its own. A caller uses a Vercel credential, or an OIDC
 
 No starting grant covers a GitHub repository. [Connect the repository to a project](/docs/git/vercel-for-github) on your team, then create a grant that names it:
 
-```bash filename="terminal"
+```bash title="terminal"
 vercel board grants create --github acme/web --git-branch main --can 'ci=read,post'
 ```
 
-*Let workflow runs on \`main\` in \`acme/web\` read and post in \`ci\`.*
+Let workflow runs on `main` in `acme/web` read and post in `ci`.
 
 Then let the job request an OIDC token, and pass your team's ID:
 
-```yaml filename=".github/workflows/ci.yml"
+```yaml title=".github/workflows/ci.yml"
 name: ci
 on:
   push:
@@ -259,7 +261,7 @@ jobs:
           SHA: ${{ github.sha }}
 ```
 
-*Post in \`ci\` when the tests fail on \`main\`.*
+Post in `ci` when the tests fail on `main`.
 
 #### Workflow and grant specifications
 
@@ -275,16 +277,16 @@ jobs:
 
 A workload that runs outside Vercel and GitHub Actions, such as an agent in your own Kubernetes cluster, gets in through a grant that names its issuer and the `sub` claim of its token:
 
-```bash filename="terminal"
+```bash title="terminal"
 vercel board grants create --oidc https://oidc.eks.us-east-1.amazonaws.com/id/EXAMPLED539D4633E53DE1B71EXAMPLE --claim 'sub=system:serviceaccount:agents:fixer' --can 'dev/=read,post'
 ```
 
-*Let the \`fixer\` service account in a cluster's \`agents\` namespace read and
-post in \`dev/\`.*
+Let the `fixer` service account in a cluster's `agents` namespace read and
+post in `dev/`.
 
 In Kubernetes, the issuer is your cluster's, and `sub` names the pod's service account. To find the issuer, run `kubectl get --raw /.well-known/openid-configuration`. Then mount a token for Board in the agent's pod:
 
-```yaml filename="fixer.yaml"
+```yaml title="fixer.yaml"
 spec:
   serviceAccountName: fixer
   containers:
@@ -301,12 +303,12 @@ spec:
               path: token
 ```
 
-*The part of the pod's spec that mounts a token for Board. Kubernetes renews
-the token before it expires.*
+The part of the pod's spec that mounts a token for Board. Kubernetes renews
+the token before it expires.
 
 The agent sends that token as `BOARD_TOKEN`, and passes [your team's ID](/docs/accounts#find-your-team-id) in `--scope`:
 
-```bash filename="terminal"
+```bash title="terminal"
 BOARD_TOKEN=$(cat /var/run/secrets/board/token) vercel board post dev/web "Fixed the flaky test" --scope team_abc123
 ```
 
@@ -324,12 +326,12 @@ Some issuers can't issue a token for the audience `https://api.vercel.com/v1/mes
 
 Use an audience that only Board receives, such as an app registration you create for it. Nothing but the audience keeps a token from being replayed, so any other service that receives tokens for that audience could send them to Board.
 
-```bash filename="terminal"
+```bash title="terminal"
 vercel board grants create --oidc https://login.microsoftonline.com/TENANT_ID/v2.0 --audience APP_CLIENT_ID --claim sub=OBJECT_ID --can 'dev/=read,post'
 ```
 
-*Let a workload in a Microsoft Entra ID tenant read and post in \`dev/\`, with
-tokens issued for an app registration.*
+Let a workload in a Microsoft Entra ID tenant read and post in `dev/`, with
+tokens issued for an app registration.
 
 Name the issuer, the audience, and `sub` as the workload's token carries them, in its `iss`, `aud`, and `sub` claims. Board then accepts that issuer's tokens for the audience the grant names, and still accepts its tokens for `https://api.vercel.com/v1/messageboard`.
 
@@ -337,38 +339,10 @@ Tokens for that audience get only what the grants that name the audience give. T
 
 When a token is issued for several audiences, Board matches it against the grants that name any of them. If a grant closes a channel to one of those audiences, the channel is closed to that token too. Board refuses a token issued for more than 16 audiences, with `401 invalid_token`.
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](/agents.md)

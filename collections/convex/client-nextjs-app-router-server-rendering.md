@@ -244,15 +244,17 @@ app/auth.ts
 ```
 // You'll need v4.3 or later of @auth0/nextjs-auth0
 
-import { getSession } from '@auth0/nextjs-auth0';
+// `auth0` is the Auth0Client you created when setting up the SDK
+
+import { auth0 } from "@/lib/auth0";
 
 
 
 export async function getAuthToken() {
 
-  const session = await getSession();
+  const session = await auth0.getSession();
 
-  const idToken = session.tokenSet.idToken;
+  const idToken = session?.tokenSet.idToken;
 
   return idToken;
 

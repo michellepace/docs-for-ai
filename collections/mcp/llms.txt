@@ -337,7 +337,7 @@
 - [Governance and Stewardship](https://modelcontextprotocol.io/community/governance.md): Learn about the Model Context Protocol's governance structure and how to participate in the community
 - [Contributor Ladder](https://modelcontextprotocol.io/community/contributor-ladder.md): The contributor roles in the MCP project, what each requires and grants, and how people move between them.
 - [Working Groups and Interest Groups](https://modelcontextprotocol.io/community/working-interest-groups.md): The MCP project's working groups and interest groups, how to join or start one, and the operating rules every group follows.
-- [Group Charter Template](https://modelcontextprotocol.io/community/charter-template.md): The charter template for MCP working groups and interest groups, and how to submit a charter.
+- [Group Charter Template](https://modelcontextprotocol.io/community/charter-template.md): How to submit a charter for an MCP working group or interest group, with a link to the template.
 - [Working Groups Overview](https://modelcontextprotocol.io/community/working-groups/overview.md): Current MCP working groups, their leads, channels, and focus.
 - [MCP Apps Working Group Charter](https://modelcontextprotocol.io/community/working-groups/apps.md): Charter for the MCP Apps Working Group.
 - [Core Primitives Charter](https://modelcontextprotocol.io/community/working-groups/core-primitives.md): Charter for the MCP Core Primitives Working Group.
@@ -366,6 +366,7 @@
 - [Feature Lifecycle and Deprecation](https://modelcontextprotocol.io/community/feature-lifecycle.md): How individual MCP specification features move through Active, Deprecated, and Removed states, and the timeline implementers can plan against.
 - [SDK Tiers](https://modelcontextprotocol.io/community/sdk-tiers.md): What each SDK tier requires, how conformance is measured, how an SDK moves between tiers, and the issue labels SDK repositories must use.
 - [Antitrust Policy](https://modelcontextprotocol.io/community/antitrust.md): MCP Project Antitrust Policy for participants and contributors
+- [AI Contribution Policy](https://modelcontextprotocol.io/community/ai-policy.md): How AI assistance must be disclosed in contributions to the MCP project, and which uses of AI are not allowed.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

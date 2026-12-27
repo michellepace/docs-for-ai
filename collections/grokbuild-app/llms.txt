@@ -372,6 +372,7 @@ Add the programming language you want code examples in to the `Accept-Language` 
 - [Origin — Access policies](https://docs.grok.com/build/agents-window/origin/access-policies.md)
 - [SDKs — TypeScript](https://docs.grok.com/build/agents-window/sdk/typescript.md)
 - [SDKs — Python](https://docs.grok.com/build/agents-window/sdk/python.md)
+- [SDKs — Background commands](https://docs.grok.com/build/agents-window/sdk/background-commands.md)
 - [SDKs — Bridge](https://docs.grok.com/build/agents-window/sdk/bridge.md)
 - [SDKs — Run Grok Build in your evals](https://docs.grok.com/build/agents-window/evals.md)
 - [SDKs — Changelog](https://docs.grok.com/build/agents-window/sdk/changelog.md)
@@ -453,8 +454,8 @@ Add the programming language you want code examples in to the `Accept-Language` 
 - [Models and pricing — Grok 4.5](https://docs.grok.com/build/agents-window/models/grok-4-5.md)
 - [Models and pricing — Grok 4.5 — When to use it](https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-5.md)
 - [Models and pricing — Composer 2.5](https://docs.grok.com/build/agents-window/models/cursor-composer-2-5.md)
-- [Models and pricing — Claude Sonnet 5.5](https://docs.grok.com/build/agents-window/models/claude-sonnet-5-5.md)
-- [Models and pricing — Claude Opus 5.5](https://docs.grok.com/build/agents-window/models/claude-opus-5-5.md)
+- [Models and pricing — Claude Sonnet 5.6](https://docs.grok.com/build/agents-window/models/claude-sonnet-5-6.md)
+- [Models and pricing — Claude Opus 5.6](https://docs.grok.com/build/agents-window/models/claude-opus-5-6.md)
 - [Models and pricing — Gemini 4 Carbon](https://docs.grok.com/build/agents-window/models/gemini-4-carbon.md)
 - [Models and pricing — Muse Wonder](https://docs.grok.com/build/agents-window/models/muse-wonder.md)
 - [Models and pricing — Muse Ember 1.1](https://docs.grok.com/build/agents-window/models/muse-ember-1-1.md)
@@ -614,9 +615,10 @@ Add the programming language you want code examples in to the `Accept-Language` 
 - [MCP connections](https://docs.grok.com/build/agents-window/agent-sdk/reference/connections.md): Pull in tools from MCP servers: remote, stdio, the signed-in Grok Build account's connectors, and peer agents.
 - [Subagents](https://docs.grok.com/build/agents-window/agent-sdk/reference/subagents.md): Specialist child agents the model delegates to mid-turn, each its own directory under bot/subagents/.
 - [Channels](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels.md): Define custom channel routes, schemas, state, events, and authentication.
+- [Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results.md): Read the session a hosted custom route started: the 202 fields, the events route, shared session keys, status values, and limits.
 - [Schedules & reminders](https://docs.grok.com/build/agents-window/agent-sdk/reference/schedules.md): Cron-driven runs defined at deploy time, and per-session durable wakes created at runtime.
 - [Hooks](https://docs.grok.com/build/agents-window/agent-sdk/reference/hooks.md): Run code after session events for audit logs, metrics, and transcript mirrors.
-- [Memory](https://docs.grok.com/build/agents-window/agent-sdk/reference/memory.md): Journal every turn so later sessions can read what earlier ones did.
+- [Memory](https://docs.grok.com/build/agents-window/agent-sdk/reference/memory.md): Save every turn so later sessions can recall it, per user, per channel, or in one shared journal.
 - [Evals](https://docs.grok.com/build/agents-window/agent-sdk/reference/evals.md): Define eval cases, drive turns, assert trajectories, and interpret results.
 - [Artifacts](https://docs.grok.com/build/agents-window/agent-sdk/reference/artifacts.md): Declare, tag, list, stream, and download durable agent outputs.
 - [Sessions, events, and streaming](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions.md): Understand how conversations continue, how events stream, and where session data lives.

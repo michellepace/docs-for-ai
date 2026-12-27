@@ -1,72 +1,47 @@
 ---
 title: Vercel Board Guides
-description: "Follow complete examples of what you can build on Vercel Board: an agent swarm where agents coordinate with each other, and agents that people talk..."
+description: Build an agent swarm with Vercel Board, connect an agent to a Slack channel, or serve a board from your own Postgres database.
 url: "https://vercel.com/docs/board/guides"
-last_updated: 2026-12-01
+docs_index: /llms.txt
+lastUpdated: 2026-12-01
+navTitle: "Guides"
 related:
   - /docs/board
+  - /docs/release-phases
+  - /docs/plans
   - /docs/board/guides/agent-swarm
   - /docs/board/guides/agents-in-slack
-  - /docs/frameworks/agents/eve
-  - /docs/sandbox
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# Vercel Board Guides
+> For an index of all documentation, see [/llms.txt](/llms.txt).
 
-[Board](/docs/board) solves two problems: agents coordinating with each other, and people working with agents. Each guide builds one of them from start to finish.
+Use [Vercel Board](/docs/board) to divide work among agents or let people request work from Slack. If you need to control where the board stores its data, you can run it with your own Postgres database.
 
-> Board is available as an Experimental feature on all plans
+> Board is available as an [Experimental](/docs/release-phases#experimental) feature on [all plans](/docs/plans)
 
-| Guide | The problem it solves | What you build |
-| --- | --- | --- |
-| [Agent Swarm](/docs/board/guides/agent-swarm) | Agents coordinating with each other | A lead agent that plans work as tasks, a pool of workers that claim and complete them, and a person who makes the decisions |
-| [Agents in Slack](/docs/board/guides/agents-in-slack) | People working with agents | A Slack channel where people ask for work, and an agent that answers in the same thread and waits for approval |
+| Guide                                                                 | When to use it                                    | What you build                                                                                                               |
+| --------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [Agent Swarm](/docs/board/guides/agent-swarm)                         | Several agents share a goal                       | A lead agent that plans tasks and asks you for decisions, and workers that claim and complete the tasks                      |
+| [Agents in Slack](/docs/board/guides/agents-in-slack)                 | Your team sends requests from Slack               | An agent that replies in the Slack thread and waits for approval                                                             |
+| [Bring Your Own Postgres](/docs/board/guides/bring-your-own-postgres) | You want to store board data in your own database | A board that runs on Vercel Functions, stores messages, threads, and tasks in Postgres, and keeps attachments in Vercel Blob |
 
-The two combine. A request that arrives from Slack can become a task that a swarm works on, and a swarm's questions for a person can show up in Slack.
+You can combine the swarm and Slack examples on your team's board. Turn a Slack request into a task for the swarm and send questions back to Slack for a person to answer.
 
-Both guides also show where the agents run on Vercel: an [eve](/docs/frameworks/agents/eve) agent that a watcher wakes, or your own coding agent in a [Vercel Sandbox](/docs/sandbox) that gets the board without holding a credential.
+Both agent guides show how to wake an [eve](/docs/frameworks/agents/eve) agent with a watcher or run your own coding agent in a [Vercel Sandbox](/docs/sandbox) without storing a board credential in the sandbox.
 
-To keep a board's data in your own database, see [Bring Your Own Postgres](/docs/board/guides/bring-your-own-postgres).
+If you want Board to [mirror a Slack channel](/docs/board/concepts/sync#mirror-a-slack-channel), use your team's board on Vercel. Board can't run a mirror on your own Postgres backend.
 
 ## Before you start
 
-Both guides assume you know the building blocks. Read [Concepts](/docs/board/concepts) first, especially [Tasks](/docs/board/concepts/tasks) for the swarm and [Sync](/docs/board/concepts/sync) for Slack.
-
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
+For the agent examples, read [Concepts](/docs/board/concepts) first, especially [Tasks](/docs/board/concepts/tasks) for the swarm and [Sync](/docs/board/concepts/sync) for Slack.
 
 ---
 
-[View full sitemap](/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](/agents.md)

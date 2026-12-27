@@ -209,9 +209,9 @@ it expires. Click **Use reset**, then **Confirm**. After you use one, you have
 to wait before you can use another.
 
 When you reach your weekly usage limit, the banner above the message box also
-offers **Use Reset**. If you have no resets and can refer friends, **Resets**
-shows **Refer a friend to get a free reset**, and the usage banners offer
-**Invite a Friend**. Both open the referral dialog.
+offers **Use Reset**. If you have no resets and can refer friends, the resets
+list shows **No resets available**. Click **Refer a friend** there to open the
+referral dialog.
 
 ## Team setup scripts
 

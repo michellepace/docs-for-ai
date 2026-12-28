@@ -1,59 +1,59 @@
 <docs_index>
   <source>
     <title>Why Biome?</title>
-    <description>Design rationale for replacing a Prettier-plus-ESLint setup with Biome's single parse and config, with speed claims and a migration path.</description>
+    <description>What makes Biome different, and whether it is the right choice for your project.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/introduction/why-biome.mdx</source_url>
     <local_file>src-content-docs-en-introduction-why-biome.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Comparison with other tools</title>
-    <description>Decide whether Biome can replace Prettier, ESLint or Oxc, and what you lose: JavaScript ESLint plugins, familiar rule names, and type-aware rule coverage.</description>
+    <description>How Biome compares with Prettier, ESLint, and Oxc.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/introduction/comparison-with-other-tools.mdx</source_url>
     <local_file>src-content-docs-en-introduction-comparison-with-other-tools.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Language support</title>
-    <description>Each language's status across parsing, formatting, linting and plugins, which experimental support needs opt-in, and avoiding false positives linting Vue, Svelte and Astro.</description>
+    <description>See which languages Biome parses, formats, and lints, and how to configure each of them.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/introduction/language-support.mdx</source_url>
     <local_file>src-content-docs-en-introduction-language-support.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Quick start</title>
-    <description>Go from no Biome to a first `biome check --write`, with exact version pinning and why some diagnostics stay unfixed.</description>
+    <description>Install Biome and run your first check in a couple of minutes.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/installation/quick-start.mdx</source_url>
     <local_file>src-content-docs-en-installation-quick-start.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Install Biome</title>
-    <description>Pick npm or a Node-free standalone binary, pin the exact version, and upgrade, running `biome migrate` after a major release.</description>
+    <description>Every way to install Biome, from a package manager to a standalone binary.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/installation/install-biome.mdx</source_url>
     <local_file>src-content-docs-en-installation-install-biome.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
-    <title>Configure Biome</title>
-    <description>How Biome finds its config and layers per-language options, why tool `includes` can't reach files outside `files.includes`, and `!` versus `!!` excludes.</description>
+    <title>Configure your project</title>
+    <description>Set up a configuration file, see how Biome finds it, and choose which files Biome processes.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/configuration/configure-biome.mdx</source_url>
     <local_file>src-content-docs-en-configuration-configure-biome.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Set up your editor</title>
-    <description>Connect any editor to Biome's language server, including Helix via `biome lsp-proxy`, and disable Prettier and ESLint extensions so formatters don't fight.</description>
+    <description>Format, fix and sort imports on save in VS Code, Zed, IntelliJ and Helix, and disable Prettier and ESLint extensions so formatters don't fight.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/configuration/editors.mdx</source_url>
     <local_file>src-content-docs-en-configuration-editors.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Integrate with your VCS</title>
-    <description>Make Biome honour `.gitignore` and check only changed or staged files; `vcs.enabled` alone does nothing, and importers of changed files go unchecked.</description>
+    <description>Make Biome skip the files your VCS ignores, check only the files you changed or staged, and run Biome in Git hooks.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/configuration/integrate-with-vcs.mdx</source_url>
     <local_file>src-content-docs-en-configuration-integrate-with-vcs.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Formatter</title>
@@ -92,10 +92,10 @@
   </source>
   <source>
     <title>Domains</title>
-    <description>Searchable reference of every `linter.domains` group: dependencies that auto-enable it, its rules and globals, why nursery-only domains enable nothing on `recommended`, and why `project`/`types` slow linting.</description>
+    <description>Look up any `linter.domains` group, such as `react` or `test`: its rules and the dependencies that auto-enable it.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/domains.mdx</source_url>
     <local_file>src-content-docs-en-linter-domains.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Linter Plugins</title>
@@ -281,38 +281,38 @@
   </source>
   <source>
     <title>CLI</title>
-    <description>Large reference to search: each command's flags, per-language config overrides, CI reporter formats and env vars; `--changed` skips uncommitted edits.</description>
+    <description>Commands, arguments, and flags available in the Biome CLI.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/cli.mdx</source_url>
     <local_file>src-content-docs-en-reference-cli.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Configuration</title>
-    <description>Large reference to search for any `biome.json` option's type and default, how overrides and language settings take precedence, and which glob syntax Biome doesn't support.</description>
+    <description>Supported configuration options for biome.json and biome.jsonc.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/configuration.mdx</source_url>
     <local_file>src-content-docs-en-reference-configuration.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>VS Code extension</title>
-    <description>Set up formatting, fixes and import sorting on save, every `biome.*` setting, and why `biome.lsp.bin` needs the platform binary, not the npm wrapper.</description>
+    <description>Supported settings of the Biome extension for VS Code.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/vscode.mdx</source_url>
     <local_file>src-content-docs-en-reference-vscode.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Zed extension</title>
-    <description>Where the extension finds the Biome binary, setting it as formatter with fixes on save per language, and why configuring it globally breaks unsupported languages.</description>
+    <description>Supported settings of the Biome extension for Zed.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/zed.mdx</source_url>
     <local_file>src-content-docs-en-reference-zed.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Language server</title>
-    <description>Wire Biome into an editor extension over LSP, `stdin` or a daemon, choose server settings to expose to users, and find daemon logs.</description>
+    <description>The LSP methods and settings of the Biome language server, and the ways to integrate Biome in an editor extension.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/reference/language-server.mdx</source_url>
     <local_file>src-content-docs-en-reference-language-server.mdx</local_file>
-    <curated_at>2026-12-01</curated_at>
+    <curated_at>2026-12-28</curated_at>
   </source>
   <source>
     <title>Continuous Integration</title>

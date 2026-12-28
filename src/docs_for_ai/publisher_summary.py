@@ -11,6 +11,7 @@ TRUSTED_SUMMARY_SITES = (
     "https://code.claude.com/docs/",
     "https://docs.coderabbit.ai/",
     "https://docs.firecrawl.dev/",
+    "https://github.com/biomejs/website/blob/main/src/content/docs/en/",
     "https://github.com/webpro-nl/knip/blob/main/packages/docs/",
     "https://platform.claude.com/docs/",
     "https://vercel.com/docs/",

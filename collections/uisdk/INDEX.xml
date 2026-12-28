@@ -14,6 +14,13 @@
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
+    <title>Introduction</title>
+    <description>What UI SDK Core is, why it exists, and the interaction problems it solves for coding agents.</description>
+    <source_url>https://ui-sdk.dev/docs/core</source_url>
+    <local_file>core.md</local_file>
+    <curated_at>2026-12-28</curated_at>
+  </source>
+  <source>
     <title>Build a Component</title>
     <description>Start here to build your first component: a toggle button, from its behavior through framework rendering to styling.</description>
     <source_url>https://ui-sdk.dev/docs/core/build-a-component</source_url>

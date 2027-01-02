@@ -181,7 +181,7 @@ Learn more about each path in
   [US-only data residency](/grok-bot/security/data-and-privacy#data-residency),
   which your account team turns on, inference, processing, and storage stay in
   the US too.
-* **Model providers:** Requests go to first-party SpaceXSI models or a provider
+* **Model providers:** Requests go to SpaceX models or a provider
   on the [sub-processor list](https://trust.cursor.com/subprocessors), under
   zero data retention agreements. Your team's model allowlist doesn't apply to
   Grok Bot.

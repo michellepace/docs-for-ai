@@ -47,8 +47,6 @@ markers = [
 [tool.pyright]
 typeCheckingMode = "standard" # pyright's default; strict fights untyped libs
 pythonVersion = "3.15"
-venvPath = "."                # Claude Code Official: LSP plugin
-venv = ".venv"                # Claude Code Official: LSP plugin
 reportUnusedImport = false    # Ruff F401 covers it
 reportUnusedVariable = false  # Ruff F841
 reportDuplicateImport = false # Ruff F811

@@ -1,10 +1,3 @@
-[Home](https://tailwindcss.com/)v4.3
-
-⌘KCtrl K[Docs](https://tailwindcss.com/docs) [Play](https://play.tailwindcss.com/) [Blog](https://tailwindcss.com/blog) [Showcase](https://tailwindcss.com/showcase) [Partners](https://tailwindcss.com/partners) [Plus](https://tailwindcss.com/plus?ref=top) [GitHub repository](https://github.com/tailwindlabs/tailwindcss)
-
-1. Installation
-2. Install Tailwind CSS with Next.js
-
 Installation
 
 # Install Tailwind CSS with Next.js
@@ -82,5 +75,3 @@ page.tsx
 ```
 export default function Home() {  return (    <h1 className="text-3xl font-bold underline">      Hello world!    </h1>  )}
 ```
-
-Copyright © 2026 Tailwind Labs Inc.·[Trademark Policy](https://tailwindcss.com/brand)

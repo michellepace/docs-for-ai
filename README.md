@@ -114,7 +114,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`claudeplat/`](collections/claudeplat/) | [📄](collections/claudeplat/INDEX.xml) | Claude API & Managed Agents | 2027-01-02 |
 | 📦 [`clerk/`](collections/clerk/) | [📄](collections/clerk/INDEX.xml) | User auth & management | 2026-12-01 |
 | 📦 [`coderabbit/`](collections/coderabbit/) | [📄](collections/coderabbit/INDEX.xml) | AI code review | 2026-12-01 |
-| 📦 [`convex/`](collections/convex/) | [📄](collections/convex/INDEX.xml) | All-in-one TypeScript backend | 2026-12-27 |
+| 📦 [`convex/`](collections/convex/) | [📄](collections/convex/INDEX.xml) | All-in-one TypeScript backend | 2027-01-02 |
 | 📦 [`eslint/`](collections/eslint/) | [📄](collections/eslint/INDEX.xml) | Linter (JS/TS) | 2026-12-26 |
 | 📦 [`fastcheck/`](collections/fastcheck/) | [📄](collections/fastcheck/INDEX.xml) | Property-based testing (JS/TS) | 2026-12-27 |
 | 📦 [`firecrawl/`](collections/firecrawl/) | [📄](collections/firecrawl/INDEX.xml) | Web scraping for AI | 2026-12-16 |

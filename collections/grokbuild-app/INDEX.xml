@@ -176,7 +176,7 @@
   </source>
   <source>
     <title>Agents Window hooks</title>
-    <description>Scripts that observe, block or rewrite agent actions; a large reference to search. A crashing hook lets the action through, and cloud agents skip some hooks.</description>
+    <description>Scripts that observe, block or rewrite agent actions. Reference to search: each event's input and output. Crashing hooks fail open by default.</description>
     <source_url>https://docs.grok.com/build/agents-window/hooks</source_url>
     <local_file>build-agents-window-hooks.md</local_file>
     <curated_at>2026-12-27</curated_at>

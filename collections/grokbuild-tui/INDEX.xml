@@ -29,7 +29,7 @@
   </source>
   <source>
     <title>Terminal UI keyboard shortcuts</title>
-    <description>Key reference to search, vim mode, and rebinding keys in `keybindings.toml`; also how `Enter` and send-now behave mid-turn, and chords that differ by terminal.</description>
+    <description>Reference to search: default keys, vim mode, and rebinding keys in `keybindings.toml`; also how `Enter` and send-now behave mid-turn, and chords that differ by terminal.</description>
     <source_url>https://docs.grok.com/build/keyboard-shortcuts</source_url>
     <local_file>build-keyboard-shortcuts.md</local_file>
     <curated_at>2026-12-27</curated_at>
@@ -176,7 +176,7 @@
   </source>
   <source>
     <title>Reference</title>
-    <description>Searchable lookup of `GROK_*` environment variables and `config.toml` keys, plus `sandbox.toml` fields and permission rule syntax.</description>
+    <description>Reference to search: `GROK_*` environment variables and `config.toml` keys, plus `sandbox.toml` fields and permission rule syntax.</description>
     <source_url>https://docs.grok.com/build/settings/reference</source_url>
     <local_file>build-settings-reference.md</local_file>
     <curated_at>2026-12-27</curated_at>

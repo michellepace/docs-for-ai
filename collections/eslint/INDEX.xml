@@ -15,7 +15,7 @@
   </source>
   <source>
     <title>Configuration Files</title>
-    <description>ESLint: Large flat-config reference on how config objects match and merge per file, global vs local `ignores`, and `eslint.config.ts` setup.</description>
+    <description>ESLint: Reference to search: how config objects match and merge per file, global vs local `ignores`, and `eslint.config.ts` setup.</description>
     <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/configure/configuration-files.md</source_url>
     <local_file>src-use-configure-configuration-files.md</local_file>
     <curated_at>2026-12-26</curated_at>
@@ -71,14 +71,14 @@
   </source>
   <source>
     <title>Command Line Interface Reference</title>
-    <description>ESLint: Large reference to search for any `eslint` flag with examples, including bulk suppression of existing violations and exit codes.</description>
+    <description>ESLint: Reference to search: any `eslint` flag with examples, including bulk suppression of existing violations and exit codes.</description>
     <source_url>https://github.com/eslint/eslint/blob/main/docs/src/use/command-line-interface.md</source_url>
     <local_file>src-use-command-line-interface.md</local_file>
     <curated_at>2026-12-26</curated_at>
   </source>
   <source>
     <title>Rules Reference - ESLint - Pluggable JavaScript Linter</title>
-    <description>ESLint: Large list to search of core rules marked recommended, fixable or frozen, with replacements for deprecated and removed rules.</description>
+    <description>ESLint: Reference to search: core rules marked recommended, fixable or frozen, with replacements for deprecated and removed rules.</description>
     <source_url>https://eslint.org/docs/latest/rules</source_url>
     <local_file>latest-rules.md</local_file>
     <curated_at>2026-12-26</curated_at>
@@ -120,7 +120,7 @@
   </source>
   <source>
     <title>`@typescript-eslint/parser`</title>
-    <description>typescript-eslint: Large reference to search for every `parserOptions` setting and default, from `projectService` to JSX and experimental TypeScript 7 backends.</description>
+    <description>typescript-eslint: Reference to search: every `parserOptions` setting and default, from `projectService` to JSX and experimental TypeScript 7 backends.</description>
     <source_url>https://github.com/typescript-eslint/typescript-eslint/blob/main/docs/packages/Parser.mdx</source_url>
     <local_file>packages-parser.mdx</local_file>
     <curated_at>2026-12-26</curated_at>
@@ -169,7 +169,7 @@
   </source>
   <source>
     <title>Overview | typescript-eslint</title>
-    <description>typescript-eslint: Large table to search of plugin rules marked by preset, fixable, type-checked or deprecated, and why extension rules need their core rule off.</description>
+    <description>typescript-eslint: Reference to search: plugin rules marked by preset, fixable, type-checked or deprecated, and why extension rules need their core rule off.</description>
     <source_url>https://typescript-eslint.io/rules</source_url>
     <local_file>rules.md</local_file>
     <curated_at>2026-12-26</curated_at>

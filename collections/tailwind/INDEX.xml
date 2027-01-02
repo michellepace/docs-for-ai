@@ -36,7 +36,7 @@
   </source>
   <source>
     <title>Hover, focus, and other states - Core concepts - Tailwind CSS</title>
-    <description>Searchable table of every variant, styling from a parent's, sibling's or descendant's state, and why `peer` must come first.</description>
+    <description>Styling from a parent's, sibling's or descendant's state, and why `peer` must come first. Reference to search: every variant.</description>
     <source_url>https://tailwindcss.com/docs/hover-focus-and-other-states</source_url>
     <local_file>hover-focus-and-other-states.md</local_file>
     <curated_at>2026-12-01</curated_at>
@@ -85,7 +85,7 @@
   </source>
   <source>
     <title>Theme</title>
-    <description>Define, override or remove `@theme` variables, which namespace creates which utility, fixing `var()` references with `inline`; plus a searchable list of every default value.</description>
+    <description>Define, override or remove `@theme` variables, which namespace creates which utility, fixing `var()` references with `inline`. Reference to search: every default value.</description>
     <source_url>https://github.com/tailwindlabs/tailwindcss.com/blob/main/src/docs/theme.mdx</source_url>
     <local_file>src-docs-theme.mdx</local_file>
     <curated_at>2026-12-01</curated_at>

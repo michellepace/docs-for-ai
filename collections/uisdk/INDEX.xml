@@ -491,7 +491,7 @@
   </source>
   <source>
     <title>Reference</title>
-    <description>Large reference to search, not read whole: exact bridge options and results, and why an agent's step fails.</description>
+    <description>Reference to search: exact bridge options and results, and why an agent's step fails.</description>
     <source_url>https://ui-sdk.dev/docs/agents/connect-an-agent/reference</source_url>
     <local_file>agents-connect-an-agent-reference.md</local_file>
     <curated_at>2026-12-27</curated_at>

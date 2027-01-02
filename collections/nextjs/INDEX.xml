@@ -155,7 +155,7 @@
   </source>
   <source>
     <title>generateMetadata</title>
-    <description>Large reference to search: every field's accepted inputs, plus gotchas on title templates, `metadataBase` URLs, shallow merging, streaming and Cache Components errors.</description>
+    <description>Reference to search: every field's accepted inputs, plus gotchas on title templates, `metadataBase` URLs, shallow merging, streaming and Cache Components errors.</description>
     <source_url>https://nextjs.org/docs/app/api-reference/functions/generate-metadata</source_url>
     <local_file>app-api-reference-functions-generate-metadata.md</local_file>
     <curated_at>2026-12-20</curated_at>

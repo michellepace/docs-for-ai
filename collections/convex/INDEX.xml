@@ -267,7 +267,7 @@
   </source>
   <source>
     <title>Linting</title>
-    <description>Searchable reference for every `@convex-dev/eslint-plugin` rule: why it flags code, how to fix or silence it, which are off by default; Oxlint loses type-aware autofixes.</description>
+    <description>Reference to search: every `@convex-dev/eslint-plugin` rule, why it flags code, how to fix or silence it, which are off by default; Oxlint loses type-aware autofixes.</description>
     <source_url>https://docs.convex.dev/linting/overview</source_url>
     <local_file>linting-overview.md</local_file>
     <curated_at>2026-12-27</curated_at>

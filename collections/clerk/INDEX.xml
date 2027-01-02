@@ -204,7 +204,7 @@
   </source>
   <source>
     <title>&lt;ClerkProvider&gt; component</title>
-    <description>Wrap the app so Clerk's hooks and components get auth context; large props reference to search, including `dynamic`, which forces dynamic rendering.</description>
+    <description>Wrap the app so Clerk's hooks and components get auth context. Reference to search: every prop, including `dynamic`, which forces dynamic rendering.</description>
     <source_url>https://clerk.com/docs/nextjs/reference/components/clerk-provider</source_url>
     <local_file>nextjs-reference-components-clerk-provider.md</local_file>
     <curated_at>2026-12-01</curated_at>

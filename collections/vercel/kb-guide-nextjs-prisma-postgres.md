@@ -1151,9 +1151,9 @@ You built and deployed a fullstack blog with Next.js 16, the App Router, Prisma,
 
 ## More Next.js guides
 
+- [A/B testing on ecommerce storefronts without hurting Core Web Vitals](/kb/guide/ecommerce-ab-testing-core-web-vitals): Client-side A/B tools can worsen LCP and CLS on the pages you're testing. Use Routing Middleware and Vercel Flags to assign shoppers to a variant before Vercel checks the CDN cache.
+- [Vercel vs Webflow Cloud](/kb/guide/vercel-vs-webflow-cloud): Compare Vercel and Webflow Cloud for deploying Next.js and Astro apps, including runtime, framework support, storage, pricing, and where your code runs.
 - [Migrate self-hosted Next.js and containers from AWS to Vercel](/kb/guide/migrate-containers-from-aws-to-vercel): Migrate Next.js apps and HTTP containers from AWS to Vercel. Configure AWS access, assess background workers, and plan testing, DNS cutover, and rollback.
-- [Optimize Fast Data Transfer on Vercel](/kb/guide/optimize-fast-data-transfer): Find what drives Fast Data Transfer on Vercel, from heavy pages and bundles to bots and 404s, and reduce the bytes your project sends to visitors.
-- [How to set up Google tag gateway for advertisers on Vercel](/kb/guide/google-tag-gateway-for-advertisers-on-vercel): Rewrite a path on your domain to Google's gateway with Routing Middleware, pass the visitor's location from Vercel's geolocation headers, and verify the setup.
 
 ## Reference Architecture
 

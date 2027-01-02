@@ -4,4 +4,4 @@
 
 **Curation Index:** [`INDEX.xml`](INDEX.xml)
 
-**Curation Source:** https://baileys.wiki, the docs site for the `@whiskeysockets/baileys` npm package. It also covers the `baileys-voip` calls add-on and the API reference (`/_llms/en/api-reference.txt`).
+**Curation Source:** https://baileys.wiki, the docs site for the `@whiskeysockets/baileys` npm package. It also covers the `baileys-voip` calls add-on and the API reference (`/api-reference/names`).

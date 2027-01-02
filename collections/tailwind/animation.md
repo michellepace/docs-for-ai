@@ -1,10 +1,3 @@
-[Home](https://tailwindcss.com/)v4.3
-
-⌘KCtrl K[Docs](https://tailwindcss.com/docs) [Play](https://play.tailwindcss.com/) [Blog](https://tailwindcss.com/blog) [Showcase](https://tailwindcss.com/showcase) [Partners](https://tailwindcss.com/partners) [Plus](https://tailwindcss.com/plus?ref=top) [GitHub repository](https://github.com/tailwindlabs/tailwindcss)
-
-1. Transitions & Animation
-2. animation
-
 Transitions & Animation
 
 # animation
@@ -13,17 +6,17 @@ Utilities for animating elements with CSS animations.
 
 | Class | Styles |
 | --- | --- |
-| `animate-spin` | `animation: var(--animate-spin); /* spin 1s linear infinite */`<br>`@keyframes spin {`<br>`  to {`<br>`    transform: rotate(360deg);`<br>`  }`<br>`}` |
-| `animate-ping` | `animation: var(--animate-ping); /* ping 1s cubic-bezier(0, 0, 0.2, 1) infinite */`<br>`@keyframes ping {`<br>`  75%, 100% {`<br>`    transform: scale(2);`<br>`    opacity: 0;`<br>`  }`<br>`}` |
-| `animate-pulse` | `animation: var(--animate-pulse); /* pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite */`<br>`@keyframes pulse {`<br>`  50% {`<br>`    opacity: 0.5;`<br>`  }`<br>`}` |
-| `animate-bounce` | `animation: var(--animate-bounce); /* bounce 1s infinite */`<br>`@keyframes bounce {`<br>`  0%, 100% {`<br>`    transform: translateY(-25%);`<br>`    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);`<br>`  }`<br>`  50% {`<br>`    transform: none;`<br>`    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);`<br>`  }`<br>`}` |
+| `animate-spin` | `animation: var(--animate-spin); /* spin 1s linear infinite */ @keyframes spin { to { transform: rotate(360deg); } }` |
+| `animate-ping` | `animation: var(--animate-ping); /* ping 1s cubic-bezier(0, 0, 0.2, 1) infinite */ @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }` |
+| `animate-pulse` | `animation: var(--animate-pulse); /* pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite */ @keyframes pulse { 50% { opacity: 0.5; } }` |
+| `animate-bounce` | `animation: var(--animate-bounce); /* bounce 1s infinite */ @keyframes bounce { 0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); } 50% { transform: none; animation-timing-function: cubic-bezier(0, 0, 0.2, 1); } }` |
 | `animate-none` | `animation: none;` |
 | `animate-(<custom-property>)` | `animation: var(<custom-property>);` |
 | `animate-[<value>]` | `animation: <value>;` |
 
-## [Examples](https://tailwindcss.com/docs/animation#examples)
+## [Examples](https://tailwindcss.com/docs/animation\#examples)
 
-### [Adding a spin animation](https://tailwindcss.com/docs/animation#adding-a-spin-animation)
+### [Adding a spin animation](https://tailwindcss.com/docs/animation\#adding-a-spin-animation)
 
 Use the `animate-spin` utility to add a linear spin animation to elements like loading indicators:
 
@@ -33,7 +26,7 @@ Processing…
 <button type="button" class="bg-indigo-500 ..." disabled>  <svg class="mr-3 size-5 animate-spin ..." viewBox="0 0 24 24">    <!-- ... -->  </svg>  Processing…</button>
 ```
 
-### [Adding a ping animation](https://tailwindcss.com/docs/animation#adding-a-ping-animation)
+### [Adding a ping animation](https://tailwindcss.com/docs/animation\#adding-a-ping-animation)
 
 Use the `animate-ping` utility to make an element scale and fade like a radar ping or ripple of water—useful for things like notification badges:
 
@@ -43,7 +36,7 @@ Transactions
 <span class="relative flex size-3">  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75"></span>  <span class="relative inline-flex size-3 rounded-full bg-sky-500"></span></span>
 ```
 
-### [Adding a pulse animation](https://tailwindcss.com/docs/animation#adding-a-pulse-animation)
+### [Adding a pulse animation](https://tailwindcss.com/docs/animation\#adding-a-pulse-animation)
 
 Use the `animate-pulse` utility to make an element gently fade in and out—useful for things like skeleton loaders:
 
@@ -51,7 +44,7 @@ Use the `animate-pulse` utility to make an element gently fade in and out—usef
 <div class="mx-auto w-full max-w-sm rounded-md border border-blue-300 p-4">  <div class="flex animate-pulse space-x-4">    <div class="size-10 rounded-full bg-gray-200"></div>    <div class="flex-1 space-y-6 py-1">      <div class="h-2 rounded bg-gray-200"></div>      <div class="space-y-3">        <div class="grid grid-cols-3 gap-4">          <div class="col-span-2 h-2 rounded bg-gray-200"></div>          <div class="col-span-1 h-2 rounded bg-gray-200"></div>        </div>        <div class="h-2 rounded bg-gray-200"></div>      </div>    </div>  </div></div>
 ```
 
-### [Adding a bounce animation](https://tailwindcss.com/docs/animation#adding-a-bounce-animation)
+### [Adding a bounce animation](https://tailwindcss.com/docs/animation\#adding-a-bounce-animation)
 
 Use the `animate-bounce` utility to make an element bounce up and down—useful for things like "scroll down" indicators:
 
@@ -59,7 +52,7 @@ Use the `animate-bounce` utility to make an element bounce up and down—useful 
 <svg class="size-6 animate-bounce ...">  <!-- ... --></svg>
 ```
 
-### [Supporting reduced motion](https://tailwindcss.com/docs/animation#supporting-reduced-motion)
+### [Supporting reduced motion](https://tailwindcss.com/docs/animation\#supporting-reduced-motion)
 
 For situations where the user has specified that they prefer reduced motion, you can conditionally apply animations and transitions using the `motion-safe` and `motion-reduce` variants:
 
@@ -67,7 +60,7 @@ For situations where the user has specified that they prefer reduced motion, you
 <button type="button" class="bg-indigo-600 ..." disabled>  <svg class="mr-3 size-5 motion-safe:animate-spin ..." viewBox="0 0 24 24">    <!-- ... -->  </svg>  Processing</button>
 ```
 
-### [Using a custom value](https://tailwindcss.com/docs/animation#using-a-custom-value)
+### [Using a custom value](https://tailwindcss.com/docs/animation\#using-a-custom-value)
 
 Use the `animate-[<value>]` syntax to set the animation based on a completely custom value:
 
@@ -83,7 +76,7 @@ For CSS variables, you can also use the `animate-(<custom-property>)` syntax:
 
 This is just a shorthand for `animate-[var(<custom-property>)]` that adds the `var()` function for you automatically.
 
-### [Responsive design](https://tailwindcss.com/docs/animation#responsive-design)
+### [Responsive design](https://tailwindcss.com/docs/animation\#responsive-design)
 
 Prefix an `animation` utility with a breakpoint variant like `md:` to only apply the utility at medium screen sizes and above:
 
@@ -93,7 +86,7 @@ Prefix an `animation` utility with a breakpoint variant like `md:` to only apply
 
 Learn more about using variants in the [variants documentation](https://tailwindcss.com/docs/hover-focus-and-other-states).
 
-## [Customizing your theme](https://tailwindcss.com/docs/animation#customizing-your-theme)
+## [Customizing your theme](https://tailwindcss.com/docs/animation\#customizing-your-theme)
 
 Use the `--animate-*` theme variables to customize the animation utilities in your project:
 
@@ -108,20 +101,3 @@ Now the `animate-wiggle` utility can be used in your markup:
 ```
 
 Learn more about customizing your theme in the [theme documentation](https://tailwindcss.com/docs/theme#customizing-your-theme).
-
-### On this page
-
-- [Quick reference](https://tailwindcss.com/docs/animation#quick-reference)
-- [Examples](https://tailwindcss.com/docs/animation#examples)
- - [Adding a spin animation](https://tailwindcss.com/docs/animation#adding-a-spin-animation)
- - [Adding a ping animation](https://tailwindcss.com/docs/animation#adding-a-ping-animation)
- - [Adding a pulse animation](https://tailwindcss.com/docs/animation#adding-a-pulse-animation)
- - [Adding a bounce animation](https://tailwindcss.com/docs/animation#adding-a-bounce-animation)
- - [Supporting reduced motion](https://tailwindcss.com/docs/animation#supporting-reduced-motion)
- - [Using a custom value](https://tailwindcss.com/docs/animation#using-a-custom-value)
- - [Responsive design](https://tailwindcss.com/docs/animation#responsive-design)
-- [Customizing your theme](https://tailwindcss.com/docs/animation#customizing-your-theme)
-
-[From the creators of Tailwind CSS\\ \\ Make your ideas look awesome, without relying on a designer.\\ \\ > “This is the survival kit I wish I had when I started building apps.” > > Derrick Reimer, SavvyCal](https://www.refactoringui.com/?ref=sidebar)
-
-Copyright © 2026 Tailwind Labs Inc.·[Trademark Policy](https://tailwindcss.com/brand)

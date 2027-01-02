@@ -229,6 +229,7 @@ Available [issue types][13] when filtering output using `--include` or
 - `duplicates`
 - `catalog`
 - `catalogReferences`
+- `cycles`
 
 ### `--dependencies`
 
@@ -357,6 +358,7 @@ Available reporters:
 - `symbols` (default)
 - `compact`
 - `codeowners`
+- `cycles`
 - `json`
 - `codeclimate`
 - `markdown`
@@ -389,7 +391,7 @@ with the reporter name to target one of multiple reporters. Can be repeated:
 
 ```sh
 knip --reporter sarif --output-file knip.sarif
-knip --reporter symbols --reporter json --output-file json=knip.json
+knip --reporter symbols --reporter json --output-file json=knip-report.json
 ```
 
 A relative path is resolved from the directory Knip runs in, like `--config` and

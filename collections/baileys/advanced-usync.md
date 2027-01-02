@@ -10,9 +10,9 @@ agent:
 > Fetch the complete documentation index at: https://baileys.wiki/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# USync
+# Look up users (USync)
 
-> Query user metadata, LID/PN mappings, and device lists via USync and MEX.
+> Ask WhatsApp several things about many users in one request: LIDs, devices, About texts and more.
 
 USync is WhatsApp's directory protocol. It answers questions about users: is this number on WhatsApp, what is its LID, which devices does it have. Baileys lets you send your own queries with `sock.executeUSyncQuery`.
 
@@ -22,15 +22,15 @@ Most questions already have a method, which also saves what it learns:
 
 | You want | Use |
 | - | - |
-| Whether a number is on WhatsApp | [`sock.onWhatsApp`](https://baileys.wiki/messaging/chat-management) |
-| The LID of a phone number | [`sock.signalRepository.lidMapping.getLIDsForPNs`](https://baileys.wiki/concepts/jids#pnjid--lidjid-resolution) |
-| The About text of a user | `sock.fetchStatus(...jids)` |
-| The disappearing messages default of a user | `sock.fetchDisappearingDuration(...jids)` |
+| Whether a number is on WhatsApp | [`sock.onWhatsApp`](https://baileys.wiki/features/contacts#check-if-a-number-is-on-whatsapp) |
+| The LID of a phone number | [`sock.signalRepository.lidMapping.getLIDsForPNs`](https://baileys.wiki/concepts/jids#convert-between-lid-and-phone-number) |
+| The About text of a user | [`sock.fetchStatus`](https://baileys.wiki/features/contacts#about-text) |
+| The disappearing messages default of a user | [`sock.fetchDisappearingDuration`](https://baileys.wiki/messaging/disappearing-messages#look-up-someones-default) |
 | A user by username | [Usernames](https://baileys.wiki/features/usernames.md) |
 
 Build a query yourself when you want several of these in one request, or the device list.
 
-## Building a USync query
+## Build a query
 
 A query has users to look up and protocols, the things you want to know about each of them:
 
@@ -62,7 +62,7 @@ for (const user of result?.list ?? []) {
 | `withStatusProtocol()` | `status` | `StatusData`, the About text and when it was set |
 | `withDisappearingModeProtocol()` | `disappearing_mode` | `DisappearingModeData`, with `duration` in seconds and `setAt` |
 | `withUsernameProtocol()` | `username` | The username |
-| `withBotProfileProtocol()` | `bot` | The name, description, prompts and commands of a bot. See [Bot profiles](#bot-profiles). |
+| `withBotProfileProtocol()` | `bot` | The name, description, prompts and commands of a bot. See [Look up AI bots](https://baileys.wiki/messaging/meta-ai.md#look-up-ai-bots). |
 
 A field is missing when WhatsApp has no answer for that user. `withContactProtocol('lid')` asks for LIDs instead of phone numbers as the `id` of each user. The phone number is then in `pn`, when WhatsApp sends it.
 
@@ -86,32 +86,9 @@ for (const [protocol, error] of Object.entries(result?.errors ?? {})) {
 
 `backoff` is only there when WhatsApp asks you to wait. `refresh` holds the number of seconds after which WhatsApp wants you to ask for a protocol again.
 
-## Bot profiles
-
-`sock.getBotListV2()` lists the AI bots your account can talk to. Query their profiles to get names, descriptions and suggested prompts:
-
-```typescript theme={null}
-import { USyncQuery, USyncUser } from 'baileys'
-
-const bots = await sock.getBotListV2() // [{ jid, personaId }, ...]
-
-const query = new USyncQuery().withBotProfileProtocol()
-for (const { jid, personaId } of bots) {
-  query.withUser(new USyncUser().withId(jid).withPersonaId(personaId))
-}
-
-const result = await sock.executeUSyncQuery(query)
-for (const user of result?.list ?? []) {
-  const bot = user.bot as { name: string; description: string; prompts: string[] } | undefined
-  if (bot) console.log(bot.name, bot.description, bot.prompts)
-}
-```
-
-Bots without a public profile have no `bot` field.
-
 ## MEX queries
 
-MEX is WhatsApp's GraphQL layer, used for channels, usernames and account limits, among others. Baileys has no public method for your own MEX queries. If you need one, start from `executeWMexQuery` in [`Socket/mex.ts`](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Socket/mex.ts) and send it with `sock.query`. See [Custom functionality](https://baileys.wiki/advanced/custom-functionality.md).
+MEX is WhatsApp's GraphQL layer, used for channels, usernames and account limits, among others. Baileys has no public method for your own MEX queries. If you need one, start from `executeWMexQuery` in [`Socket/mex.ts`](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/src/Socket/mex.ts) and send it with `sock.query`. See [Extend Baileys](https://baileys.wiki/advanced/custom-functionality.md).
 
 ## Limits
 

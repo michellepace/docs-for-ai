@@ -107,7 +107,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 
 | Collection | Index | Description | Curated |
 | :--------- | :---: | :---------- | :------ |
-| 📦 [`baileys/`](collections/baileys/) | [📄](collections/baileys/INDEX.xml) | Unofficial WhatsApp library (TS) | 2026-12-27 |
+| 📦 [`baileys/`](collections/baileys/) | [📄](collections/baileys/INDEX.xml) | Unofficial WhatsApp library (TS) | 2027-01-02 |
 | 📦 [`biome/`](collections/biome/) | [📄](collections/biome/INDEX.xml) | Linter & formatter (JS/TS) | 2026-12-28 |
 | 📦 [`claudeai/`](collections/claudeai/) | [📄](collections/claudeai/INDEX.xml) | Claude apps, connectors & plugins | 2027-01-02 |
 | 📦 [`claudecode/`](collections/claudecode/) | [📄](collections/claudecode/INDEX.xml) | Agentic coding tool | 2027-01-02 |
@@ -121,24 +121,24 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`grokbot/`](collections/grokbot/) | [📄](collections/grokbot/INDEX.xml) | AI agents as teammates | 2027-01-02 |
 | 📦 [`grokbuild-desktop/`](collections/grokbuild-desktop/) | [📄](collections/grokbuild-desktop/INDEX.xml) | AI coding desktop app (was Cursor) | 2027-01-02 |
 | 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | [📄](collections/grokbuild-tui/INDEX.xml) | AI coding terminal app | 2027-01-02 |
-| 📦 [`knip/`](collections/knip/) | [📄](collections/knip/INDEX.xml) | Unused code finder (JS/TS) | 2026-12-28 |
-| 📦 [`lefthook/`](collections/lefthook/) | [📄](collections/lefthook/INDEX.xml) | Git hooks manager | 2026-12-17 |
+| 📦 [`knip/`](collections/knip/) | [📄](collections/knip/INDEX.xml) | Unused code finder (JS/TS) | 2027-01-02 |
+| 📦 [`lefthook/`](collections/lefthook/) | [📄](collections/lefthook/INDEX.xml) | Git hooks manager | 2027-01-02 |
 | 📦 [`marimo/`](collections/marimo/) | [📄](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 |
-| 📦 [`mcp/`](collections/mcp/) | [📄](collections/mcp/INDEX.xml) | Protocol connecting AI to tools | 2026-12-27 |
-| 📦 [`nextjs/`](collections/nextjs/) | [📄](collections/nextjs/INDEX.xml) | React framework | 2026-12-20 |
-| 📦 [`playwrightcli/`](collections/playwrightcli/) | [📄](collections/playwrightcli/INDEX.xml) | Browser automation CLI for agents | 2026-12-27 |
-| 📦 [`prettier/`](collections/prettier/) | [📄](collections/prettier/INDEX.xml) | Opinionated code formatter | 2026-12-26 |
-| 📦 [`react/`](collections/react/) | [📄](collections/react/INDEX.xml) | UI component library (JS/TS) | 2026-12-26 |
+| 📦 [`mcp/`](collections/mcp/) | [📄](collections/mcp/INDEX.xml) | Protocol connecting AI to tools | 2027-01-02 |
+| 📦 [`nextjs/`](collections/nextjs/) | [📄](collections/nextjs/INDEX.xml) | React framework | 2027-01-02 |
+| 📦 [`playwrightcli/`](collections/playwrightcli/) | [📄](collections/playwrightcli/INDEX.xml) | Browser automation CLI for agents | 2027-01-02 |
+| 📦 [`prettier/`](collections/prettier/) | [📄](collections/prettier/INDEX.xml) | Opinionated code formatter | 2027-01-02 |
+| 📦 [`react/`](collections/react/) | [📄](collections/react/INDEX.xml) | UI component library (JS/TS) | 2027-01-02 |
 | 📦 [`rich/`](collections/rich/) | [📄](collections/rich/INDEX.xml) | Terminal formatting (Python) | 2026-12-01 |
 | 📦 [`shiny/`](collections/shiny/) | [📄](collections/shiny/INDEX.xml) | Python dashboards & web apps | 2026-12-16 |
-| 📦 [`tailwind/`](collections/tailwind/) | [📄](collections/tailwind/INDEX.xml) | Utility-first CSS framework | 2026-12-01 |
-| 📦 [`ty/`](collections/ty/) | [📄](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-12-14 |
+| 📦 [`tailwind/`](collections/tailwind/) | [📄](collections/tailwind/INDEX.xml) | Utility-first CSS framework | 2027-01-02 |
+| 📦 [`ty/`](collections/ty/) | [📄](collections/ty/INDEX.xml) | Python type checker (Astral) | 2027-01-02 |
 | 📦 [`uisdk/`](collections/uisdk/) | [📄](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2027-01-02 |
 | 📦 [`uisdk-components/`](collections/uisdk-components/) | [📄](collections/uisdk-components/INDEX.xml) | UI SDK React components (Vercel) | 2027-01-02 |
-| 📦 [`uv/`](collections/uv/) | [📄](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-12-27 |
-| 📦 [`vercel/`](collections/vercel/) | [📄](collections/vercel/INDEX.xml) | Deployment platform | 2026-12-27 |
-| 📦 [`vercelboard/`](collections/vercelboard/) | [📄](collections/vercelboard/INDEX.xml) | Team board for people & agents | 2026-12-27 |
-| 📦 [`vitest/`](collections/vitest/) | [📄](collections/vitest/INDEX.xml) | Testing framework (JS/TS) | 2026-12-19 |
+| 📦 [`uv/`](collections/uv/) | [📄](collections/uv/INDEX.xml) | Python package manager (Astral) | 2027-01-02 |
+| 📦 [`vercel/`](collections/vercel/) | [📄](collections/vercel/INDEX.xml) | Deployment platform | 2027-01-02 |
+| 📦 [`vercelboard/`](collections/vercelboard/) | [📄](collections/vercelboard/INDEX.xml) | Team board for people & agents | 2027-01-02 |
+| 📦 [`vitest/`](collections/vitest/) | [📄](collections/vitest/INDEX.xml) | Testing framework (JS/TS) | 2027-01-02 |
 | 📦 [`zustand/`](collections/zustand/) | [📄](collections/zustand/INDEX.xml) | React state management | 2027-01-02 |
 
 ---

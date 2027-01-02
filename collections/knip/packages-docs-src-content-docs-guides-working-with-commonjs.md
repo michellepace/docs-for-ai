@@ -37,20 +37,49 @@ module.exports = { A, B };
 Anything else assigned to `module.exports` is considered a default export, and
 should be imported as such.
 
-The following **default import** of the **named exports** above will result in
-all those exports reported as unused, even when referenced like below:
+Named exports are used when destructured, or when read as a member of the
+variable the module is assigned to:
 
 ```js
-const DefaultImport = require('./common.js');
-const runtime = [DefaultImport.A, DefaultImport.B];
+const { A } = require('./common.js');
+const common = require('./common.js');
+const runtime = [A, common.B];
 ```
 
-Instead, do this:
+When that variable is passed on as a whole, all exports of the module are
+considered used. The same goes for a `require()` call whose result is passed on
+or stored in any other way, such as a function argument, a return value, a
+conditional expression or an assignment after the declaration:
 
 ```js
-const { A, B } = require('./common.js');
-const runtime = [A, B];
+const common = require('./common.js');
+register(common);
+
+register(require('./common.js'));
+const load = () => require('./common.js');
+const env = isDev ? require('./dev.js') : require('./prod.js');
+
+let late;
+late = require('./common.js');
 ```
+
+Members read from a default import in an ES Module are traced as well:
+
+```js
+import common from './common.js';
+const runtime = [common.A, common.B];
+```
+
+Named exports may still be reported as unused when they are only read through:
+
+- A `require`d variable that is passed to a constructor (`new Registry(common)`)
+  or used in a logical expression (`common || {}`).
+- Code located above the `require()` call, such as a function declared earlier
+  in the file.
+- A default import that is passed on other than as a function argument, such as
+  `export { common }` or `{ ...common }`.
+- A default import of a module that also has a default export
+  (`module.exports = fn` next to `module.exports.A`).
 
 Not recommended per se, but the following import syntax also results in the
 named export `A` being used:

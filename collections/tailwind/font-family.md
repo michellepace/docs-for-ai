@@ -1,10 +1,3 @@
-[Home](https://tailwindcss.com/)v4.3
-
-⌘KCtrl K[Docs](https://tailwindcss.com/docs) [Play](https://play.tailwindcss.com/) [Blog](https://tailwindcss.com/blog) [Showcase](https://tailwindcss.com/showcase) [Partners](https://tailwindcss.com/partners) [Plus](https://tailwindcss.com/plus?ref=top) [GitHub repository](https://github.com/tailwindlabs/tailwindcss)
-
-1. Typography
-2. font-family
-
 Typography
 
 # font-family
@@ -19,9 +12,9 @@ Utilities for controlling the font family of an element.
 | `font-(family-name:<custom-property>)` | `font-family: var(<custom-property>);` |
 | `font-[<value>]` | `font-family: <value>;` |
 
-## [Examples](https://tailwindcss.com/docs/font-family#examples)
+## [Examples](https://tailwindcss.com/docs/font-family\#examples)
 
-### [Basic example](https://tailwindcss.com/docs/font-family#basic-example)
+### [Basic example](https://tailwindcss.com/docs/font-family\#basic-example)
 
 Use utilities like `font-sans` and `font-mono` to set the font family of an element:
 
@@ -41,7 +34,7 @@ The quick brown fox jumps over the lazy dog.
 <p class="font-sans ...">The quick brown fox ...</p><p class="font-serif ...">The quick brown fox ...</p><p class="font-mono ...">The quick brown fox ...</p>
 ```
 
-### [Using a custom value](https://tailwindcss.com/docs/font-family#using-a-custom-value)
+### [Using a custom value](https://tailwindcss.com/docs/font-family\#using-a-custom-value)
 
 Use the `font-[<value>]` syntax to set the font family based on a completely custom value:
 
@@ -57,7 +50,7 @@ For CSS variables, you can also use the `font-(family-name:<custom-property>)` s
 
 This is just a shorthand for `font-[family-name:var(<custom-property>)]` that adds the `var()` function for you automatically.
 
-### [Responsive design](https://tailwindcss.com/docs/font-family#responsive-design)
+### [Responsive design](https://tailwindcss.com/docs/font-family\#responsive-design)
 
 Prefix a `font-family` utility with a breakpoint variant like `md:` to only apply the utility at medium screen sizes and above:
 
@@ -67,7 +60,7 @@ Prefix a `font-family` utility with a breakpoint variant like `md:` to only appl
 
 Learn more about using variants in the [variants documentation](https://tailwindcss.com/docs/hover-focus-and-other-states).
 
-## [Customizing your theme](https://tailwindcss.com/docs/font-family#customizing-your-theme)
+## [Customizing your theme](https://tailwindcss.com/docs/font-family\#customizing-your-theme)
 
 Use the `--font-*` theme variables to customize the font family utilities in your project:
 
@@ -102,16 +95,3 @@ If you're loading a font from a service like [Google Fonts](https://fonts.google
 Browsers require that `@import` statements come before any other rules, so URL imports need to be above imports like `@import "tailwindcss"` which are inlined in the compiled CSS.
 
 Learn more about customizing your theme in the [theme documentation](https://tailwindcss.com/docs/theme#customizing-your-theme).
-
-### On this page
-
-- [Quick reference](https://tailwindcss.com/docs/font-family#quick-reference)
-- [Examples](https://tailwindcss.com/docs/font-family#examples)
- - [Basic example](https://tailwindcss.com/docs/font-family#basic-example)
- - [Using a custom value](https://tailwindcss.com/docs/font-family#using-a-custom-value)
- - [Responsive design](https://tailwindcss.com/docs/font-family#responsive-design)
-- [Customizing your theme](https://tailwindcss.com/docs/font-family#customizing-your-theme)
-
-[From the creators of Tailwind CSS\\ \\ Make your ideas look awesome, without relying on a designer.\\ \\ > “This is the survival kit I wish I had when I started building apps.” > > Derrick Reimer, SavvyCal](https://www.refactoringui.com/?ref=sidebar)
-
-Copyright © 2026 Tailwind Labs Inc.·[Trademark Policy](https://tailwindcss.com/brand)

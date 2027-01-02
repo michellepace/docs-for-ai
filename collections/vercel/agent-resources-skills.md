@@ -1,6 +1,6 @@
 ---
 title: Agent Skills
-description: Create and share agent skills with SKILL.md, install standalone skills with the skills CLI, or use TanStack Intent to ship and load skills with npm packages.
+description: Create and share agent skills with SKILL.md, install standalone skills with the skills CLI, or use pnpm or TanStack Intent to load skills from dependencies.
 url: "https://vercel.com/docs/agent-resources/skills"
 docs_index: /llms.txt
 lastUpdated: 2026-12-16
@@ -261,6 +261,22 @@ npx @tanstack/intent@latest maintainer check
 ```
 
 Resolve any issues the check reports. Before you release the library, inspect the package archive to confirm it includes the skill. Install the package in a test project and use `list` and `load` to verify that a consumer can read the instructions.
+
+## Link skills from dependencies with pnpm
+
+With [pnpm 12.11.0 or later](https://pnpm.io/agent-skills), you can use skills from your project's direct dependencies without installing a separate CLI. When you run `pnpm install`, pnpm lists packages with skills that need your approval. The install completes without linking those skills.
+
+Review each skill's `SKILL.md` and any scripts it includes. From your project directory, run the following command and select the packages you trust:
+
+```bash title="Terminal"
+pnpm approve
+```
+
+pnpm records your choices under `permissions` in `pnpm-workspace.yaml`. Setting `skills: true` for a package approves all its skills, including any it adds in future versions.
+
+By default, pnpm links approved skills into existing agent directories at the workspace root, such as `.agents/skills` or `.claude/skills`. Check your agent's directory for a link to the skill in `node_modules`. If pnpm can't find a directory to link into, set `skills.dirs` in `pnpm-workspace.yaml` and run `pnpm install` again.
+
+If you maintain a package, include each skill in its own directory, such as `skills/retries/SKILL.md`. Match the directory name to the `name` in the skill's frontmatter and check that the published package includes the directory.
 
 ---
 

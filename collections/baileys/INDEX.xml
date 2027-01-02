@@ -1,247 +1,331 @@
 <docs_index>
   <source>
     <title>Baileys</title>
-    <description>The site's `llms.txt`: each doc page and a link to the API reference index. 217 lines, 22519 bytes.</description>
+    <description>The site's `llms.txt`: each libsignal page, and links to the indexes listing the Baileys pages. 51 lines, 3188 bytes.</description>
     <source_url>https://baileys.wiki/llms.txt</source_url>
     <local_file>llms.txt</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
-    <title>Baileys: English API Reference</title>
-    <description>One line per exported symbol, linking to its `.md` page with the signature. 653 lines, 93559 bytes.</description>
-    <source_url>https://baileys.wiki/_llms/en/api-reference.txt</source_url>
-    <local_file>llms-en-api-reference.txt</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <title>Baileys: English baileys v7.4.0</title>
+    <description>The site's `llms.txt` for Baileys v7.4.0: each doc and API reference page, with a one-line summary. 232 lines, 22555 bytes.</description>
+    <source_url>https://baileys.wiki/_llms/en/baileys/v7-4-0.txt</source_url>
+    <local_file>llms-en-baileys-v7-4-0.txt</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Introduction</title>
     <description>What Baileys is, what you can build with it, and what the runtime needs.</description>
     <source_url>https://baileys.wiki/introduction</source_url>
     <local_file>introduction.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Installation</title>
     <description>Install from npm, build from source to test unreleased fixes, and find which optional package a feature needs.</description>
     <source_url>https://baileys.wiki/installation</source_url>
     <local_file>installation.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Quickstart</title>
-    <description>Connect, persist a session, and send your first message in a few minutes.</description>
+    <description>Build a ping-pong bot in one file, link it by QR code, keep its session in SQLite, and see why each check is there.</description>
     <source_url>https://baileys.wiki/quickstart</source_url>
     <local_file>quickstart.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Run Baileys in production</title>
-    <description>What to get right when self-hosting, from session storage to reconnects, and how it compares with Polymorfa's managed API.</description>
-    <source_url>https://baileys.wiki/production</source_url>
-    <local_file>production.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>FAQ</title>
-    <description>Common questions about connections, message delivery, LIDs, and history sync.</description>
-    <source_url>https://baileys.wiki/faq</source_url>
-    <local_file>faq.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>QR code</title>
-    <description>Authenticate by scanning a QR code with the WhatsApp mobile app.</description>
+    <description>Render the `qr` text from `connection.update` yourself, since `printQRInTerminal` no longer prints, and handle expiring codes and the expected 515 close after scanning.</description>
     <source_url>https://baileys.wiki/authentication/qr-code</source_url>
     <local_file>authentication-qr-code.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Pairing code</title>
     <description>Link without scanning — enter an 8-character code on the phone instead.</description>
     <source_url>https://baileys.wiki/authentication/pairing-code</source_url>
     <local_file>authentication-pairing-code.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Connection lifecycle</title>
+    <description>Self-reconnecting sockets (`autoConnect: false`) versus a new socket per disconnect, which codes mean stop or retry, and closing without losing creds.</description>
+    <source_url>https://baileys.wiki/concepts/connection</source_url>
+    <local_file>concepts-connection.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Session management</title>
     <description>Persist auth state so you don't re-scan the QR every restart.</description>
     <source_url>https://baileys.wiki/authentication/session-management</source_url>
     <local_file>authentication-session-management.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
-    <title>Socket config</title>
+    <title>Custom session store</title>
+    <description>Back sessions with your own database: an adaptable example, and the rules that keep keys intact, such as `BufferJSON`, one transaction per `set`, and every key type.</description>
+    <source_url>https://baileys.wiki/authentication/custom-auth-store</source_url>
+    <local_file>authentication-custom-auth-store.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Socket options</title>
     <description>All `SocketConfig` options for `makeWASocket`: auth, browser, logger, caching, retries, timeouts.</description>
     <source_url>https://baileys.wiki/concepts/socket-config</source_url>
     <local_file>concepts-socket-config.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Events</title>
-    <description>Typed events for messages, connection state, groups, contacts, and more.</description>
-    <source_url>https://baileys.wiki/concepts/events</source_url>
-    <local_file>concepts-events.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>JIDs</title>
-    <description>How WhatsApp identifies users, groups, and broadcasts — including PN/LID duality.</description>
-    <source_url>https://baileys.wiki/concepts/jids</source_url>
-    <local_file>concepts-jids.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Data store</title>
-    <description>Persist chats, messages, and contacts. In-memory store or your own backend.</description>
-    <source_url>https://baileys.wiki/concepts/data-store</source_url>
-    <local_file>concepts-data-store.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Send messages</title>
-    <description>Text, links, contacts, locations, reactions, polls, and pins via `sock.sendMessage`.</description>
-    <source_url>https://baileys.wiki/messaging/sending-messages</source_url>
-    <local_file>messaging-sending-messages.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Media messages</title>
-    <description>Send and download images, video, audio, documents, GIFs, and stickers.</description>
-    <source_url>https://baileys.wiki/messaging/media-messages</source_url>
-    <local_file>messaging-media-messages.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Buttons and interactive messages</title>
-    <description>Send buttons, lists, carousels and native flow messages, and read the replies.</description>
-    <source_url>https://baileys.wiki/messaging/interactive-messages</source_url>
-    <local_file>messaging-interactive-messages.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Message actions</title>
-    <description>Edit, delete, mark as read, and update typing or online presence.</description>
-    <source_url>https://baileys.wiki/messaging/message-actions</source_url>
-    <local_file>messaging-message-actions.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Manage chats</title>
-    <description>Archive, mute, mark read, pin, star, or delete chats and messages.</description>
-    <source_url>https://baileys.wiki/messaging/chat-management</source_url>
-    <local_file>messaging-chat-management.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Groups</title>
-    <description>Create groups, manage participants and invites, and toggle ephemeral messages.</description>
-    <source_url>https://baileys.wiki/features/groups</source_url>
-    <local_file>features-groups.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Privacy</title>
-    <description>Block users, control last-seen, read receipts, and default disappearing mode.</description>
-    <source_url>https://baileys.wiki/features/privacy</source_url>
-    <local_file>features-privacy.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Presence</title>
-    <description>Track online, typing, and recording state — and broadcast your own.</description>
-    <source_url>https://baileys.wiki/features/presence</source_url>
-    <local_file>features-presence.md</local_file>
-    <curated_at>2026-12-27</curated_at>
-  </source>
-  <source>
-    <title>Broadcasts &amp; Stories</title>
-    <description>Publish Status updates and group statuses, and send to broadcast lists.</description>
-    <source_url>https://baileys.wiki/features/broadcasts-stories</source_url>
-    <local_file>features-broadcasts-stories.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Calls overview</title>
     <description>What baileys-voip is, what it supports and how to install it.</description>
     <source_url>https://baileys.wiki/calls/overview</source_url>
     <local_file>calls-overview.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Answer and place calls</title>
     <description>Use the call manager to answer, decline, place and hang up 1:1 calls.</description>
     <source_url>https://baileys.wiki/calls/answering-and-placing</source_url>
     <local_file>calls-answering-and-placing.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Audio</title>
     <description>Play audio into a call and read the other side's audio out of it.</description>
     <source_url>https://baileys.wiki/calls/audio</source_url>
     <local_file>calls-audio.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Video</title>
     <description>Send video into a call, record the other side's video and handle video upgrades.</description>
     <source_url>https://baileys.wiki/calls/video</source_url>
     <local_file>calls-video.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Group calls and call links</title>
-    <description>Start group calls, follow the roster, use call links and the waiting room, and send in-call reactions.</description>
+    <description>Start group calls and group voice chats, follow the roster, use call links and the waiting room, and send in-call reactions.</description>
     <source_url>https://baileys.wiki/calls/group-calls</source_url>
     <local_file>calls-group-calls.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Detect and reject calls</title>
+    <description>Without `baileys-voip`: turn callers away with a message, follow a call's status, and create or schedule call links. It can't answer or place calls.</description>
+    <source_url>https://baileys.wiki/calls/call-events</source_url>
+    <local_file>calls-call-events.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Under the hood</title>
     <description>How baileys-voip hooks into Baileys, dials the media relay and talks to the WASM engine.</description>
     <source_url>https://baileys.wiki/calls/under-the-hood</source_url>
     <local_file>calls-under-the-hood.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Events</title>
+    <description>Handle batched events together with `sock.ev.process`, stop a throwing `async` listener from crashing Node, and know what fires in which order on first connection.</description>
+    <source_url>https://baileys.wiki/concepts/events</source_url>
+    <local_file>concepts-events.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Event reference</title>
+    <description>Reference to search: each `sock.ev` event's payload and trigger, including changes that arrive under a different event, and narrowing multi-shape payloads.</description>
+    <source_url>https://baileys.wiki/concepts/event-reference</source_url>
+    <local_file>concepts-event-reference.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>JIDs and LIDs</title>
+    <description>How WhatsApp identifies users, groups, and broadcasts — including PN/LID duality.</description>
+    <source_url>https://baileys.wiki/concepts/jids</source_url>
+    <local_file>concepts-jids.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Delivery and retries</title>
+    <description>Avoid "Waiting for this message" by storing sent messages and group members; recover `CIPHERTEXT` placeholders; custom key stores must accept `message-secret`.</description>
+    <source_url>https://baileys.wiki/concepts/message-delivery</source_url>
+    <local_file>concepts-message-delivery.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Store chats and messages</title>
+    <description>Why resends, poll votes and edits need your own store, SQLite and Redis examples, and why saving messages as JSON breaks them.</description>
+    <source_url>https://baileys.wiki/concepts/data-store</source_url>
+    <local_file>concepts-data-store.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>History sync</title>
-    <description>Receive prior chats and contacts, and pull more history on demand.</description>
-    <source_url>https://baileys.wiki/advanced/history-sync</source_url>
-    <local_file>advanced-history-sync.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <description>Why you only get part of your old chats, the options to set before linking for full history, requesting older messages, and chunks that fail.</description>
+    <source_url>https://baileys.wiki/concepts/history-sync</source_url>
+    <local_file>concepts-history-sync.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
-    <title>USync</title>
-    <description>Query user metadata, LID/PN mappings, and device lists via USync.</description>
-    <source_url>https://baileys.wiki/advanced/usync</source_url>
-    <local_file>advanced-usync.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <title>Send messages</title>
+    <description>Text, replies, mentions, forwards, locations and contact cards, scheduled sending, link previews, and why a reply goes out without its quote.</description>
+    <source_url>https://baileys.wiki/messaging/sending-messages</source_url>
+    <local_file>messaging-sending-messages.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
-    <title>Calls</title>
-    <description>Listen for incoming calls via the `call` event and reject them.</description>
-    <source_url>https://baileys.wiki/advanced/calls</source_url>
-    <local_file>advanced-calls.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <title>Receive messages</title>
+    <description>Handle new messages and later edits, deletes and votes: which `messages.upsert` batches to answer, unwrapping wrapped content, and identifying the sender.</description>
+    <source_url>https://baileys.wiki/messaging/receiving-messages</source_url>
+    <local_file>messaging-receiving-messages.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
-    <title>Custom functionality</title>
-    <description>Register raw WebSocket callbacks, enable debug logs, and read binary nodes.</description>
-    <source_url>https://baileys.wiki/advanced/custom-functionality</source_url>
-    <local_file>advanced-custom-functionality.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <title>Send media</title>
+    <description>Photos, video, GIFs, voice notes, documents, albums and stickers: the formats that play on every device, `ffmpeg` and preview packages, and upload timeouts.</description>
+    <source_url>https://baileys.wiki/messaging/media-messages</source_url>
+    <local_file>messaging-media-messages.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Download media</title>
+    <description>Save received files, including quoted, channel and wrapped ones, unpack sticker packs, and have the phone re-upload media that fails with `404` or `410`.</description>
+    <source_url>https://baileys.wiki/messaging/downloading-media</source_url>
+    <local_file>messaging-downloading-media.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Polls and events</title>
+    <description>Create, vote in and tally polls and quizzes, and run calendar events with guest replies; some poll options and image polls don't show on WhatsApp Web.</description>
+    <source_url>https://baileys.wiki/messaging/polls-and-events</source_url>
+    <local_file>messaging-polls-and-events.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Edit, delete, react and pin</title>
+    <description>Change a message everyone in the chat sees, keep it from disappearing, comment on announcements, and track other people's edits, reactions and pins.</description>
+    <source_url>https://baileys.wiki/messaging/message-actions</source_url>
+    <local_file>messaging-message-actions.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Buttons and lists</title>
+    <description>Send buttons, lists, carousels and native flow messages, and read the replies.</description>
+    <source_url>https://baileys.wiki/messaging/interactive-messages</source_url>
+    <local_file>messaging-interactive-messages.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Receipts and read status</title>
+    <description>Track whether messages were delivered, read or played, per member in groups, and send blue ticks without overriding your privacy setting by accident.</description>
+    <source_url>https://baileys.wiki/messaging/receipts</source_url>
+    <local_file>messaging-receipts.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Manage chats</title>
+    <description>Archive, mute, pin, mark unread, clear or delete chats, star messages and set favorites, only in your own account; a malformed change can log out all your devices.</description>
+    <source_url>https://baileys.wiki/messaging/chat-management</source_url>
+    <local_file>messaging-chat-management.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Contacts</title>
+    <description>Check numbers are on WhatsApp, save contacts, read someone's picture, About or business profile, and update stored JIDs when their number or LID changes.</description>
+    <source_url>https://baileys.wiki/features/contacts</source_url>
+    <local_file>features-contacts.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Presence</title>
+    <description>See who is online or typing, show it yourself, fix updates that never arrive, and keep push notifications on your phone while Baileys runs.</description>
+    <source_url>https://baileys.wiki/features/presence</source_url>
+    <local_file>features-presence.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Groups</title>
+    <description>Create and administer a group, set member tags, keep cached group info fresh, and see why someone couldn't be added or how they joined. Doesn't cover invite links.</description>
+    <source_url>https://baileys.wiki/features/groups</source_url>
+    <local_file>features-groups.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Group invites</title>
+    <description>Share or reset join links, send a card when adding someone fails with `403`, accept invites you receive, and handle join requests awaiting admin approval.</description>
+    <source_url>https://baileys.wiki/features/group-invites</source_url>
+    <local_file>features-group-invites.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Status and broadcast lists</title>
+    <description>Post and read 24-hour Status updates, including inside groups, and choose who receives them: with an empty `statusJidList`, nobody sees your Status. Baileys can't create broadcast lists.</description>
+    <source_url>https://baileys.wiki/features/broadcasts-stories</source_url>
+    <local_file>features-broadcasts-stories.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Privacy</title>
+    <description>Block or report people, turn off read receipts, and choose who sees your last seen and profile or can message, call or add you to groups.</description>
+    <source_url>https://baileys.wiki/features/privacy</source_url>
+    <local_file>features-privacy.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Run Baileys in production</title>
+    <description>What to get right when self-hosting, from session storage to reconnects, and how it compares with Polymorfa's managed API.</description>
+    <source_url>https://baileys.wiki/production</source_url>
+    <local_file>production.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Troubleshooting</title>
-    <description>Connection drops, QR failures, delivery problems, session expiry, media errors.</description>
-    <source_url>https://baileys.wiki/advanced/troubleshooting</source_url>
-    <local_file>advanced-troubleshooting.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <description>Start from a symptom: dropped connections, surprise logouts, no QR code, "Waiting for this message", missing votes or expired media, then trace every frame.</description>
+    <source_url>https://baileys.wiki/troubleshooting</source_url>
+    <local_file>troubleshooting.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
-    <title>v7 migration</title>
-    <description>Why 6.x code breaks: `require()` fails, users are identified by LID instead of phone number, and most protobuf helpers are gone.</description>
+    <title>FAQ</title>
+    <description>Short answers on ban risk, LIDs, missing phone notifications, full chat history, buttons that don't show, and which version to run.</description>
+    <source_url>https://baileys.wiki/faq</source_url>
+    <local_file>faq.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Extend Baileys</title>
+    <description>Catch frames Baileys has no event for with raw `CB:` callbacks, build and relay messages yourself, and look up low-level socket methods.</description>
+    <source_url>https://baileys.wiki/advanced/custom-functionality</source_url>
+    <local_file>advanced-custom-functionality.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Look up users (USync)</title>
+    <description>Query user metadata, LID/PN mappings, and device lists via USync.</description>
+    <source_url>https://baileys.wiki/advanced/usync</source_url>
+    <local_file>advanced-usync.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>Migrate to v7</title>
+    <description>Why 6.x code breaks: `require()` fails, users are identified by LID instead of phone number, and custom auth stores need new key types.</description>
     <source_url>https://baileys.wiki/migration/v7</source_url>
     <local_file>migration-v7.md</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>v7.4.0</title>
+    <description>Upgrade now if you resend other people's thumbnails or message JSON: older versions can leak process memory. Also behaviour changes to check first, new features and fixed bugs.</description>
+    <source_url>https://baileys.wiki/release-notes/v7-4-0</source_url>
+    <local_file>release-notes-v7-4-0.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>All names</title>
+    <description>Reference to search: each symbol exported by `baileys`, `baileys-voip` and `baileys-core`, internals included, linked to the section documenting it. Names only, no signatures.</description>
+    <source_url>https://baileys.wiki/api-reference/names</source_url>
+    <local_file>api-reference-names.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
 </docs_index>

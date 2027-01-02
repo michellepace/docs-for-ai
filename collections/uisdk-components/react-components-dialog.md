@@ -1492,6 +1492,7 @@ The trigger is a button that opens a dialog, and the dialog follows the [WAI-ARI
 **Modal**
 
 - Tab never leaves the dialog.
+- Shift+Tab from the body before the page turns inert stays in the dialog.
 - The page doesn't scroll while the dialog is open.
 - The rest of the page is hidden from assistive technology.
 - With modal false, the page stays usable.

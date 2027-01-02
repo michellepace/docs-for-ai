@@ -803,7 +803,7 @@ Check and uncheck a task. The check scales and fades in, and out before it unmou
 
 ## Custom Rendering
 
-The checkbox, indicator, and group take `render`. Pass an element and its props merge with the part's, or a function that receives the props and the part's state. Keep the part's props on the interactive element so its role, label, and keyboard behavior stay connected.
+The checkbox, indicator, and group take `render`. Pass an element and its props merge with the part's, or a function that receives the props and the part's state. Keep the part's props on the interactive element so its role, label, and keyboard behavior stay connected. Render a button, or another element that isn't an `<input>`, since the checkbox renders its own hidden native checkbox for forms.
 
 ```tsx title="render.tsx"
 import { Checkbox } from "@ui-sdk/react/checkbox"

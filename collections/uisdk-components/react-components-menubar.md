@@ -439,6 +439,7 @@ Every line below is an automated test.
 - A press opens a menu, and a press on its trigger closes it.
 - While a menu is open, pointing at another trigger opens its menu instead.
 - Pressing the trigger whose menu pointing opened keeps focus in the menu.
+- After a press, Left opens the previous menu while the pointer rests on the trigger.
 - Crossing another trigger on the way to the open menu keeps the menu.
 - Resting on another trigger on the way to the open menu switches to it after 100ms.
 - While a menu is open, pointing at a disabled trigger closes it and opens nothing.

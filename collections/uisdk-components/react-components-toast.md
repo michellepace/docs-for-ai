@@ -81,7 +81,7 @@ ToastRegion
     └── ToastDescription
 ```
 
-The region renders one `Toast` for each toast in its queue, newest first, through its children function. A toast is named by its title and described by its description. Empty title, description and action parts show the text from the toast's data, so a region's renderer is usually the same few parts.
+The region renders one `Toast` for each toast in its queue, newest first, through its children function. It puts them in a list of its own, an `ol` with `data-slot="toast-list"`. A toast is named by its title and described by its description. Empty title, description and action parts show the text from the toast's data, so a region's renderer is usually the same few parts.
 
 ## Usage
 
@@ -1190,6 +1190,8 @@ A stack at the bottom of the page, in plain CSS:
 }
 ```
 
+The toasts sit in the region's list, `[data-slot="toast-list"]`, not straight in the region, so put layout between them, like `display: flex` and a `gap`, on the list. `web.css` does that, and reverses the column at the bottom so the newest toast sits nearest the edge.
+
 Each part has a `data-slot`, such as `toast`, and its state attributes are listed under [Data Attributes](#data-attributes).
 
 ### ToastRegion
@@ -1211,7 +1213,7 @@ Each part has a `data-slot`, such as `toast`, and its state attributes are liste
 
 ## Data Attributes
 
-`ToastTitle` and `ToastDescription` have no state attributes. `ToastClose` gets `data-pending`, like `ToastAction`, while a Promise from its `action` runs.
+`ToastTitle`, `ToastDescription` and the region's list have no state attributes. `ToastClose` gets `data-pending`, like `ToastAction`, while a Promise from its `action` runs.
 
 ### ToastRegion
 `[data-slot="toast-region"]`

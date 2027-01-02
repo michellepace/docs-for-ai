@@ -1,0 +1,66 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://baileys.wiki/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://baileys.wiki/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Detect and reject calls
+
+> Notice incoming calls, reject them, and create call links, without any extra package.
+
+Baileys tells you about calls and can reject them. To answer or place calls, use the [`baileys-voip`](https://baileys.wiki/calls/overview) package.
+
+## Reject incoming calls
+
+Calls arrive in the `call` event. This handler rejects each one when it starts to ring, and tells the caller why:
+
+```typescript theme={null}
+sock.ev.on('call', async (calls) => {
+  for (const call of calls) {
+    if (call.status !== 'offer') continue
+
+    await sock.rejectCall(call.id, call.from)
+    await sock.sendMessage(call.from, { text: "I can't take calls here. Please write to me." })
+  }
+})
+```
+
+## Follow a call
+
+Every change of a call fires the event again with the same `id`. A call starts with the status `offer` and ends with `accept`, `reject`, `timeout` or `terminate`. The other values are steps in between.
+
+| Field | Meaning |
+| - | - |
+| `id` | The ID of the call |
+| `from` | Who is calling |
+| `callerPn` | The caller's phone number JID, if it is known |
+| `chatId`, `isGroup`, `groupJid` | Where the call belongs |
+| `isVideo` | Whether it is a video call |
+| `date` | When it happened |
+| `offline` | `true` when it happened while this device was offline |
+
+The entries of your call history arrive separately, in `call-log.sync`.
+
+## Create a call link
+
+`createCallLink` creates a link that anyone can open to join a call. It returns the link's token, which goes after `CALL_VIDEO_PREFIX` or `CALL_AUDIO_PREFIX`:
+
+```typescript theme={null}
+import { CALL_VIDEO_PREFIX } from 'baileys'
+
+const token = await sock.createCallLink('video')
+if (!token) throw new Error('WhatsApp did not return a call link')
+
+await sock.sendMessage(jid, { text: `Join the call: ${CALL_VIDEO_PREFIX}${token}` })
+```
+
+To plan the call for later, pass the start time in Unix seconds as the second argument: `createCallLink('audio', { startTime })`. To send an invitation with a call link, use an [event message](https://baileys.wiki/messaging/polls-and-events.md#send-an-event).
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

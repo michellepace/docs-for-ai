@@ -1,0 +1,106 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://baileys.wiki/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://baileys.wiki/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Troubleshooting
+
+> Find your symptom: dropped connections, QR codes, missing messages, media errors and logouts.
+
+Find the symptom, and follow the link for the details. If nothing fits, [turn on the trace logs](#see-every-frame).
+
+## Connection
+
+### The connection keeps dropping
+
+A socket created with the default options is gone once it closes. Set [`autoConnect: false`](https://baileys.wiki/concepts/connection#two-ways-to-run-a-socket) and Baileys reconnects by itself, with longer pauses after each failure.
+
+If it still drops, look at the status code in `lastDisconnect`. **440** means that another client uses the same session. **401** means that the device was removed, and you have to pair again. [Disconnect codes](https://baileys.wiki/concepts/connection.md#disconnect-codes) has all of them.
+
+### It disconnects right after pairing
+
+That is normal. WhatsApp closes the connection with code **515** after you scan the QR code or enter the pairing code, and the socket has to connect again. With `autoConnect: false`, Baileys does it for you. Otherwise, [create a new socket](https://baileys.wiki/concepts/connection.md#reconnect-with-your-own-code).
+
+### No QR code appears
+
+Most likely your auth state already has valid credentials. Baileys then logs in without a QR code. To pair again, delete the auth state (for example `session.db` and the files next to it) and restart.
+
+To see what happens, log the whole update:
+
+```typescript theme={null}
+sock.ev.on('connection.update', (update) => {
+    console.log('connection update:', update)
+})
+```
+
+Baileys doesn't print the QR code itself. `printQRInTerminal` has no effect, so [show the code yourself](https://baileys.wiki/authentication/qr-code.md#show-the-code).
+
+### The session expired
+
+Baileys reports `loggedOut` (**401**) when WhatsApp has removed the device. The session is gone:
+
+1. Delete the auth state, for example with `rm session.db*`.
+2. Restart, and scan the new QR code.
+3. Check that you save the credentials on every `creds.update`, not only on the first connection. Missing one is the most common reason for a session that ends unexpectedly.
+
+### You are logged out of all devices
+
+WhatsApp can log out all your linked devices when it receives a malformed chat change. This usually comes from `chatModify` with wrong or missing data, such as an empty `lastMessages`. Pass [the real last message of the chat](https://baileys.wiki/messaging/chat-management.md#the-last-message-of-the-chat). If you don't have it, skip the change instead of guessing.
+
+## Messages
+
+### "Waiting for this message"
+
+The recipient's device could not decrypt your message and asks for it again, and Baileys has nothing to send. Implement [`getMessage`](https://baileys.wiki/concepts/message-delivery#getmessage), so it can encrypt the message again.
+
+### Group messages fail or are slow
+
+Without a cache, Baileys fetches the member list from WhatsApp for every group message. That is slow and leads to rate limits. An outdated list means that new members can't read your message. Set [`cachedGroupMetadata`](https://baileys.wiki/concepts/message-delivery#cachedgroupmetadata) and keep it fresh.
+
+### Edits, votes or reactions don't arrive
+
+These are encrypted with a secret from the message they point at. When Baileys can't find the secret, you only see the raw message in `messages.upsert`, for example a `secretEncryptedMessage`.
+
+Set your logger to `debug` and look for `could not decrypt message addon`. A `reason` of `parent-missing` or `secret-missing` means that Baileys has no secret for the original message, and that `getMessage` didn't return it. Store the full `message` of each `messages.upsert`, including `messageContextInfo`. [Encrypted add-ons](https://baileys.wiki/advanced/encrypted-addons.md#when-one-doesnt-decrypt) lists every reason.
+
+## Media
+
+### A download fails with 404
+
+WhatsApp deletes media from its servers after a while. Another device that still has the file can upload it again. Pass `reuploadRequest` when you download, and Baileys asks for it by itself. See [Files that have expired](https://baileys.wiki/messaging/downloading-media.md#files-that-have-expired).
+
+### Audio doesn't play on some devices
+
+For voice notes, set [`convertAudio: true`](https://baileys.wiki/messaging/media-messages#voice-note). For other audio, Ogg Opus is the safest format. [Audio file](https://baileys.wiki/messaging/media-messages.md#audio-file) shows how to convert to it.
+
+## See every frame
+
+Set the logger to `trace` to see everything that Baileys sends and receives:
+
+```typescript theme={null}
+import makeWASocket from 'baileys'
+import P from 'pino'
+
+const sock = makeWASocket({
+    auth: state,
+    logger: P({ level: 'trace' }),
+})
+```
+
+Each frame is logged as XML in the `xml` field, with `xml send` or `recv xml` as the message. Look for error tags such as `failure` or `stream:error`, which say what WhatsApp is objecting to. These logs contain phone numbers, message data and session details, so remove them before you share a log. If your logs go to a shared collector, write these to a local file instead, and turn `trace` off when you are done. `debug` logs less: what Baileys is doing, and the received frames that nothing handles. `debug` logs can contain phone numbers, JIDs and message content too, so remove those before you share a log.
+
+[Extend Baileys](https://baileys.wiki/advanced/custom-functionality.md) explains how to read these frames.
+
+## Get help
+
+Ask on the [Baileys Discord](https://whiskey.so/discord), in `#baileys-help`. Say which version of Baileys you use, what you expected and what you see, and add the smallest code that shows it. If it looks like a bug, [open an issue](https://github.com/WhiskeySockets/Baileys/issues).
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -40,6 +40,7 @@ It does not support WhatsApp's AV1 video. Screen sharing marks your video as a s
 * `baileys` 7.2.0 or later. This is a peer dependency on the unscoped `baileys` package.
 * [`node-datachannel`](https://www.npmjs.com/package/node-datachannel) in Node. It opens the link to WhatsApp's media relay (DTLS, SCTP and a WebRTC data channel). It is an optional peer dependency, but calls cannot carry media without it or another relay dialer.
 * FFmpeg on `PATH`, or at the path in `FFMPEG_PATH`, to play anything other than raw PCM. Video needs an FFmpeg built with libx264.
+* [`better-sqlite3`](https://baileys.wiki/installation#sqlite-sessions) for the examples here, only on a Node.js without built-in SQLite (before 22.13, and from 23.0 to 23.3) or with `baileys` before 7.2.4.
 
 In a browser, pass the browser relay dialer, which uses `RTCPeerConnection` instead of `node-datachannel`. See [Under the hood](https://baileys.wiki/calls/under-the-hood.md#the-relay-dialer).
 
@@ -63,10 +64,10 @@ This answers every call, plays a file into it and saves what the caller says as 
 
 ```typescript theme={null}
 import { createWriteStream } from 'node:fs'
-import makeWASocket, { useMultiFileAuthState } from 'baileys'
+import makeWASocket, { useSqliteAuthState } from 'baileys'
 import { CallStatus, createAudioPlayer, createAudioResource, createCallManager, entersState } from 'baileys-voip'
 
-const { state, saveCreds } = await useMultiFileAuthState('auth')
+const { state, saveCreds } = await useSqliteAuthState({ dbPath: './session.db' })
 const sock = makeWASocket({ auth: state })
 sock.ev.on('creds.update', saveCreds)
 
@@ -133,6 +134,14 @@ Results are saved to `results.json` in the data folder. A few things the tester 
 > [card] [Group calls and call links](https://baileys.wiki/calls/group-calls.md)
 >
 > Rosters, call links, the waiting room and in-call controls.
+
+> [card] [Detect and reject calls](https://baileys.wiki/calls/call-events.md)
+>
+> Get call events with Baileys alone.
+
+> [card] [Reference](https://baileys.wiki/voip-reference/overview.md)
+>
+> Every method, event and type of baileys-voip.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

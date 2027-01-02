@@ -12,230 +12,153 @@ agent:
 
 # Quickstart
 
-> Connect, persist a session, and send your first message in a few minutes.
+> Build a bot that answers your first message, in one file.
 
-This guide walks you through creating a minimal Baileys application that connects to WhatsApp, persists your session, listens for incoming messages, and answers "ping" with "pong". By the end you will have a working bot you can extend with your own logic.
+In a few minutes you have a bot on your own WhatsApp account that answers "ping" with "pong". You need Node.js 20 or later and a phone with WhatsApp.
 
-> [!NOTE]
->
-> Baileys is an unofficial library and is not affiliated with WhatsApp. Use it responsibly and in accordance with WhatsApp's Terms of Service. The maintainers do not condone bulk messaging, spam, or stalkerware.
-
-## Complete example
-
-The steps below build up to this complete working script. You can use it as a starting point for your own project.
-
-```typescript theme={null}
-import makeWASocket, {
-    DisconnectReason,
-    isLidUser,
-    isPnUser,
-    normalizeMessageContent,
-    useMultiFileAuthState
-} from 'baileys'
-import { Boom } from '@hapi/boom'
-import qrcode from 'qrcode-terminal'
-
-async function main() {
-    const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
-
-    const sock = makeWASocket({
-        auth: state,
-        autoConnect: false
-    })
-
-    sock.ev.on('creds.update', saveCreds)
-
-    sock.ev.on('connection.update', ({ connection, lastDisconnect, qr }) => {
-        if (qr) {
-            qrcode.generate(qr, { small: true })
-        }
-        if (connection === 'open') {
-            console.log('opened connection')
-        } else if (connection === 'close') {
-            const statusCode = (lastDisconnect?.error as Boom)?.output?.statusCode
-            console.log('connection closed:', statusCode, lastDisconnect?.error?.message)
-            if (statusCode === DisconnectReason.loggedOut) {
-                console.log('Logged out. Delete auth_info_baileys and run this again to pair.')
-            }
-        }
-    })
-
-    sock.ev.on('messages.upsert', async ({ messages, type }) => {
-        if (type !== 'notify') return
-        for (const m of messages) {
-            const jid = m.key.remoteJid
-            const isDirectChat = !!jid && (isPnUser(jid) || isLidUser(jid))
-            if (!isDirectChat || m.key.fromMe) continue
-
-            // removes wrappers, such as the one in chats with disappearing messages
-            const content = normalizeMessageContent(m.message)
-            const text = content?.conversation ?? content?.extendedTextMessage?.text
-            if (text?.toLowerCase() !== 'ping') continue
-
-            try {
-                await sock.sendMessage(jid, { text: 'pong' })
-            } catch (error) {
-                console.error('could not reply:', error)
-            }
-        }
-    })
-
-    await sock.connect()
-}
-
-main().catch(error => console.error('could not connect:', error))
-```
-
-***
-
-## Step-by-step walkthrough
+## Build the bot
 
 **1. Install Baileys**
 
-Add Baileys, `@hapi/boom` to read disconnect codes, and `qrcode-terminal` to print the QR code.
+In an empty folder, install Baileys and `qrcode-terminal`, which draws the QR code:
 
 ```bash npm theme={null}
-npm install baileys @hapi/boom qrcode-terminal
+npm install baileys qrcode-terminal
 ```
 
 ```bash yarn theme={null}
-yarn add baileys @hapi/boom qrcode-terminal
+yarn add baileys qrcode-terminal
 ```
 
-Make sure you are running **Node.js 20.0.0 or later**. Installation will fail otherwise.
-
-**2. Set up auth state**
-
-Baileys requires an auth state object to manage your session credentials and Signal Protocol keys. The built-in `useMultiFileAuthState` utility saves everything to a local folder.
-
-```typescript theme={null}
-import makeWASocket, { useMultiFileAuthState } from 'baileys'
-
-const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
+```bash pnpm theme={null}
+pnpm add baileys qrcode-terminal
 ```
 
-`state` holds the current credentials and keys. `saveCreds` is a callback you will pass to the `creds.update` event so the session is written to disk whenever it changes.
+```bash bun theme={null}
+bun add baileys qrcode-terminal
+```
 
-> [!TIP]
->
-> The folder name (`auth_info_baileys` in this example) can be any path you choose. Store it outside your source tree and add it to `.gitignore` — it contains long-lived cryptographic keys for your WhatsApp account.
+The bot saves its session in SQLite, which Bun and Node.js 22.13 or later include (on Node.js 23, from 23.4). On other versions, install [`better-sqlite3`](https://baileys.wiki/installation#sqlite-sessions) too.
 
-**3. Create the socket**
+**2. Write the bot**
 
-Create a socket by calling `makeWASocket` with your auth state. Listen for the `qr` field on `connection.update` and render it yourself. `autoConnect: false` creates the socket without connecting, and lets Baileys reconnect it later.
+Save this as `bot.mts`:
 
-```typescript theme={null}
+```typescript bot.mts theme={null}
+import makeWASocket, { isLidUser, isPnUser, normalizeMessageContent, useSqliteAuthState } from 'baileys'
 import qrcode from 'qrcode-terminal'
 
-const sock = makeWASocket({
-    auth: state,
-    autoConnect: false
-})
+const { state, saveCreds } = await useSqliteAuthState({ dbPath: './session.db' })
+const sock = makeWASocket({ auth: state, autoConnect: false })
+
+sock.ev.on('creds.update', saveCreds)
 
 sock.ev.on('connection.update', ({ qr }) => {
     if (qr) qrcode.generate(qr, { small: true })
 })
-```
-
-> [!NOTE]
->
-> When you run this for the first time, a QR code appears in your terminal. Open WhatsApp on your phone, go to **Settings → Linked devices → Link a device**, and scan the code. On subsequent runs, the saved credentials are reused and no QR code is shown.
-
-**4. Save credentials on update**
-
-Register the `saveCreds` callback on the `creds.update` event. Baileys calls this whenever your session credentials change — for example, after the initial QR scan or after Signal session keys rotate.
-
-```typescript theme={null}
-sock.ev.on('creds.update', saveCreds)
-```
-
-Do this before you connect, because the login itself changes the credentials. If you skip this step, your session will not be saved and you will need to scan the QR code again on every restart.
-
-**5. Listen for incoming messages**
-
-The `messages.upsert` event fires whenever new messages arrive. Iterate over `event.messages` to handle each one.
-
-```typescript theme={null}
-import { isLidUser, isPnUser, normalizeMessageContent } from 'baileys'
 
 sock.ev.on('messages.upsert', async ({ messages, type }) => {
     if (type !== 'notify') return
-    for (const m of messages) {
-        const jid = m.key.remoteJid
-        const isDirectChat = !!jid && (isPnUser(jid) || isLidUser(jid))
-        if (!isDirectChat || m.key.fromMe) continue
 
-        // removes wrappers, such as the one in chats with disappearing messages
-        const content = normalizeMessageContent(m.message)
+    for (const message of messages) {
+        const jid = message.key.remoteJid!
+        const isDirectChat = isPnUser(jid) || isLidUser(jid)
+        if (!isDirectChat || message.key.fromMe) continue
+
+        const content = normalizeMessageContent(message.message)
         const text = content?.conversation ?? content?.extendedTextMessage?.text
         if (text?.toLowerCase() !== 'ping') continue
 
-        try {
-            await sock.sendMessage(jid, { text: 'pong' })
-        } catch (error) {
-            console.error('could not reply:', error)
-        }
-    }
-})
-```
-
-The checks matter, because `messages.upsert` also brings Status updates, group messages, reactions and changes to old messages:
-
-* `type !== 'notify'` skips messages from the history.
-* `isDirectChat` skips groups, Status and channels.
-* `m.key.fromMe` skips your own messages, so the bot does not answer itself.
-* Reading `text` skips everything that isn't text, including [placeholders](https://baileys.wiki/concepts/events.md#unavailable-placeholders) for messages that have no content yet.
-
-Keep the `try`/`catch`. A failed send in an async listener is an unhandled rejection, and Node.js exits on those. See [Handle errors in listeners](https://baileys.wiki/concepts/events.md#handle-errors-in-listeners).
-
-`m.key.remoteJid` is the WhatsApp ID (JID) of the chat the message came from — a phone number for individual chats, or a group ID for group chats. Pass it as the first argument to `sock.sendMessage` to reply.
-
-**6. Handle connection updates and connect**
-
-Listen to `connection.update` to see when the connection opens or closes, then call `sock.connect()`. Connect last, after you have registered every listener, so you don't miss events. `connect()` resolves once you are logged in, also when you had to scan the QR code first.
-
-```typescript theme={null}
-import { DisconnectReason } from 'baileys'
-import { Boom } from '@hapi/boom'
-
-sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
-    if (connection === 'open') {
-        console.log('opened connection')
-    } else if (connection === 'close') {
-        const statusCode = (lastDisconnect?.error as Boom)?.output?.statusCode
-        console.log('connection closed:', statusCode, lastDisconnect?.error?.message)
-        if (statusCode === DisconnectReason.loggedOut) {
-            console.log('Logged out. Delete auth_info_baileys and run this again to pair.')
-        }
+        await sock.sendMessage(jid, { text: 'pong' }).catch(console.error)
     }
 })
 
 await sock.connect()
+console.log('Connected as', sock.user?.id)
 ```
 
-With `autoConnect: false` you don't need reconnect code. Baileys reconnects at once after pairing, waits longer between attempts after a network or server error, and stops when reconnecting can't help: you were logged out, or another client uses the same session. See [Reconnect policy](https://baileys.wiki/concepts/connection.md#reconnect-policy).
+**3. Run it and link your phone**
 
-`DisconnectReason.loggedOut` means your session was revoked, for example because you removed the linked device in the WhatsApp app. Delete the auth folder and scan a new QR code.
+```bash theme={null}
+npx tsx bot.mts
+```
 
-## What's next
+A QR code appears. On your phone, open WhatsApp, go to **Settings → Linked devices → Link a device** and scan it. The terminal says `Connected as` and your ID.
 
-Now that you have a working connection, explore the rest of the documentation to learn what Baileys can do:
+**4. Say ping**
 
-> [card] [Authentication](https://baileys.wiki/authentication/qr-code.md)
+Send "ping" to this account from another phone. The bot answers "pong".
+
+Stop the bot with `Ctrl+C` and start it again: it connects without a new QR code.
+
+> [!WARNING]
 >
-> Use a pairing code instead of a QR code, or learn how to manage sessions in a database.
+> The file `session.db` now holds your session. Anyone who has it can read and send messages as you. Add `session.db*` to `.gitignore`, because SQLite keeps recent changes in files next to it, and never share them.
 
-> [card] [Sending messages](https://baileys.wiki/messaging/sending-messages.md)
->
-> Send text, images, video, audio, polls, reactions, and more.
+## What the code does
 
-> [card] [Events](https://baileys.wiki/concepts/events.md)
->
-> See the full list of events Baileys emits and what data each one carries.
+**It saves the session.** `useSqliteAuthState` keeps the credentials and keys in `session.db`. It saves the keys by itself. The credentials change too, so `saveCreds` runs on every `creds.update`. See [Session management](https://baileys.wiki/authentication/session-management.md).
 
-> [card] [Groups](https://baileys.wiki/features/groups.md)
+**It keeps one socket.** With `autoConnect: false`, nothing happens until `sock.connect()`, so your listeners are ready before the first event. `connect()` resolves when you are logged in, also when you had to scan a code first. After that, the socket reconnects by itself. It stops only when that can't help, for example because you removed the linked device on the phone. Then delete `session.db` and the files next to it, and link again. See [Connection lifecycle](https://baileys.wiki/concepts/connection.md).
+
+**It picks the messages to answer.** `messages.upsert` brings everything that arrives, so the bot skips:
+
+| Check | Skips |
+| - | - |
+| `type !== 'notify'` | Older messages, and the ones this socket sent |
+| `isDirectChat` | Groups, Status and channels |
+| `message.key.fromMe` | Your own messages, so the bot never answers itself |
+| `text` | Everything that isn't text |
+
+`normalizeMessageContent` removes wrappers, such as the one in chats with disappearing messages. [Receive messages](https://baileys.wiki/messaging/receiving-messages.md) explains the rest.
+
+**It survives a failed send.** Without the `.catch()`, one failed send would end the process. See [Handle errors in listeners](https://baileys.wiki/concepts/events.md#handle-errors-in-listeners).
+
+## Change the answer
+
+Replace the line with `pong`, or add to it:
+
+```typescript theme={null}
+// answer as a reply to the message
+await sock.sendMessage(jid, { text: 'pong' }, { quoted: message })
+
+// react to it
+await sock.sendMessage(jid, { react: { text: '🏓', key: message.key } })
+
+// show "typing…" first
+await sock.sendPresenceUpdate('composing', jid)
+
+// send a photo
+await sock.sendMessage(jid, { image: { url: './table.jpg' }, caption: 'pong' })
+```
+
+The [example in the repository](https://github.com/WhiskeySockets/Baileys/blob/master/packages/baileys/Example/example.ts) goes further. It has commands, a pairing code, its own reconnect policy and a clean shutdown.
+
+## Next steps
+
+> [card] [Send messages](https://baileys.wiki/messaging/sending-messages.md)
 >
-> Create and manage groups, handle join requests, and configure ephemeral messages.
+> Text, replies, mentions, media, polls and more.
+
+> [card] [How Baileys works](https://baileys.wiki/concepts/how-it-works.md)
+>
+> Linked devices, keys, IDs and events, explained once.
+
+> [card] [Pairing code](https://baileys.wiki/authentication/pairing-code.md)
+>
+> Link with an 8-character code instead of a QR code.
+
+> [card] [Run Baileys in production](https://baileys.wiki/production.md)
+>
+> What to change before real users depend on your bot.
+
+> [card] [Voice and video calls](https://baileys.wiki/calls/overview.md)
+>
+> Answer and place calls from the same socket.
+
+> [card] [API reference](https://baileys.wiki/api-reference/overview.md)
+>
+> Every method, option and event.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

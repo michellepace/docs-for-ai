@@ -62,7 +62,7 @@ item: slot<{ value: string }>({
 }),
 ```
 
-An item's key is its `value`, or its `id` when it has one. `tabIndex` returns `"0"` for the item with the stop and `"-1"` for the others. `bind` returns a cleanup that takes the item out of the group when it leaves the page. The `selects` line is optional: it lets a move render only the item that loses the stop and the item that gains it.
+An item's key is its `value`, or its `id` when it has one. `tabIndex` returns `"0"` for the item with the stop and `"-1"` for the others. `bind` returns a cleanup that takes the item out of the group when it leaves the page. The `selects` line is optional: it lets a move render only the item that loses the stop and the item that gains it. The group keeps each item's `tabindex`, even one the author passes, since it moves the stop between them.
 
 Give the container a role and a name, such as `role="toolbar"` with an `aria-label`.
 
@@ -278,7 +278,7 @@ Right and Left swap in right-to-left text. Keys pressed with Alt are always left
 
 ### Options
 
-- `slot` (`string`): The slot whose parts are the group's items. Each joins in the slot's `bind` with `roving.bind(el, part)`. Example: [Add the Behavior](#add-the-behavior).
+- `slot` (`string`): The slot whose parts are the group's items. Each joins in the slot's `bind` with `roving.bind(el, part)`, and keeps the `tabindex` the group gives it over one the author passes. Example: [Add the Behavior](#add-the-behavior).
 - `key` (`keyof State & string`): The state key that holds the key of the item with the tab stop. Start it at `null`, and set it back to `null` to forget the item focused last. Example: [Add the Behavior](#add-the-behavior).
 - `orientation?` (`(() => RovingOrientation | "both")`): Which arrows move focus when there's no `move`: Up and Down, Left and Right, or `"both"` for all four, like a rating. Defaults to `"vertical"`. Example: [Choose the Arrow Keys](#choose-the-arrow-keys).
 - `loop?` (`(() => boolean)`): Whether moving past either end wraps around. Defaults to `false`. Example: [Wrap at the Ends](#wrap-at-the-ends).

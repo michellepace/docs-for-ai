@@ -1,3 +1,5 @@
+<!-- Curator's note: trimmed to the Introduction; upstream returns all Core docs here. Re-trim after sync-index. -->
+
 # Introduction
 
 Give your agents the behaviors to build headless and accessible components, with keyboard, focus and screen reader support built in.

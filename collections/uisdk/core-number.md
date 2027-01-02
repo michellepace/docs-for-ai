@@ -185,7 +185,7 @@ Pick a locale and a style. The large number is built from its parts, with the fr
 
 ### Read What People Type
 
-`parseNumber` reads a number typed in a locale's format: its digits, group and decimal separators, minus signs, and currency, percent and unit text. It returns null for text that isn't a number, and percent formats divide by 100. `isPartialNumber` says whether text could still become one, so a field can wait on a lone `"-"` instead of rejecting it:
+`parseNumber` reads a number typed in a locale's format: its digits, group and decimal separators, minus signs, and currency, percent and unit text. It returns null for text that isn't a number, including a group separator where the locale wouldn't write one, and percent formats divide by 100. `isPartialNumber` says whether text could still become one, so a field can wait on a lone `"-"` instead of rejecting it:
 
 ```ts
 import { isPartialNumber, parseNumber } from "@ui-sdk/core/number"
@@ -193,6 +193,7 @@ import { isPartialNumber, parseNumber } from "@ui-sdk/core/number"
 parseNumber("1.234,5", "de-DE") // 1234.5
 parseNumber("٣٫٥", "ar-EG") // 3.5
 parseNumber("50 %", "fr-FR", { style: "percent" }) // 0.5
+parseNumber("12,5", "en-US") // null
 parseNumber("-", "de-DE") // null
 isPartialNumber("-", "de-DE") // true
 ```

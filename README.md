@@ -133,7 +133,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`shiny/`](collections/shiny/) | [📄](collections/shiny/INDEX.xml) | Python dashboards & web apps | 2026-12-16 |
 | 📦 [`tailwind/`](collections/tailwind/) | [📄](collections/tailwind/INDEX.xml) | Utility-first CSS framework | 2026-12-01 |
 | 📦 [`ty/`](collections/ty/) | [📄](collections/ty/INDEX.xml) | Python type checker (Astral) | 2026-12-14 |
-| 📦 [`uisdk/`](collections/uisdk/) | [📄](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2026-12-27 |
+| 📦 [`uisdk/`](collections/uisdk/) | [📄](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2027-01-02 |
 | 📦 [`uisdk-components/`](collections/uisdk-components/) | [📄](collections/uisdk-components/INDEX.xml) | UI SDK React components (Vercel) | 2027-01-02 |
 | 📦 [`uv/`](collections/uv/) | [📄](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-12-27 |
 | 📦 [`vercel/`](collections/vercel/) | [📄](collections/vercel/INDEX.xml) | Deployment platform | 2026-12-27 |

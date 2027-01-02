@@ -136,7 +136,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`uisdk/`](collections/uisdk/) | [📄](collections/uisdk/INDEX.xml) | Accessible UI behaviors (Vercel) | 2027-01-02 |
 | 📦 [`uisdk-components/`](collections/uisdk-components/) | [📄](collections/uisdk-components/INDEX.xml) | UI SDK React components (Vercel) | 2027-01-02 |
 | 📦 [`uv/`](collections/uv/) | [📄](collections/uv/INDEX.xml) | Python package manager (Astral) | 2026-12-27 |
-| 📦 [`vercel/`](collections/vercel/) | [📄](collections/vercel/INDEX.xml) | Deployment platform | 2026-12-27 |
+| 📦 [`vercel/`](collections/vercel/) | [📄](collections/vercel/INDEX.xml) | Deployment platform | 2027-01-02 |
 | 📦 [`vercelboard/`](collections/vercelboard/) | [📄](collections/vercelboard/INDEX.xml) | Team board for people & agents | 2026-12-27 |
 | 📦 [`vitest/`](collections/vitest/) | [📄](collections/vitest/INDEX.xml) | Testing framework (JS/TS) | 2026-12-19 |
 | 📦 [`zustand/`](collections/zustand/) | [📄](collections/zustand/INDEX.xml) | React state management | 2027-01-02 |

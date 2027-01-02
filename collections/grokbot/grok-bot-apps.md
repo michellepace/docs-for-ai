@@ -66,8 +66,9 @@ and add** also gives this app access to it.
 | Team | You and your entire team, signed in to Grok Build |
 | Public | Anyone with the link |
 
-Public sharing is disabled by default for Teams and Enterprise. A team admin can
-turn it on in the [Apps dashboard](https://grok.com/dashboard/shared-resources/apps).
+Public sharing is on by default for Teams and off by default for Enterprise. A
+team admin can turn it on or off in the
+[Apps dashboard](https://grok.com/dashboard/shared-resources/apps).
 
 To change who can open an app, use the **Access** section on the app's page in
 the Apps dashboard. Pick a visibility under **Who can access**, then click **Add
@@ -138,7 +139,8 @@ Custom instructions can add rules, but they can't remove the built-in checks.
 
 Team admins can also:
 
-* Turn Apps on or off for the team.
+* Turn Apps on or off for the team. See
+  [Turn off app publishing](/build/agents-window/cloud-agent/apps#turn-off-app-publishing).
 * Allow or disallow public apps. Disallowing them moves existing public apps
   back to team visibility.
 * Allow or disallow API keys opening apps.

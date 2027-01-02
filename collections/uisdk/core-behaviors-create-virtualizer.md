@@ -190,6 +190,21 @@ Now `start` and `size` describe horizontal positions, from the start edge: the r
 
 Scroll sideways through the days. Only the visible days and a few nearby ones are rendered.
 
+## Lay Rows Out in Lanes
+
+For a masonry grid, set `lanes` to the number of columns, or of rows when `horizontal`:
+
+```ts
+const virtual = createVirtualizer({
+  count: () => photos.length,
+  key: (index) => photos[index].id,
+  estimate: (index) => photos[index].height,
+  lanes: 3,
+})
+```
+
+Each row goes in the lane that ends first and stays there, by its key, as rows measure, so the columns on screen don't shuffle. Each item of `items()` carries its `lane`. Place it in its column, like `inset-inline-start: calc(${lane} * 100% / 3)` with a width of a third, and measure rows whose size you don't know. `size()` is the length of the longest lane. `lanes` is read on every update, so a getter can follow the width of the scroller; a value that isn't a finite number, like a width divided before mount, counts as one lane. Call `refresh()` after it changes, which lays every row out again.
+
 ## Find in Page
 
 Find in page (⌘F, or Ctrl+F) sees only the rows a virtualizer renders. Give it the text of each row with `findable`, and connect with the findable layers, so it finds every row and the list scrolls to the one it matched:
@@ -336,6 +351,7 @@ To move through rows one at a time, keep focus on the scroller and point `aria-a
 - `key?` (`((index: number) => string)`): A stable key for each row, so a measured size follows its row when the list sorts or filters. Defaults to the index. Example: [Rows of Any Height](#rows-of-any-height).
 - `overscan?` (`number`): How many rows to render past each edge, so a fast scroll or Tab doesn't show a gap. Example: [Rows of Any Height](#rows-of-any-height).
 - `horizontal?` (`boolean`): Whether the list scrolls sideways. Example: [Scroll Sideways](#scroll-sideways).
+- `lanes?` (`number`): How many columns the rows fill side by side, or rows when horizontal. Each row goes in the lane that ends first and keeps it by key, like a masonry grid. Not a finite number counts as 1. Example: [Lay Rows Out in Lanes](#lay-rows-out-in-lanes).
 - `scrollMargin?` (`number`): Pixels in the scroller before the first row, like a sticky header. Example: [Leave Room for a Sticky Header](#leave-room-for-a-sticky-header).
 - `keep?` (`(() => readonly number[])`): Rows rendered wherever the scroller is, like the one with focus, so scrolling it away doesn't drop focus to the page. Example: [Keep a Row Rendered](#keep-a-row-rendered).
 - `onEnd?` (`(() => void)`): Runs when the rendered rows come within `endThreshold` rows of the last, to load more. Runs once per `count`, so it doesn't ask again before the list grows. Example: [Load More at the End](#load-more-at-the-end).
@@ -368,4 +384,5 @@ Each item in `items()` describes one row to render.
 | `key`   | The row's `key`, or its index as a string without one.                           |
 | `start` | Where the row starts along the scroller, in pixels, not counting `scrollMargin`. |
 | `size`  | The row's measured size, or its estimate before it's measured.                   |
+| `lane`  | The lane the row sits in, from zero, with `lanes`.                               |
 | `found` | `true` on the row find in page matched last.                                     |

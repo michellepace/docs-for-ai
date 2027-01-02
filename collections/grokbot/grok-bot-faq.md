@@ -104,7 +104,7 @@ for you. See
 
 No. Grok Bot picks the model for each task, and there is no model picker. For
 each task, it uses the backend model most likely to deliver the best outcome.
-That can be a first-party SpaceXSI model or a third-party model from a provider
+That can be a SpaceX model or a third-party model from a provider
 on the [sub-processor list](https://trust.cursor.com/subprocessors), and the
 choice can differ from one request to the next. Users cannot be routed to or
 away from a particular model.

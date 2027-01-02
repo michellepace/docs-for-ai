@@ -10,7 +10,7 @@ Drag a song to change what plays next. Or focus a song, press Space to pick it u
 
 You keep the order in state, as an array of keys. `createReorder` changes it for you:
 
-- **Dragging.** A press becomes a drag once the pointer travels 3 pixels, so a click stays a click. The other items make room as the pointer passes their middles. Escape puts everything back.
+- **Dragging.** A press becomes a drag once the pointer travels 3 pixels, so a click stays a click. The other items make room once the dragged item's leading edge passes their middles, wherever it was grabbed. Escape puts everything back.
 - **Keyboard.** Space or Enter picks up the focused item. The arrows, Home and End move it, and Space or Enter drops it.
 - **One change per move.** While an item moves, the list shows a draft order. Your callback hears about the new order once, on drop.
 - **Focus.** After a keyboard move, focus stays on the item, even when your framework renders it as a new element.
@@ -123,7 +123,7 @@ orientation: () => "grid",
 
 Drag a photo to a new position, or pick it up with Space. Left and Right move one place; Up and Down move between rows. Space drops it.
 
-In a grid, Up and Down move the item by a row, counting the items on the first row. A row up from the first row, or down from the last, stays put. A drag goes after every row above the pointer and every item on its row whose middle it has passed.
+In a grid, Up and Down move the item by a row, counting the items on the first row. A row up from the first row, or down from the last, stays put. A drag moves onto a row once the dragged item's middle reaches it, and past an item on that row once its leading edge passes the item's middle.
 
 For a single row, use `"horizontal"`. Give the roving focus the same orientation, and set `aria-orientation="horizontal"` on the listbox. Left and Right swap in a right to left layout.
 

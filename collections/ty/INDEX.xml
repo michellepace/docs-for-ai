@@ -29,7 +29,7 @@
   </source>
   <source>
     <title>Coming from mypy or pyright</title>
-    <description>Large table mapping their error codes to ty or Ruff rules, plus approximating `--strict` and installing third-party type stubs.</description>
+    <description>Reference to search: their error codes mapped to ty or Ruff rules, plus approximating `--strict` and installing third-party type stubs.</description>
     <source_url>https://github.com/astral-sh/ty/blob/main/docs/coming-from-mypy-or-pyright.md</source_url>
     <local_file>coming-from-mypy-or-pyright.md</local_file>
     <curated_at>2026-12-14</curated_at>
@@ -113,7 +113,7 @@
   </source>
   <source>
     <title>Configuration</title>
-    <description>Large reference to search: every `ty.toml` or `[tool.ty]` setting with its type, default and example, including overrides for specific files.</description>
+    <description>Reference to search: every `ty.toml` or `[tool.ty]` setting with its type, default and example, including overrides for specific files.</description>
     <source_url>https://docs.astral.sh/ty/reference/configuration/index.md</source_url>
     <local_file>ty-reference-configuration-index.md</local_file>
     <curated_at>2026-12-14</curated_at>
@@ -127,14 +127,14 @@
   </source>
   <source>
     <title>Rules</title>
-    <description>Large reference to search for a rule like `invalid-argument-type`: what it catches, why, and its default level.</description>
+    <description>Reference to search: each rule like `invalid-argument-type`, what it catches, why, and its default level.</description>
     <source_url>https://docs.astral.sh/ty/reference/rules/index.md</source_url>
     <local_file>ty-reference-rules-index.md</local_file>
     <curated_at>2026-12-14</curated_at>
   </source>
   <source>
     <title>CLI Reference</title>
-    <description>Reference to search for what any `ty` command or flag does and the values it accepts.</description>
+    <description>Reference to search: what any `ty` command or flag does and the values it accepts.</description>
     <source_url>https://docs.astral.sh/ty/reference/cli/index.md</source_url>
     <local_file>ty-reference-cli-index.md</local_file>
     <curated_at>2026-12-14</curated_at>
@@ -155,7 +155,7 @@
   </source>
   <source>
     <title>Editor settings</title>
-    <description>Reference to search for what any ty editor setting does, with VS Code, Neovim and Zed examples.</description>
+    <description>Reference to search: what any ty editor setting does, with VS Code, Neovim and Zed examples.</description>
     <source_url>https://docs.astral.sh/ty/reference/editor-settings/index.md</source_url>
     <local_file>ty-reference-editor-settings-index.md</local_file>
     <curated_at>2026-12-14</curated_at>

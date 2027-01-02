@@ -1,18 +1,22 @@
 # Connect to state with URL
 
+The [`persist`](/reference/middlewares/persist.md) middleware can save a store anywhere you
+can read and write strings, including the URL. This guide shows two custom storages: one that keeps
+the state in the URL hash, and one that keeps it in the query string so a link can share it.
+
 ## Connect State with URL Hash
 
-If you want to connect state of a store to URL hash, you can create your own hash storage.
+If you want to connect the state of a store to the URL hash, you can create your own hash storage.
 
 ```ts
 import { create } from 'zustand'
 import { persist, type StateStorage, createJSONStorage } from 'zustand/middleware'
 
 const hashStorage: StateStorage = {
-  getItem: (key): string => {
+  getItem: (key): string | null => {
     const searchParams = new URLSearchParams(location.hash.slice(1))
-    const storedValue = searchParams.get(key) ?? ''
-    return JSON.parse(storedValue)
+    const storedValue = searchParams.get(key)
+    return storedValue ? JSON.parse(storedValue) : null
   },
   setItem: (key, newValue): void => {
     const searchParams = new URLSearchParams(location.hash.slice(1))
@@ -49,7 +53,7 @@ export const useBoundStore = create<BoundState>()(
 
 There are times when you want to conditionally connect the state to the URL.
 This example depicts usage of the URL query parameters
-while keeping it synced with another persistence implementation, like `localstorage`.
+while keeping it synced with another persistence implementation, like `localStorage`.
 
 If you want the URL params to always populate, the conditional check on `getUrlSearch()` can be removed.
 
@@ -71,7 +75,7 @@ const persistentStorage: StateStorage = {
       const storedValue = searchParams.get(key)
       return JSON.parse(storedValue as string)
     } else {
-      // Otherwise, we should load from localstorage or alternative storage
+      // Otherwise, we should load from localStorage or alternative storage
       return JSON.parse(localStorage.getItem(key) as string)
     }
   },
@@ -121,9 +125,9 @@ const useLocalAndUrlStore = create<LocalAndUrlStore>()(
 export default useLocalAndUrlStore
 ```
 
-When generating the URL from a component, you can call buildShareableUrl:
+When generating the URL from a component, you can call `buildShareableUrl`:
 
-```ts
+```js
 const buildURLSuffix = (params, version = 0) => {
   const searchParams = new URLSearchParams()
 
@@ -135,7 +139,7 @@ const buildURLSuffix = (params, version = 0) => {
     version: version, // version is here because that is included with how Zustand sets the state
   }
 
-  // The URL param key should match the name of the store, as specified as in storageOptions above
+  // The URL param key should match the name of the store, as specified in storageOptions above
   searchParams.set('fishAndBearsStore', JSON.stringify(zustandStoreParams))
   return searchParams.toString()
 }
@@ -147,9 +151,14 @@ export const buildShareableUrl = (params, version) => {
 
 The generated URL would look like (here without any encoding, for readability):
 
-`https://localhost/search?fishAndBearsStore={"state":{"typesOfFish":["tilapia","salmon"],"numberOfBears":15},"version":0}}`
+`https://localhost?fishAndBearsStore={"state":{"typesOfFish":["tilapia","salmon"],"numberOfBears":15},"version":0}`
 
 ### Demo
 
 - Hash: [https://stackblitz.com/edit/vitejs-vite-9vg24prg](https://stackblitz.com/edit/vitejs-vite-9vg24prg)
 - Query: [https://stackblitz.com/edit/vitejs-vite-hyc97ynf](https://stackblitz.com/edit/vitejs-vite-hyc97ynf)
+
+## See also
+
+- [`persist`](/reference/middlewares/persist.md): all options, including custom storage.
+- [Persisting store data](/reference/integrations/persisting-store-data.md): more storage examples.

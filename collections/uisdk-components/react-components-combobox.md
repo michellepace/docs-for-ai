@@ -66,7 +66,7 @@ function Example() {
 export { Example }
 ```
 
-Type “sv” to find SvelteKit. Press Down Arrow to highlight it, then Enter to choose it.
+Type “sv” to find SvelteKit, then press Enter to choose it.
 
 ## Installation
 
@@ -376,7 +376,7 @@ Choose a framework, then press the clear button. The selection and text clear, f
 
 ## Auto Highlight
 
-Add `autoHighlight` to highlight the first match while typing, so Enter can choose it immediately. With `autoHighlight="always"`, opening the list also highlights the selected item, or the first, so the arrow keys move from there. `autoHighlight="selected"` highlights only the selected item when the list opens, and nothing when none is. A highlight it placed follows the list as items arrive, and one the user moved stays while its item is there.
+The first match is highlighted while typing, so Enter chooses it. With `autoHighlight="always"`, opening the list also highlights the selected item, or the first, so the arrow keys move from there. `autoHighlight="selected"` highlights only the selected item when the list opens, and nothing when none is. A highlight it placed follows the list as items arrive, and one the user moved stays while its item is there. Set `autoHighlight={false}` to highlight nothing until an arrow key or the pointer moves. With `allowCustomValue` it starts off, so Enter keeps the typed text.
 
 ```tsx title="auto-highlight.tsx"
 "use client"
@@ -416,7 +416,7 @@ const countries = [
 
 function Example() {
   return (
-    <Combobox autoHighlight>
+    <Combobox autoHighlight="always">
       <div data-slot="stack">
         <ComboboxLabel>Country</ComboboxLabel>
         <div data-slot="row">
@@ -450,7 +450,7 @@ function Example() {
 export { Example }
 ```
 
-Type “sw” and press Enter. The first matching country is already highlighted.
+Type “sw” and press Enter to choose Sweden. Press Down Arrow to open the list again: Sweden is highlighted, so the arrow keys move on from it.
 
 ## Highlight Matches
 
@@ -1665,7 +1665,7 @@ Type a new label and choose Create. It becomes a selected chip after saving; a l
 
 ## Custom Value
 
-Use `allowCustomValue` when suggestions are optional, like a datalist. Unmatched text becomes the value on Enter with nothing highlighted, or when the list closes. This does not create a new item in the collection.
+Use `allowCustomValue` when suggestions are optional, like a datalist. Unmatched text becomes the value on Enter with nothing highlighted, or when the list closes. This does not create a new item in the collection. Typing highlights nothing by default here, so Enter keeps the text as typed.
 
 ```tsx title="custom-value.tsx"
 "use client"

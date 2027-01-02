@@ -2,11 +2,7 @@
 
 > Enforce template literal expressions to be of `string` type.
 
-✅
-
 Extending [`"plugin:@typescript-eslint/recommended-type-checked"`](https://typescript-eslint.io/users/configs#recommended-type-checked) in an [ESLint configuration](https://eslint.org/docs/latest/user-guide/configuring/configuration-files#extending-configuration-files) enables this rule.
-
-💭
 
 This rule requires [type information](https://typescript-eslint.io/getting-started/typed-linting) to run, which comes with performance tradeoffs.
 
@@ -55,7 +51,7 @@ module.exports = {
 
 [Try this rule in the playground ↗](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMkRNGhzokcGAC%2BIHUA)
 
-## Examples
+## Examples [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#examples "Direct link to Examples")
 
 - ❌ Incorrect
 - ✅ Correct
@@ -63,11 +59,11 @@ module.exports = {
 ```ts
 const arg1 = [1, 2];
 
-const msg1 = `arg1 = ${arg1}`;
+const msg1 = `arg1 = ${arg1Lint error: Invalid type "number[]" of template literal expression. 2:24 - 2:28}`;
 
 const arg2 = { name: 'Foo' };
 
-const msg2 = `arg2 = ${arg2 || null}`;
+const msg2 = `arg2 = ${arg2 || nullLint error: Invalid type "{ name: string; }" of template literal expression. 5:24 - 5:36}`;
 ```
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMkRNGhzokcGAC%2BIHUA&code=MYewdgzgLgBAhgJwOYEYYF4YG0UBoYBMAugNwBQoksAthKhjAAaL2YAkA3iygL6PkVw0eMgIMOMMHGoBTAFwwA5ADEQIRTB7lKw2kjGZmohpxZiAPuckBXADa2%2BJIA&fileType=.ts)
@@ -84,9 +80,7 @@ const stringWithKindProp: string & { _kind?: 'MyString' } = 'foo';
 const msg3 = `stringWithKindProp = ${stringWithKindProp}`;
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMkRNGhzokcGAC%2BIHUA&code=MYewdgzgLgBAhgJwOYwLwwOQDMQgwbgChRJYBbCJARjRgANEV0ASAb0YF86iToYKkAJloNktNoxgAfKZgAmAUyxwArgBsoGLkWLg%2B0BAEswSAOqGoACwDSxuQAUEIAA4AuGAeMoAZDFYwAfQBrOwB%2BdwwAWQBPAGUoIxMMGA5abFwCXVJ%2BSgBmEU8TcytbMAcnZ3FWQrMLGztHF20gA&fileType=.ts)
-
-## Options
+## Options [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#options "Direct link to Options")
 
 This rule accepts the following options, and has more strict settings in the [strict](https://typescript-eslint.io/users/configs#strict) and [strict-type-checked](https://typescript-eslint.io/users/configs#strict-type-checked) configs.
 
@@ -103,6 +97,8 @@ type Options = [
 
           from: 'file';
 
+          includeDerived?: boolean;
+
           name: string | string[];
 
           path?: string;
@@ -113,6 +109,8 @@ type Options = [
 
           from: 'lib';
 
+          includeDerived?: boolean;
+
           name: string | string[];
 
         }
@@ -120,6 +118,8 @@ type Options = [
       | {
 
           from: 'package';
+
+          includeDerived?: boolean;
 
           name: string | string[];
 
@@ -206,7 +206,7 @@ const defaultOptionsStrict: Options = [
 ];
 ```
 
-### `allowNumber`
+### `allowNumber` [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#allownumber "Direct link to allownumber")
 
 Whether to allow `number` typed values in template expressions. Default: `true`.
 
@@ -225,10 +225,10 @@ const msg2 = `arg = ${arg || 'zero'}`;
 This option controls both numbers and BigInts.
 
 We recommend avoiding using this option if you use any floating point numbers.
-Although ```${1}``` evaluates to `'1'`, ```${0.1 + 0.2}``` evaluates to `'0.30000000000000004'`.
+Although `` `${1}` `` evaluates to `'1'`, `` `${0.1 + 0.2}` `` evaluates to `'0.30000000000000004'`.
 Consider using [`.toFixed()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) or [`.toPrecision()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toPrecision) instead.
 
-### `allowBoolean`
+### `allowBoolean` [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#allowboolean "Direct link to allowboolean")
 
 Whether to allow `boolean` typed values in template expressions. Default: `true`.
 
@@ -244,7 +244,7 @@ const msg2 = `arg = ${arg || 'not truthy'}`;
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMAbXDYciaNDnRIAGjXqs67JGHx4cgO4AhOXKTCm6MF1iJD2AL6eAump8vIA&code=MYewdgzgLgBAhgJwOYwLwyggrgUwNwBQoksAthEgIxowAGiK6AJAN4MC%2Bthx0M5SAJhr1kNVgxgAfSTADkYELExYoACwCeszniA&fileType=.ts)
 
-### `allowAny`
+### `allowAny` [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#allowany "Direct link to allowany")
 
 Whether to allow `any` typed values in template expressions. Default: `true`.
 
@@ -260,7 +260,7 @@ const msg2 = `arg = ${user.name || 'the user with no name'}`;
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMAbXDYciaNDnRIAGjXqs67JGHx4cgO4BBJoXRgusRIewBfNwF01n90A&code=MYewdgzgLgBArhApgJxgXhgKQMoHkByAdAA4CGySAFAOQDeMARGKQLaIMBcjAZiCAzAC%2B1AJQBuAFChIsFhADmARnQwABuXkqAJLQQpCzNoNWTp0GHPkAmFeuSaMOvcgOtEMAD4eY1KAAt3ZxgAdwBLfxgwEEi3amMxIA&fileType=.ts)
 
-### `allowNullish`
+### `allowNullish` [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#allownullish "Direct link to allownullish")
 
 Whether to allow `nullish` typed values in template expressions. Default: `true`.
 
@@ -274,7 +274,7 @@ const msg1 = `arg = ${arg}`;
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMAbXDYciaNDnRIAGjXqs67JGHx4cgO4A5BI2QALdGC6xEh7AF9PAXTU%2BXkA&code=MYewdgzgLgBAhgJwOYwLw1GAJgSyj8GAfhgHIQBrUmALhjAFcAbJgbgChNoYBbCJAIxoYAA0Qp0AEgDe4gL4jWQA&fileType=.ts)
 
-### `allowRegExp`
+### `allowRegExp` [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#allowregexp "Direct link to allowregexp")
 
 Whether to allow `regexp` typed values in template expressions. Default: `true`.
 
@@ -296,7 +296,7 @@ const msg1 = `arg = ${arg}`;
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMAbXDYciaNDnRIAGjXqs67JGHx4cgO4AlRAHMAopPRgusRIewBfLwF01X28gA&code=MYewdgzgLgBAhgJwOYwLwwPQDMQgwbgChRJYBbCJARjRgANEV0ASAb0YF878g&fileType=.ts)
 
-### `allowNever`
+### `allowNever` [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#allownever "Direct link to allownever")
 
 Whether to allow `never` typed values in template expressions. Default: `false`.
 
@@ -310,7 +310,7 @@ const msg1 = typeof arg === 'string' ? arg : `arg = ${arg}`;
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMAbXDYciaNDnRIAGjXqs67JGHx4cgO4A5RADdN6MF1iJD2AL4eAumu%2BeQA&code=MYewdgzgLgBAhgJwOYwLwwOQRAWwKZQAWAlmEhgNwBQoksOESAjGjFAJ4AOeIAZvMjSp0WKAlLkYAfgEoAXDAAGiFOgAkAbxUBfRRSA&fileType=.ts)
 
-### `allowArray`
+### `allowArray` [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#allowarray "Direct link to allowarray")
 
 Whether to allow `array` typed values in template expressions. Default: `false`.
 
@@ -326,7 +326,7 @@ const msg1 = `arg = ${arg}`;
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMAbXDYciaNDnRIAGjXqs67JGHx4cgO4BBLcMLowXWIkPYAvu4C6arx6A&code=MYewdgzgLgBAhgJwOYwLwwNoHIBmIRYA0MWARolgLoDcAUKJLALYRICMaMABoiugCQBvXgF8u1IA&fileType=.ts)
 
-### `allow`
+### `allow` [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#allow "Direct link to allow")
 
 Types to allow in template expressions. Default: `[{ "name": [ "Error", "URL", "URLSearchParams" ], "from": "lib" }]`.
 
@@ -342,22 +342,10 @@ const msg1 = `arg = ${error}`;
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6aFfKsu-RAW2LwAhn3oAPYh2TJKAeyaoMkRNGhzokcGAC%2BIHUA&code=MYewdgzgLgBApgJwSBMC8MxwO4wKJIoAUAlANwBQoksAthAOYCM6MABgIYIOsAkA3omQIAvmzJA&fileType=.ts)
 
-## When Not To Use It
+## When Not To Use It [​](https://typescript-eslint.io/rules/restrict-template-expressions/\#when-not-to-use-it "Direct link to When Not To Use It")
 
 If you're not worried about incorrectly stringifying non-string values in template literals, then you likely don't need this rule.
-
-* * *
 
 Type checked lint rules are more powerful than traditional lint rules, but also require configuring [type checked linting](https://typescript-eslint.io/getting-started/typed-linting).
 
 See [Troubleshooting > Linting with Type Information > Performance](https://typescript-eslint.io/troubleshooting/typed-linting/performance) if you experience performance degradations after enabling type checked rules.
-
-## Related To
-
-- [`no-base-to-string`](https://typescript-eslint.io/rules/no-base-to-string)
-- [`restrict-plus-operands`](https://typescript-eslint.io/rules/restrict-plus-operands)
-
-## Resources
-
-- [Rule source](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/src/rules/restrict-template-expressions.ts)
-- [Test source](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/tests/rules/restrict-template-expressions.test.ts)

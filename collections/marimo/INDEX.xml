@@ -120,7 +120,7 @@
   </source>
   <source>
     <title>marimo</title>
-    <description>Searchable reference for every CLI subcommand's flags and defaults, including how a coding agent drives a live notebook via `marimo pair`.</description>
+    <description>Reference to search: every CLI subcommand's flags and defaults, including how a coding agent drives a live notebook via `marimo pair`.</description>
     <source_url>https://docs.marimo.io/cli</source_url>
     <local_file>cli.md</local_file>
     <curated_at>2026-12-01</curated_at>

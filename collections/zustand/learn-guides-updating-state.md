@@ -1,10 +1,14 @@
 # Updating state
 
+Zustand merges the object you pass to `set` into the current state, one level deep. This guide
+shows how to update flat state, and several ways to update deeply nested state: by hand with
+spreads, or with Immer, optics-ts or Ramda.
+
 ## Flat updates
 
 Updating state with Zustand is simple! Call the provided `set` function with
 the new state, and it will be shallowly merged with the existing state in the
-store. **Note** See next section for nested state.
+store. **Note:** See the next section for nested state.
 
 ```tsx
 import { create } from 'zustand'
@@ -101,7 +105,7 @@ Many people use [Immer](https://github.com/immerjs/immer) to update nested
 values. Immer can be used anytime you need to update nested state such as in
 React, Redux and of course, Zustand!
 
-You can use Immer to shorten your state updates for deeply nested object. Let's
+You can use Immer to shorten your state updates for deeply nested objects. Let's
 take a look at an example:
 
 ```ts
@@ -131,8 +135,14 @@ You can also use [Ramda](https://ramdajs.com/):
     set(R.modifyPath(["deep", "nested", "obj", "count"], (c) => c + 1)),
 ```
 
-Both ramda and optics-ts also work with types.
+Both Ramda and optics-ts also work with types.
 
 ### Demo
 
 [https://stackblitz.com/edit/vitejs-vite-j6bjdygu](https://stackblitz.com/edit/vitejs-vite-j6bjdygu)
+
+## See also
+
+- [Immutable state and merging](/learn/guides/immutable-state-and-merging.md): how `set` merges state.
+- [Maps and sets usage](/learn/guides/maps-and-sets-usage.md): updating `Map` and `Set` values.
+- [`immer`](/reference/middlewares/immer.md): the Immer middleware.

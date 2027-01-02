@@ -428,7 +428,7 @@ Turn on Automatic backups. The thumb shows a spinner while it saves, then the sw
 
 ## Custom Rendering
 
-The switch and thumb take `render`. Pass an element and its props merge with the part's, or a function that receives the props and the part's state. Keep the part's props on the element so its role, label and keyboard behavior stay connected. See [Parts and Composition](/docs/react/parts-and-composition) for the rendering contract.
+The switch and thumb take `render`. Pass an element and its props merge with the part's, or a function that receives the props and the part's state. Keep the part's props on the element so its role, label and keyboard behavior stay connected. Render a button, or another element that isn't an `<input>`, since the switch renders its own hidden native checkbox for forms. See [Parts and Composition](/docs/react/parts-and-composition) for the rendering contract.
 
 ```tsx title="render.tsx"
 import { Switch, SwitchThumb } from "@ui-sdk/react/switch"

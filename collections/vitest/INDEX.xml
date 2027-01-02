@@ -225,7 +225,7 @@
   </source>
   <source>
     <title>Command Line Interface</title>
-    <description>Large reference to search: every flag with its config key and default, plus subcommands like `doctor` and `related`; `file:line` filters need full filenames and lint-staged needs `--run`.</description>
+    <description>Reference to search: every flag, most with a config key and default, plus subcommands like `doctor` and `related`; `file:line` filters need full filenames and lint-staged needs `--run`.</description>
     <source_url>https://vitest.dev/guide/cli</source_url>
     <local_file>guide-cli.md</local_file>
     <curated_at>2026-12-19</curated_at>

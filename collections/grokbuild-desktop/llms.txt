@@ -11,7 +11,8 @@ Add the programming language you want code examples in to the `Accept-Language` 
 - [Get started — Overview](https://docs.grok.com/overview.md)
 - [Get started — Quickstart](https://docs.grok.com/developers/quickstart.md)
 - [Get started — Models](https://docs.grok.com/developers/models.md)
-- [Get started — Grok 4.7](https://docs.grok.com/developers/grok-4-7.md)
+- [Get started — Grok 5 (Beta)](https://docs.grok.com/developers/grok-5-beta.md)
+- [Get started — Models — Grok 5 Beta](https://docs.grok.com/developers/models/grok-5-beta.md)
 - [Get started — Pricing](https://docs.grok.com/developers/pricing.md)
 - [Get started — Release notes](https://docs.grok.com/developers/release-notes.md)
 - [Get started — Release notes — Image quality retirement (Nov 2)](https://docs.grok.com/developers/migration/imagine-image-quality-nov-2.md)
@@ -447,6 +448,7 @@ Add the programming language you want code examples in to the `Accept-Language` 
 - [Models and pricing — Models and pricing — Available models](https://docs.grok.com/build/agents-window/help/models-and-usage/available-models.md)
 - [Models and pricing — Grok Build Router](https://docs.grok.com/build/agents-window/cursor-router.md)
 - [Models and pricing — Grok Build Router — Quick guide](https://docs.grok.com/build/agents-window/help/models-and-usage/cursor-router.md)
+- [Models and pricing — Grok 5 Beta](https://docs.grok.com/build/agents-window/models/grok-5-beta.md)
 - [Models and pricing — Grok 4.7](https://docs.grok.com/build/agents-window/models/grok-4-7.md)
 - [Models and pricing — Grok 4.7 — When to use it](https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-7.md)
 - [Models and pricing — Grok 4.6](https://docs.grok.com/build/agents-window/models/grok-4-6.md)
@@ -466,7 +468,7 @@ Add the programming language you want code examples in to the `Accept-Language` 
 - [Models and pricing — Pooled usage](https://docs.grok.com/build/agents-window/enterprise/pooled-usage.md)
 - [Models and pricing — Usage and limits](https://docs.grok.com/build/agents-window/help/models-and-usage/usage-limits.md)
 - [Models and pricing — Legacy Grok Build plans](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans.md)
-- [Models and pricing — Bugbot legacy pricing](https://docs.grok.com/build/agents-window/bugbot/legacy-pricing.md)
+- [Models and pricing — Legacy Grok Build plans — Bugbot legacy pricing](https://docs.grok.com/build/agents-window/bugbot/legacy-pricing.md)
 - [Account and billing — Pricing and plans](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing.md)
 - [Account and billing — Billing and payments](https://docs.grok.com/build/agents-window/help/account-and-billing/billing.md)
 - [Account and billing — Usage-based charges](https://docs.grok.com/build/agents-window/help/account-and-billing/overages.md)
@@ -626,7 +628,7 @@ Add the programming language you want code examples in to the `Accept-Language` 
 - [CLI](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli.md): Look up Agent SDK commands, targets, flags, outputs, and exit status.
 - [HTTP API](https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api.md): Public session, discovery, and channel routes callers use.
 - [Access](https://docs.grok.com/build/agents-window/agent-sdk/reference/access.md): Who can view, deploy, and manage a deployed bot.
-- [Limits](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits.md): How many deployments and deploys a team can have on Grok Build-managed hosting, and the error a deploy returns at the cap.
+- [Limits](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits.md): How many deployments and deploys a team can have on Grok Build-managed hosting, how many sessions one deployment runs at once, and what happens at each cap.
 - [Egress IPs](https://docs.grok.com/build/agents-window/agent-sdk/reference/egress-ips.md): The public IP addresses that hosted agents connect out from, for allowlists on services you run.
 
 ## Cookbook

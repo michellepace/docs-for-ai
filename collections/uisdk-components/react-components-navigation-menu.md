@@ -1520,6 +1520,7 @@ Every line below is an automated test.
 
 - The viewport opens below the open trigger, lined up with its start.
 - The viewport takes the open panel's size.
+- Switching panels resizes the viewport without a ResizeObserver loop.
 - The viewport moves to the newly open trigger.
 
 **Kept content**

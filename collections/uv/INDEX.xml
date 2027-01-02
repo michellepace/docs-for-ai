@@ -1,21 +1,21 @@
 <docs_index>
   <source>
     <title>Settings</title>
-    <description>≈27k tokens; grep by name. Every `[tool.uv]` and `uv.toml` setting; flags workspace-root-only and `uv pip`-only ones.</description>
+    <description>Reference to search: every `[tool.uv]` and `uv.toml` setting; flags workspace-root-only and `uv pip`-only ones.</description>
     <source_url>https://docs.astral.sh/uv/reference/settings/index.md</source_url>
     <local_file>uv-reference-settings-index.md</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
     <title>CLI Reference</title>
-    <description>≈215k tokens; grep, never read whole. Every command and option, with each option's `UV_*` variable.</description>
+    <description>Reference to search: every command and option, with the `UV_*` variable for some options.</description>
     <source_url>https://docs.astral.sh/uv/reference/cli/index.md</source_url>
     <local_file>uv-reference-cli-index.md</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
     <title>Environment variables</title>
-    <description>≈11k tokens; grep by name. Every `UV_*` and external variable uv reads, including ones with no CLI flag: index credentials, mirrors, TLS certificates.</description>
+    <description>Reference to search: every `UV_*` and external variable uv reads, including ones with no CLI flag, such as index credentials and TLS certificates.</description>
     <source_url>https://docs.astral.sh/uv/reference/environment/index.md</source_url>
     <local_file>uv-reference-environment-index.md</local_file>
     <curated_at>2026-12-27</curated_at>

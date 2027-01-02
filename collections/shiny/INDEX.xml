@@ -232,7 +232,7 @@
   </source>
   <source>
     <title>API reference: Express</title>
-    <description>One-line summary of every Shiny Express function and class, to search rather than read whole; no signatures or parameters.</description>
+    <description>Reference to search: one-line summary of every Shiny Express function and class; no signatures or parameters.</description>
     <source_url>https://shiny.posit.co/py/api/express</source_url>
     <local_file>py-api-express.md</local_file>
     <curated_at>2026-12-16</curated_at>

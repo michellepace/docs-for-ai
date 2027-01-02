@@ -12,6 +12,7 @@ Click the inbox, then press J and K to move through the messages. S stars one an
 - **Platform keys.** Write `mod` once and it means Command on Apple platforms and Control everywhere else. Hints come out as `⌘K` or `Ctrl+K` to match.
 - **Typing stays typing.** A plain key such as `n` is text while focus is in a field, so its shortcut waits.
 - **Several keys.** One action can answer to more than one set of keys, like Command+Shift+Z and Command+Y for redo.
+- **Sequences.** Keys pressed one after another, like G then I, run one shortcut.
 - **Layers.** A modal dialog pauses the page's shortcuts and runs its own. The components' own shortcuts, such as a trigger's, use the same registry.
 - **Scopes.** Shortcuts can belong to one area of your app and switch on and off with it.
 - **A list.** You can ask which shortcuts are available right now, for a help screen.
@@ -64,6 +65,16 @@ registerShortcut("mod+shift+z mod+y", redo, {
 Either set of keys runs the action. `formatShortcut` shows the first set, and `ariaKeyshortcuts` lists both, so a hint stays short and assistive technology hears every option. Undo and redo pass `allowInInput: false` here, so Command+Z or Control+Z in a text field undoes the typing, as it does in any field.
 
 Add a task, then undo it with Command+Z on Mac or Control+Z elsewhere. Redo with Shift added, or with Command+Y or Control+Y. Type in the field and undo there: only your typing is undone.
+
+## Sequences
+
+Join keys with `then` for a shortcut pressed in steps, like G then I to open the inbox:
+
+```ts
+registerShortcut("g then i", openInbox, { description: "Go to inbox" })
+```
+
+A sequence runs when its keys are pressed one after another, each within a second of the one before. A shortcut that a longer sequence starts with, like `g` beside `g then i` or `g then i` beside `g then i then x`, waits until the longer one can't follow. A hint shows the steps with a space between, `G I`. `aria-keyshortcuts` has no way to write a sequence, so it leaves one out.
 
 ## While Someone Is Typing
 

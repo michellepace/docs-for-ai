@@ -1,12 +1,41 @@
-# Map and Set in Zustand
+# Maps and sets usage
 
 Map and Set are mutable data structures. To use them in Zustand, you must create new instances when updating.
+
+The snippets below assume a store like this one, where `foo` is a `Map` and `bar` is a `Set`:
+
+```ts
+import { create } from 'zustand'
+
+interface CollectionsState {
+  foo: Map<string, string>
+  bar: Set<string>
+  setFoo: (key: string, value: string) => void
+  toggleBar: (item: string) => void
+}
+
+const useSomeStore = create<CollectionsState>()((set) => ({
+  foo: new Map(),
+  bar: new Set(),
+  setFoo: (key, value) =>
+    set((state) => ({
+      foo: new Map(state.foo).set(key, value),
+    })),
+  toggleBar: (item) =>
+    set((state) => {
+      const next = new Set(state.bar)
+      if (next.has(item)) next.delete(item)
+      else next.add(item)
+      return { bar: next }
+    }),
+}))
+```
 
 ## Map
 
 ### Reading a Map
 
-```typescript
+```ts
 const foo = useSomeStore((state) => state.foo)
 ```
 
@@ -108,3 +137,8 @@ Without type hints, TypeScript infers `never[]` which prevents adding items late
 ## Demos
 
 Basic: [https://stackblitz.com/edit/vitejs-vite-5cu5ddvx](https://stackblitz.com/edit/vitejs-vite-5cu5ddvx)
+
+## See also
+
+- [Immutable state and merging](/learn/guides/immutable-state-and-merging.md): why updates must create new values.
+- [Updating state](/learn/guides/updating-state.md): updating nested state.

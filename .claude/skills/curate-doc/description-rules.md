@@ -8,7 +8,7 @@ Do:
 
 - Say what the doc is about overall, judged from the whole doc
 - Add what the title doesn't make obvious, especially problems and gotchas
-- If it's a large reference to search rather than read whole, say so
+- If it's for looking things up, not reading through, say "Reference to search:"
 - Keep it brief but useful: most docs need 10–20 words
 - Put literals in `backticks`
 
@@ -45,9 +45,9 @@ Good descriptions from other collections. Borrow the approach, not the wording.
 <title>CLI Workflows</title>
 <description>End-to-end workflows that show how to compose Vercel CLI commands into complete debugging, deployment, and recovery sessions.</description>
 
-<!-- claudecode collection: a large reference, so it says so -->
-<title>Plugin manifest reference</title>
-<description>Complete reference for `plugin.json`: every field with its type and default, accepted path forms, and the `userConfig` and environment variable schemas.</description>
+<!-- ty collection: for looking things up, so it says so -->
+<title>Rules</title>
+<description>Reference to search: each rule like `invalid-argument-type`, what it catches, why, and its default level.</description>
 
 <!-- uv collection -->
 <title>Caching</title>
@@ -56,14 +56,14 @@ Good descriptions from other collections. Borrow the approach, not the wording.
 
 ## `llms.txt` files
 
-Write only "The site's `llms.txt`: {what it links}. ≈{N} lines." Name the site only if it covers more than the collection.
+Write only "The site's `llms.txt`: {what it links}. {N} lines, {N} bytes." Get the size from `wc -lc`. Name the site only if it covers more than the collection.
 
 ```xml
 <!-- fastcheck collection -->
-<description>The site's `llms.txt`: each doc page and API symbol. ≈350 lines.</description>
+<description>The site's `llms.txt`: each doc page and API symbol. 354 lines, 64391 bytes.</description>
 
 <!-- grokbot collection: covers the whole site -->
-<description>The site's `llms.txt`: each page on docs.grok.com, not just Grok Bot. ≈670 lines.</description>
+<description>The site's `llms.txt`: each page on docs.grok.com, not just Grok Bot. 674 lines, 75786 bytes.</description>
 ```
 
 ## Final review

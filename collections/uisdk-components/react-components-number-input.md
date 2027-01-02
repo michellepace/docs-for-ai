@@ -79,6 +79,8 @@ NumberInput
 
 Typing updates the value when the text is valid and within bounds. Enter or blur commits it: the text is parsed, clamped, snapped to the step, and formatted. An empty input has the value `null`.
 
+While the input has focus, its text shows no group separators, so `1,234` reads `1234` and a digit can be typed or deleted anywhere. A separator where the locale doesn't group digits, like the comma in `12,5` in English, isn't a number, so that text goes back to the value when committed.
+
 ## Usage
 
 Import the parts and put them together:
@@ -1044,6 +1046,7 @@ Every line below is an automated test.
 - Home and End go to the minimum and the maximum.
 - Stepping stops at the bounds.
 - Steps keep cents exact.
+- The focused field shows its value without group separators.
 - The buttons aren't in the tab order.
 
 **Typing**
@@ -1055,6 +1058,7 @@ Every line below is an automated test.
 - Letters can't be typed.
 - Arrow keys step from what's typed.
 - Text that isn't a number goes back to the value when focus leaves.
+- A comma where English doesn't group goes back to the value.
 - The value commits when focus leaves.
 
 **Buttons**
@@ -1078,6 +1082,7 @@ Every line below is an automated test.
 - The mouse wheel steps a focused field when turned on.
 - A canceled change keeps the value.
 - A controlled field follows its value.
+- A controlled field keeps the caret after a step.
 - Reads and writes the locale's format.
 
 **Web.css**

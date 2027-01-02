@@ -1,14 +1,14 @@
 <docs_index>
   <source>
     <title>Prettier</title>
-    <description>The site's `llms.txt`: each of the 24 docs pages. ≈30 lines. Pages have no `.md` version; use `https://github.com/prettier/prettier/blob/main/docs/{page}.md`.</description>
+    <description>The site's `llms.txt`: each of the 24 docs pages. 27 lines, 1415 bytes. Pages have no `.md` version; use `https://github.com/prettier/prettier/blob/main/docs/{page}.md`.</description>
     <source_url>https://prettier.io/llms.txt</source_url>
     <local_file>llms.txt</local_file>
     <curated_at>2026-12-26</curated_at>
   </source>
   <source>
     <title>Llms Full</title>
-    <description>All 24 docs pages in one large file to search, including the API, plugin and editor pages not curated separately.</description>
+    <description>Reference to search: all 24 docs pages in one file, including the API, plugin and editor pages not curated separately.</description>
     <source_url>https://prettier.io/llms-full.txt</source_url>
     <local_file>llms-full.txt</local_file>
     <curated_at>2026-12-26</curated_at>
@@ -71,7 +71,7 @@
   </source>
   <source>
     <title>Options</title>
-    <description>Searchable per-option defaults and CLI/API names; why lines exceed `printWidth`, objects stay expanded, and which defaults changed across versions.</description>
+    <description>Reference to search: per-option defaults and CLI/API names; why lines exceed `printWidth`, objects stay expanded, and which defaults changed across versions.</description>
     <source_url>https://github.com/prettier/prettier/blob/main/docs/options.md</source_url>
     <local_file>options.md</local_file>
     <curated_at>2026-12-26</curated_at>

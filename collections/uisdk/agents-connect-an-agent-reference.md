@@ -184,7 +184,7 @@ The bridge tries these in order and uses the first that fits:
 4. The component's kind, such as `"slider"`.
 5. For a `press` with no arguments, a button's exact text, such as `"Delete project"` in the dialog that is open. The press goes to the one component that holds that button.
 
-A `press` can also name a row and one of its buttons: `{ ref: "Jane Doe", action: "press", args: ["Remove"] }` presses the button on Jane Doe's row whose text has those words. A button's exact label names it even when other components on its row hold the same words.
+A `press` can also name a row and one of its buttons: `{ ref: "Jane Doe", action: "press", args: ["Remove"] }` presses the button on Jane Doe's row whose text has those words. A button's exact label names it even when other components on its row hold the same words. A `press` with no arguments needs the component's own name: a name found only in its row's text, like a link beside the button, fails and gives the button's ref.
 
 Names match regardless of case and accents, so `"Region"` finds "Région" and `"strasse"` finds "Straße".
 
@@ -401,15 +401,16 @@ const sizePicker = definePrimitive({
 })
 ```
 
-| Key       | Description                                                                                                              |
-| --------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `actions` | The api methods an agent can call. Development builds warn about a name the api doesn't have.                            |
-| `closed`  | Its value is always one of its items, so the bridge refuses text that names none of them.                                |
-| `current` | A function from the api to the item a person sees as its value, which can differ from its state's. A change asks it too. |
-| `items`   | A function from the api to its items, when they aren't in the state's `items`.                                           |
-| `reveals` | Its closed items, pages or closed panel hide other components. A step that can't find its component looks behind them.   |
-| `shown`   | A function from the state that says whether the agent sees it now, like a field only while it has errors.                |
-| `secret`  | Its value reads `"[redacted]"` once it's filled, like a password's.                                                      |
+| Key       | Description                                                                                                                 |
+| --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `actions` | The api methods an agent can call. Development builds warn about a name the api doesn't have.                               |
+| `closed`  | Its value is always one of its items, so the bridge refuses text that names none of them.                                   |
+| `current` | A function from the api to the item a person sees as its value, which can differ from its state's. A change asks it too.    |
+| `items`   | A function from the api to its items, when they aren't in the state's `items`.                                              |
+| `presses` | A function from the api and a pressed part to the items that press changes, like a stepper's Next. The press asks them too. |
+| `reveals` | Its closed items, pages or closed panel hide other components. A step that can't find its component looks behind them.      |
+| `shown`   | A function from the state that says whether the agent sees it now, like a field only while it has errors.                   |
+| `secret`  | Its value reads `"[redacted]"` once it's filled, like a password's.                                                         |
 
 [The Agent Key](/docs/agents/connect-an-agent/your-components) walks through each key with examples.
 

@@ -129,7 +129,7 @@ export { Example }
 
 ## Scrollable Content
 
-Put long content in an inner `min-h-0 flex-1 overflow-y-auto` area. A downward drag scrolls that area first; when it reaches the top, the same gesture can move the drawer. `initialFocus="content"` starts focus on the sheet itself.
+Put long content in an inner `min-h-0 flex-auto overflow-y-auto` area. A downward drag scrolls that area first; when it reaches the top, the same gesture can move the drawer. `initialFocus="content"` starts focus on the sheet itself.
 
 ```tsx title="scrollable.tsx"
 import {
@@ -1084,6 +1084,7 @@ It shares [Dialog’s focus behavior](/docs/react/components/dialog#focus): focu
 ### Tested Behavior
 
 - Closing returns focus to the button that opened it, though a field took focus as it mounted.
+- Closing returns focus to the button that opened it, though pressing it left focus on the page, as in Safari.
 
 **Dialog**
 

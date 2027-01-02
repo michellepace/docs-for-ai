@@ -59,7 +59,7 @@ function Example() {
 export { Example }
 ```
 
-Type “man”, press Down Arrow, then Enter to fill in Mango. You can also leave text that is not in the list.
+Type “man” and press Enter to fill in Mango. You can also leave text that is not in the list.
 
 ## Installation
 
@@ -374,7 +374,7 @@ Focus Search docs to see recent searches before typing. Escape closes them; pres
 
 ## Auto Highlight
 
-`autoHighlight` highlights the first match while typing, so Enter can choose it immediately. Set `loop` to `false` to stop arrow keys at either end of the list.
+The first match is highlighted while typing, so Enter chooses it. Set `autoHighlight={false}` to highlight nothing until an arrow key or the pointer moves. Set `loop` to `false` to stop arrow keys at either end of the list.
 
 ```tsx title="auto-highlight.tsx"
 "use client"
@@ -409,7 +409,7 @@ const fruits = [
 
 function Example() {
   return (
-    <Autocomplete autoHighlight loop={false}>
+    <Autocomplete loop={false}>
       <div data-slot="stack">
         <AutocompleteLabel>Fruit</AutocompleteLabel>
         <AutocompleteInput placeholder="Type, then Enter" />
@@ -1280,7 +1280,7 @@ Submit Apple, then choose Mango. Choosing it fills the field without submitting.
 
 Enter with no suggestion highlighted runs the `onSubmit` callback with the text, then allows the surrounding form to submit. Call `preventDefault()` on `details.event` if your handler already performs the search.
 
-Choosing a suggestion normally only fills in the field. Add `submitOnSelect` to search as soon as someone chooses one.
+Choosing a suggestion normally only fills in the field. Add `submitOnSelect` to search as soon as someone chooses one. Set `autoHighlight={false}` so Enter searches the text as typed, even when it matches a suggestion.
 
 ```tsx title="search.tsx"
 "use client"
@@ -1306,6 +1306,7 @@ function Example() {
       onSubmit={(event) => event.preventDefault()}
     >
       <Autocomplete
+        autoHighlight={false}
         submitOnSelect
         name="q"
         onSubmit={(value) => log(`Searched “${value}”`)}

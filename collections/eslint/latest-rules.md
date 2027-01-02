@@ -22,7 +22,7 @@ Some problems reported by this rule are manually fixable by editor [suggestions]
 This rule is currently [frozen](https://eslint.org/docs/latest/contribute/core-rules#frozen-rules) and is not accepting feature requests.
 
 
-## Possible Problems [Anchor](https://eslint.org/docs/latest/rules\#possible-problems)
+## Possible Problems
 
 These rules relate to possible logic errors in code:
 
@@ -496,7 +496,7 @@ Categories:
 
 💡 Suggestions
 
-## Suggestions [Anchor](https://eslint.org/docs/latest/rules\#suggestions)
+## Suggestions
 
 These rules suggest alternate ways of doing things:
 
@@ -1588,7 +1588,7 @@ Categories:
 
 🔧 Fix
 
-## Layout & Formatting [Anchor](https://eslint.org/docs/latest/rules\#layout--formatting)
+## Layout & Formatting
 
 These rules care about how the code looks rather than how it executes:
 
@@ -1600,7 +1600,7 @@ Categories:
 
 🔧 Fix
 
-## Deprecated [Anchor](https://eslint.org/docs/latest/rules\#deprecated)
+## Deprecated
 
 These rules have been deprecated in accordance with the [deprecation policy](https://eslint.org/docs/latest/use/rule-deprecation), and replaced by newer rules:
 
@@ -2666,7 +2666,7 @@ Categories:
 
 🔧 Fix
 
-## Removed [Anchor](https://eslint.org/docs/latest/rules\#removed)
+## Removed
 
 These rules from older versions of ESLint (before the [deprecation policy](https://eslint.org/docs/latest/use/rule-deprecation) existed) have been replaced by newer rules:
 

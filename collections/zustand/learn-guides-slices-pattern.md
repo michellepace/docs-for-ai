@@ -1,4 +1,8 @@
-# Slices Pattern
+# Slices pattern
+
+As a store grows, you can split it into slices: functions that each create part of the state and
+its actions. This guide shows how to combine slices into one store, where to apply middleware,
+and where to find the TypeScript version.
 
 ## Slicing the store into smaller stores
 
@@ -8,7 +12,7 @@ You can divide your main store into smaller individual stores to achieve modular
 
 The first individual store:
 
-```js
+```js title="stores/fishSlice.js"
 export const createFishSlice = (set) => ({
   fishes: 0,
   addFish: () => set((state) => ({ fishes: state.fishes + 1 })),
@@ -17,7 +21,7 @@ export const createFishSlice = (set) => ({
 
 Another individual store:
 
-```js
+```js title="stores/bearSlice.js"
 export const createBearSlice = (set) => ({
   bears: 0,
   addBear: () => set((state) => ({ bears: state.bears + 1 })),
@@ -27,7 +31,7 @@ export const createBearSlice = (set) => ({
 
 You can now combine both the stores into **one bounded store**:
 
-```js
+```js title="stores/useBoundStore.js"
 import { create } from 'zustand'
 import { createBearSlice } from './bearSlice'
 import { createFishSlice } from './fishSlice'
@@ -40,7 +44,7 @@ export const useBoundStore = create((...a) => ({
 
 ### Usage in a React component
 
-```jsx
+```jsx title="App.jsx"
 import { useBoundStore } from './stores/useBoundStore'
 
 function App() {
@@ -63,7 +67,7 @@ export default App
 
 You can update multiple stores, at the same time, in a single function.
 
-```js
+```js title="stores/bearFishSlice.js"
 export const createBearFishSlice = (set, get) => ({
   addBearAndFish: () => {
     get().addBear()
@@ -74,11 +78,11 @@ export const createBearFishSlice = (set, get) => ({
 
 Combining all the stores together is the same as before.
 
-```js
+```js title="stores/useBoundStore.js"
 import { create } from 'zustand'
 import { createBearSlice } from './bearSlice'
 import { createFishSlice } from './fishSlice'
-import { createBearFishSlice } from './createBearFishSlice'
+import { createBearFishSlice } from './bearFishSlice'
 
 export const useBoundStore = create((...a) => ({
   ...createBearSlice(...a),
@@ -87,13 +91,13 @@ export const useBoundStore = create((...a) => ({
 }))
 ```
 
-## Adding middlewares
+## Adding middleware
 
-Adding middlewares to a combined store is the same as with other normal stores.
+Adding middleware to a combined store is the same as with other normal stores.
 
-Adding [`persist` middleware](/reference/integrations/persisting-store-data.md) to our `useBoundStore`:
+Adding the [`persist` middleware](/reference/integrations/persisting-store-data.md) to our `useBoundStore`:
 
-```js
+```js title="stores/useBoundStore.js"
 import { create } from 'zustand'
 import { createBearSlice } from './bearSlice'
 import { createFishSlice } from './fishSlice'
@@ -110,8 +114,14 @@ export const useBoundStore = create(
 )
 ```
 
-Please keep in mind you should only apply middlewares in the combined store. Applying them inside individual slices can lead to unexpected issues.
+Please keep in mind you should only apply middleware in the combined store. Applying them inside individual slices can lead to unexpected issues.
 
 ## Usage with TypeScript
 
-A detailed guide on how to use the slice pattern in Zustand with TypeScript can be found [here](/learn/guides/advanced-typescript.md#slices-pattern).
+A detailed guide on how to use the slices pattern in Zustand with TypeScript can be found [here](/learn/guides/advanced-typescript.md#slices-pattern).
+
+## See also
+
+- [Advanced TypeScript guide](/learn/guides/advanced-typescript.md#slices-pattern): typing slices.
+- [How to reset state](/learn/guides/how-to-reset-state.md): resetting several slices at once.
+- [`devtools`](/reference/middlewares/devtools.md): naming actions from each slice.

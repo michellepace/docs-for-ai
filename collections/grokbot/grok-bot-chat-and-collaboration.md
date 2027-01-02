@@ -235,7 +235,7 @@ After the call, open the call card to read the transcript and play the
 recording. On desktop, the card's **Call actions** menu also has **Copy
 transcript**, **Export transcript**, and **Download recording**.
 
-Phone calls a Bot makes aren't used to train SpaceXSI's models, whatever your
+Phone calls a Bot makes aren't used to train SpaceX models, whatever your
 privacy settings.
 
 ## Start a group chat

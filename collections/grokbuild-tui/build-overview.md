@@ -64,7 +64,7 @@ In a session, `/usage` shows your credit usage.
 * [Agent Dashboard](/build/features/dashboard) — Sessions grouped by state, with prompts answered inline from the number keys.
 * [Plugins and MCP](/build/features/skills-plugins-marketplaces) — Add an MCP server with one command, and its tools sit beside the built-in ones.
 
-In depth: [CLI reference](/build/cli/reference) · [Headless and scripting](/build/cli/headless-scripting) · [MCP servers](/build/features/mcp-servers) · [Custom models](/build/settings/reference#modelid) · [Enterprise deployments](/build/enterprise) · [Grok 4.7 on the API](/developers/grok-4-7#using-the-api) · [Grok Bot](/grok-bot/overview)
+In depth: [CLI reference](/build/cli/reference) · [Headless and scripting](/build/cli/headless-scripting) · [MCP servers](/build/features/mcp-servers) · [Custom models](/build/settings/reference#modelid) · [Enterprise deployments](/build/enterprise) · [Grok 4.7 on the API](/developers/models/grok-4.7) · [Grok Bot](/grok-bot/overview)
 
 ## Run headlessly
 

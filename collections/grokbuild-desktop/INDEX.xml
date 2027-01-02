@@ -350,6 +350,13 @@
     <curated_at>2027-01-02</curated_at>
   </source>
   <source>
+    <title>OpenTelemetry export</title>
+    <description>Enterprise-only OpenTelemetry export of team usage, and optionally prompts and responses, to your own collector, with logs you can join by session.</description>
+    <source_url>https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export</source_url>
+    <local_file>build-agents-window-enterprise-opentelemetry-export.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
     <title>Security and privacy hardening</title>
     <description>Admin checklist for locking down Grok Build and Grok Bot, starting with 12 priority steps. Most org-wide enforcement needs an Enterprise plan.</description>
     <source_url>https://docs.grok.com/build/agents-window/enterprise/security-hardening</source_url>

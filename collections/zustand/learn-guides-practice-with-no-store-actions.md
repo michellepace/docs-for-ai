@@ -5,6 +5,8 @@ The recommended usage is to colocate actions and states within the store (let yo
 For example:
 
 ```js
+import { create } from 'zustand'
+
 export const useBoundStore = create((set) => ({
   count: 0,
   text: 'hello',
@@ -20,6 +22,8 @@ This creates a self-contained store with data and actions together.
 An alternative approach is to define actions at module level, external to the store.
 
 ```js
+import { create } from 'zustand'
+
 export const useBoundStore = create(() => ({
   count: 0,
   text: 'hello',
@@ -36,3 +40,8 @@ This has a few advantages:
 - It facilitates code splitting.
 
 While this pattern doesn't offer any downsides, some may prefer colocating due to its encapsulated nature.
+
+## See also
+
+- [Flux-inspired practice](/learn/guides/flux-inspired-practice.md): the recommended patterns, with actions in the store.
+- [`create`](/reference/apis/create.md): `getState`, `setState` and `subscribe`.

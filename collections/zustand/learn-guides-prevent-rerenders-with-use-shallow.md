@@ -1,18 +1,18 @@
-# Prevent rerenders with useShallow
+# Prevent re-renders with useShallow
 
 When you need to subscribe to a computed state from a store, the recommended way is to
 use a selector.
 
-The computed selector will cause a rerender if the output has changed according to [Object.is](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is?retiredLocale=it).
+The computed selector will cause a re-render if the output has changed according to [Object.is](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is),.
 
-In this case you might want to use `useShallow` to avoid a rerender if the computed value is always shallow
-equal the previous one.
+In this case you might want to use `useShallow` to avoid a re-render if the computed value is always shallow
+equal to the previous one.
 
 ## Example
 
 We have a store that associates to each bear a meal and we want to render their names.
 
-```js
+```jsx
 import { create } from 'zustand'
 
 const useMeals = create(() => ({
@@ -36,11 +36,11 @@ useMeals.setState({
 })
 ```
 
-This change causes `BearNames` rerenders even though the actual output of `names` has not changed according to shallow equal.
+This change causes `BearNames` to re-render even though the actual output of `names` has not changed according to shallow equal.
 
 We can fix that using `useShallow`!
 
-```js
+```jsx
 import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 
@@ -57,4 +57,10 @@ export const BearNames = () => {
 }
 ```
 
-Now they can all order other meals without causing unnecessary rerenders of our `BearNames` component.
+Now they can all order other meals without causing unnecessary re-renders of our `BearNames` component.
+
+## See also
+
+- [`useShallow`](/reference/hooks/use-shallow.md): the API reference.
+- [`shallow`](/reference/apis/shallow.md): the comparison function behind it.
+- [Auto-generating selectors](/learn/guides/auto-generating-selectors.md): one hook per property.

@@ -13,7 +13,7 @@ like the dreaded [zombie child problem],
 between mixed renderers.
 It may be the one state manager in the React space that gets all of these right.
 
-You can try a live demo [here](https://codesandbox.io/s/dazzling-moon-itop4).
+Try it out in the [live demo on CodeSandbox](https://codesandbox.io/s/dazzling-moon-itop4).
 
 [zombie child problem]: https://react-redux.js.org/api/hooks#stale-props-and-zombie-children
 
@@ -23,12 +23,16 @@ You can try a live demo [here](https://codesandbox.io/s/dazzling-moon-itop4).
 
 ## Installation
 
-Zustand is available as a package on NPM for use:
+Zustand is available as a package on npm:
 
 ```bash
-# NPM
 npm install zustand
-# Or, use any package manager of your choice.
+# or
+pnpm add zustand
+# or
+yarn add zustand
+# or
+bun add zustand
 ```
 
 ## First create a store
@@ -65,3 +69,11 @@ function Controls() {
   return <button onClick={increasePopulation}>one up</button>
 }
 ```
+
+## Next steps
+
+- **Learn by building:** follow the [tic-tac-toe tutorial](/learn/guides/tutorial-tic-tac-toe.md) to build a complete game with Zustand.
+- **Update state correctly:** read [Updating state](/learn/guides/updating-state.md) to work with objects and nested state.
+- **Avoid extra re-renders:** see [Prevent re-renders with useShallow](/learn/guides/prevent-rerenders-with-use-shallow.md).
+- **Use TypeScript:** start with the [Beginner TypeScript guide](/learn/guides/beginner-typescript.md).
+- **Explore the API:** browse the [`create` reference](/reference/apis/create.md) and the [middleware](/reference/index.md).

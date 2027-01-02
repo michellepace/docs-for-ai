@@ -4,7 +4,7 @@ Like with React's `useState`, we need to update state immutably.
 
 Here's a typical example:
 
-```jsx
+```js
 import { create } from 'zustand'
 
 const useCountStore = create((set) => ({
@@ -32,7 +32,7 @@ set((state) => ({ count: state.count + 1 }))
 The `set` function merges state at only one level.
 If you have a nested object, you need to merge them explicitly. You will use the spread operator pattern like so:
 
-```jsx
+```js
 import { create } from 'zustand'
 
 const useCountStore = create((set) => ({
@@ -54,3 +54,9 @@ To disable the merging behavior, you can specify a `replace` boolean value for `
 ```js
 set((state) => newState, true)
 ```
+
+## See also
+
+- [Updating state](/learn/guides/updating-state.md): more ways to update nested state.
+- [Maps and sets usage](/learn/guides/maps-and-sets-usage.md): updating `Map` and `Set` values.
+- [`immer`](/reference/middlewares/immer.md): writing updates as mutations.

@@ -2,11 +2,7 @@
 
 > Require switch-case statements to be exhaustive.
 
-💡
-
 Some problems reported by this rule are manually fixable by editor [suggestions](https://eslint.org/docs/latest/developer-guide/working-with-rules#providing-suggestions).
-
-💭
 
 This rule requires [type information](https://typescript-eslint.io/getting-started/typed-linting) to run, which comes with performance tradeoffs.
 
@@ -48,7 +44,7 @@ module.exports = {
 
 [Try this rule in the playground ↗](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6ZAd0vzIAt6AHrwCGsZPkoA3RExTJafRGQDW6KImjQA9tEjgwAXxAGgA)
 
-## Options
+## Options [​](https://typescript-eslint.io/rules/switch-exhaustiveness-check/\#options "Direct link to Options")
 
 This rule accepts the following options:
 
@@ -92,7 +88,7 @@ const defaultOptions: Options = [
 ];
 ```
 
-### `allowDefaultCaseForExhaustiveSwitch`
+### `allowDefaultCaseForExhaustiveSwitch` [​](https://typescript-eslint.io/rules/switch-exhaustiveness-check/\#allowdefaultcaseforexhaustiveswitch "Direct link to allowdefaultcaseforexhaustiveswitch")
 
 If 'true', allow 'default' cases on switch statements with exhaustive cases. Default: `true`.
 
@@ -101,7 +97,7 @@ If set to false, this rule will also report when a `switch` statement has a case
 When a `switch` statement over a union type is exhaustive, a final `default` case would be a form of dead code.
 Additionally, if a new value is added to the union type and you're using [`considerDefaultExhaustiveForUnions`](https://typescript-eslint.io/rules/switch-exhaustiveness-check/#considerDefaultExhaustiveForUnions), a `default` would prevent the `switch-exhaustiveness-check` rule from reporting on the new case not being handled in the `switch` statement.
 
-#### `allowDefaultCaseForExhaustiveSwitch` Caveats
+#### `allowDefaultCaseForExhaustiveSwitch` Caveats [​](https://typescript-eslint.io/rules/switch-exhaustiveness-check/\#allowdefaultcaseforexhaustiveswitch-caveats "Direct link to allowdefaultcaseforexhaustiveswitch-caveats")
 
 It can sometimes be useful to include a redundant `default` case on an exhaustive `switch` statement if it's possible for values to have types not represented by the union type.
 For example, in applications that can have version mismatches between clients and servers, it's possible for a server running a newer software version to send a value not recognized by the client's older typings.
@@ -110,7 +106,7 @@ If your project has a small number of intentionally redundant `default` cases, y
 
 If your project has many intentionally redundant `default` cases, you may want to disable `allowDefaultCaseForExhaustiveSwitch` and use the [`default-case` core ESLint rule](https://eslint.org/docs/latest/rules/default-case) along with [a `satisfies never` check](https://www.typescriptlang.org/play?#code/C4TwDgpgBAYgTgVwJbCgXigcgIZjAGwkygB8sAjbAO2u0wG4AoRgMwSoGNgkB7KqBAGcI8ZMAAULRCgBcsacACUcwcDhIqAcygBvRlCiCA7ig4ALKJIWLd+g1A7ZhWXASJy99+3AjAEcfhw8QgApZA4iJi8AX2YvR2dMShoaTA87Lx8-AIpaGjCkCIYMqFiSgBMIFmwEfGB0rwMpMUNsbkEWJAhBKCoIADcIOCjGrP9A9gBrKh4jKgKikYNY5cZYoA).
 
-### `requireDefaultForNonUnion`
+### `requireDefaultForNonUnion` [​](https://typescript-eslint.io/rules/switch-exhaustiveness-check/\#requiredefaultfornonunion "Direct link to requiredefaultfornonunion")
 
 If 'true', require a 'default' clause for switches on non-union types. Default: `false`.
 
@@ -136,11 +132,9 @@ switch (value) {
 }
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6ZAd0vzIAt6AHrwCGsZPkoA3RExTJafRGQDW6MAG1w2HImjQA9tEgAaLdqzbsMRAEdYlaIgAiiAGaj4%2BAGKGAcvqYAVSZKALV8OEQzbABfaIBdLTiYoA&code=MYewdgzgLgBAbgQwDYFcCmAuGYUFsBGaATjALwwCyCUAFgHQBmSIIRAFFbXUQmACYhcbAJQwAVDADMwgNwAoORADuASyjAaMNolRpRAbzkwYwBBDQwADBiPGYRNFBREwV%2BcdPmYARht37js6u3vIAvkA&fileType=.ts)
-
 Since `value` is a non-union type it requires the switch case to have a default clause only with `requireDefaultForNonUnion` enabled.
 
-### `considerDefaultExhaustiveForUnions`
+### `considerDefaultExhaustiveForUnions` [​](https://typescript-eslint.io/rules/switch-exhaustiveness-check/\#considerdefaultexhaustiveforunions "Direct link to considerdefaultexhaustiveforunions")
 
 If 'true', the 'default' clause is used to determine whether the switch statement is exhaustive for union type Default: `false`.
 
@@ -168,7 +162,7 @@ switch (literal) {
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6ZAd0vzIAt6AHrwCGsZPkoA3RExTJafRGQDW6MAG1w2HImjQA9tEgAaLdqzbskMvqbJKAE10ARRADNR8fAFEho8VKIAGKGAKpMlLaoGPhwiGbYAL4JALpayYlAA&code=CYUwxgNghgTiAEYD2A7AzgF3hAlhkMUEAXPAORRnwA%2B5ARmQNwBQzaA7nmABbwAUufIQgBKeAG9m8RFDQIKZYlOnw6cKAGsW00ADMoAVwgYlK1eq3MAvkA&fileType=.ts)
 
-### `defaultCaseCommentPattern`
+### `defaultCaseCommentPattern` [​](https://typescript-eslint.io/rules/switch-exhaustiveness-check/\#defaultcasecommentpattern "Direct link to defaultcasecommentpattern")
 
 Regular expression for a comment that can indicate an intentionally omitted default case.
 
@@ -195,7 +189,7 @@ switch (value) {
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6ZAd0vzIAt6AHrwCGsZPkoA3RExTJafRGQDW6MAG1w2HImjQA9tEgAaLdqzbskACaIAZqPj4AwsOSJn%2BgLZeZ%2BAArC%2BPi6TGqQAHrIytRgtg4I%2BJBm2AC%2BKQC6WumpQA&code=CYUwxgNghgTiAEYD2A7AzgF3gNyhAriAFzwDkUp8APmQEakDcAUE2gO4CWGYAFvABS4CIAJTwA3k3iIoaBOVJEp0%2BLThQA1s2kB6HfDQaOAB3igAZlHwQMTAL5A&fileType=.ts)
 
-## Examples
+## Examples [​](https://typescript-eslint.io/rules/switch-exhaustiveness-check/\#examples "Direct link to Examples")
 
 When the switch doesn't have exhaustive cases, either filling them all out or adding a default (if you have `considerDefaultExhaustiveForUnions` enabled) will address the rule's complaint.
 
@@ -226,7 +220,7 @@ declare const day: Day;
 
 let result = 0;
 
-switch (day) {
+switch (dayLint error: Switch is not exhaustive. Cases not matched: "Friday" | "Saturday" | "Sunday" | "Thursday" | "Tuesday" | "Wednesday" 13:9 - 13:12) {
 
   case 'Monday':
 
@@ -307,8 +301,6 @@ switch (day) {
 }
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6ZAd0vzIAt6AHrwCGsZPkoA3RExTJafRGQDW6KImjQA9tEjgwAXxAGgA&code=C4TwDgpgBAIghiKBeAUFKAfKByAsgewDsATBbNTHAFQFcIBnUkc9LbAdQmMIaZcuxUAFjQBOjMhTYAxUQEs%2BUnAGU4wMYtYqaJMgG4UKYhADGAGzijoJovWBQmALlgIDZiPav0aZ%2B0igADAYo9ADucsAmQlAAFEwAlFAA3hQmcPTQeER8jhToXj5%2BUACMBujoAEZWcADWZVBpGdR0Esy55VAFvshQAEz1ldV1qemZnNy8ZO3lXUUAzANQVRC19Y2ZwmKt2NP5DIU9ACyLy6sjTdiyClN5nfvd-gCsJ0NroypqGjcdsz0AbC8VsN0OttLo2rdfv4AOyAs4AXyAA&fileType=.ts)
-
 ```ts
 // requires `considerDefaultExhaustiveForUnions` to be set to true
 
@@ -347,8 +339,6 @@ switch (day) {
 }
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6ZAd0vzIAt6AHrwCGsZPkoA3RExTJafRGQDW6MAG1w2HImjQA9tEgAaLdqzbskMvqbJKAE10ARRADNR8fAFEho8VKIAGKGAKpMlLaoGPhwiGbYAL4JALpayYlAA&code=PTAECcFMEcFcEsoGdQAMDGB7Adk%2BATScAEUgDMBDWAGwBcBRADwAsqlb4A3SAMU3ACq2eDiSpQtTKABGkUEki0JU2uFiQAUBtoBPAA5ziFHaAC8G0KAA%2BoAOQBZHPmO2L1uwBV1SZzteWbWwB1SHxsSB8XN0CPZlhwSL9oux5wAiiAuwBlClp43393WyzYbAKAbi1CdGoKKFAsXCVfAC5QIx1K6kUICJolU1AABkqNJAB3eFp0ZlAACl8ASlAAbzd0CgU7RzKXFrdLZH6zUABGSstLaSgKAGsL0EJKfv3L3qRjwYAWACZKgF8gA&fileType=.ts)
-
 Likewise, here are some examples of code working with an enum:
 
 - ❌ Incorrect
@@ -368,7 +358,7 @@ enum Fruit {
 
 declare const fruit: Fruit;
 
-switch (fruit) {
+switch (fruitLint error: Switch is not exhaustive. Cases not matched: Fruit.Banana | Fruit.Cherry 9:9 - 9:14) {
 
   case Fruit.Apple:
 
@@ -417,8 +407,6 @@ switch (fruit) {
 }
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6ZAd0vzIAt6AHrwCGsZPkoA3RExTJafRGQDW6KImjQA9tEjgwAXxAGgA&code=KYOwrgtgBAYgTmAlgFygbwFBSgQQA54A2wANFlAEICGINVZ2AwgBbBxwCeZAvhhgCbAAxoSpxgUIQHsQAZ1QAzBCgBcsZcgDcfWQHcUQ5lAAUSpMgCU6ckKqyJ8cwDp8RYCvLZpcqcSeEpAHNjAHIaKCoCYhCLbWxsACNxKgBrbRs7Bw0nalpaD3jJGVlfYH8g0KooBLpaGLj4pOBU9K9M9WcWNk4C%2BO8SvwDgsMlWdg56z2rktIxuIA&fileType=.ts)
-
 ```ts
 // requires `considerDefaultExhaustiveForUnions` to be set to true
 
@@ -451,19 +439,10 @@ switch (fruit) {
 }
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6ZAd0vzIAt6AHrwCGsZPkoA3RExTJafRGQDW6MAG1w2HImjQA9tEgAaLdqzbskMvqbJKAE10ARRADNR8fAFEho8VKIAGKGAKpMlLaoGPhwiGbYAL4JALpayYlAA&code=PTAECcFMEcFcEsoGdQAMDGB7Adk%2BATScAEUgDMBDWAGwBcBRADwAsqlb4A3SAMU3ACq2eDiSpQtTKABGkUEki0JU2uFiQAUBsjZYAW1A818JQG8NoUAEEADjeqQANBdAAhCtg8VnlgMLMicABPZwBfLUJ0agooUCxcJTJjWgAuQ2SAbi0kAHcTdGZQAAokhFoASlBzS3QKBXSygDpbe0gUlxrRTAdG6kwAcyKAcg9QCjsHIfKsy0tpKAoAayyXQkoaVI64rp6%2BwZHQUpMpmdn5yCWs0KA&fileType=.ts)
-
-## When Not To Use It
+## When Not To Use It [​](https://typescript-eslint.io/rules/switch-exhaustiveness-check/\#when-not-to-use-it "Direct link to When Not To Use It")
 
 If you don't frequently `switch` over union types or enums with many parts, or intentionally wish to leave out some parts, this rule may not be for you.
-
-* * *
 
 Type checked lint rules are more powerful than traditional lint rules, but also require configuring [type checked linting](https://typescript-eslint.io/getting-started/typed-linting).
 
 See [Troubleshooting > Linting with Type Information > Performance](https://typescript-eslint.io/troubleshooting/typed-linting/performance) if you experience performance degradations after enabling type checked rules.
-
-## Resources
-
-- [Rule source](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/src/rules/switch-exhaustiveness-check.ts)
-- [Test source](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/tests/rules/switch-exhaustiveness-check.test.ts)

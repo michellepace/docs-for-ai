@@ -2,19 +2,11 @@
 
 > Require expressions of type void to appear in statement position.
 
-🔒
-
 Extending [`"plugin:@typescript-eslint/strict-type-checked"`](https://typescript-eslint.io/users/configs#strict-type-checked) in an [ESLint configuration](https://eslint.org/docs/latest/user-guide/configuring/configuration-files#extending-configuration-files) enables this rule.
-
-🔧
 
 Some problems reported by this rule are automatically fixable by the [`--fix` ESLint command line option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
-💡
-
 Some problems reported by this rule are manually fixable by editor [suggestions](https://eslint.org/docs/latest/developer-guide/working-with-rules#providing-suggestions).
-
-💭
 
 This rule requires [type information](https://typescript-eslint.io/getting-started/typed-linting) to run, which comes with performance tradeoffs.
 
@@ -57,7 +49,7 @@ module.exports = {
 
 [Try this rule in the playground ↗](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6Jge1rI6YDNYyZgHNaANw6UAJvQAexaCiG90URNGgdokcGAC%2BIPUA)
 
-## Examples
+## Examples [​](https://typescript-eslint.io/rules/no-confusing-void-expression/\#examples "Direct link to Examples")
 
 - ❌ Incorrect
 - ✅ Correct
@@ -79,7 +71,7 @@ function doSomething() {
 
   if (!somethingToDo) {
 
-    return console.error('Nothing to do!');
+    return console.error('Nothing to do!')Lint error: Returning a void expression from a function is forbidden. Please move it before the `return` statement. 11:12 - 11:43;
 
   }
 
@@ -87,8 +79,6 @@ function doSomething() {
 
 }
 ```
-
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6Jge1rI6YDNYyZgHNaANw6UAJvQAexaCiG90URNGgdokcGAC%2BIPUA&code=PTAEGcHsFsFMCNIBMCeoBmkBOBzSAXUfACwENCADUgG1i3wtCUlnADsByQrWfAVyxtQpNihIBLNjgBQAY0htw3VgAcF4WKAC8w2vQAUHAII9QKSHwgDYAfg4BKANxz1kWgDpqkHPpp18hiaa5pbg1nb2TtLSIKDi%2BBzgoGwEoJDwAG7iFkkA7sS8BVhEBaCyZJKwSKAqWDDiGqC54tTUZQr4pJIlmjzgaoqa%2BujiAB6k8LT20rX1Gu4ksGz6GTR8mloAfE2SzLnuakoAsqzgpDiwK2uwkc4xYPGgXpAA1knU4i%2BauZqkpjz8QSSHA9UB9PjUQiQdCgCjyRRuWDuOh1LCMYZjCZTaToPhsWT4bJCZgAZRghWB%2BnsoAA3tJQHEYfoAIRQOASKQAFUgABFINS6QyGQCBEJ4VAPCjsIYAHIEYjAoiQJiQZkOZwMgC%2B0QZ4sRnm8hj5itIJWB7gt6ukmqAA&fileType=.ts)
 
 ```ts
 // just a regular void function in a statement position
@@ -134,9 +124,7 @@ cond || console.error('false');
 cond ? console.log('true') : console.error('false');
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6Jge1rI6YDNYyZgHNaANw6UAJvQAexaCiG90URNGgdokcGAC%2BIPUA&code=PTAECsFcGcBdQIagE4FMDmkA2DmgG4D2AlgCagBmkAdgMazGHWjHNJwKyoC2q18AB0LRiDJgCgEWVMlgAKAOQAJVFiyEANKADuhZFlIBCBQEoA3OPEhQsABbFolGvUbM0sSMmqOkAI0KE0gjM%2BFKQqKDQhCywCo6EANbitExwKKjQQt4RALygKdQUxMjcigCCaKAAnoSQkZ6oAPymFgVR0gB06uhyBUUl5ZU1ddANzSbmltbUhNoxcaCEvviMMDa2nKAABkJwALIZ0AjoqFugpIQZ1Arw7p5s1FXpmamo4gLIhNwOqB12fHJQlhwqAcgA%2BUAAb3EoB0rAu2g6u1gB2gRxOgLCqEmAF9JlYwDM5qIFqgAB4CLDEWiidabbQRbTBeCwaLddYRGSfPDBch3LygVC4LBVcRUOhiZgXADKX1QdlYPRMUJhLAooDkhiivAV1HQABVCAARQjK6Gw2FtQK-Ll6RQAOUIuvQNmiF2Mkwt6Q8XgssJxlktqWtXUIPQUJsViHWio6cZa4gDBNAMCj3WpUkFFLQaNcjgoeg5xUiZE5FAoqHojgclFYbwK5AAZI38sHOt1FLBkOEEw3QAAffut7wh23IRQUKTQVC9pjkRrD9q-Ds3bsz5UALkXo%2BQ3InU-XZiAA&fileType=.ts)
-
-## Options
+## Options [​](https://typescript-eslint.io/rules/no-confusing-void-expression/\#options "Direct link to Options")
 
 This rule accepts the following options:
 
@@ -176,7 +164,7 @@ const defaultOptions: Options = [
 ];
 ```
 
-### `ignoreArrowShorthand`
+### `ignoreArrowShorthand` [​](https://typescript-eslint.io/rules/no-confusing-void-expression/\#ignorearrowshorthand "Direct link to ignorearrowshorthand")
 
 Whether to ignore "shorthand" `() =>` arrow functions: those without `{ ... }` braces. Default: `false`.
 
@@ -191,7 +179,7 @@ promise.then(value => window.postMessage(value));
 
 [Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6Jge1rI6YDNYyZgHNaANw6UAJvQAexaCiG90YANrhsORNGgdokADSatWLdkiVhnRQEFdHAO4BlABb78rgIZMpq-HCIJtgAvsEAupphIUA&code=A4Jw9gtglgzgpgOgC4As4DsAUA3AhgGwFc4ACAXgD4SB3KdAEzGoWDBiQFk4YZcBzODgLEAlCIDcQA&fileType=.ts)
 
-### `ignoreVoidOperator`
+### `ignoreVoidOperator` [​](https://typescript-eslint.io/rules/no-confusing-void-expression/\#ignorevoidoperator "Direct link to ignorevoidoperator")
 
 Whether to ignore returns that start with the `void` operator. Default: `false`.
 
@@ -229,9 +217,7 @@ function doSomething() {
 console.log(void alert('Hello, world!'));
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6Jge1rI6YDNYyZgHNaANw6UAJvQAexaCiG90YANrhsORNGgdokADSatWLdkiVhnRQDVJUgPKloAQ3z7V%2BOIhPYAvn4AupqB-kA&code=PTAEDsHsHdQSwC4HIDOpICMBudIFc0EALAQwVGgFNQATScJcygDwAdKBjck8AT1ABOlFK3opKAKFYDIAWzjiAdMUrgAFFhIAbPNQC8APlBZIcGhTjg60RaJQIAssJQkA5pQ3bdASm8BuCQkQCBh4ZDQWVi04DkRQYjIKajoGcmgecgRIQUoEPAFwUB5eYktXCQAzPHAuXEK6AGU5XKIytW9QAG8JUHgK0DUAQhRm0vBXABVIABFIDu7e3qE8guNTcw4xSC1KRUoBGQE1JAA5SDHXeOy6QaR-HtAAX0DezfARncUtSFdj2bKivFWuNFKC7gFnkEwFQikJQCh8tQEmlqOlwJlstp0rw0N9LgADao0SgVSyUGj4iRvD67PEadZFHYCBDHAASlC03wANBRIAItDRbr4-EA&fileType=.ts)
-
-### `ignoreVoidReturningFunctions`
+### `ignoreVoidReturningFunctions` [​](https://typescript-eslint.io/rules/no-confusing-void-expression/\#ignorevoidreturningfunctions "Direct link to ignorevoidreturningfunctions")
 
 Whether to ignore returns from functions with explicit `void` return types and functions with contextual `void` return types. Default: `false`.
 
@@ -257,21 +243,12 @@ function onError(callback: () => void): void {
 onError(() => console.log('oops'));
 ```
 
-[Open in Playground](https://typescript-eslint.io/play#eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6Jge1rI6YDNYyZgHNaANw6UAJvQAexaCiG90YANrhsORNGgdokADSatWLdkiVhnRQDVJUgEqJ8saExEAxWEzL5KvKgY%2BHCIJtgAvuEAuppREUA&code=GYVwdgxgLglg9mABMOcAUBKAXIgbnGAE0QG8AoRRAJwFMoQqkIEBnOAGxoDp24BzTAG4yAXzJlQkWAkQIAolSpwqaCAEN27AEZqIAaxyZEAXgB8eAoWwWipConWad%2BoaPHzFytEbMPWHbl4BAHJUAAcWYIwMQSA&fileType=.ts)
-
-## When Not To Use It
+## When Not To Use It [​](https://typescript-eslint.io/rules/no-confusing-void-expression/\#when-not-to-use-it "Direct link to When Not To Use It")
 
 The return type of a function can be inspected by going to its definition or hovering over it in an IDE.
 If you don't care about being explicit about the void type in actual code then don't use this rule.
 Also, if you strongly prefer a concise coding style more strongly than any fear of `void`-related bugs then you can avoid this rule.
 
-* * *
-
 Type checked lint rules are more powerful than traditional lint rules, but also require configuring [type checked linting](https://typescript-eslint.io/getting-started/typed-linting).
 
 See [Troubleshooting > Linting with Type Information > Performance](https://typescript-eslint.io/troubleshooting/typed-linting/performance) if you experience performance degradations after enabling type checked rules.
-
-## Resources
-
-- [Rule source](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/src/rules/no-confusing-void-expression.ts)
-- [Test source](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/tests/rules/no-confusing-void-expression.test.ts)

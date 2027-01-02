@@ -6,13 +6,23 @@ tip
 
 Instead of enabling rules one by one, we recommend using one of [our pre-defined configs](https://typescript-eslint.io/users/configs) to enable a large set of recommended rules.
 
-## Rules
+## Rules [​](https://typescript-eslint.io/rules/\#rules "Direct link to Rules")
 
 The rules are listed in alphabetical order. You can optionally filter them based on these categories:
 
 _Config Group (⚙️)_
 
+- ✅ recommended
+- 🔒 strict
+- 🎨 stylistic
+
 _Metadata_
+
+- 🔧 fixable
+- 💡 has suggestions
+- 💭 type checked
+- 🧱 extension
+- 💀 deprecated
 
 (These categories are explained in [more detail below](https://typescript-eslint.io/rules/#filtering).)
 
@@ -70,6 +80,7 @@ _Metadata_
 | [`@typescript-eslint/no-loss-of-precision`](https://typescript-eslint.io/rules/no-loss-of-precision/)<br>Disallow literal numbers that lose precision |  |  |  | 🧱 | 💀 |
 | [`@typescript-eslint/no-magic-numbers`](https://typescript-eslint.io/rules/no-magic-numbers/) ❄️<br>Disallow magic numbers |  |  |  | 🧱 |  |
 | [`@typescript-eslint/no-meaningless-void-operator`](https://typescript-eslint.io/rules/no-meaningless-void-operator/)<br>Disallow the `void` operator except when used to discard a value | 🔒 | 🔧<br>💡 | 💭 |  |  |
+| [`@typescript-eslint/no-misleading-return-type`](https://typescript-eslint.io/rules/no-misleading-return-type/)<br>Disallow return type annotations containing types not required by returned expressions |  |  | 💭 |  |  |
 | [`@typescript-eslint/no-misused-new`](https://typescript-eslint.io/rules/no-misused-new/)<br>Enforce valid definition of `new` and `constructor` | ✅ |  |  |  |  |
 | [`@typescript-eslint/no-misused-promises`](https://typescript-eslint.io/rules/no-misused-promises/)<br>Disallow Promises in places not designed to handle them | ✅ |  | 💭 |  |  |
 | [`@typescript-eslint/no-misused-spread`](https://typescript-eslint.io/rules/no-misused-spread/)<br>Disallow using the spread operator when it might cause unexpected behavior | 🔒 | 💡 | 💭 |  |  |
@@ -91,6 +102,7 @@ _Metadata_
 | [`@typescript-eslint/no-unnecessary-parameter-property-assignment`](https://typescript-eslint.io/rules/no-unnecessary-parameter-property-assignment/)<br>Disallow unnecessary assignment of constructor property parameter |  |  |  |  |  |
 | [`@typescript-eslint/no-unnecessary-qualifier`](https://typescript-eslint.io/rules/no-unnecessary-qualifier/)<br>Disallow unnecessary namespace qualifiers |  | 🔧 | 💭 |  |  |
 | [`@typescript-eslint/no-unnecessary-template-expression`](https://typescript-eslint.io/rules/no-unnecessary-template-expression/)<br>Disallow unnecessary template expressions | 🔒 | 🔧 | 💭 |  |  |
+| [`@typescript-eslint/no-unnecessary-type-annotations`](https://typescript-eslint.io/rules/no-unnecessary-type-annotations/)<br>Disallow type annotations that are the same as the type TypeScript would infer | 🔒 | 🔧 | 💭 |  |  |
 | [`@typescript-eslint/no-unnecessary-type-arguments`](https://typescript-eslint.io/rules/no-unnecessary-type-arguments/)<br>Disallow type arguments that are equal to the default | 🔒 | 🔧 | 💭 |  |  |
 | [`@typescript-eslint/no-unnecessary-type-assertion`](https://typescript-eslint.io/rules/no-unnecessary-type-assertion/)<br>Disallow type assertions that do not change the type of an expression | ✅ | 🔧 | 💭 |  |  |
 | [`@typescript-eslint/no-unnecessary-type-constraint`](https://typescript-eslint.io/rules/no-unnecessary-type-constraint/)<br>Disallow unnecessary constraints on generic types | ✅ | 💡 |  |  |  |
@@ -105,6 +117,7 @@ _Metadata_
 | [`@typescript-eslint/no-unsafe-enum-comparison`](https://typescript-eslint.io/rules/no-unsafe-enum-comparison/)<br>Disallow comparing an enum value with a non-enum value | ✅ | 💡 | 💭 |  |  |
 | [`@typescript-eslint/no-unsafe-function-type`](https://typescript-eslint.io/rules/no-unsafe-function-type/)<br>Disallow using the unsafe built-in Function type | ✅ |  |  |  |  |
 | [`@typescript-eslint/no-unsafe-member-access`](https://typescript-eslint.io/rules/no-unsafe-member-access/)<br>Disallow member access on a value with type `any` | ✅ |  | 💭 |  |  |
+| [`@typescript-eslint/no-unsafe-never`](https://typescript-eslint.io/rules/no-unsafe-never/)<br>Disallow using a value with type `never` | 🔒 |  | 💭 |  |  |
 | [`@typescript-eslint/no-unsafe-operand`](https://typescript-eslint.io/rules/no-unsafe-operand/)<br>Disallow arithmetic, bitwise, and relational operations on a value with type `any` |  |  | 💭 |  |  |
 | [`@typescript-eslint/no-unsafe-return`](https://typescript-eslint.io/rules/no-unsafe-return/)<br>Disallow returning a value with type `any` from a function | ✅ |  | 💭 |  |  |
 | [`@typescript-eslint/no-unsafe-type-assertion`](https://typescript-eslint.io/rules/no-unsafe-type-assertion/)<br>Disallow type assertions that narrow a type |  |  | 💭 |  |  |
@@ -123,10 +136,11 @@ _Metadata_
 | [`@typescript-eslint/only-throw-error`](https://typescript-eslint.io/rules/only-throw-error/)<br>Disallow throwing non-`Error` values as exceptions | ✅ |  | 💭 | 🧱 |  |
 | [`@typescript-eslint/parameter-properties`](https://typescript-eslint.io/rules/parameter-properties/)<br>Require or disallow parameter properties in class constructors |  |  |  |  |  |
 | [`@typescript-eslint/prefer-as-const`](https://typescript-eslint.io/rules/prefer-as-const/)<br>Enforce the use of `as const` over literal type | ✅ | 🔧<br>💡 |  |  |  |
+| [`@typescript-eslint/prefer-at`](https://typescript-eslint.io/rules/prefer-at/)<br>Enforce using `.at()` with a negative index over subtracting from `.length` |  | 💡 | 💭 |  |  |
 | [`@typescript-eslint/prefer-destructuring`](https://typescript-eslint.io/rules/prefer-destructuring/) ❄️<br>Require destructuring from arrays and/or objects |  | 🔧 | 💭 | 🧱 |  |
 | [`@typescript-eslint/prefer-enum-initializers`](https://typescript-eslint.io/rules/prefer-enum-initializers/)<br>Require each enum member value to be explicitly initialized |  | 💡 |  |  |  |
 | [`@typescript-eslint/prefer-find`](https://typescript-eslint.io/rules/prefer-find/)<br>Enforce the use of Array.prototype.find() over Array.prototype.filter() followed by \[0\] when looking for a single result | 🎨 | 💡 | 💭 |  |  |
-| [`@typescript-eslint/prefer-for-of`](https://typescript-eslint.io/rules/prefer-for-of/)<br>Enforce the use of `for-of` loop over the standard `for` loop where possible | 🎨 |  |  |  |  |
+| [`@typescript-eslint/prefer-for-of`](https://typescript-eslint.io/rules/prefer-for-of/)<br>Enforce the use of `for-of` loop over the standard `for` loop where possible | 🎨 | 💡 |  |  |  |
 | [`@typescript-eslint/prefer-function-type`](https://typescript-eslint.io/rules/prefer-function-type/)<br>Enforce using function types instead of interfaces with call signatures | 🎨 | 🔧 |  |  |  |
 | [`@typescript-eslint/prefer-includes`](https://typescript-eslint.io/rules/prefer-includes/)<br>Enforce `includes` method over `indexOf` method | 🎨 | 🔧 | 💭 |  |  |
 | [`@typescript-eslint/prefer-literal-enum-member`](https://typescript-eslint.io/rules/prefer-literal-enum-member/)<br>Require all enum members to be literal values | 🔒 |  |  |  |  |
@@ -145,6 +159,8 @@ _Metadata_
 | [`@typescript-eslint/related-getter-setter-pairs`](https://typescript-eslint.io/rules/related-getter-setter-pairs/)<br>Enforce that `get()` types should be assignable to their equivalent `set()` type | 🔒 |  | 💭 |  |  |
 | [`@typescript-eslint/require-array-sort-compare`](https://typescript-eslint.io/rules/require-array-sort-compare/)<br>Require `Array#sort` and `Array#toSorted` calls to always provide a `compareFunction` |  |  | 💭 |  |  |
 | [`@typescript-eslint/require-await`](https://typescript-eslint.io/rules/require-await/)<br>Disallow async functions which do not return promises and have no `await` expression | ✅ | 💡 | 💭 | 🧱 |  |
+| [`@typescript-eslint/require-types-exports`](https://typescript-eslint.io/rules/require-types-exports/)<br>Require exporting types that are used in exports |  |  |  |  |  |
+| [`@typescript-eslint/restrict-comparison-operands`](https://typescript-eslint.io/rules/restrict-comparison-operands/)<br>Disallow using `<`, `<=`, `>`, and `>=` on objects that do not define how to convert to a primitive | 🔒 |  | 💭 |  |  |
 | [`@typescript-eslint/restrict-plus-operands`](https://typescript-eslint.io/rules/restrict-plus-operands/)<br>Require both operands of addition to be the same type and be `bigint`, `number`, or `string` | ✅ |  | 💭 |  |  |
 | [`@typescript-eslint/restrict-template-expressions`](https://typescript-eslint.io/rules/restrict-template-expressions/)<br>Enforce template literal expressions to be of `string` type | ✅ |  | 💭 |  |  |
 | [`@typescript-eslint/return-await`](https://typescript-eslint.io/rules/return-await/)<br>Enforce consistent awaiting of returned promises | 🔒 | 🔧<br>💡 | 💭 |  |  |
@@ -158,22 +174,23 @@ _Metadata_
 | [`@typescript-eslint/unified-signatures`](https://typescript-eslint.io/rules/unified-signatures/)<br>Disallow two overloads that could be unified into one with a union or an optional/rest parameter | 🔒 |  |  |  |  |
 | [`@typescript-eslint/use-unknown-in-catch-callback-variable`](https://typescript-eslint.io/rules/use-unknown-in-catch-callback-variable/)<br>Enforce typing arguments in Promise rejection callbacks as `unknown` | 🔒 | 💡 | 💭 |  |  |
 
-## Filtering
+## Filtering [​](https://typescript-eslint.io/rules/\#filtering "Direct link to Filtering")
 
-### Config Group (⚙️)
+### Config Group (⚙️) [​](https://typescript-eslint.io/rules/\#config-group-%EF%B8%8F "Direct link to Config Group (⚙️)")
 
 "Config Group" refers to the [pre-defined config](https://typescript-eslint.io/users/configs) that includes the rule. Extending from a configuration preset allow for enabling a large set of recommended rules all at once.
 
-### Metadata
+### Metadata [​](https://typescript-eslint.io/rules/\#metadata "Direct link to Metadata")
 
 - `🔧 fixable` refers to whether the rule contains an [ESLint `--fix` auto-fixer](https://eslint.org/docs/latest/use/command-line-interface#--fix).
 - `💡 has suggestions`refers to whether the rule contains an ESLint suggestion fixer.
+
   - Sometimes, it is not safe to automatically fix the code with an auto-fixer. But in these cases, we often have a good guess of what the correct fix should be, and we can provide it as a suggestion to the developer.
 - `💭 requires type information` refers to whether the rule requires [typed linting](https://typescript-eslint.io/getting-started/typed-linting).
 - `🧱 extension rule` means that the rule is an extension of an [core ESLint rule](https://eslint.org/docs/latest/rules) (see [Extension Rules](https://typescript-eslint.io/rules/#extension-rules)).
 - `💀 deprecated rule` means that the rule should no longer be used and will be removed from the plugin in a future version.
 
-## Extension Rules
+## Extension Rules [​](https://typescript-eslint.io/rules/\#extension-rules "Direct link to Extension Rules")
 
 Some core ESLint rules do not support TypeScript syntax: either they crash, ignore the syntax, or falsely report against it.
 In these cases, we create what we call an "extension rule": a rule within our plugin that has the same functionality, but also supports TypeScript.
@@ -201,7 +218,7 @@ module.exports = {
 
 [Search for `🧱 extension rule`s](https://typescript-eslint.io/rules/?=extension#rules) in this page to see all extension rules.
 
-## Frozen Rules
+## Frozen Rules [​](https://typescript-eslint.io/rules/\#frozen-rules "Direct link to Frozen Rules")
 
 When rules are feature complete, they are marked as frozen (indicated with ❄️ in the documentation). This applies to standalone rules that are complete, as well as [extension rules](https://typescript-eslint.io/rules/#extension-rules) whose underlying core ESLint rules are frozen. After that point, we expect users to use [disable comments](https://eslint.org/docs/latest/use/configure/rules#use-configuration-comments) when they find an edge case that isn’t covered.
 

@@ -7,11 +7,11 @@
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
-    <title>Baileys: English API Reference</title>
-    <description>One line per exported symbol, linking to its `.md` page with the signature. 653 lines, 93559 bytes.</description>
-    <source_url>https://baileys.wiki/_llms/en/api-reference.txt</source_url>
-    <local_file>llms-en-api-reference.txt</local_file>
-    <curated_at>2026-12-27</curated_at>
+    <title>Baileys: English baileys v7.4.0</title>
+    <description>The site's `llms.txt` for Baileys v7.4.0: each doc and API reference page, with a one-line summary. 232 lines, 22555 bytes.</description>
+    <source_url>https://baileys.wiki/_llms/en/baileys/v7-4-0.txt</source_url>
+    <local_file>llms-en-baileys-v7-4-0.txt</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
   <source>
     <title>Introduction</title>
@@ -243,5 +243,19 @@
     <source_url>https://baileys.wiki/migration/v7</source_url>
     <local_file>migration-v7.md</local_file>
     <curated_at>2026-12-27</curated_at>
+  </source>
+  <source>
+    <title>v7.4.0</title>
+    <description>Upgrade now if you resend other people's thumbnails or message JSON: older versions can leak process memory. Also behaviour changes to check first, new features and fixed bugs.</description>
+    <source_url>https://baileys.wiki/release-notes/v7-4-0</source_url>
+    <local_file>release-notes-v7-4-0.md</local_file>
+    <curated_at>2027-01-02</curated_at>
+  </source>
+  <source>
+    <title>All names</title>
+    <description>Reference to search: each symbol exported by `baileys`, `baileys-voip` and `baileys-core`, internals included, linked to the section documenting it. Names only, no signatures.</description>
+    <source_url>https://baileys.wiki/api-reference/names</source_url>
+    <local_file>api-reference-names.md</local_file>
+    <curated_at>2027-01-02</curated_at>
   </source>
 </docs_index>

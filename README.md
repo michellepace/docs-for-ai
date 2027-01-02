@@ -121,7 +121,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | 📦 [`grokbot/`](collections/grokbot/) | [📄](collections/grokbot/INDEX.xml) | AI agents as teammates | 2027-01-02 |
 | 📦 [`grokbuild-desktop/`](collections/grokbuild-desktop/) | [📄](collections/grokbuild-desktop/INDEX.xml) | AI coding desktop app (was Cursor) | 2027-01-02 |
 | 📦 [`grokbuild-tui/`](collections/grokbuild-tui/) | [📄](collections/grokbuild-tui/INDEX.xml) | AI coding terminal app | 2027-01-02 |
-| 📦 [`knip/`](collections/knip/) | [📄](collections/knip/INDEX.xml) | Unused code finder (JS/TS) | 2026-12-28 |
+| 📦 [`knip/`](collections/knip/) | [📄](collections/knip/INDEX.xml) | Unused code finder (JS/TS) | 2027-01-02 |
 | 📦 [`lefthook/`](collections/lefthook/) | [📄](collections/lefthook/INDEX.xml) | Git hooks manager | 2027-01-02 |
 | 📦 [`marimo/`](collections/marimo/) | [📄](collections/marimo/INDEX.xml) | Reactive Python notebooks | 2026-12-01 |
 | 📦 [`mcp/`](collections/mcp/) | [📄](collections/mcp/INDEX.xml) | Protocol connecting AI to tools | 2027-01-02 |

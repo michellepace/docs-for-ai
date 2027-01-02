@@ -30,7 +30,9 @@ ERROR: Error loading vite.config.ts
 ```
 
 Knip exits with code `2` when a plugin config file fails to load.
-`--no-exit-code` does not suppress this error.
+`--no-exit-code` does not suppress this error. Without the config file, Knip may
+report files and dependencies that are in use, so `--fix` does not apply any
+fixes.
 
 Knip may load such files differently, in a different environment, with missing
 environment variables, missing path aliases, etcetera. Use `--debug` to locate
@@ -162,11 +164,11 @@ NX_DAEMON=false knip
 
 ## Raw transfer memory errors
 
-On machines with low RAM or Windows with Node.js >=22, oxc-parser raw transfer
-may fail under memory pressure:
+In a process with limited virtual memory, such as a container with `ulimit -v`,
+oxc-parser raw transfer may fail:
 
 ```sh
-RangeError: Array buffer allocation failed
+Error: Failed to allocate raw transfer buffer
 ```
 
 Disable raw transfer to use the normal parser path:

@@ -109,7 +109,7 @@ My curations — a starting point. Keep what's useful, delete the rest, re-curat
 | :--------- | :---: | :---------- | :------ |
 | 📦 [`baileys/`](collections/baileys/) | [📄](collections/baileys/INDEX.xml) | Unofficial WhatsApp library (TS) | 2026-12-27 |
 | 📦 [`biome/`](collections/biome/) | [📄](collections/biome/INDEX.xml) | Linter & formatter (JS/TS) | 2026-12-28 |
-| 📦 [`claudeai/`](collections/claudeai/) | [📄](collections/claudeai/INDEX.xml) | Claude apps, connectors & plugins | 2026-12-26 |
+| 📦 [`claudeai/`](collections/claudeai/) | [📄](collections/claudeai/INDEX.xml) | Claude apps, connectors & plugins | 2027-01-02 |
 | 📦 [`claudecode/`](collections/claudecode/) | [📄](collections/claudecode/INDEX.xml) | Agentic coding tool | 2027-01-02 |
 | 📦 [`claudeplat/`](collections/claudeplat/) | [📄](collections/claudeplat/INDEX.xml) | Claude API & Managed Agents | 2027-01-02 |
 | 📦 [`clerk/`](collections/clerk/) | [📄](collections/clerk/INDEX.xml) | User auth & management | 2026-12-01 |

@@ -113,7 +113,7 @@
   </source>
   <source>
     <title>Lint rules</title>
-    <description>Every lint rule available in Biome, grouped by language, plus equivalents in ESLint and other linters. ≈2750 lines.</description>
+    <description>Every lint rule available in Biome, grouped by language, plus equivalents in ESLint and other linters. 2749 lines, 481706 bytes.</description>
     <source_url>https://github.com/biomejs/website/blob/main/src/content/docs/en/linter/rules/index.mdx</source_url>
     <local_file>src-content-docs-en-linter-rules-index.mdx</local_file>
     <curated_at>2026-12-28</curated_at>

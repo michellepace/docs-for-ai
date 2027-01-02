@@ -1,14 +1,14 @@
 <docs_index>
   <source>
     <title>Baileys</title>
-    <description>The site's `llms.txt`: each doc page and a link to the API reference index. ≈215 lines.</description>
+    <description>The site's `llms.txt`: each doc page and a link to the API reference index. 217 lines, 22519 bytes.</description>
     <source_url>https://baileys.wiki/llms.txt</source_url>
     <local_file>llms.txt</local_file>
     <curated_at>2026-12-27</curated_at>
   </source>
   <source>
     <title>Baileys: English API Reference</title>
-    <description>One line per exported symbol, linking to its `.md` page with the signature. ≈650 lines.</description>
+    <description>One line per exported symbol, linking to its `.md` page with the signature. 653 lines, 93559 bytes.</description>
     <source_url>https://baileys.wiki/_llms/en/api-reference.txt</source_url>
     <local_file>llms-en-api-reference.txt</local_file>
     <curated_at>2026-12-27</curated_at>

@@ -1,7 +1,7 @@
 <docs_index>
   <source>
     <title>Claude Code Docs</title>
-    <description>The site's `llms.txt`: each doc page. ≈470 lines.</description>
+    <description>The site's `llms.txt`: each doc page. 467 lines, 57352 bytes.</description>
     <source_url>https://code.claude.com/docs/llms.txt</source_url>
     <local_file>llms.txt</local_file>
     <curated_at>2027-01-02</curated_at>

@@ -45,7 +45,7 @@ Errors print actionable info. Propose fixes but await user approval; continue on
 
 Skip to Step 4 unless `description:` says `PLACEHOLDER (pending)`.
 
-Read `~/.claude/docs-for-ai/.claude/skills/curate-doc/description-rules.md` and the **whole** curated doc (for an `llms.txt`, just `wc -l` and skim its headings). Write a description to sit beside the report's `title:`, then pipe it in:
+Read `~/.claude/docs-for-ai/.claude/skills/curate-doc/description-rules.md` and the **whole** curated doc (for an `llms.txt`, just `wc -lc` and skim its headings). Write a description to sit beside the report's `title:`, then pipe it in:
 
 ```bash
 uv run --directory ~/.claude/docs-for-ai update-descriptions "collections/$collection" <<'EOF'

@@ -1,7 +1,7 @@
 <docs_index>
   <source>
     <title>Prettier</title>
-    <description>The site's `llms.txt`: each of the 24 docs pages. ≈30 lines. Pages have no `.md` version; use `https://github.com/prettier/prettier/blob/main/docs/{page}.md`.</description>
+    <description>The site's `llms.txt`: each of the 24 docs pages. 27 lines, 1415 bytes. Pages have no `.md` version; use `https://github.com/prettier/prettier/blob/main/docs/{page}.md`.</description>
     <source_url>https://prettier.io/llms.txt</source_url>
     <local_file>llms.txt</local_file>
     <curated_at>2026-12-26</curated_at>

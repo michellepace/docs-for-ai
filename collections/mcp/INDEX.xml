@@ -1,7 +1,7 @@
 <docs_index>
   <source>
     <title>Model Context Protocol</title>
-    <description>The site's `llms.txt`: each doc and spec page, repeated per protocol version and draft, plus SEPs and community pages. ≈370 lines.</description>
+    <description>The site's `llms.txt`: each doc and spec page, repeated per protocol version and draft, plus SEPs and community pages. 371 lines, 51504 bytes.</description>
     <source_url>https://modelcontextprotocol.io/llms.txt</source_url>
     <local_file>llms.txt</local_file>
     <curated_at>2026-12-27</curated_at>

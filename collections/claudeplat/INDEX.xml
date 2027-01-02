@@ -1,7 +1,7 @@
 <docs_index>
   <source>
     <title>Anthropic Developer Documentation</title>
-    <description>The site's `llms.txt`: each guide page and API endpoint. ≈1450 lines.</description>
+    <description>The site's `llms.txt`: each guide page and API endpoint. 1430 lines, 162593 bytes.</description>
     <source_url>https://platform.claude.com/docs/llms.txt</source_url>
     <local_file>llms.txt</local_file>
     <curated_at>2027-01-02</curated_at>
